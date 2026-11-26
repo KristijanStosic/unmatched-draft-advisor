@@ -61,10 +61,10 @@ export default function StatisticsDialog({
         </div>
         <p className="text-xs text-zinc-400">
           {mode === "overall"
-            ? "Ukupna statistika svih heroja iz Overall CSV-a."
+            ? "Overall statistics all heroes from  the roster"
             : mode === "roster"
-              ? "Rezultati protiv celog sačuvanog rostera, bez uticaja banova."
-              : "Rezultati protiv heroja koji nisu banovani."}{" "}
+              ? "Results against all heroes withtout influence of bans."
+              : "Results against all heroes that are not banned."}{" "}
           Klikni na heroja za detalje.
         </p>
         <div className="overflow-x-auto rounded-lg border border-zinc-800">
@@ -126,8 +126,8 @@ export default function StatisticsDialog({
             ) : (
               <p className="text-sm text-zinc-400">
                 {mode === "overall"
-                  ? "Overall CSV sadrži zbirne rezultate; detalji protivnika dostupni su u Roster/Draft prikazu."
-                  : "Nema matchup podataka za preostale protivnike."}
+                  ? "Overall CSV contains total results; details of the opponent are available in roster draft section."
+                  : "No matchup data for rest of the opponents."}
               </p>
             )}
           </div>
