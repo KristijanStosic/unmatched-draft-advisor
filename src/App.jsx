@@ -3,7 +3,18 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Swords, Search, BarChart3, CheckCheck, Menu, X } from "lucide-react";
+import {
+  Swords,
+  Search,
+  BarChart3,
+  CheckCheck,
+  Menu,
+  X,
+  Users,
+  Dices,
+  Map as MapIcon,
+  Scale,
+} from "lucide-react";
 import RandomMapGenerator from "@/components/RandomMapGenerator";
 import RandomHeroGenerator from "@/components/RandomHeroGenerator";
 import HeroCard from "@/components/HeroCard";
@@ -17,6 +28,40 @@ import { loadRoster, saveRoster, clearRoster } from "@/lib/storage";
 
 const MATCHUPS_FILE = "hero-matchups-unmatched.csv";
 const OVERALL_FILE = "hero-win-rates-unmatched.csv";
+
+
+// Header navigation helpers: items are grouped (Draft / Tools / Stats) in a segmented bar.
+function NavGroup({ label, children }) {
+  return (
+    <div role="group" aria-label={label}>
+      <p className="mb-1 px-1 text-[11px] font-semibold text-zinc-500 md:hidden">
+        {label}
+      </p>
+      <div className="flex flex-wrap gap-1 rounded-xl border border-zinc-700/60 bg-zinc-900/60 p-1">
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function NavItem({ icon: Icon, active = false, onClick, children, label }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-current={active ? "page" : undefined}
+      aria-label={label}
+      className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+        active
+          ? "bg-amber-400 text-zinc-950 shadow-sm shadow-black/20"
+          : "text-zinc-300 hover:bg-zinc-800 hover:text-zinc-50"
+      }`}
+    >
+      <Icon className="size-4 shrink-0" aria-hidden="true" />
+      {children}
+    </button>
+  );
+}
 
 export default function App() {
   const [heroes, setHeroes] = useState([]);
@@ -129,9 +174,9 @@ export default function App() {
 
   return (
     <>
-      <div className="min-h-screen bg-zinc-950 text-zinc-100">
+      <div className="app-shell min-h-screen text-zinc-100">
         <header
-          className="sticky top-0 z-20 border-b border-amber-900/50 bg-zinc-950/95 backdrop-blur"
+          className="sticky top-0 z-20 border-b border-zinc-700/70 bg-zinc-950/80 shadow-lg shadow-black/10 backdrop-blur-md"
           onKeyDown={(event) => {
             if (event.key !== "Escape" || !navigationOpen) return;
             setNavigationOpen(false);
@@ -140,10 +185,12 @@ export default function App() {
         >
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-2 md:gap-4 md:py-4">
             <div className="flex items-center gap-3">
-              <Swords className="h-8 w-8 text-red-500" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br from-amber-300 to-orange-500 text-zinc-950 shadow-md shadow-amber-500/20">
+                <Swords className="h-6 w-6" aria-hidden="true" />
+              </span>
               <div>
-                <h1 className="text-xl font-black tracking-wider">UNMATCHED</h1>
-                <p className="text-xs text-zinc-400">Draft Assistant</p>
+                <h1 className="text-xl font-black tracking-wider text-zinc-50">UNMATCHED</h1>
+                <p className="text-xs font-medium text-amber-300/90">Draft Assistant</p>
               </div>
             </div>
             <Button
@@ -164,67 +211,69 @@ export default function App() {
             </Button>
             <div
               id="header-navigation"
-              className={`${navigationOpen ? "flex" : "hidden"} max-h-[calc(100dvh-4rem)] w-full flex-col gap-4 overflow-y-auto md:flex md:max-h-none md:flex-row md:flex-wrap md:items-start md:overflow-visible`}
+              className={`${navigationOpen ? "flex" : "hidden"} max-h-[calc(100dvh-4rem)] w-full flex-col gap-4 overflow-y-auto md:flex md:max-h-none md:w-full md:flex-row md:items-center md:justify-start md:overflow-visible lg:w-auto lg:flex-1 lg:justify-end`}
             >
-              <nav aria-label="Navigation" className="space-y-2">
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    className="hover:cursor-pointer"
-                    variant={screen === "roster" ? "default" : "outline"}
+              <nav
+                aria-label="Navigation"
+                className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-2"
+              >
+                <NavGroup label="Draft">
+                  <NavItem
+                    icon={Users}
+                    active={screen === "roster"}
                     onClick={() => selectScreen("roster")}
                   >
                     Roster
-                  </Button>
-                  <Button
-                    className="hover:cursor-pointer"
-                    variant={screen === "simulator" ? "default" : "outline"}
+                  </NavItem>
+                  <NavItem
+                    icon={Swords}
+                    active={screen === "simulator"}
                     onClick={() => selectScreen("simulator")}
                   >
                     Draft Simulator
-                  </Button>
-                  <Button
-                    className="hover:cursor-pointer"
-                    variant={screen === "maps" ? "default" : "outline"}
+                  </NavItem>
+                </NavGroup>
+                <NavGroup label="Tools">
+                  <NavItem
+                    icon={MapIcon}
+                    active={screen === "maps"}
                     onClick={() => selectScreen("maps")}
+                    label="Random Map Generator"
                   >
-                    Random Map Generator
-                  </Button>
-                  <Button
-                    className="hover:cursor-pointer"
-                    variant={
-                      screen === "hero-generator" ? "default" : "outline"
-                    }
+                    Random Maps
+                  </NavItem>
+                  <NavItem
+                    icon={Dices}
+                    active={screen === "hero-generator"}
                     onClick={() => selectScreen("hero-generator")}
+                    label="Random Hero Generator"
                   >
-                    Random Hero Generator
-                  </Button>
-                </div>
-              </nav>
-              <section aria-label="Statistics" className="space-y-2">
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    className="cursor-pointer"
-                    variant="outline"
+                    Random Heroes
+                  </NavItem>
+                </NavGroup>
+                <NavGroup label="Statistics">
+                  <NavItem
+                    icon={BarChart3}
+                    label="Overall Statistics"
                     onClick={() => {
                       setNavigationOpen(false);
                       showStats("overall");
                     }}
                   >
-                    <BarChart3 className="mr-2 h-4 w-4" />
-                    Overall Statistics
-                  </Button>
-                  <Button
-                    className="hover:cursor-pointer"
-                    variant="outline"
+                    Statistics
+                  </NavItem>
+                  <NavItem
+                    icon={Scale}
+                    label="Matchup Explorer"
                     onClick={() => {
                       setNavigationOpen(false);
                       setMatchupsOpen(true);
                     }}
                   >
-                    Matchup Explorer
-                  </Button>
-                </div>
-              </section>
+                    Matchups
+                  </NavItem>
+                </NavGroup>
+              </nav>
             </div>
           </div>
         </header>

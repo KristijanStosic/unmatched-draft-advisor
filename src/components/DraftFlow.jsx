@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Undo2, Info, ArrowRight, Check } from "lucide-react";
 import DraftTournaments from "@/components/DraftTournaments";
+import { PhaseStepper, TurnBanner, BanAdvisor, stagesFor } from "@/components/DraftUi";
+import { enrichOpponentBan, enrichSelfBan } from "@/lib/banAdvisor";
 import { DRAFT_FORMATS, arsenalDraftState, draftFormat } from "@/lib/draftFormats";
 import {
   pickOrder,
@@ -77,7 +79,7 @@ function MatchupInfo({ hero, opponents, index, names }) {
   );
 }
 
-function BanProgress({ title, steps, names, instruction }) {
+function BanProgress({ title, steps, names, images, instruction }) {
   return (
     <section aria-label={title} className="space-y-3 rounded-lg border border-zinc-800 bg-zinc-950/60 p-3">
       <h3 className="text-sm font-semibold">{title}</h3>
@@ -90,8 +92,18 @@ function BanProgress({ title, steps, names, instruction }) {
               {active && <span className="flex items-center gap-1 font-semibold text-amber-300"><ArrowRight className="size-3" aria-hidden="true" /> Current turn</span>}
             </div>
             <p className={`mt-1 font-semibold ${who === "me" ? "text-emerald-300" : "text-red-300"}`}>{label(who)} <span className="font-normal text-zinc-400">· {role}</span></p>
-            {recorded && <p className="mt-1 flex items-center gap-1 wrap-break-word text-xs text-zinc-200">
-              <Check className="size-3 shrink-0 text-emerald-400" aria-hidden="true" /> {names.get(recorded.slug) ?? recorded.slug}
+            {recorded && <p className="mt-1.5 flex items-center gap-2 wrap-break-word text-xs text-zinc-200">
+              {images.get(recorded.slug) && (
+                <img
+                  src={images.get(recorded.slug)}
+                  alt=""
+                  loading="lazy"
+                  className="size-8 shrink-0 rounded-md border border-zinc-600 object-cover object-top"
+                  onError={(e) => { e.currentTarget.hidden = true; }}
+                />
+              )}
+              <span className="min-w-0 flex-1 font-medium">{names.get(recorded.slug) ?? recorded.slug}</span>
+              <Check className="size-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
             </p>}
           </li>
         ))}
@@ -135,6 +147,10 @@ export default function DraftFlow({
   useEffect(() => () => onBannedChange([]), [onBannedChange]);
   const names = useMemo(
     () => new Map(heroes.map((h) => [h.slug, h.name])),
+    [heroes],
+  );
+  const images = useMemo(
+    () => new Map(heroes.map((h) => [h.slug, h.image])),
     [heroes],
   );
   const order = pickOrder(format);
@@ -225,6 +241,17 @@ export default function DraftFlow({
   const ranked = new Map(
     rankings.map((r, i) => [r.slug, { ...r, rank: i + 1 }]),
   );
+  // Ban advice = the existing maximin ranking plus a human-readable explanation.
+  const banTeam = phaseWho === "me" ? myAfterCross : theirAfterCross;
+  const selfAgainst = phaseWho === "me"
+    ? (selfTheirs ? theirFinal : theirAfterCross)
+    : (selfMine ? myFinal : myAfterCross);
+  const advice = phase === "cross"
+    ? enrichOpponentBan(index, rankings, banTeam)
+    : phase === "self"
+      ? enrichSelfBan(index, rankings, selfAgainst)
+      : [];
+  const stages = stagesFor({ preBans, hasPostBans: format !== 6 });
   const shown = visibleDraftHeroes(
     heroes,
     candidates,
@@ -261,7 +288,7 @@ export default function DraftFlow({
   return (
     <div className="space-y-5">
       <DraftTournaments format={format} tournament={tournament} onApply={applyFormat} />
-      <div className="rounded-lg border border-amber-900/50 bg-zinc-900 p-4 space-y-3">
+      <div className="rounded-lg border border-zinc-700 bg-zinc-900/90 p-4 space-y-4 shadow-xl shadow-black/10">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="text-xl font-bold">Draft Simulator</h2>
           <div className="flex gap-2">
@@ -289,7 +316,7 @@ export default function DraftFlow({
             </p>
             <div className="flex flex-wrap gap-2" aria-label="Draft format">
               {DRAFT_FORMATS.map(({ id, name }) => (
-                <Button className="hover:cursor-pointer" key={id} aria-pressed={format === id} variant={format === id ? "outline" : "default"}
+                <Button className="hover:cursor-pointer" key={id} aria-pressed={format === id} variant={format === id ? "default" : "outline"}
                   onClick={() => applyFormat(id)}>
                   {name}
                 </Button>
@@ -301,7 +328,7 @@ export default function DraftFlow({
                   className="hover:cursor-pointer"
                   key={w}
                   aria-pressed={leader === w}
-                  variant={leader === w ? "outline" : "default"}
+                  variant={leader === w ? "default" : "outline"}
                   onClick={() => setLeader(w)}
                 >
                   {w === "me" ? "I am Leader" : "I am Follower"}
@@ -355,8 +382,11 @@ export default function DraftFlow({
                 );
               })}
             </div>}
-            <p className="font-semibold text-amber-300">
-              {phase === "pre"
+            <PhaseStepper stages={stages} phase={phase} />
+            <TurnBanner
+              who={phaseWho}
+              done={phase === "done"}
+              title={phase === "pre"
                 ? `Pre-ban ${pre.length + 1}/${preBans * 2} — ${label(phaseWho)} bans (${pre.filter((h) => h.who === phaseWho).length}/${preBans})`
                 : phase === "pick"
                 ? `Pick ${picks.length + 1}/${size * 2} — ${label(phaseWho)} chooses`
@@ -367,9 +397,12 @@ export default function DraftFlow({
                   : phase === "cross"
                     ? `Opponent Ban — ${label(phaseWho)} removes an enemy hero`
                     : `Draft complete — final ${finalSize} vs ${finalSize}`}
-            </p>
+              hint={phase === "cross" || phase === "self"
+                ? (phaseWho === "me" ? "Pick the hero below, or take the recommended one." : "Record what your opponent chose below.")
+                : undefined}
+            />
             {preBans > 0 && (
-              <BanProgress title="Pre-ban order" names={names}
+              <BanProgress title="Pre-ban order" names={names} images={images}
                 instruction={phase === "pre" ? (phaseWho === "me" ? "Choose a hero to exclude from this draft." : "Record the hero your opponent pre-banned.") : undefined}
                 steps={Array.from({ length: preBans * 2 }, (_, i) => ({
                   who: i % 2 === 0 ? leader : other(leader),
@@ -380,7 +413,7 @@ export default function DraftFlow({
                 }))} />
             )}
             {steps.length > 0 && picks.length === size * 2 && (
-              <BanProgress title="Post-draft ban order" names={names} instruction={activeBan?.instruction}
+              <BanProgress title="Post-draft ban order" names={names} images={images} instruction={activeBan?.instruction}
                 steps={steps.map((step) => ({
                   who: step.who,
                   role: step.who === leader ? "Leader" : "Follower",
@@ -411,7 +444,7 @@ export default function DraftFlow({
             ].map(([title, slugs, color, pending]) => (
               <div
                 key={title}
-                className="rounded-lg border border-zinc-800 bg-zinc-900/70 p-3"
+                className="rounded-xl border border-zinc-700 bg-zinc-900/80 p-3"
               >
                 <h3 className={`mb-2 font-semibold ${color}`}>
                   {title} ({slugs.length}/{size})
@@ -430,6 +463,17 @@ export default function DraftFlow({
               </div>
             ))}
           </div>
+          {(phase === "self" || phase === "cross") && advice.length > 0 && (
+            <BanAdvisor
+              advice={advice}
+              heroes={heroes}
+              names={names}
+              kind={phase}
+              mine={phaseWho === "me"}
+              selectable={phaseWho === "me"}
+              onChoose={action}
+            />
+          )}
           {(phase === "self" || phase === "cross") && (
             <section aria-label="Ban matchup comparison" className="space-y-2 rounded-lg border border-zinc-800 bg-zinc-900 p-3">
               <h3 className="font-semibold">{phase === "cross" ? "Opponent Ban" : "Self Ban"} · Matchup overview</h3>
@@ -505,7 +549,7 @@ export default function DraftFlow({
                   return (
                     <div
                       key={h.slug}
-                      className="relative rounded-lg border border-zinc-700 bg-zinc-900 hover:border-amber-500"
+                      className="relative rounded-xl border-2 border-zinc-700 bg-zinc-900 transition-all hover:-translate-y-0.5 hover:border-amber-400 hover:shadow-lg hover:shadow-black/20"
                     >
                       <button
                         onClick={() => action(h.slug)}
@@ -514,7 +558,7 @@ export default function DraftFlow({
                         <img
                           src={h.image}
                           alt={h.name}
-                          className="aspect-3/4 w-full rounded-t-lg object-cover"
+                          className="aspect-3/4 w-full rounded-t-[10px] object-cover"
                           loading="lazy"
                         />
                         <div className="p-2 text-xs">

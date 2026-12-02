@@ -1,10 +1,32 @@
-
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @import "shadcn/tailwind.css";
 
 @import "@fontsource-variable/geist";
+
+/*
+ * ── Color palette ─────────────────────────────────────────────
+ * The whole app uses Tailwind's `zinc-*` classes for surfaces and text.
+ * Instead of rewriting every component, the zinc scale is redefined here
+ * as a blue-slate ramp, so the app is no longer neutral black.
+ * To re-theme, change only the hex values below.
+ *   950 page background · 900 cards · 800/700 borders & inputs
+ *   400/300 secondary text · 100 primary text
+ */
+@theme {
+  --color-zinc-50: #f5f7fd;
+  --color-zinc-100: #e9eef9;
+  --color-zinc-200: #d4dcf0;
+  --color-zinc-300: #b4c0e0;
+  --color-zinc-400: #93a1cc;
+  --color-zinc-500: #7080ad;
+  --color-zinc-600: #55648f;
+  --color-zinc-700: #3d4b78;
+  --color-zinc-800: #2c3860;
+  --color-zinc-900: #212b4d;
+  --color-zinc-950: #161d3a;
+}
 
 :root {
   font-family: "Geist Variable", sans-serif;
@@ -14,7 +36,54 @@
   -moz-osx-font-smoothing: grayscale;
 
   color-scheme: dark;
-  background: #09090b;
+  --radius: 0.75rem;
+
+  /* shadcn semantic tokens, mapped onto the palette above */
+  --background: #161d3a;
+  --foreground: #e9eef9;
+  --card: #212b4d;
+  --card-foreground: #e9eef9;
+  --popover: #1b2444;
+  --popover-foreground: #e9eef9;
+  --primary: #fbbf24;
+  --primary-foreground: #1b1630;
+  --secondary: #2c3860;
+  --secondary-foreground: #e9eef9;
+  --muted: #2c3860;
+  --muted-foreground: #93a1cc;
+  --accent: #2c3860;
+  --accent-foreground: #e9eef9;
+  --destructive: #f87171;
+  --border: #3d4b78;
+  --input: #3d4b78;
+  --ring: #fbbf24;
+
+  --me: #34d399;
+  --opponent: #fb7185;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
 * {
@@ -25,6 +94,16 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background: #161d3a;
+}
+
+/* Soft glow so the page isn't a flat colour */
+.app-shell {
+  background:
+    radial-gradient(1100px 520px at 12% -8%, rgb(99 102 241 / 0.22), transparent 60%),
+    radial-gradient(900px 480px at 95% 4%, rgb(251 191 36 / 0.1), transparent 60%),
+    linear-gradient(180deg, #1a2246 0%, #161d3a 45%, #131a33 100%);
+  background-attachment: fixed;
 }
 
 button,
@@ -34,4 +113,16 @@ input {
 
 img {
   display: block;
+}
+
+/* Gentle pulse for the "current turn" marker */
+@keyframes turn-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(251 191 36 / 0.45); }
+  50% { box-shadow: 0 0 0 7px rgb(251 191 36 / 0); }
+}
+.turn-pulse {
+  animation: turn-pulse 1.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .turn-pulse { animation: none; }
 }

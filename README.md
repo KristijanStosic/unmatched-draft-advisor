@@ -59,3 +59,10 @@ Small colour-and-text badges appear in Hero vs Hero, Hero vs Available Pool (sel
 Ratings use unrounded WR: Counter >75%; Favoured >60–75%; Slightly Favoured >55–60%; Balanced 45–55%; Slightly Losing 40–<45%; Losing 25–<40%; Nightmare <25%. Missing data or fewer than 4 games produces Unknown. Recorded WR and Games remain visible for small samples; missing data remains N/A. These are descriptive result bands, not guarantees.
 
 Validation: 26/26 tests pass; production build passes; ESLint passes for all changed/new files. Browser visual verification was unavailable because the embedded browser could not reach the local app.
+
+## Ban Advisor i novi dizajn
+
+- **Ban Advisor** (`src/lib/banAdvisor.js`, `src/components/DraftUi.jsx`): u fazama Opponent Ban i Self Ban prikazuje se najbolja preporuka sa obrazloženjem (koliko je heroj opasan po tvoj tim, koga najviše pogađa, projektovani worst-case WR posle bana, razlika u odnosu na prosek alternativa i pouzdanost podataka), plus rang ostalih opcija. Rangiranje i dalje dolazi iz postojećeg maximin proračuna (`recommendOpponentBans` / `recommendSelfBans`); novi modul samo dodaje objašnjenja.
+- Kada je na potezu protivnik, panel prikazuje njegov verovatan izbor, a ispod se beleži šta je stvarno izabrao.
+- **Stepper faza** (Pre-bans → Picks → Opponent ban → Self ban → Final) i baner "Your turn / Opponent's turn".
+- **Paleta boja** je centralizovana u `src/index.css` (`@theme`, zinc skala je prebojena u plavo-ljubičastu). Za druge boje promeni samo te hex vrednosti.
