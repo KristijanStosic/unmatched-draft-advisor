@@ -1,10 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { ArrowLeft, RotateCcw, Eye, EyeOff, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DECKS, trackedHeroSlugs } from "@/data/decks";
 
-const STORAGE_KEY = "unmatched-deck-tracker-v1";
 const CARD_TYPE_ORDER = ["attack", "versatile", "defense", "scheme"];
 const CARD_TYPE_LABELS = {
   attack: "Attack",
@@ -12,15 +11,6 @@ const CARD_TYPE_LABELS = {
   defense: "Defense",
   scheme: "Scheme",
 };
-
-function loadTrackerState() {
-  try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    return stored && typeof stored === "object" ? stored : {};
-  } catch {
-    return {};
-  }
-}
 
 function imagePath(path) {
   return `${import.meta.env.BASE_URL}${path}`;
@@ -53,17 +43,10 @@ export default function DeckTracker({ heroes, isLoading }) {
   const [typeFilter, setTypeFilter] = useState("all");
   const [hidePlayed, setHidePlayed] = useState(false);
   const [onlyWithDecks, setOnlyWithDecks] = useState(false);
-  const [trackerState, setTrackerState] = useState(loadTrackerState);
+  // Played cards are kept in memory only: a refresh or closing the tab starts every deck fresh.
+  const [trackerState, setTrackerState] = useState({});
   const selectedHero = heroes.find(({ slug }) => slug === selectedSlug);
   const deck = selectedSlug ? DECKS[selectedSlug] : null;
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(trackerState));
-    } catch {
-      // Tracking remains available for this session when browser storage is unavailable.
-    }
-  }, [trackerState]);
 
   const filteredHeroes = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -74,6 +57,8 @@ export default function DeckTracker({ heroes, isLoading }) {
   }, [heroes, search, onlyWithDecks]);
 
   function chooseHero(slug) {
+    // Opening a hero always starts from a full deck, including one that was used earlier.
+    if (slug) setTrackerState((state) => ({ ...state, [slug]: {} }));
     setSelectedSlug(slug);
     setSearch(""); // the hero search box always starts empty when returning to "Choose hero"
     setOwnerFilter("all");
@@ -233,7 +218,7 @@ export default function DeckTracker({ heroes, isLoading }) {
                         aria-label={`Return one copy of ${card.title} to the deck`}
                         title="Return one copy"
                         onClick={() => updateCard(card, -1)}
-                        className="absolute right-2.5 bottom-2.5 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-emerald-300 bg-zinc-950 text-emerald-300 shadow-lg transition-colors outline-none hover:bg-emerald-400 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-amber-300"
+                        className="absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-emerald-300 bg-zinc-950 text-emerald-300 shadow-lg transition-colors outline-none hover:bg-emerald-400 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-amber-300"
                       >
                         <Undo2 className="size-5" aria-hidden="true" />
                       </button>
