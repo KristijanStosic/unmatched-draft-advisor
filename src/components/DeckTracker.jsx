@@ -233,7 +233,7 @@ export default function DeckTracker({ heroes, isLoading }) {
                         aria-label={`Return one copy of ${card.title} to the deck`}
                         title="Return one copy"
                         onClick={() => updateCard(card, -1)}
-                        className="absolute right-2 bottom-2 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full border-2 border-emerald-300 bg-zinc-950 text-emerald-300 shadow-lg transition-colors outline-none hover:bg-emerald-400 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-amber-300"
+                        className="absolute right-2.5 bottom-2.5 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full border-2 border-emerald-300 bg-zinc-950 text-emerald-300 shadow-lg transition-colors outline-none hover:bg-emerald-400 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-amber-300"
                       >
                         <Undo2 className="size-5" aria-hidden="true" />
                       </button>
