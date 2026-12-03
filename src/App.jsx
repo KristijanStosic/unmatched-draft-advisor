@@ -31,7 +31,6 @@ import { loadRoster, saveRoster, clearRoster } from "@/lib/storage";
 const MATCHUPS_FILE = "hero-matchups-unmatched.csv";
 const OVERALL_FILE = "hero-win-rates-unmatched.csv";
 
-
 // Header navigation helpers: items are grouped (Draft / Tools / Stats) in a segmented bar.
 function NavGroup({ label, children }) {
   return (
@@ -194,8 +193,12 @@ export default function App() {
                 <Swords className="h-6 w-6" aria-hidden="true" />
               </span>
               <div>
-                <h1 className="text-xl font-black tracking-wider text-zinc-50">UNMATCHED</h1>
-                <p className="text-xs font-medium text-amber-300/90">Draft Assistant</p>
+                <h1 className="text-xl font-black tracking-wider text-zinc-50">
+                  UNMATCHED
+                </h1>
+                <p className="text-xs font-medium text-amber-300/90">
+                  Draft Assistant
+                </p>
               </div>
             </div>
             <Button
@@ -298,22 +301,22 @@ export default function App() {
                   ? "Random Hero Generator"
                   : screen === "deck-tracker"
                     ? "Deck Tracker"
-                  : screen === "maps"
-                    ? "Random Map Generator"
-                    : screen === "roster"
-                      ? "Heroes database"
-                      : "Draft Simulator"}
+                    : screen === "maps"
+                      ? "Random Map Generator"
+                      : screen === "roster"
+                        ? "Heroes database"
+                        : "Draft Simulator"}
               </h2>
               <p className="mt-1 text-sm text-zinc-400">
                 {screen === "hero-generator"
                   ? "Build tiers and draw heroes without repeats."
                   : screen === "deck-tracker"
                     ? "Track card copies and discard piles for a selected hero."
-                  : screen === "maps"
-                    ? "Generate random maps for every table. Maps may repeat between tables."
-                    : screen === "roster"
-                      ? "Choose heroes and save your roster"
-                      : "Choose 4, 5 or 6 heroes per player, with pre-bans inside the simulator."}
+                    : screen === "maps"
+                      ? "Generate random maps for every table. Maps may repeat between tables."
+                      : screen === "roster"
+                        ? "Choose heroes and save your roster"
+                        : "Choose 4, 5 or 6 heroes per player, with pre-bans inside the simulator."}
               </p>
             </div>
             <div className="flex gap-2">
@@ -339,8 +342,9 @@ export default function App() {
           <div hidden={screen !== "deck-tracker"}>
             <DeckTracker heroes={heroes} isLoading={isLoading} />
           </div>
-          {screen === "maps" || screen === "hero-generator" || screen === "deck-tracker" ? null : screen ===
-            "simulator" ? (
+          {screen === "maps" ||
+          screen === "hero-generator" ||
+          screen === "deck-tracker" ? null : screen === "simulator" ? (
             <DraftFlow
               onBannedChange={setDraftBans}
               heroes={heroes}
@@ -434,6 +438,19 @@ export default function App() {
       <footer className="border-t border-zinc-800 bg-zinc-950 px-4 py-6 text-center text-xs leading-5 text-zinc-400">
         <div className="mx-auto max-w-4xl">
           <p>
+            UMDA is an unofficial fan project, made for personal use and
+            practices. Unmatched and all related art and trademarks belong to{" "}
+            <a
+              href="https://restorationgames.com/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-amber-300 underline underline-offset-2 hover:text-amber-200"
+            >
+              Restoration Games.
+            </a>
+          </p>
+
+          <p>
             Data rights are retained by{" "}
             <a
               href="https://tabletopleague.com"
@@ -445,19 +462,6 @@ export default function App() {
             </a>
             . Statistics may be used free of charge for personal, community, and
             other non-commercial purposes.
-          </p>
-
-          <p className="mt-2">
-            When publishing exported data or derivatives, credit{" "}
-            <a
-              href="https://tabletopleague.com"
-              target="_blank"
-              rel="noreferrer"
-              className="font-medium text-amber-300 underline underline-offset-2 hover:text-amber-200"
-            >
-              Data: Tabletop League (tabletopleague.com)
-            </a>{" "}
-            wherever links are supported.
           </p>
         </div>
       </footer>

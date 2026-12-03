@@ -289,6 +289,152 @@
       }
     ]
   },
+  "geralt-of-rivia": {
+    "characters": [
+      {
+        "id": "geralt-of-rivia",
+        "name": "Geralt of Rivia"
+      },
+      {
+        "id": "dandelion",
+        "name": "Dandelion"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Gear Sword Of Silver",
+        "file": "gear-sword-of-silver.jpg",
+        "type": "attack",
+        "copies": 2,
+        "owner": "geralt-of-rivia",
+        "id": "gear-sword-of-silver",
+        "value": 4
+      },
+      {
+        "name": "Gear Sword Of Steel",
+        "file": "gear-sword-of-steel.jpg",
+        "type": "attack",
+        "copies": 2,
+        "owner": "geralt-of-rivia",
+        "id": "gear-sword-of-steel",
+        "value": 4
+      },
+      {
+        "name": "Igni",
+        "file": "igni.jpg",
+        "type": "attack",
+        "copies": 2,
+        "owner": "geralt-of-rivia",
+        "id": "igni",
+        "value": 0
+      },
+      {
+        "name": "Damn You Re Ugly",
+        "file": "damn-you're-ugly.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "geralt-of-rivia",
+        "id": "damn-you-re-ugly",
+        "value": 5
+      },
+      {
+        "name": "Disciplined Duelist",
+        "file": "disciplined-duelist.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "geralt-of-rivia",
+        "id": "disciplined-duelist",
+        "value": 4
+      },
+      {
+        "name": "Annoying Tune",
+        "file": "annoying-tune.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "dandelion",
+        "id": "annoying-tune",
+        "value": 3
+      },
+      {
+        "name": "Rend",
+        "file": "rend.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "geralt-of-rivia",
+        "id": "rend",
+        "value": 3
+      },
+      {
+        "name": "Plot Twist",
+        "file": "plot-twist.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "dandelion",
+        "id": "plot-twist",
+        "value": 2
+      },
+      {
+        "name": "Riposte",
+        "file": "riposte.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "owner": "geralt-of-rivia",
+        "id": "riposte",
+        "value": 2
+      },
+      {
+        "name": "Yrden",
+        "file": "yrden.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "geralt-of-rivia",
+        "id": "yrden",
+        "value": 2
+      },
+      {
+        "name": "Gear Wolf Medallion",
+        "file": "gear-wolf-medallion.jpg",
+        "type": "defense",
+        "copies": 2,
+        "owner": "geralt-of-rivia",
+        "id": "gear-wolf-medallion",
+        "value": 3
+      },
+      {
+        "name": "Gear Armor Of The Forgotten Wolf",
+        "file": "gear-armor-of-the-forgotten-wolf.jpg",
+        "type": "defense",
+        "copies": 2,
+        "owner": "geralt-of-rivia",
+        "id": "gear-armor-of-the-forgotten-wolf",
+        "value": 2
+      },
+      {
+        "name": "Witcher Senses",
+        "file": "witcher-senses.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "geralt-of-rivia",
+        "id": "witcher-senses"
+      },
+      {
+        "name": "Gear Blizzard",
+        "file": "gear-blizzard.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "geralt-of-rivia",
+        "id": "gear-blizzard"
+      },
+      {
+        "name": "Gear Tawny Owl",
+        "file": "gear-tawny-owl.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "any",
+        "id": "gear-tawny-owl"
+      }
+    ]
+  },
   "hellboy": {
     "characters": [
       {
@@ -531,6 +677,122 @@
         "copies": 3,
         "owner": "liz-sherman",
         "id": "searing-clarity"
+      }
+    ]
+  },
+  "the-genie": {
+    "characters": [
+      {
+        "id": "the-genie",
+        "name": "The Genie"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Careful What You Wish For",
+        "file": "careful-what-you-wish-for.jpg",
+        "type": "attack",
+        "copies": 3,
+        "owner": "the-genie",
+        "id": "careful-what-you-wish-for",
+        "value": 4
+      },
+      {
+        "name": "I Am Freed",
+        "file": "i-am-freed.jpg",
+        "type": "attack",
+        "copies": 2,
+        "owner": "the-genie",
+        "id": "i-am-freed",
+        "value": 3
+      },
+      {
+        "name": "Imprisoned Wrath",
+        "file": "imprisoned-wrath.jpg",
+        "type": "attack",
+        "copies": 2,
+        "owner": "the-genie",
+        "id": "imprisoned-wrath"
+      },
+      {
+        "name": "Your Wish Is My Command",
+        "file": "your-wish-is-my-command.jpg",
+        "type": "attack",
+        "copies": 2,
+        "owner": "the-genie",
+        "id": "your-wish-is-my-command",
+        "value": 3
+      },
+      {
+        "name": "Wishing For More Wishes",
+        "file": "wishing-for-more-wishes.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "the-genie",
+        "id": "wishing-for-more-wishes",
+        "value": 3
+      },
+      {
+        "name": "I'Ve Made Sultans Out Of Less",
+        "file": "i've-made-sultans-out-of-less.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "owner": "the-genie",
+        "id": "i-ve-made-sultans-out-of-less",
+        "value": 2
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "the-genie",
+        "id": "feint",
+        "value": 2
+      },
+      {
+        "name": "I Grant You Death",
+        "file": "i-grant-you...death.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "the-genie",
+        "id": "i-grant-you-death",
+        "value": 2
+      },
+      {
+        "name": "This Is No Parlor Trick",
+        "file": "this-is-no-parlor-trick.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "owner": "the-genie",
+        "id": "this-is-no-parlor-trick",
+        "value": 1
+      },
+      {
+        "name": "Prisoner S Torment",
+        "file": "prisoner's-torment.jpg",
+        "type": "defense",
+        "copies": 2,
+        "owner": "the-genie",
+        "id": "prisoner-s-torment",
+        "value": 1
+      },
+      {
+        "name": "Back In The Lamp",
+        "file": "back-in-the-lamp.jpg",
+        "type": "defense",
+        "copies": 3,
+        "owner": "the-genie",
+        "id": "back-in-the-lamp",
+        "value": 0
+      },
+      {
+        "name": "Three Wishes",
+        "file": "three-wishes.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "owner": "the-genie",
+        "id": "three-wishes"
       }
     ]
   }
