@@ -144,8 +144,11 @@ export default function App() {
     );
     setIsSaved(false);
   }
-  function selectAllHeroes() {
-    setRoster(heroes.map((hero) => hero.slug));
+  const allHeroesSelected =
+    heroes.length > 0 && validRoster.length === heroes.length;
+  // Toggle: select every hero, or clear the roster when everyone is already selected.
+  function toggleAllHeroes() {
+    setRoster(allHeroesSelected ? [] : heroes.map((hero) => hero.slug));
     setIsSaved(false);
   }
 
@@ -358,14 +361,15 @@ export default function App() {
                     <Button
                       className="cursor-pointer"
                       variant="outline"
-                      onClick={selectAllHeroes}
-                      disabled={
-                        heroes.length === 0 ||
-                        validRoster.length === heroes.length
-                      }
+                      onClick={toggleAllHeroes}
+                      disabled={heroes.length === 0}
                     >
-                      <CheckCheck className="mr-2 h-4 w-4" />
-                      Select All
+                      {allHeroesSelected ? (
+                        <X className="mr-2 h-4 w-4" />
+                      ) : (
+                        <CheckCheck className="mr-2 h-4 w-4" />
+                      )}
+                      {allHeroesSelected ? "Deselect All" : "Select All"}
                     </Button>
                     <div className="relative w-full sm:w-64">
                       <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
