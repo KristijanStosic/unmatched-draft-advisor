@@ -75,6 +75,7 @@ export default function DeckTracker({ heroes, isLoading }) {
 
   function chooseHero(slug) {
     setSelectedSlug(slug);
+    setSearch(""); // the hero search box always starts empty when returning to "Choose hero"
     setOwnerFilter("all");
     setTypeFilter("all");
     setHidePlayed(false);
@@ -218,7 +219,7 @@ export default function DeckTracker({ heroes, isLoading }) {
                     className={`relative overflow-hidden rounded-lg border bg-zinc-900 shadow-md transition duration-200 ${exhausted ? "order-last border-zinc-800 opacity-45 grayscale" : "cursor-pointer border-zinc-700 hover:z-10 hover:scale-105 hover:border-amber-400 hover:shadow-xl hover:shadow-amber-400/20"}`}
                   >
                     <img src={imagePath(card.image)} alt={card.title} className="aspect-63/88 w-full object-cover" />
-                    <div className="absolute right-2.5 top-2.5 rounded-full border-2 border-amber-200 bg-zinc-950 px-2.5 py-1 text-sm font-black text-amber-200 shadow-lg">
+                    <div className="absolute right-2.5 top-3 rounded-full border-2 border-amber-200 bg-zinc-950 px-2.5 py-1 text-sm font-black text-amber-200 shadow-lg">
                       {remaining} / {card.copies}
                     </div>
                     {/* {hasOwners && (
@@ -243,7 +244,7 @@ export default function DeckTracker({ heroes, isLoading }) {
         <h3 className="text-lg font-bold">Choose a hero</h3>
         <p className="mt-1 text-sm text-zinc-400">Choose a hero to track every copy in their deck.</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Input className="max-w-md border-zinc-700 bg-zinc-950" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search heroes..." />
+          <Input className="max-w-md border-zinc-700 bg-zinc-950" value={search} onChange={(event) => setSearch(event.target.value)} autoFocus placeholder="Search heroes..." />
           <FilterChip active={onlyWithDecks} onClick={() => setOnlyWithDecks((v) => !v)} count={trackedHeroSlugs.size}>
             Only heroes with decks
           </FilterChip>

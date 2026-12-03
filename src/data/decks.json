@@ -2,7 +2,7 @@
   "baba-yaga": {
     "characters": [
       {
-        "id": "baba yaga",
+        "id": "baba-yaga",
         "name": "Baba Yaga"
       },
       {
@@ -12,12 +12,116 @@
     ],
     "cards": [
       {
-        "id": "bound-in-blood",
         "name": "Bound In Blood",
         "file": "bound-in-blood.jpg",
         "type": "defense",
         "copies": 2,
-        "owner": "baba yaga"
+        "owner": "baba-yaga",
+        "id": "bound-in-blood"
+      },
+      {
+        "name": "Deathless",
+        "file": "deathless.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "any",
+        "id": "deathless"
+      },
+      {
+        "name": "Deaths Release",
+        "file": "deaths-release.jpg",
+        "type": "attack",
+        "copies": 2,
+        "owner": "koschei",
+        "id": "deaths-release"
+      },
+      {
+        "name": "Exploit",
+        "file": "exploit.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "owner": "any",
+        "id": "exploit"
+      },
+      {
+        "name": "Foul Journey",
+        "file": "foul-journey.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "baba-yaga",
+        "id": "foul-journey"
+      },
+      {
+        "name": "Hasten Towards Death",
+        "file": "hasten-towards-death.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "owner": "any",
+        "id": "hasten-towards-death"
+      },
+      {
+        "name": "Iron Teeth",
+        "file": "iron-teeth.jpg",
+        "type": "attack",
+        "copies": 2,
+        "owner": "baba-yaga",
+        "id": "iron-teeth"
+      },
+      {
+        "name": "Out Of Time",
+        "file": "out-of-time.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "owner": "any",
+        "id": "out-of-time"
+      },
+      {
+        "name": "Pact Of Freedom",
+        "file": "pact-of-freedom.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "owner": "baba-yaga",
+        "id": "pact-of-freedom"
+      },
+      {
+        "name": "Pact Of Mortality",
+        "file": "pact-of-mortality.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "owner": "baba-yaga",
+        "id": "pact-of-mortality"
+      },
+      {
+        "name": "Pact Of Peace",
+        "file": "pact-of-peace.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "owner": "baba-yaga",
+        "id": "pact-of-peace"
+      },
+      {
+        "name": "Pact Of Secrecy",
+        "file": "pact-of-secrecy.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "owner": "baba-yaga",
+        "id": "pact-of-secrecy"
+      },
+      {
+        "name": "Pact Of Time",
+        "file": "pact-of-time.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "owner": "baba-yaga",
+        "id": "pact-of-time"
+      },
+      {
+        "name": "Read The Bones",
+        "file": "read-the-bones.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "baba-yaga",
+        "id": "read-the-bones"
       },
       {
         "name": "Remove A Painful Memory",
@@ -32,112 +136,8 @@
         "file": "the-time-for-deals-is-done.jpg",
         "type": "attack",
         "copies": 2,
-        "owner": "baba yaga",
+        "owner": "baba-yaga",
         "id": "the-time-for-deals-is-done"
-      },
-      {
-        "name": "Read The Bones",
-        "file": "read-the-bones.jpg",
-        "type": "versatile",
-        "copies": 3,
-        "owner": "baba yaga",
-        "id": "read-the-bones"
-      },
-      {
-        "name": "Pact Of Time",
-        "file": "pact-of-time.jpg",
-        "type": "scheme",
-        "copies": 1,
-        "owner": "baba yaga",
-        "id": "pact-of-time"
-      },
-      {
-        "name": "Pact Of Secrecy",
-        "file": "pact-of-secrecy.jpg",
-        "type": "scheme",
-        "copies": 1,
-        "owner": "baba yaga",
-        "id": "pact-of-secrecy"
-      },
-      {
-        "name": "Pact Of Peace",
-        "file": "pact-of-peace.jpg",
-        "type": "scheme",
-        "copies": 1,
-        "owner": "baba yaga",
-        "id": "pact-of-peace"
-      },
-      {
-        "name": "Pact Of Mortality",
-        "file": "pact-of-mortality.jpg",
-        "type": "scheme",
-        "copies": 1,
-        "owner": "baba yaga",
-        "id": "pact-of-mortality"
-      },
-      {
-        "name": "Pact Of Freedom",
-        "file": "pact-of-freedom.jpg",
-        "type": "scheme",
-        "copies": 1,
-        "owner": "baba yaga",
-        "id": "pact-of-freedom"
-      },
-      {
-        "name": "Out Of Time",
-        "file": "out-of-time.jpg",
-        "type": "versatile",
-        "copies": 2,
-        "owner": "any",
-        "id": "out-of-time"
-      },
-      {
-        "name": "Iron Teeth",
-        "file": "iron-teeth.jpg",
-        "type": "attack",
-        "copies": 2,
-        "owner": "baba yaga",
-        "id": "iron-teeth"
-      },
-      {
-        "name": "Hasten Towards Death",
-        "file": "hasten-towards-death.jpg",
-        "type": "versatile",
-        "copies": 2,
-        "owner": "any",
-        "id": "hasten-towards-death"
-      },
-      {
-        "name": "Foul Journey",
-        "file": "foul-journey.jpg",
-        "type": "versatile",
-        "copies": 3,
-        "owner": "baba yaga",
-        "id": "foul-journey"
-      },
-      {
-        "name": "Exploit",
-        "file": "exploit.jpg",
-        "type": "versatile",
-        "copies": 2,
-        "owner": "any",
-        "id": "exploit"
-      },
-      {
-        "name": "Deaths Release",
-        "file": "deaths-release.jpg",
-        "type": "attack",
-        "copies": 2,
-        "owner": "koschei",
-        "id": "deaths-release"
-      },
-      {
-        "name": "Deathless",
-        "file": "deathless.jpg",
-        "type": "versatile",
-        "copies": 3,
-        "owner": "any",
-        "id": "deathless"
       }
     ]
   },
@@ -154,68 +154,12 @@
     ],
     "cards": [
       {
-        "name": "Excalibur",
-        "file": "excalibur.jpg",
-        "type": "attack",
-        "copies": 1,
-        "owner": "hellboy",
-        "id": "excalibur"
-      },
-      {
-        "name": "Posthumous Power",
-        "file": "posthumous-power.jpg",
-        "type": "versatile",
-        "copies": 3,
-        "owner": "lobster-johnson",
-        "id": "posthumous-power"
-      },
-      {
-        "name": "Service Pistol",
-        "file": "service-pistol.jpg",
-        "type": "attack",
-        "copies": 1,
-        "owner": "any",
-        "id": "service-pistol"
-      },
-      {
-        "name": "Right Hand Of Doom",
-        "file": "right-hand-of-doom.jpg",
-        "type": "attack",
-        "copies": 4,
-        "owner": "hellboy",
-        "id": "right-hand-of-doom"
-      },
-      {
-        "name": "Horseshoes And Hand Grenades",
-        "file": "horseshoes-and-hand-grenades.jpg",
-        "type": "attack",
-        "copies": 3,
-        "owner": "any",
-        "id": "horseshoes-and-hand-grenades"
-      },
-      {
-        "name": "Second Shot",
-        "file": "second-shot.jpg",
-        "type": "attack",
-        "copies": 2,
-        "owner": "lobster-johnson",
-        "id": "second-shot"
-      },
-      {
-        "name": "Planned Recklessness",
-        "file": "planned-recklessness.jpg",
-        "type": "versatile",
-        "copies": 2,
-        "owner": "any",
-        "id": "planned-recklessness"
-      },
-      {
-        "name": "Confront Any Demon Or God",
-        "file": "confront-any-demon-or-god.jpg",
-        "type": "versatile",
+        "name": "And Upon His Brow Is Set A Crown Of Flame",
+        "file": "and-upon-his-brow-is-set-a-crown-of-flame.jpg",
+        "type": "scheme",
         "copies": 2,
         "owner": "hellboy",
-        "id": "confront-any-demon-or-god"
+        "id": "and-upon-his-brow-is-set-a-crown-of-flame"
       },
       {
         "name": "Bprd Training",
@@ -226,12 +170,36 @@
         "id": "bprd-training"
       },
       {
+        "name": "Confront Any Demon Or God",
+        "file": "confront-any-demon-or-god.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "owner": "hellboy",
+        "id": "confront-any-demon-or-god"
+      },
+      {
+        "name": "Excalibur",
+        "file": "excalibur.jpg",
+        "type": "attack",
+        "copies": 1,
+        "owner": "hellboy",
+        "id": "excalibur"
+      },
+      {
         "name": "Glimpse Of Hell",
         "file": "glimpse-of-hell.jpg",
         "type": "versatile",
         "copies": 3,
         "owner": "any",
         "id": "glimpse-of-hell"
+      },
+      {
+        "name": "Horseshoes And Hand Grenades",
+        "file": "horseshoes-and-hand-grenades.jpg",
+        "type": "attack",
+        "copies": 3,
+        "owner": "any",
+        "id": "horseshoes-and-hand-grenades"
       },
       {
         "name": "On Earth As It Is In Hell",
@@ -250,12 +218,44 @@
         "id": "pancakes"
       },
       {
-        "name": "And Upon His Brow Is Set A Crown Of Flame",
-        "file": "and-upon-his-brow-is-set-a-crown-of-flame.jpg",
-        "type": "scheme",
+        "name": "Planned Recklessness",
+        "file": "planned-recklessness.jpg",
+        "type": "versatile",
         "copies": 2,
+        "owner": "any",
+        "id": "planned-recklessness"
+      },
+      {
+        "name": "Posthumous Power",
+        "file": "posthumous-power.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "owner": "lobster-johnson",
+        "id": "posthumous-power"
+      },
+      {
+        "name": "Right Hand Of Doom",
+        "file": "right-hand-of-doom.jpg",
+        "type": "attack",
+        "copies": 4,
         "owner": "hellboy",
-        "id": "and-upon-his-brow-is-set-a-crown-of-flame"
+        "id": "right-hand-of-doom"
+      },
+      {
+        "name": "Second Shot",
+        "file": "second-shot.jpg",
+        "type": "attack",
+        "copies": 2,
+        "owner": "lobster-johnson",
+        "id": "second-shot"
+      },
+      {
+        "name": "Service Pistol",
+        "file": "service-pistol.jpg",
+        "type": "attack",
+        "copies": 1,
+        "owner": "any",
+        "id": "service-pistol"
       }
     ]
   }

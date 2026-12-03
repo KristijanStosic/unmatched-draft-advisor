@@ -1,6 +1,7 @@
-
+// Pure deck model (no JSON import, so Node tests can use it). decks.json is maintained
+// by scripts/syncDecks.mjs, see README "Deck Tracker".
 export const ANY_OWNER = "any";
-export const CARD_TYPES = ["attack", "versatille", "defense", "scheme"];
+export const CARD_TYPES = ["attack", "versatile", "defense", "scheme"];
 
 export function buildDeck(slug, raw) {
   const folder = raw.folder ?? slug;
