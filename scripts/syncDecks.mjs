@@ -6,8 +6,9 @@
 //    including your manual edits, are never overwritten.
 //  * Entries whose image no longer exists are removed.
 //
-// Optional filename shortcut:  card-name--type--copies--owner.jpg
-// (type, copies and owner are all optional; "any" is the default owner).
+// Optional filename shortcut:  card-name--type--copies--v<value>--owner.jpg
+// e.g. rocket-punch--attack--2--v4--lobster-johnson.jpg  (every part after the name is optional;
+// "any" is the default owner). Scheme cards have no value.
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -31,13 +32,14 @@ const titleCase = (slug) =>
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join(" ");
 
-/** "excalibur--attack--2--hellboy.jpg" -> { name, type, copies, owner } (missing parts are null) */
+/** "excalibur--attack--2--v6--hellboy.jpg" -> { name, type, copies, value, owner } (missing parts are null) */
 export function parseCardFileName(file) {
   const [base, ...parts] = file.replace(IMAGE, "").split("--");
-  const info = { name: titleCase(slugify(base)), type: null, copies: null, owner: null, ignored: [] };
+  const info = { name: titleCase(slugify(base)), type: null, copies: null, value: null, owner: null, ignored: [] };
   for (const part of parts.map((p) => p.trim()).filter(Boolean)) {
     if (CARD_TYPES.includes(part.toLowerCase())) info.type = part.toLowerCase();
     else if (/^[1-9]\d*$/.test(part)) info.copies = Number(part);
+    else if (/^v\d+$/i.test(part)) info.value = Number(part.slice(1));
     else info.owner = slugify(part) || null;
   }
   return info;
@@ -97,9 +99,15 @@ export function syncDecks({ folders, existing = {}, heroSlugs = [] }) {
         file,
         type: info.type ?? "versatile",
         copies: info.copies ?? 1,
+        // Card value (the big number top-left on the card). Cards are sorted by it, highest first.
+        ...(info.value !== null ? { value: info.value } : {}),
         owner: info.owner ?? ANY_OWNER,
       };
-      const guessed = [!info.type && "type", !info.copies && "copies"].filter(Boolean);
+      const guessed = [
+        !info.type && "type",
+        !info.copies && "copies",
+        info.value === null && (info.type ?? "versatile") !== "scheme" && "value",
+      ].filter(Boolean);
       log.push(
         `${slug}: added "${card.name}"` + (guessed.length ? ` (default ${guessed.join(" and ")} used, check decks.json)` : ""),
       );
@@ -108,7 +116,12 @@ export function syncDecks({ folders, existing = {}, heroSlugs = [] }) {
     for (const card of cards) {
       if (!CARD_TYPES.includes(card.type)) log.push(`${slug}: "${card.name}" has unknown type "${card.type}".`);
       if (!Number.isInteger(card.copies) || card.copies < 1) log.push(`${slug}: "${card.name}" needs copies >= 1.`);
+      if (card.value !== undefined && (!Number.isInteger(card.value) || card.value < 0))
+        log.push(`${slug}: "${card.name}" has an invalid value (use a whole number, 0 or more).`);
     }
+    const unvalued = cards.filter((card) => card.value === undefined && card.type !== "scheme");
+    if (unvalued.length)
+      log.push(`${slug}: ${unvalued.length} card(s) have no "value" yet and are sorted alphabetically at the end of their type. Add "value" in decks.json.`);
 
     // Characters (owners): keep hand-written labels, add any owner found on cards.
     const characters = [...(previous.characters ?? [])];

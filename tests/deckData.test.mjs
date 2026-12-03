@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { buildDecks, CARD_TYPES, ANY_OWNER } from "../src/data/deckModel.js";
+import { buildDecks, compareDeckCards, CARD_TYPES, ANY_OWNER } from "../src/data/deckModel.js";
 import { syncDecks, parseCardFileName, runDeckSync } from "../scripts/syncDecks.mjs";
 
 const DECKS = buildDecks(JSON.parse(await readFile(new URL("../src/data/decks.json", import.meta.url), "utf8")));
@@ -34,7 +34,7 @@ test("every deck in decks.json is valid and points at real images", () => {
 });
 
 test("filename shortcut: name--type--copies--owner", () => {
-  assert.deepEqual(parseCardFileName("bound-in-blood--defense--2.jpg"), { name: "Bound In Blood", type: "defense", copies: 2, owner: null, ignored: [] });
+  assert.deepEqual(parseCardFileName("bound-in-blood--defense--2.jpg"), { name: "Bound In Blood", type: "defense", copies: 2, value: null, owner: null, ignored: [] });
   const full = parseCardFileName("rocket-punch--ATTACK--3--lobster-johnson.png");
   assert.equal(full.type, "attack");
   assert.equal(full.copies, 3);
@@ -102,5 +102,56 @@ test("runDeckSync writes decks.json from disk and is stable on a second run", as
     assert.equal((await runDeckSync({ root: dir, quiet: true })).changed, false);
   } finally {
     await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("filename shortcut also reads the card value (v<number>)", () => {
+  const info = parseCardFileName("rocket-punch--attack--2--v4--lobster-johnson.jpg");
+  assert.deepEqual([info.type, info.copies, info.value, info.owner], ["attack", 2, 4, "lobster-johnson"]);
+  assert.equal(parseCardFileName("no-value.jpg").value, null);
+  const { decks, log } = syncDecks({ folders: { x: ["a--attack--1--v0.jpg", "b--defense--1.jpg", "c--scheme--1.jpg"] } });
+  assert.equal(decks.x.cards[0].value, 0);
+  assert.equal("value" in decks.x.cards[1], false);
+  assert(log.some((line) => line.includes("1 card(s) have no \"value\"")));
+});
+
+test("inside a type, cards sort by value high to low, whoever owns them", () => {
+  const raw = {
+    hellboy: {
+      characters: [{ id: "hellboy", name: "Hellboy" }, { id: "lobster-johnson", name: "Lobster Johnson" }],
+      cards: [
+        { id: "lj-6", name: "LJ Six", file: "1.jpg", type: "attack", copies: 1, value: 6, owner: "lobster-johnson" },
+        { id: "hb-2", name: "HB Two", file: "2.jpg", type: "attack", copies: 1, value: 2, owner: "hellboy" },
+        { id: "any-5", name: "Any Five", file: "3.jpg", type: "attack", copies: 1, value: 5, owner: "any" },
+        { id: "hb-4", name: "HB Four", file: "4.jpg", type: "attack", copies: 1, value: 4, owner: "hellboy" },
+        { id: "hb-0", name: "HB Zero", file: "5.jpg", type: "attack", copies: 1, value: 0, owner: "hellboy" },
+        { id: "lj-2", name: "Another Two", file: "6.jpg", type: "attack", copies: 1, value: 2, owner: "lobster-johnson" },
+        { id: "no-val", name: "Unvalued", file: "7.jpg", type: "attack", copies: 1, owner: "hellboy" },
+        { id: "s-b", name: "Beta Scheme", file: "8.jpg", type: "scheme", copies: 1, owner: "hellboy" },
+        { id: "s-a", name: "Alpha Scheme", file: "9.jpg", type: "scheme", copies: 1, owner: "hellboy" },
+      ],
+    },
+  };
+  const cards = buildDecks(raw).hellboy.cards;
+  const attacks = cards.filter(({ type }) => type === "attack").sort(compareDeckCards).map(({ id }) => id);
+  // ties (value 2) fall back to the title; the card without a value goes last
+  assert.deepEqual(attacks, ["lj-6", "any-5", "hb-4", "lj-2", "hb-2", "hb-0", "no-val"]);
+  const schemes = cards.filter(({ type }) => type === "scheme").sort(compareDeckCards).map(({ id }) => id);
+  assert.deepEqual(schemes, ["s-a", "s-b"]);
+});
+
+test("real decks: values are whole numbers, and sorting keeps high value first", () => {
+  for (const [slug, deck] of Object.entries(DECKS)) {
+    for (const card of deck.cards) {
+      assert(card.value === null || (Number.isInteger(card.value) && card.value >= 0), `${slug}/${card.id}: bad value`);
+      if (card.type === "scheme") assert.equal(card.value, null, `${slug}/${card.id}: schemes have no value`);
+    }
+    for (const type of CARD_TYPES) {
+      const list = deck.cards.filter((card) => card.type === type).sort(compareDeckCards);
+      for (let i = 1; i < list.length; i++) {
+        const [a, b] = [list[i - 1], list[i]];
+        if (a.value !== null && b.value !== null) assert(a.value >= b.value, `${slug}: value order broken in ${type}`);
+      }
+    }
   }
 });

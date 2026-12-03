@@ -3,6 +3,7 @@ import { ArrowLeft, RotateCcw, Eye, EyeOff, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DECKS, trackedHeroSlugs } from "@/data/decks";
+import { compareDeckCards } from "@/data/deckModel";
 
 const CARD_TYPE_ORDER = ["attack", "versatile", "defense", "scheme"];
 const CARD_TYPE_LABELS = {
@@ -76,7 +77,7 @@ export default function DeckTracker({ heroes, isLoading }) {
       .map((card) => ({ ...card, played: played[card.id] ?? 0 }))
       .sort((a, b) => {
         const typeOrder = CARD_TYPE_ORDER.indexOf(a.type) - CARD_TYPE_ORDER.indexOf(b.type);
-        return typeOrder || Number(a.played === a.copies) - Number(b.played === b.copies) || a.title.localeCompare(b.title);
+        return typeOrder || Number(a.played === a.copies) - Number(b.played === b.copies) || compareDeckCards(a, b);
       });
   }, [deck, played]);
   const total = deck?.cards.reduce((sum, card) => sum + card.copies, 0) ?? 0;

@@ -18,17 +18,23 @@ Card data lives in `src/data/decks.json` (same idea as `maps.json`), and the ima
   ],
   "cards": [
     { "id": "excalibur", "name": "Excalibur", "file": "excalibur.jpg",
-      "type": "attack", "copies": 1, "owner": "hellboy" }
+      "type": "attack", "copies": 1, "value": 6, "owner": "hellboy" }
   ]
 }
 ```
 
 - `type`: `attack`, `versatile`, `defense` or `scheme`. `copies`: how many copies are in the deck.
+- `value`: the big number in the top-left corner of the card (0 or more). Scheme cards have no value, so leave it out.
 - `owner`: which character the card belongs to (`any` for cards usable by every character). The tracker shows
   **Character** filter chips (All / Any / Hellboy / Lobster Johnson) as soon as a deck has more than one owner,
   plus **Type** filters and a **Hide played** toggle.
-- New images get defaults (`versatile`, 1 copy, owner `any`). To set them straight away, use the optional filename
-  shortcut `card-name--type--copies--owner.jpg`, e.g. `rocket-punch--attack--2--lobster-johnson.jpg`.
+- Cards are shown by type in this order: all Attack, then all Versatile, then all Defense, then all Scheme. Inside a
+  type they are sorted by `value`, highest first (6 4 2 1 0), regardless of which character owns the card. Cards
+  with the same value, and cards without a value (schemes, or not filled in yet), are sorted alphabetically, and
+  cards without a value come after the valued ones.
+- New images get defaults (`versatile`, 1 copy, owner `any`, no value). To set them straight away, use the optional
+  filename shortcut `card-name--type--copies--v<value>--owner.jpg`, e.g. `rocket-punch--attack--2--v4--lobster-johnson.jpg`.
+  The sync prints a note when a deck has non-scheme cards that still have no `value`.
 - Images that no longer exist are removed from the JSON. The sync prints a note for everything it added or removed.
 - A folder name that differs slightly from the slug (for example `hell-boy`) is matched automatically, but rename it
   to the slug to avoid the note.
