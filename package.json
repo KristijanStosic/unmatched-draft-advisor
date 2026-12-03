@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "decks": "node scripts/syncDecks.mjs",
+    "prebuild": "node scripts/syncDecks.mjs",
     "dev": "vite",
     "test": "node --test tests/*.test.mjs",
     "build": "vite build",

@@ -12,11 +12,13 @@ import {
   X,
   Users,
   Dices,
+  Layers3,
   Map as MapIcon,
   Scale,
 } from "lucide-react";
 import RandomMapGenerator from "@/components/RandomMapGenerator";
 import RandomHeroGenerator from "@/components/RandomHeroGenerator";
+import DeckTracker from "@/components/DeckTracker";
 import HeroCard from "@/components/HeroCard";
 import RosterPanel from "@/components/RosterPanel";
 import StatisticsDialog from "@/components/StatisticsDialog";
@@ -250,6 +252,14 @@ export default function App() {
                   >
                     Random Heroes
                   </NavItem>
+                  <NavItem
+                    icon={Layers3}
+                    active={screen === "deck-tracker"}
+                    onClick={() => selectScreen("deck-tracker")}
+                    label="Deck Tracker"
+                  >
+                    Deck Tracker
+                  </NavItem>
                 </NavGroup>
                 <NavGroup label="Statistics">
                   <NavItem
@@ -283,6 +293,8 @@ export default function App() {
               <h2 className="text-2xl font-bold">
                 {screen === "hero-generator"
                   ? "Random Hero Generator"
+                  : screen === "deck-tracker"
+                    ? "Deck Tracker"
                   : screen === "maps"
                     ? "Random Map Generator"
                     : screen === "roster"
@@ -292,6 +304,8 @@ export default function App() {
               <p className="mt-1 text-sm text-zinc-400">
                 {screen === "hero-generator"
                   ? "Build tiers and draw heroes without repeats."
+                  : screen === "deck-tracker"
+                    ? "Track card copies and discard piles for a selected hero."
                   : screen === "maps"
                     ? "Generate random maps for every table. Maps may repeat between tables."
                     : screen === "roster"
@@ -319,7 +333,10 @@ export default function App() {
           <div hidden={screen !== "hero-generator"}>
             <RandomHeroGenerator heroes={heroes} isLoading={isLoading} />
           </div>
-          {screen === "maps" || screen === "hero-generator" ? null : screen ===
+          <div hidden={screen !== "deck-tracker"}>
+            <DeckTracker heroes={heroes} isLoading={isLoading} />
+          </div>
+          {screen === "maps" || screen === "hero-generator" || screen === "deck-tracker" ? null : screen ===
             "simulator" ? (
             <DraftFlow
               onBannedChange={setDraftBans}

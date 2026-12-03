@@ -1,0 +1,268 @@
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft, RotateCcw, Eye, EyeOff } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { DECKS, trackedHeroSlugs } from "@/data/decks";
+
+const STORAGE_KEY = "unmatched-deck-tracker-v1";
+const CARD_TYPE_ORDER = ["attack", "versatile", "defense", "scheme"];
+const CARD_TYPE_LABELS = {
+  attack: "Attack",
+  versatile: "Versatile",
+  defense: "Defense",
+  scheme: "Scheme",
+};
+
+function loadTrackerState() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return stored && typeof stored === "object" ? stored : {};
+  } catch {
+    return {};
+  }
+}
+
+function imagePath(path) {
+  return `${import.meta.env.BASE_URL}${path}`;
+}
+
+function FilterChip({ active, onClick, children, count }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      onClick={onClick}
+      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1 text-sm font-semibold transition-colors ${
+        active
+          ? "border-amber-300 bg-amber-400 text-zinc-950"
+          : "border-zinc-600 bg-zinc-900 text-zinc-200 hover:border-amber-400"
+      }`}
+    >
+      {children}
+      {count !== undefined && (
+        <span className={`rounded-full px-1.5 text-xs tabular-nums ${active ? "bg-zinc-950/20" : "bg-zinc-700"}`}>{count}</span>
+      )}
+    </button>
+  );
+}
+
+export default function DeckTracker({ heroes, isLoading }) {
+  const [selectedSlug, setSelectedSlug] = useState("");
+  const [search, setSearch] = useState("");
+  const [ownerFilter, setOwnerFilter] = useState("all");
+  const [typeFilter, setTypeFilter] = useState("all");
+  const [hidePlayed, setHidePlayed] = useState(false);
+  const [onlyWithDecks, setOnlyWithDecks] = useState(false);
+  const [trackerState, setTrackerState] = useState(loadTrackerState);
+  const selectedHero = heroes.find(({ slug }) => slug === selectedSlug);
+  const deck = selectedSlug ? DECKS[selectedSlug] : null;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(trackerState));
+    } catch {
+      // Tracking remains available for this session when browser storage is unavailable.
+    }
+  }, [trackerState]);
+
+  const filteredHeroes = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return heroes.filter(
+      ({ name, slug }) =>
+        name.toLowerCase().includes(query) && (!onlyWithDecks || trackedHeroSlugs.has(slug)),
+    );
+  }, [heroes, search, onlyWithDecks]);
+
+  function chooseHero(slug) {
+    setSelectedSlug(slug);
+    setOwnerFilter("all");
+    setTypeFilter("all");
+    setHidePlayed(false);
+  }
+
+  const played = useMemo(
+    () => trackerState[selectedSlug] ?? {},
+    [selectedSlug, trackerState],
+  );
+  const cards = useMemo(() => {
+    if (!deck) return [];
+    return deck.cards
+      .map((card) => ({ ...card, played: played[card.id] ?? 0 }))
+      .sort((a, b) => {
+        const typeOrder = CARD_TYPE_ORDER.indexOf(a.type) - CARD_TYPE_ORDER.indexOf(b.type);
+        return typeOrder || Number(a.played === a.copies) - Number(b.played === b.copies) || a.title.localeCompare(b.title);
+      });
+  }, [deck, played]);
+  const total = deck?.cards.reduce((sum, card) => sum + card.copies, 0) ?? 0;
+  const playedTotal = cards.reduce((sum, card) => sum + card.played, 0);
+  const characters = deck?.characters ?? [];
+  const hasOwners = characters.length > 1; // more than just "Any"
+  const characterName = new Map(characters.map(({ id, name }) => [id, name]));
+  const leftBy = (key, value) =>
+    cards.filter((card) => card[key] === value).reduce((sum, card) => sum + card.copies - card.played, 0);
+  const visibleCards = cards.filter(
+    (card) =>
+      (ownerFilter === "all" || card.owner === ownerFilter) &&
+      (typeFilter === "all" || card.type === typeFilter) &&
+      (!hidePlayed || card.played < card.copies),
+  );
+  const filtersActive = ownerFilter !== "all" || typeFilter !== "all" || hidePlayed;
+  const typesInDeck = CARD_TYPE_ORDER.filter((type) => cards.some((card) => card.type === type));
+
+  function updateCard(card, direction) {
+    const current = played[card.id] ?? 0;
+    const next = Math.max(0, Math.min(card.copies, current + direction));
+    if (next === current) return;
+    setTrackerState((state) => ({
+      ...state,
+      [selectedSlug]: { ...state[selectedSlug], [card.id]: next },
+    }));
+  }
+
+  function resetDeck() {
+    setTrackerState((state) => ({ ...state, [selectedSlug]: {} }));
+  }
+
+  if (selectedHero) {
+    return (
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+          <div className="flex min-w-0 items-center gap-3">
+            <img src={selectedHero.image} alt="" className="size-12 rounded-lg object-cover" />
+            <div>
+              <h3 className="text-lg font-bold">{selectedHero.name} deck</h3>
+              {deck ? <p className="text-sm text-zinc-400">Left click sends one copy to discard. Right click returns one copy.</p> : <p className="text-sm text-zinc-400">Card images for this hero have not been added yet.</p>}
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={() => chooseHero("")}>
+              <ArrowLeft className="mr-1 size-4" /> Choose hero
+            </Button>
+            {deck && <Button variant="outline" onClick={resetDeck}>
+              <RotateCcw className="mr-1 size-4" /> Reset deck
+            </Button>}
+          </div>
+        </div>
+
+        {deck && (
+          <>
+            <div className="grid grid-cols-3 gap-3 sm:max-w-xl">
+              {[["Total", total], ["Played", playedTotal], ["Left", total - playedTotal]].map(([label, value]) => (
+                <div key={label} className="rounded-lg border border-zinc-800 bg-zinc-900 p-3 text-center">
+                  <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">{label}</p>
+                  <p className="mt-1 text-2xl font-black text-amber-300">{value}</p>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-3 rounded-xl border border-zinc-700 bg-zinc-900/80 p-3">
+              {hasOwners && (
+                <div role="group" aria-label="Filter by character" className="flex flex-wrap items-center gap-2">
+                  <span className="w-20 text-xs font-semibold tracking-wide text-zinc-400 uppercase">Character</span>
+                  <FilterChip active={ownerFilter === "all"} onClick={() => setOwnerFilter("all")}>All</FilterChip>
+                  {characters.map(({ id, name }) => (
+                    <FilterChip key={id} active={ownerFilter === id} onClick={() => setOwnerFilter(id)} count={leftBy("owner", id)}>
+                      {name}
+                    </FilterChip>
+                  ))}
+                </div>
+              )}
+              <div role="group" aria-label="Filter by card type" className="flex flex-wrap items-center gap-2">
+                <span className="w-20 text-xs font-semibold tracking-wide text-zinc-400 uppercase">Type</span>
+                <FilterChip active={typeFilter === "all"} onClick={() => setTypeFilter("all")}>All</FilterChip>
+                {typesInDeck.map((type) => (
+                  <FilterChip key={type} active={typeFilter === type} onClick={() => setTypeFilter(type)} count={leftBy("type", type)}>
+                    {CARD_TYPE_LABELS[type]}
+                  </FilterChip>
+                ))}
+                <Button variant="outline" size="sm" className="ml-auto cursor-pointer" aria-pressed={hidePlayed} onClick={() => setHidePlayed((v) => !v)}>
+                  {hidePlayed ? <Eye className="mr-1 size-4" /> : <EyeOff className="mr-1 size-4" />}
+                  {hidePlayed ? "Show played" : "Hide played"}
+                </Button>
+              </div>
+              <p className="text-xs text-zinc-400">
+                Showing {visibleCards.length} of {cards.length} cards. Numbers on the chips are copies still in the deck.
+              </p>
+            </div>
+            {visibleCards.length === 0 && (
+              <div className="rounded-xl border border-zinc-700 bg-zinc-900/60 p-6 text-center">
+                <p className="text-zinc-300">No cards match these filters.</p>
+                {filtersActive && (
+                  <Button variant="outline" className="mt-3 cursor-pointer" onClick={() => { setOwnerFilter("all"); setTypeFilter("all"); setHidePlayed(false); }}>
+                    Clear filters
+                  </Button>
+                )}
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6">
+              {visibleCards.map((card) => {
+                const remaining = card.copies - card.played;
+                const exhausted = remaining === 0;
+                return (
+                  <article
+                    key={card.id}
+                    role="button"
+                    tabIndex={exhausted ? -1 : 0}
+                    aria-label={`${card.title}${hasOwners ? `, ${characterName.get(card.owner)}` : ""}. ${remaining} of ${card.copies} copies left.`}
+                    aria-disabled={exhausted}
+                    onClick={() => updateCard(card, 1)}
+                    onContextMenu={(event) => {
+                      event.preventDefault();
+                      updateCard(card, -1);
+                    }}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        updateCard(card, 1);
+                      }
+                    }}
+                    className={`relative overflow-hidden rounded-lg border bg-zinc-900 shadow-md transition duration-200 ${exhausted ? "order-last border-zinc-800 opacity-45 grayscale" : "cursor-pointer border-zinc-700 hover:z-10 hover:scale-105 hover:border-amber-400 hover:shadow-xl hover:shadow-amber-400/20"}`}
+                  >
+                    <img src={imagePath(card.image)} alt={card.title} className="aspect-63/88 w-full object-cover" />
+                    <div className="absolute right-2.5 top-2.5 rounded-full border-2 border-amber-200 bg-zinc-950 px-2.5 py-1 text-sm font-black text-amber-200 shadow-lg">
+                      {remaining} / {card.copies}
+                    </div>
+                    {/* {hasOwners && (
+                      <span className={`absolute bottom-2 left-2 max-w-[80%] truncate rounded-full px-2 py-0.5 text-[11px] font-bold shadow ${card.owner === ANY_OWNER ? "bg-zinc-950/85 text-zinc-200" : "bg-amber-400 text-zinc-950"}`}>
+                        {characterName.get(card.owner)}
+                      </span>
+                    )} */}
+                    {exhausted && <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/55"><span className="rounded-full border border-zinc-300 bg-zinc-950/90 px-3 py-1 text-sm font-black uppercase tracking-wider text-zinc-100">Played</span></div>}
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </section>
+    );
+  }
+
+  return (
+    <section className="space-y-4">
+      <div className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+        <h3 className="text-lg font-bold">Choose a hero</h3>
+        <p className="mt-1 text-sm text-zinc-400">Choose a hero to track every copy in their deck.</p>
+        <div className="mt-4 flex flex-wrap items-center gap-3">
+          <Input className="max-w-md border-zinc-700 bg-zinc-950" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search heroes..." />
+          <FilterChip active={onlyWithDecks} onClick={() => setOnlyWithDecks((v) => !v)} count={trackedHeroSlugs.size}>
+            Only heroes with decks
+          </FilterChip>
+        </div>
+      </div>
+      {isLoading ? <p className="text-zinc-400">Loading heroes…</p> : (
+        <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10">
+          {filteredHeroes.map((hero) => {
+            const deckAvailable = trackedHeroSlugs.has(hero.slug);
+            return (
+              <button key={hero.slug} type="button" onClick={() => chooseHero(hero.slug)} className={`group relative cursor-pointer overflow-hidden rounded-lg border bg-zinc-900 text-left transition hover:border-amber-400 ${deckAvailable ? "border-amber-400/60" : "border-zinc-800 opacity-70"}`}>
+                <img src={hero.image} alt="" className="aspect-3/4 w-full object-cover" loading="lazy" />
+                {deckAvailable && <span className="absolute top-1 right-1 rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-black text-zinc-950">DECK</span>}
+                <span className="block truncate px-2 py-2 text-center text-xs font-semibold text-zinc-100">{hero.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}

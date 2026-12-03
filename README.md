@@ -1,5 +1,38 @@
 # Unmatched Draft Advisor — Netlify
 
+## Deck Tracker
+
+Card data lives in `src/data/decks.json` (same idea as `maps.json`), and the images live in
+`public/decks/<hero-slug>/`. A script keeps the two in sync, so you normally only drop images in a folder:
+
+1. Create `public/decks/<hero-slug>/` using the hero slug (`hellboy`, `baba-yaga`, `the-genie`, `houdini`, ...).
+2. Add the card images. With `npm run dev` running, new cards appear without a restart; otherwise run `npm run decks`
+   (it also runs automatically before `npm run build`).
+3. Open `src/data/decks.json` to set the details. The script never overwrites your edits.
+
+```json
+"hellboy": {
+  "characters": [
+    { "id": "hellboy", "name": "Hellboy" },
+    { "id": "lobster-johnson", "name": "Lobster Johnson" }
+  ],
+  "cards": [
+    { "id": "excalibur", "name": "Excalibur", "file": "excalibur.jpg",
+      "type": "attack", "copies": 1, "owner": "hellboy" }
+  ]
+}
+```
+
+- `type`: `attack`, `versatile`, `defense` or `scheme`. `copies`: how many copies are in the deck.
+- `owner`: which character the card belongs to (`any` for cards usable by every character). The tracker shows
+  **Character** filter chips (All / Any / Hellboy / Lobster Johnson) as soon as a deck has more than one owner,
+  plus **Type** filters and a **Hide played** toggle.
+- New images get defaults (`versatile`, 1 copy, owner `any`). To set them straight away, use the optional filename
+  shortcut `card-name--type--copies--owner.jpg`, e.g. `rocket-punch--attack--2--lobster-johnson.jpg`.
+- Images that no longer exist are removed from the JSON. The sync prints a note for everything it added or removed.
+- A folder name that differs slightly from the slug (for example `hell-boy`) is matched automatically, but rename it
+  to the slug to avoid the note.
+
 ## Random Hero Generator
 
 1. Otvori **Random Hero Generator** pored **Random Map Generatora**. Upiši naziv i klikni **Add Tier**.
