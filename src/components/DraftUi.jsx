@@ -110,13 +110,15 @@ function Thumb({ hero, className = "" }) {
  *   advice   – rows from enrichOpponentBan / enrichSelfBan (already ranked)
  *   mine     – true when the advice is for the user, false when it predicts the opponent
  */
-export function BanAdvisor({ advice, heroes, names, kind, mine, onChoose, selectable }) {
+export function BanAdvisor({ advice, heroes, names, kind, mine, onChoose, selectable, preview = false }) {
   if (!advice.length) return null;
   const bySlug = new Map(heroes.map((h) => [h.slug, h]));
   const [best, ...rest] = advice;
   const hero = bySlug.get(best.slug);
   const isCross = kind === "cross";
-  const title = mine
+  const title = preview
+    ? isCross ? "Your best ban (preview)" : "Your best self-ban (preview)"
+    : mine
     ? isCross ? "Best hero to ban" : "Best hero to self-ban"
     : isCross ? "Opponent's likely ban (your heroes at risk)" : "Opponent's likely self-ban";
   const verb = isCross ? "Ban" : "Self-ban";
@@ -133,6 +135,12 @@ export function BanAdvisor({ advice, heroes, names, kind, mine, onChoose, select
         <ConfidenceBadge row={best} />
       </div>
 
+      {preview && (
+        <p className="flex gap-2 border-b border-zinc-700/60 bg-amber-400/10 px-4 py-2 text-xs text-amber-100">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0 text-amber-300" aria-hidden="true" />
+          The opponent hasn’t chosen yet. This assumes their worst-case reply, so it holds whichever hero they pick and may improve once you record their choice.
+        </p>
+      )}
       <div className="flex flex-col gap-4 p-4 sm:flex-row">
         <div className="relative mx-auto w-36 shrink-0 sm:mx-0 sm:w-40">
           <Thumb hero={hero} className="aspect-3/4 w-full rounded-xl ring-2 ring-amber-300/70" />

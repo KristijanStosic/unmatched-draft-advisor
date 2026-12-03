@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft, RotateCcw, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, RotateCcw, Eye, EyeOff, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DECKS, trackedHeroSlugs } from "@/data/decks";
@@ -132,7 +132,7 @@ export default function DeckTracker({ heroes, isLoading }) {
             <img src={selectedHero.image} alt="" className="size-12 rounded-lg object-cover" />
             <div>
               <h3 className="text-lg font-bold">{selectedHero.name} deck</h3>
-              {deck ? <p className="text-sm text-zinc-400">Left click sends one copy to discard. Right click returns one copy.</p> : <p className="text-sm text-zinc-400">Card images for this hero have not been added yet.</p>}
+              {deck ? <p className="text-sm text-zinc-400">Tap or click a card to send one copy to discard. Use the green return button on the card (or right click) to bring one copy back.</p> : <p className="text-sm text-zinc-400">Card images for this hero have not been added yet.</p>}
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -201,25 +201,23 @@ export default function DeckTracker({ heroes, isLoading }) {
                 return (
                   <article
                     key={card.id}
-                    role="button"
-                    tabIndex={exhausted ? -1 : 0}
-                    aria-label={`${card.title}${hasOwners ? `, ${characterName.get(card.owner)}` : ""}. ${remaining} of ${card.copies} copies left.`}
-                    aria-disabled={exhausted}
-                    onClick={() => updateCard(card, 1)}
                     onContextMenu={(event) => {
                       event.preventDefault();
                       updateCard(card, -1);
                     }}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === " ") {
-                        event.preventDefault();
-                        updateCard(card, 1);
-                      }
-                    }}
-                    className={`relative overflow-hidden rounded-lg border bg-zinc-900 shadow-md transition duration-200 ${exhausted ? "order-last border-zinc-800 opacity-45 grayscale" : "cursor-pointer border-zinc-700 hover:z-10 hover:scale-105 hover:border-amber-400 hover:shadow-xl hover:shadow-amber-400/20"}`}
+                    className={`relative overflow-hidden rounded-lg border bg-zinc-900 shadow-md transition duration-200 ${exhausted ? "order-last border-zinc-800 opacity-45 grayscale" : "border-zinc-700 hover:z-10 hover:scale-105 hover:border-amber-400 hover:shadow-xl hover:shadow-amber-400/20"}`}
                   >
-                    <img src={imagePath(card.image)} alt={card.title} className="aspect-63/88 w-full object-cover" />
-                    <div className="absolute right-2.5 top-3 rounded-full border-2 border-amber-200 bg-zinc-950 px-2.5 py-1 text-sm font-black text-amber-200 shadow-lg">
+                    {/* Tap / left click sends one copy to the discard pile. */}
+                    <button
+                      type="button"
+                      aria-disabled={exhausted}
+                      aria-label={`${card.title}${hasOwners ? `, ${characterName.get(card.owner)}` : ""}. ${remaining} of ${card.copies} copies left. Play one copy.`}
+                      onClick={() => updateCard(card, 1)}
+                      className={`block w-full text-left outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${exhausted ? "cursor-default" : "cursor-pointer"}`}
+                    >
+                      <img src={imagePath(card.image)} alt={card.title} className="aspect-63/88 w-full object-cover" />
+                    </button>
+                    <div className="pointer-events-none absolute right-2.5 top-3 rounded-full border-2 border-amber-200 bg-zinc-950 px-2.5 py-1 text-sm font-black text-amber-200 shadow-lg">
                       {remaining} / {card.copies}
                     </div>
                     {/* {hasOwners && (
@@ -227,7 +225,19 @@ export default function DeckTracker({ heroes, isLoading }) {
                         {characterName.get(card.owner)}
                       </span>
                     )} */}
-                    {exhausted && <div className="absolute inset-0 flex items-center justify-center bg-zinc-950/55"><span className="rounded-full border border-zinc-300 bg-zinc-950/90 px-3 py-1 text-sm font-black uppercase tracking-wider text-zinc-100">Played</span></div>}
+                    {exhausted && <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-950/55"><span className="rounded-full border border-zinc-300 bg-zinc-950/90 px-3 py-1 text-sm font-black uppercase tracking-wider text-zinc-100">Played</span></div>}
+                    {/* Touch-friendly "return one copy" (replaces right click on phones). */}
+                    {card.played > 0 && (
+                      <button
+                        type="button"
+                        aria-label={`Return one copy of ${card.title} to the deck`}
+                        title="Return one copy"
+                        onClick={() => updateCard(card, -1)}
+                        className="absolute right-2 bottom-2 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full border-2 border-emerald-300 bg-zinc-950 text-emerald-300 shadow-lg transition-colors outline-none hover:bg-emerald-400 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-amber-300"
+                      >
+                        <Undo2 className="size-5" aria-hidden="true" />
+                      </button>
+                    )}
                   </article>
                 );
               })}

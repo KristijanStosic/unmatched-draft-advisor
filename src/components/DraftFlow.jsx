@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Undo2, Info, ArrowRight, Check } from "lucide-react";
 import DraftTournaments from "@/components/DraftTournaments";
 import { PhaseStepper, TurnBanner, BanAdvisor, stagesFor } from "@/components/DraftUi";
-import { enrichOpponentBan, enrichSelfBan } from "@/lib/banAdvisor";
+import { enrichOpponentBan, enrichSelfBan, previewMyBan } from "@/lib/banAdvisor";
 import { DRAFT_FORMATS, arsenalDraftState, draftFormat } from "@/lib/draftFormats";
 import {
   pickOrder,
@@ -252,6 +252,12 @@ export default function DraftFlow({
       ? enrichSelfBan(index, rankings, selfAgainst)
       : [];
   const stages = stagesFor({ preBans, hasPostBans: format !== 6 });
+  // Opponent acts first (I am the Follower): show my own ban advice already,
+  // before their choice is recorded. It assumes their worst-case reply.
+  const myBanPending = (phase === "cross" || phase === "self") && phaseWho === "opponent" &&
+    steps.some((st) => st.phase === phase && st.who === "me" &&
+      !history.some((h) => h.phase === st.phase && h.who === st.who));
+  const myPlan = myBanPending ? previewMyBan(index, phase, myAfterCross, theirAfterCross) : [];
   const shown = visibleDraftHeroes(
     heroes,
     candidates,
@@ -398,7 +404,10 @@ export default function DraftFlow({
                     ? `Opponent Ban — ${label(phaseWho)} removes an enemy hero`
                     : `Draft complete — final ${finalSize} vs ${finalSize}`}
               hint={phase === "cross" || phase === "self"
-                ? (phaseWho === "me" ? "Pick the hero below, or take the recommended one." : "Record what your opponent chose below.")
+                ? (phaseWho === "me"
+                    ? "Pick the hero below, or take the recommended one."
+                    : myPlan.length ? "Your own recommended ban is already shown below. Record what your opponent chose in the list underneath."
+                    : "Record what your opponent chose below.")
                 : undefined}
             />
             {preBans > 0 && (
@@ -463,6 +472,18 @@ export default function DraftFlow({
               </div>
             ))}
           </div>
+          {myPlan.length > 0 && (
+            <BanAdvisor
+              preview
+              advice={myPlan}
+              heroes={heroes}
+              names={names}
+              kind={phase}
+              mine
+              selectable={false}
+              onChoose={action}
+            />
+          )}
           {(phase === "self" || phase === "cross") && advice.length > 0 && (
             <BanAdvisor
               advice={advice}

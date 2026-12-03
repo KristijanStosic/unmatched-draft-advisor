@@ -95,6 +95,19 @@ export function adviseSelfBan(index, mine, theirs, opponentAlreadySelfBanned = f
   return enrichSelfBan(index, recommendSelfBans(index, mine, theirs, opponentAlreadySelfBanned), theirs);
 }
 
+/**
+ * My own ban advice while the opponent still has to act (e.g. I am the Follower).
+ * Nothing about their choice is known yet, so the ranking assumes the worst reply
+ * from them (opponentAlready... = false): it stays valid whichever hero they ban,
+ * and can only improve once their real choice is recorded.
+ *   phase – "cross" (ban an opponent hero) or "self" (ban one of mine)
+ */
+export function previewMyBan(index, phase, mine, theirs) {
+  if (phase === "cross") return adviseOpponentBan(index, mine, theirs, false);
+  if (phase === "self") return adviseSelfBan(index, mine, theirs, false);
+  return [];
+}
+
 /** How trustworthy the numbers behind a row are. */
 export function confidence(row) {
   const games = row.kind === "opponent-ban" ? row.threatGames : row.exposureGames;

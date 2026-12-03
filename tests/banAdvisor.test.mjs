@@ -54,3 +54,14 @@ test('enrich keeps the ranking order of the existing recommender', () => {
   assert.equal(confidence({ kind: 'self-ban', exposureGames: 0 }), 'none');
   assert.equal(enrichSelfBan(index, [{ slug: 'a', score: 50 }], theirs)[0].kind, 'self-ban');
 });
+
+import { previewMyBan } from '../src/lib/banAdvisor.js';
+
+test('previewMyBan assumes the opponent has not acted and matches the unconditional ranking', () => {
+  const cross = previewMyBan(index, 'cross', mine, theirs);
+  assert.deepEqual(cross.map(r => r.slug), adviseOpponentBan(index, mine, theirs, false).map(r => r.slug));
+  assert.equal(cross[0].kind, 'opponent-ban');
+  const self = previewMyBan(index, 'self', mine, theirs);
+  assert.deepEqual(self.map(r => r.slug), adviseSelfBan(index, mine, theirs, false).map(r => r.slug));
+  assert.deepEqual(previewMyBan(index, 'pick', mine, theirs), []);
+});
