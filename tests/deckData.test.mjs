@@ -29,7 +29,11 @@ test("every deck in decks.json is valid and points at real images", () => {
       assert(deck.characters.some(({ id }) => id === card.owner), `${slug}/${card.id}: unknown owner ${card.owner}`);
       assert(existsSync(new URL(`../public/${decodeURIComponent(card.image)}`, import.meta.url)), `${slug}/${card.id}: missing image`);
     }
-    assert.equal(deck.characters[0].id, ANY_OWNER);
+    // Character filter order: hero first, "any" last, and nobody without cards.
+    assert.equal(deck.characters[0].id, slug, `${slug}: the hero should be the first character`);
+    const anyAt = deck.characters.findIndex(({ id }) => id === ANY_OWNER);
+    assert(anyAt === -1 || anyAt === deck.characters.length - 1, `${slug}: "any" must be last`);
+    for (const { id } of deck.characters) assert(deck.cards.some((card) => card.owner === id), `${slug}: ${id} has no cards`);
   }
 });
 
@@ -154,4 +158,34 @@ test("real decks: values are whole numbers, and sorting keeps high value first",
       }
     }
   }
+});
+
+test("character filter: hero, then sidekick, then Any; empty ones are hidden", () => {
+  const card = (id, owner) => ({ id, name: id, file: `${id}.jpg`, type: "attack", copies: 1, value: 1, owner });
+  const ids = (deck) => deck.characters.map(({ id }) => id);
+
+  // The hero is found by slug even when the sidekick is listed first.
+  const full = buildDecks({
+    hellboy: {
+      characters: [{ id: "lobster-johnson", name: "Lobster Johnson" }, { id: "hellboy", name: "Hellboy" }],
+      cards: [card("a", "any"), card("b", "lobster-johnson"), card("c", "hellboy")],
+    },
+  }).hellboy;
+  assert.deepEqual(ids(full), ["hellboy", "lobster-johnson", "any"]);
+
+  // A hero without a sidekick (Liz Sherman): only her chip, no "Any" chip when there are no "any" cards.
+  const solo = buildDecks({
+    "liz-sherman": { characters: [{ id: "liz-sherman", name: "Liz Sherman" }], cards: [card("a", "liz-sherman"), card("b", "liz-sherman")] },
+  })["liz-sherman"];
+  assert.deepEqual(solo.characters, [{ id: "liz-sherman", name: "Liz Sherman" }]);
+
+  // A listed sidekick without cards is not offered; an owner missing from "characters" is still kept.
+  const odd = buildDecks({
+    x: { characters: [{ id: "x", name: "X" }, { id: "ghost", name: "Ghost" }], cards: [card("a", "x"), card("b", "newcomer")] },
+  }).x;
+  assert.deepEqual(ids(odd), ["x", "newcomer"]);
+  assert.equal(odd.characters[1].name, "Newcomer");
+
+  // Only "any" cards: there is nothing to filter by name, the tracker hides the filter in that case.
+  assert.deepEqual(ids(buildDecks({ y: { cards: [card("a", "any")] } }).y), ["any"]);
 });

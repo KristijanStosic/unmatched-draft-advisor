@@ -1,9 +1,10 @@
-import { useMemo, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, RotateCcw, Eye, EyeOff, Undo2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DECKS, trackedHeroSlugs } from "@/data/decks";
-import { compareDeckCards } from "@/data/deckModel";
+import { ANY_OWNER, compareDeckCards } from "@/data/deckModel";
+import { animateLayout, readPositions } from "@/lib/cardMotion";
 
 const CARD_TYPE_ORDER = ["attack", "versatile", "defense", "scheme"];
 const CARD_TYPE_LABELS = {
@@ -44,6 +45,11 @@ export default function DeckTracker({ heroes, isLoading }) {
   const [typeFilter, setTypeFilter] = useState("all");
   const [hidePlayed, setHidePlayed] = useState(false);
   const [onlyWithDecks, setOnlyWithDecks] = useState(false);
+  const gridRef = useRef(null);
+  const layoutBefore = useRef(null); // card positions captured right before a change
+  const captureLayout = (actedId = null) => {
+    if (gridRef.current) layoutBefore.current = { actedId, positions: readPositions(gridRef.current) };
+  };
   // Played cards are kept in memory only: a refresh or closing the tab starts every deck fresh.
   const [trackerState, setTrackerState] = useState({});
   const selectedHero = heroes.find(({ slug }) => slug === selectedSlug);
@@ -82,8 +88,15 @@ export default function DeckTracker({ heroes, isLoading }) {
   }, [deck, played]);
   const total = deck?.cards.reduce((sum, card) => sum + card.copies, 0) ?? 0;
   const playedTotal = cards.reduce((sum, card) => sum + card.played, 0);
+  useLayoutEffect(() => {
+    const before = layoutBefore.current;
+    layoutBefore.current = null;
+    if (before && gridRef.current) animateLayout(gridRef.current, before);
+  }, [trackerState]);
   const characters = deck?.characters ?? [];
-  const hasOwners = characters.length > 1; // more than just "Any"
+  // Show the character filter as soon as the deck has at least one named character
+  // (a hero without a sidekick, like Liz Sherman, still gets its own chip).
+  const hasOwners = characters.some(({ id }) => id !== ANY_OWNER);
   const characterName = new Map(characters.map(({ id, name }) => [id, name]));
   const leftBy = (key, value) =>
     cards.filter((card) => card[key] === value).reduce((sum, card) => sum + card.copies - card.played, 0);
@@ -100,6 +113,7 @@ export default function DeckTracker({ heroes, isLoading }) {
     const current = played[card.id] ?? 0;
     const next = Math.max(0, Math.min(card.copies, current + direction));
     if (next === current) return;
+    captureLayout(card.id);
     setTrackerState((state) => ({
       ...state,
       [selectedSlug]: { ...state[selectedSlug], [card.id]: next },
@@ -107,6 +121,7 @@ export default function DeckTracker({ heroes, isLoading }) {
   }
 
   function resetDeck() {
+    captureLayout();
     setTrackerState((state) => ({ ...state, [selectedSlug]: {} }));
   }
 
@@ -180,18 +195,19 @@ export default function DeckTracker({ heroes, isLoading }) {
                 )}
               </div>
             )}
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6">
+            <div ref={gridRef} className="relative grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6">
               {visibleCards.map((card) => {
                 const remaining = card.copies - card.played;
                 const exhausted = remaining === 0;
                 return (
                   <article
                     key={card.id}
+                    data-flip-id={card.id}
                     onContextMenu={(event) => {
                       event.preventDefault();
                       updateCard(card, -1);
                     }}
-                    className={`relative overflow-hidden rounded-lg border bg-zinc-900 shadow-md transition duration-200 ${exhausted ? "order-last border-zinc-800 opacity-45 grayscale" : "border-zinc-700 hover:z-10 hover:scale-105 hover:border-amber-400 hover:shadow-xl hover:shadow-amber-400/20"}`}
+                    className={`relative overflow-hidden rounded-lg border bg-zinc-900 shadow-md transition duration-300 ${exhausted ? "order-last border-zinc-800 opacity-45 grayscale" : "border-zinc-700 hover:z-10 hover:scale-105 hover:border-amber-400 hover:shadow-xl hover:shadow-amber-400/20"}`}
                   >
                     {/* Tap / left click sends one copy to the discard pile. */}
                     <button
@@ -211,7 +227,7 @@ export default function DeckTracker({ heroes, isLoading }) {
                         {characterName.get(card.owner)}
                       </span>
                     )} */}
-                    {exhausted && <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-950/55"><span className="rounded-full border border-zinc-300 bg-zinc-950/90 px-3 py-1 text-sm font-black uppercase tracking-wider text-zinc-100">Played</span></div>}
+                    {exhausted && <div className="animate-in fade-in zoom-in-90 pointer-events-none absolute inset-0 flex items-center justify-center bg-zinc-950/55 duration-500"><span className="rounded-full border border-zinc-300 bg-zinc-950/90 px-3 py-1 text-sm font-black uppercase tracking-wider text-zinc-100">Played</span></div>}
                     {/* Touch-friendly "return one copy" (replaces right click on phones). */}
                     {card.played > 0 && (
                       <button

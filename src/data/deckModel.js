@@ -5,13 +5,22 @@ export const CARD_TYPES = ["attack", "versatile", "defense", "scheme"];
 
 export function buildDeck(slug, raw) {
   const folder = raw.folder ?? slug;
-  const known = new Map([[ANY_OWNER, "Any"]]);
+  const known = new Map();
   for (const { id, name } of raw.characters ?? []) known.set(id, name);
+  // Order of the character filter: the hero first, then the sidekick(s) in the order listed
+  // in "characters", and "Any" last. The hero is the character whose id equals the folder slug
+  // (otherwise the first one listed).
+  const listed = (raw.characters ?? []).map(({ id }) => id);
+  const heroId = listed.includes(slug) ? slug : listed[0];
+  const order = [heroId, ...listed.filter((id) => id !== heroId)].filter(Boolean);
 
   const cards = raw.cards.map((card) => {
     const owner = card.owner ?? ANY_OWNER;
     // Never lose a card because its owner is missing from "characters".
-    if (!known.has(owner)) known.set(owner, owner.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()));
+    if (owner !== ANY_OWNER && !known.has(owner)) {
+      known.set(owner, owner.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()));
+      order.push(owner);
+    }
     return {
       id: card.id,
       title: card.name,
@@ -22,10 +31,12 @@ export function buildDeck(slug, raw) {
       image: `decks/${encodeURIComponent(folder)}/${encodeURIComponent(card.file)}`,
     };
   });
-  return {
-    cards,
-    characters: [...known].map(([id, name]) => ({ id, name })),
-  };
+  // Only characters that actually have cards are offered as filters, so a hero without a
+  // sidekick has no sidekick chip, and "Any" is only shown when there are "any" cards.
+  const used = new Set(cards.map(({ owner }) => owner));
+  const characters = order.filter((id) => used.has(id)).map((id) => ({ id, name: known.get(id) }));
+  if (used.has(ANY_OWNER)) characters.push({ id: ANY_OWNER, name: "Any" });
+  return { cards, characters };
 }
 
 export function buildDecks(raw) {
