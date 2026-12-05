@@ -1,0 +1,235 @@
+{
+ "villains": [
+  {
+   "id": "mothman",
+   "hpByPlayers": [
+    10,
+    20,
+    30,
+    40
+   ],
+   "text": "A mysterious menace that haunts the shadows, Mothman manipulates fear and misfortune. Through destruction and deception, this elusive entity seeks to plunge heroes into uncertainty, leaving a trail of chaos and collapsing bridges in its wake.",
+   "difficulty": "Easy",
+   "win": "Defeat Mothman (reduce HP to 0)",
+   "lose": "4 bridges are destroyed, or all players are defeated",
+   "mechanics": [
+    {
+     "title": "Threat track",
+     "text": "When the threat marker reaches the end of the track, the lowest-numbered surviving bridge falls: flip it into the Destroyed Bridges area, trigger the 2 effects printed above it, and move its Doom tokens to the next surviving bridge."
+    },
+    {
+     "title": "Bridges",
+     "text": "After a maneuver, a nearby hero may discard 1 card to activate a bridge (one per maneuver) and remove 1 token per boost point. Covered Bridge: a fighter recovers 3 health. Suspension Bridge: reveal the top 2 cards of an enemy's deck and discard 1. Truss Bridge: move a fighter up to 3 spaces. Drawbridge: a player draws until they have 4 cards."
+    },
+    {
+     "title": "Doom tokens",
+     "text": "Mothman starts with 8 Doom tokens, always placed on bridges. If you run out, raise the threat by 1 per missing token. Removed tokens return to Mothman's pool."
+    }
+   ]
+  },
+  {
+   "id": "martian-invader",
+   "hpByPlayers": [
+    10,
+    20,
+    30,
+    40
+   ],
+   "text": "From beyond the stars comes the Martian Invader, a ruthless conqueror wielding advanced technology to dominate and overwhelm. Strategically deploying forces, sabotaging defenses, and gradually escalating its invasion, it challenges heroes to thwart total planetary takeover.",
+   "difficulty": "Medium",
+   "win": "Defeat Martian Invader (reduce HP to 0)",
+   "lose": "4 Invasion tokens are flipped face-up, or all players are defeated",
+   "mechanics": [
+    {
+     "title": "Threat track",
+     "text": "When the threat marker reaches the end of the track, the leftmost face-down Invasion token is flipped and becomes active, enabling card effects tied to its symbol. Then the threat marker resets to the start."
+    },
+    {
+     "title": "Fields & Alien tokens",
+     "text": "Martians begin with 8 Alien tokens, placed on fields. A field with 1 or more tokens is occupied, and some Martian effects only work on occupied fields. After a maneuver, a nearby hero may remove 1 Alien token from an adjacent field. If tokens run out, raise the threat by 1 per missing token."
+    }
+   ]
+  },
+  {
+   "id": "krang",
+   "hpByPlayers": [
+    14,
+    21,
+    28,
+    35
+   ],
+   "text": "An alien warlord from Dimension X, Krang possesses incredible intellect and relentless ambition. Using his powerful robotic body and advanced technology, he plots tirelessly to conquer Earth, bringing terror from another dimension."
+  },
+  {
+   "id": "shredder",
+   "hpByPlayers": [
+    14,
+    21,
+    28,
+    35
+   ],
+   "text": "A master of martial arts and ruthless leader of the Foot Clan, Shredder strikes fear into all who oppose him. Armed with deadly blades and an unwavering obsession for control, he will stop at nothing to crush his enemies and dominate the shadows."
+  }
+ ],
+ "minions": [
+  {
+   "id": "the-loveland-frog",
+   "text": "The Loveland Frog puts extra initiative cards in the deck, allowing it to attack up to four times a round. It also damages opponents near them.",
+   "actionCards": [
+    "1x Deception",
+    "2x It emerged from the swamp",
+    "2x Leg thrash",
+    "3x Tongue lash"
+   ],
+   "initiativeCards": [
+    "Loveland Frog",
+    "Loveland Frog Strikes Again"
+   ]
+  },
+  {
+   "id": "ant-queen",
+   "text": "Ant Queen acts as a mini-boss, advancing the threat track. She also puts Strange Pheromone cards into the initiative deck, which trigger more end-of-round effects until she is defeated.",
+   "actionCards": [
+    "1x Deception",
+    "2x Pheromone frenzy",
+    "1x Savage swarm",
+    "2x She can't be stopped"
+   ],
+   "initiativeCards": [
+    "Ant Queen",
+    "Ant Queen's Strange Pheromone"
+   ]
+  },
+  {
+   "id": "blob",
+   "text": "Blob puts acid tokens on the board that damage heroes and sidekicks who land on them. The Blob also heals and has effects that damage heroes and sidekicks next to them.",
+   "actionCards": [
+    "1x Deception",
+    "3x It's getting bigger",
+    "2x Acidic explosion",
+    "2x Caustic spray"
+   ],
+   "initiativeCards": [
+    "The Blob"
+   ]
+  },
+  {
+   "id": "jersey-devil",
+   "text": "Jersey Devil causes players to discard cards, both from their hands and their decks. It can cancel cards that share a name with a card in that player's discard pile.",
+   "actionCards": [
+    "2x Blood-curdling scream",
+    "3x Forked tail whip",
+    "2x Triskaidekaphobia",
+    "1x Deception"
+   ],
+   "initiativeCards": [
+    "Jersey Devil"
+   ]
+  },
+  {
+   "id": "skunk-ape",
+   "text": "Skunk Ape hits hard. Real hard. It takes extra turns when it loses combat and can terrorize sidekicks.",
+   "actionCards": [
+    "1x Deception",
+    "2x Bestial bite",
+    "2x Back into the brush",
+    "1x Gruesome lure"
+   ],
+   "initiativeCards": [
+    "Skunk Ape"
+   ]
+  },
+  {
+   "id": "tarantula",
+   "text": "Tarantula leaves web tokens on the board that stop heroes and sidekicks who land on them. It is more powerful when on a web token.",
+   "actionCards": [
+    "2x Disorienting venom",
+    "2x Sinister snare",
+    "2x 8 legs of terror",
+    "1x Deception"
+   ],
+   "initiativeCards": [
+    "Tarantula"
+   ]
+  },
+  {
+   "id": "baxter-stockman",
+   "text": "A brilliant but twisted scientist, Stockman is responsible for creating the Mousers. Depending on the version, he either becomes a cyborg or a mutant fly, both obsessed with revenge against the Turtles.",
+   "actionCards": [
+    "1x Deception",
+    "3x Check Out My Latest Invention!",
+    "2x Sometimes They Explode",
+    "1x Chewing Through Everything"
+   ],
+   "initiativeCards": [
+    "Baxter Stockman"
+   ]
+  },
+  {
+   "id": "leatherhead",
+   "text": "A mutant alligator with a complex nature, Leatherhead swings between being a dangerous foe and a reluctant ally, often depending on his origin in different TMNT versions.",
+   "actionCards": [
+    "1x Deception",
+    "2x Terror of the Swamp",
+    "2x Monster to Some",
+    "2x Ragin' Cajun"
+   ],
+   "initiativeCards": [
+    "Leatherhead"
+   ]
+  },
+  {
+   "id": "rat-king",
+   "text": "A mysterious and eerie figure who controls rats telepathically. Often lurking in the sewers, he sees himself as a ruler of the underworld, sometimes helping and sometimes opposing the Turtles.",
+   "actionCards": [
+    "1x Deception",
+    "2x You've Got a Rat Problem",
+    "2x Rotten Royalty",
+    "2x More Than a Nibble"
+   ],
+   "initiativeCards": [
+    "Rat King"
+   ]
+  },
+  {
+   "id": "bebop-rocksteady",
+   "text": "A dimwitted but formidable duo, these mutant henchmen of the Foot Clan (a warthog and a rhino) are fiercely loyal to Shredder, though their incompetence often foils his plans.",
+   "actionCards": [
+    "1x Deception",
+    "2x Take That, Shell Brain!",
+    "2x Let's Get Those Green Dweebs!",
+    "2x Say Yer Prayers, Toitles!"
+   ],
+   "initiativeCards": [
+    "Bebop & Rocksteady"
+   ]
+  },
+  {
+   "id": "slash",
+   "text": "A powerful, rogue mutant snapping turtle, Slash was once a pet before gaining super strength and intelligence. Sometimes an enemy, sometimes an ally, he follows his own chaotic path.",
+   "actionCards": [
+    "1x Deception",
+    "5x Fury",
+    "2x Who's Next?",
+    "2x Going It Alone",
+    "2x Slash and Destroy"
+   ],
+   "initiativeCards": [
+    "Slash"
+   ]
+  },
+  {
+   "id": "wingnut",
+   "text": "A bat-like alien from the planet Huanu, Wingnut is a mutant vigilante with a grudge against Krang and the Foot Clan, often teaming up with the Turtles.",
+   "actionCards": [
+    "1x Deception",
+    "2x Supersonic",
+    "2x Dive-Bomb",
+    "2x Jump in Here, Screwloose!"
+   ],
+   "initiativeCards": [
+    "Wingnut"
+   ]
+  }
+ ]
+}

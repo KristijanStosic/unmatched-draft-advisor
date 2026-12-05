@@ -32,7 +32,7 @@ export function parseMatchupCsv(csvText) {
         heroesMap.set(slug, {
           name,
           slug,
-          image: `${import.meta.env.BASE_URL}images/${slug}.jpg`,
+          image: `${import.meta.env.BASE_URL}card-back-images/${slug}.jpg`,
         });
     }
   }

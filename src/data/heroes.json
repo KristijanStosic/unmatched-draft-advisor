@@ -1,0 +1,1389 @@
+[
+ {
+  "slug": "alice",
+  "name": "Alice & The Jabberwock",
+  "setId": "battle-of-legends-volume-one",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "The Jabberwock",
+   "attack": "Melee",
+   "hp": 8
+  },
+  "ability": {
+   "name": null,
+   "text": "When you place Alice, choose whether she starts the game BIG or SMALL. When Alice is BIG, add 2 to the value of her attack cards. When Alice is SMALL, add 1 to the value of her defense cards."
+  },
+  "color": "#714d81"
+ },
+ {
+  "slug": "sinbad",
+  "name": "Sinbad & The Porter",
+  "setId": "battle-of-legends-volume-one",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 15,
+  "move": 2,
+  "sidekick": {
+   "name": "The Porter",
+   "attack": "Melee",
+   "hp": 6
+  },
+  "ability": {
+   "name": null,
+   "text": "When you maneuver, you may move fighters +1 space for each VOYAGE card in your discard pile."
+  },
+  "color": "#b27140"
+ },
+ {
+  "slug": "king-arthur",
+  "name": "King Arthur & Merlin",
+  "setId": "battle-of-legends-volume-one",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 18,
+  "move": 2,
+  "sidekick": {
+   "name": "Merlin",
+   "attack": "Range",
+   "hp": 7
+  },
+  "ability": {
+   "name": null,
+   "text": "When King Arthur attacks, you may BOOST that attack. Play the BOOST card, face down, along with your attack card. If your opponent cancels the effects on your attack card, the BOOST is discarded without effect."
+  },
+  "color": "#b23b35"
+ },
+ {
+  "slug": "medusa",
+  "name": "Medusa & Harpies",
+  "setId": "battle-of-legends-volume-one",
+  "artist": "Oliver Barrett",
+  "attack": "Range",
+  "hp": 16,
+  "move": 3,
+  "sidekick": {
+   "name": "Harpies",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": null,
+   "text": "At the start of your turn, you may deal 1 damage to an opposing fighter in Medusa's zone."
+  },
+  "color": "#749965"
+ },
+ {
+  "slug": "achilles",
+  "name": "Achilles & Patroclus",
+  "setId": "battle-of-legends-volume-two",
+  "artist": "Zoë van Dijk",
+  "attack": "Melee",
+  "hp": 18,
+  "move": 2,
+  "sidekick": {
+   "name": "Patroclus",
+   "attack": "Melee",
+   "hp": 6
+  },
+  "ability": {
+   "name": null,
+   "text": "When Patroclus is defeated, discard 2 random cards. While Patroclus is defeated: add +2 to the value of all Achilles' attacks; if Achilles wins combat, draw 1 card."
+  },
+  "color": "#89563d"
+ },
+ {
+  "slug": "bloody-mary",
+  "name": "Bloody Mary",
+  "setId": "battle-of-legends-volume-two",
+  "artist": "Zoë van Dijk",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 3,
+  "ability": {
+   "name": null,
+   "text": "At the start of your turn, if you have exactly 3 cards in hand, gain 1 action."
+  },
+  "color": "#854a53"
+ },
+ {
+  "slug": "sun-wukong",
+  "name": "Sun Wukong & Clones",
+  "setId": "battle-of-legends-volume-two",
+  "artist": "Zoë van Dijk",
+  "attack": "Melee",
+  "hp": 17,
+  "move": 2,
+  "sidekick": {
+   "name": "Clones",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": null,
+   "text": "At the start of your turn, you may take 1 damage to summon a Clone in an empty space adjacent to Sun Wukong. Do not start with any Clones on the board."
+  },
+  "color": "#905535"
+ },
+ {
+  "slug": "yennenga",
+  "name": "Yennenga & Archers",
+  "setId": "battle-of-legends-volume-two",
+  "artist": "Zoë van Dijk",
+  "attack": "Range",
+  "hp": 15,
+  "move": 2,
+  "sidekick": {
+   "name": "Archers",
+   "attack": "Range",
+   "hp": 2
+  },
+  "ability": {
+   "name": null,
+   "text": "If Yennenga would take damage, you may assign any amount of that damage to one or more Archers in her zone instead (not more than their remaining health)."
+  },
+  "color": "#744f46"
+ },
+ {
+  "slug": "blackbeard",
+  "name": "Blackbeard & Seadog",
+  "setId": "battle-of-legends-volume-three",
+  "artist": "Alex Hovey",
+  "attack": "Range",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Seadog",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": "Privateer Turned Pirate",
+   "text": "Start the game with 1 doubloon in the treasury, you have the other 2. At the start of your turn, you may pay 1 doubloon to gain 1 action. When Blackbeard takes combat damage, pay 1 doubloon. Any opponent can pay the ransom shown at the end of an effect to ignore it."
+  },
+  "color": "#9e845f"
+ },
+ {
+  "slug": "pandora",
+  "name": "Pandora & Kakodaemon",
+  "setId": "battle-of-legends-volume-three",
+  "artist": "Danielle Weires",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Kakodaemon",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": "Pandora'S Box",
+   "text": "At the start of your turn, open Pandora's Box (a deck of seven MISERIES): reveal the top card and resolve its effect. You may keep revealing until you choose to stop. With three or more feathers on revealed cards you must stop, and Pandora takes 1 damage for each revealed MISERY."
+  },
+  "color": "#935439"
+ },
+ {
+  "slug": "loki",
+  "name": "Loki",
+  "setId": "battle-of-legends-volume-three",
+  "artist": "Felix Abel Klaer",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 2,
+  "ability": {
+   "name": "Mischief-Monger",
+   "text": "After you play a TRICK, put that card into your opponent's hand instead of your discard pile. If an opponent discards a TRICK from their hand, return that card to your hand or the top of your deck. Add +1 to your move value for each TRICK in your opponents' hands."
+  },
+  "color": "#978353"
+ },
+ {
+  "slug": "chupacabra",
+  "name": "Chupacabra",
+  "setId": "battle-of-legends-volume-three",
+  "artist": "Lenka Šimečková",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 3,
+  "ability": {
+   "name": "The Hunger",
+   "text": "After you attack, you may draw a card."
+  },
+  "color": "#667231"
+ },
+ {
+  "slug": "jekyll-hyde",
+  "name": "Jekyll & Hyde",
+  "setId": "cobble-fog",
+  "artist": "Andrew Thompson",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 2,
+  "ability": {
+   "name": null,
+   "text": "Start the game as Dr. Jekyll. At the start of your turn, you may transform into Dr. Jekyll or Mr. Hyde. While Mr. Hyde, after you maneuver, take 1 damage."
+  },
+  "color": "#5a856b"
+ },
+ {
+  "slug": "sherlock-holmes",
+  "name": "Sherlock Holmes & Dr. Watson",
+  "setId": "cobble-fog",
+  "artist": "Andrew Thompson",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 2,
+  "sidekick": {
+   "name": "Dr. Watson",
+   "attack": "Range",
+   "hp": 8
+  },
+  "ability": {
+   "name": null,
+   "text": "Effects on HOLMES and DR. WATSON cards cannot be canceled by an opponent. Effects on ANY cards can be canceled."
+  },
+  "color": "#a58a60"
+ },
+ {
+  "slug": "invisible-man",
+  "name": "Invisible Man",
+  "setId": "cobble-fog",
+  "artist": "Andrew Thompson",
+  "attack": "Melee",
+  "hp": 15,
+  "move": 2,
+  "ability": {
+   "name": null,
+   "text": "At the start of the game, place 3 fog tokens in separate spaces in his zone. When Invisible Man is on a space with a fog token, add 1 to the value of his defense cards. He may move between two spaces with fog tokens as if they were adjacent."
+  },
+  "color": "#5f7d92"
+ },
+ {
+  "slug": "dracula",
+  "name": "Dracula & The Sisters",
+  "setId": "cobble-fog",
+  "artist": "Andrew Thompson",
+  "attack": "Melee",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "The Sisters",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": null,
+   "text": "At the start of your turn, you may deal 1 damage to a fighter adjacent to Dracula. If you do, draw a card."
+  },
+  "color": "#94453f"
+ },
+ {
+  "slug": "little-red-riding-hood",
+  "name": "Little Red & Huntsman",
+  "setId": "little-red-riding-hood-vs-beowulf",
+  "artist": "Marc Aspinall",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Huntsman",
+   "attack": "Range",
+   "hp": 9
+  },
+  "ability": {
+   "name": null,
+   "text": "Resolve an effect on a card you play if the symbol next to the effect matches the item in your basket. At the start of the game, place LITTLE RED's BASKET in your discard pile."
+  },
+  "color": "#b26333"
+ },
+ {
+  "slug": "beowulf",
+  "name": "Beowulf & Wiglaf",
+  "setId": "little-red-riding-hood-vs-beowulf",
+  "artist": "Marc Aspinall",
+  "attack": "Melee",
+  "hp": 17,
+  "move": 2,
+  "sidekick": {
+   "name": "Wiglaf",
+   "attack": "Melee",
+   "hp": 9
+  },
+  "ability": {
+   "name": null,
+   "text": "Beowulf starts with 1 Rage. When Beowulf is dealt damage, he gains 1 Rage. Beowulf has a maximum of 3 Rage."
+  },
+  "color": "#844c2a"
+ },
+ {
+  "slug": "bigfoot",
+  "name": "Bigfoot & The Jackalope",
+  "setId": "robin-hood-vs-bigfoot",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 3,
+  "sidekick": {
+   "name": "The Jackalope",
+   "attack": "Melee",
+   "hp": 6
+  },
+  "ability": {
+   "name": null,
+   "text": "At the end of your turn, if there are no opposing fighters in Bigfoot's zone, you may draw 1 card."
+  },
+  "color": "#724538"
+ },
+ {
+  "slug": "robin-hood",
+  "name": "Robin Hood & Outlaws",
+  "setId": "robin-hood-vs-bigfoot",
+  "artist": "Oliver Barrett",
+  "attack": "Range",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Outlaws",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": null,
+   "text": "After you attack, you may move your attacking fighter up to 2 spaces."
+  },
+  "color": "#934b42"
+ },
+ {
+  "slug": "dr-sattler",
+  "name": "Dr. Sattler & Dr. Malcolm",
+  "setId": "jurassic-park-sattler-vs-trex",
+  "artist": "Florian Bertmer",
+  "attack": "Melee",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Dr. Malcolm",
+   "attack": "Melee",
+   "hp": 7
+  },
+  "ability": {
+   "name": null,
+   "text": "After Dr. Sattler or Dr. Malcolm move, place an insight token in their new space. You have 5 insight tokens. Your cards interact with them; removed tokens return to your supply."
+  },
+  "color": "#a77a6e"
+ },
+ {
+  "slug": "t-rex",
+  "name": "T. Rex",
+  "setId": "jurassic-park-sattler-vs-trex",
+  "artist": "Florian Bertmer",
+  "attack": "Melee",
+  "hp": 27,
+  "move": 1,
+  "ability": {
+   "name": null,
+   "text": "T-Rex is a large fighter (she can attack up to 2 spaces away, even over other fighters). At the end of your turn, draw a card. Large fighters ignore one-way arrows on maps and cannot use secret passages."
+  },
+  "color": "#824c3f"
+ },
+ {
+  "slug": "ingen",
+  "name": "Robert Muldoon & Ingen Worker",
+  "setId": "jurassic-park-ingen-vs-raptors",
+  "artist": "Oliver Barrett",
+  "attack": "Range",
+  "hp": 14,
+  "move": 3,
+  "sidekick": {
+   "name": "Ingen Worker",
+   "attack": "Range",
+   "hp": 1
+  },
+  "ability": {
+   "name": null,
+   "text": "At the start of your turn, you may place a trap. Whenever one of your traps is returned to the box, draw a card. Muldoon starts with 8 traps."
+  },
+  "color": "#b26c3c"
+ },
+ {
+  "slug": "raptors",
+  "name": "Raptors",
+  "setId": "jurassic-park-ingen-vs-raptors",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 7,
+  "move": 3,
+  "ability": {
+   "name": null,
+   "text": "Raptors add 1 to the value of their attack cards for each of your other Raptors adjacent to the defender."
+  },
+  "color": "#939b48"
+ },
+ {
+  "slug": "angel",
+  "name": "Angel & Faith",
+  "setId": "buffy-the-vampire-slayer",
+  "artist": "Heather Vaughan",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 2,
+  "sidekick": {
+   "name": "Faith",
+   "attack": "Melee",
+   "hp": 8
+  },
+  "ability": {
+   "name": null,
+   "text": "After Angel or Faith attacks, if you lost the combat, draw 1 card."
+  },
+  "color": "#723f48"
+ },
+ {
+  "slug": "willow",
+  "name": "Willow & Tara",
+  "setId": "buffy-the-vampire-slayer",
+  "artist": "Heather Vaughan",
+  "attack": "Range",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Tara",
+   "attack": "Range",
+   "hp": 6
+  },
+  "ability": {
+   "name": null,
+   "text": "When Willow or Tara is dealt damage, Willow becomes Dark Willow. At the end of your turn, if Dark Willow is adjacent to Tara, she becomes Willow."
+  },
+  "color": "#b16c51"
+ },
+ {
+  "slug": "buffy",
+  "name": "Buffy & Giles",
+  "setId": "buffy-the-vampire-slayer",
+  "artist": "Heather Vaughan",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 3,
+  "sidekick": {
+   "name": "Giles",
+   "attack": "Melee",
+   "hp": 6
+  },
+  "ability": {
+   "name": null,
+   "text": "Buffy may move through spaces containing opposing fighters (including when she is moved by effects)."
+  },
+  "color": "#b2745d"
+ },
+ {
+  "slug": "spike",
+  "name": "Spike & Drusilla",
+  "setId": "buffy-the-vampire-slayer",
+  "artist": "Heather Vaughan",
+  "attack": "Melee",
+  "hp": 15,
+  "move": 2,
+  "sidekick": {
+   "name": "Drusilla",
+   "attack": "Melee",
+   "hp": 7
+  },
+  "ability": {
+   "name": null,
+   "text": "At the start of your turn, you may place a Shadow token in any space adjacent to Spike or Drusilla."
+  },
+  "color": "#a15f55"
+ },
+ {
+  "slug": "bullseye",
+  "name": "Bullseye",
+  "setId": "hells-kitchen",
+  "artist": "Oliver Barrett",
+  "attack": "Range",
+  "hp": 14,
+  "move": 2,
+  "ability": {
+   "name": null,
+   "text": "Bullseye can attack from up to 5 spaces away (ignoring zones)."
+  },
+  "color": "#aa4a34"
+ },
+ {
+  "slug": "daredevil",
+  "name": "Daredevil",
+  "setId": "hells-kitchen",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 17,
+  "move": 3,
+  "ability": {
+   "name": null,
+   "text": "DURING COMBAT: If you have 2 or fewer cards in your hand, you may BLIND BOOST your attack or defense."
+  },
+  "color": "#8c3f26"
+ },
+ {
+  "slug": "elektra",
+  "name": "Elektra & The Hand",
+  "setId": "hells-kitchen",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 7,
+  "move": 2,
+  "sidekick": {
+   "name": "The Hand",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": null,
+   "text": "The first time Elektra would be defeated, remove her and all Hand from the board. She is not defeated. At the start of your next turn, Resurrect her. When Elektra Resurrects: flip your health dial and shuffle your discard pile into your deck."
+  },
+  "color": "#b05740"
+ },
+ {
+  "slug": "ghost-rider",
+  "name": "Ghost Rider",
+  "setId": "redemption-row",
+  "artist": "Matt Taylor",
+  "attack": "Melee",
+  "hp": 17,
+  "move": 2,
+  "ability": {
+   "name": null,
+   "text": "Ghost Rider starts the game with 5 Hellfire. When you maneuver you may spend 1 Hellfire. If you do, increase his move value to 4 and he may move through opposing fighters, dealing 1 damage to each one he moved through."
+  },
+  "color": "#b2562c"
+ },
+ {
+  "slug": "luke-cage",
+  "name": "Luke Cage & Misty Knight",
+  "setId": "redemption-row",
+  "artist": "Matt Taylor",
+  "attack": "Melee",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Misty Knight",
+   "attack": "Range",
+   "hp": 6
+  },
+  "ability": {
+   "name": null,
+   "text": "Luke Cage takes 2 less combat damage from attacks."
+  },
+  "color": "#b28b2e"
+ },
+ {
+  "slug": "moon-knight",
+  "name": "Moon Knight",
+  "setId": "redemption-row",
+  "artist": "Matt Taylor",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 3,
+  "ability": {
+   "name": null,
+   "text": "Moon Knight: at the start of your turn, move up to 2 spaces. Khonshu: adds +2 to his attack cards and takes no damage except combat damage. Mr. Knight: adds +1 to all his defense values. At the end of your turn, change to your next identity."
+  },
+  "color": "#b25d2c"
+ },
+ {
+  "slug": "she-hulk",
+  "name": "She-Hulk",
+  "setId": "brains-and-brawn",
+  "artist": "Joshua \"Sway\" Swaby",
+  "attack": "Melee",
+  "hp": 20,
+  "move": 2,
+  "ability": {
+   "name": "Just Throw Something",
+   "text": "At the start of your turn, you may discard a card to deal damage equal to its BOOST value to a fighter in your zone."
+  },
+  "color": "#b15697"
+ },
+ {
+  "slug": "spider-man",
+  "name": "Spider-Man",
+  "setId": "brains-and-brawn",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 15,
+  "move": 3,
+  "ability": {
+   "name": "Spidey-Sense",
+   "text": "When an opponent attacks Spider-Man, before you play a defense card, they must tell you the printed value of their card."
+  },
+  "color": "#ab2a34"
+ },
+ {
+  "slug": "doctor-strange",
+  "name": "Doctor Strange & Wong",
+  "setId": "brains-and-brawn",
+  "artist": "The Brave Union",
+  "attack": "Range",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Wong",
+   "attack": "Range",
+   "hp": 6
+  },
+  "ability": {
+   "name": "Dark Pact",
+   "text": "After each combat, if Doctor Strange played a card, you may deal 1 damage to him. If you do, put that card on the bottom of your deck and draw 1 card."
+  },
+  "color": "#534181"
+ },
+ {
+  "slug": "black-widow",
+  "name": "Black Widow & Maria Hill",
+  "setId": "for-king-and-country",
+  "artist": "Sanford Greene",
+  "attack": "Range",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Maria Hill",
+   "attack": "Range",
+   "hp": 6
+  },
+  "ability": {
+   "name": "Mission Ready",
+   "text": "Before drawing your starting hand, add THE MOSCOW PROTOCOL card to your hand. Then shuffle your deck and draw 5 cards (6 in total)."
+  },
+  "color": "#54807c"
+ },
+ {
+  "slug": "winter-soldier",
+  "name": "Winter Soldier",
+  "setId": "for-king-and-country",
+  "artist": "Sanford Greene",
+  "attack": "Range",
+  "hp": 15,
+  "move": 2,
+  "ability": {
+   "name": "Brainwashed",
+   "text": "Effects on Winter Soldier's cards cannot be canceled."
+  },
+  "color": "#486a72"
+ },
+ {
+  "slug": "black-panther",
+  "name": "Black Panther & Shuri",
+  "setId": "for-king-and-country",
+  "artist": "Sanford Greene",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Shuri",
+   "attack": "Range",
+   "hp": 6
+  },
+  "ability": {
+   "name": "Vibranium Suit",
+   "text": "Whenever you BOOST, draw 1 card. Cards stored in your VIBRANIUM SUIT can only be used to BOOST."
+  },
+  "color": "#785c8d"
+ },
+ {
+  "slug": "cloak-dagger",
+  "name": "Cloak & Dagger",
+  "setId": "teen-spirit",
+  "artist": "Heather Vaughan",
+  "attack": "Melee",
+  "hp": 8,
+  "move": 2,
+  "ability": {
+   "name": "Umbra",
+   "text": "After you attack, if Cloak dealt at least 2 combat damage, your opponent discards 1 card. REFRACTION After you attack, if Dagger dealt at least 2 combat damage, gain 1 action."
+  },
+  "color": "#265e7e"
+ },
+ {
+  "slug": "squirrel-girl",
+  "name": "Squirrel Girl & Squirrel",
+  "setId": "teen-spirit",
+  "artist": "Heather Vaughan",
+  "attack": "Melee",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Squirrel",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": "Go Nuts!",
+   "text": "At the start of your turn, summon a squirrel in a space adjacent to Squirrel Girl. Squirrels are small fighters. Do not start with any squirrels on the board."
+  },
+  "color": "#b26446"
+ },
+ {
+  "slug": "ms-marvel",
+  "name": "Ms. Marvel",
+  "setId": "teen-spirit",
+  "artist": "Heather Vaughan",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 2,
+  "ability": {
+   "name": "Stretchy",
+   "text": "At the start of your turn, you may move Ms. Marvel 1 space. Ms. Marvel can attack from up to 2 spaces away (ignoring zones)."
+  },
+  "color": "#1c5672"
+ },
+ {
+  "slug": "houdini",
+  "name": "Harry Houdini & Bess",
+  "setId": "houdini-vs-the-genie",
+  "artist": "Peter Diamond",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Bess",
+   "attack": "Melee",
+   "hp": 5
+  },
+  "ability": {
+   "name": "Escape Artist",
+   "text": "When you take the maneuver action and BOOST, you may place Houdini in any space instead of moving. (Bess moves as normal.)"
+  },
+  "color": "#b28e55"
+ },
+ {
+  "slug": "the-genie",
+  "name": "The Genie",
+  "setId": "houdini-vs-the-genie",
+  "artist": "Peter Diamond",
+  "attack": "Range",
+  "hp": 16,
+  "move": 3,
+  "ability": {
+   "name": "Infinite Power",
+   "text": "At the start of your turn, you may discard 1 card to gain 1 action."
+  },
+  "color": "#b2602c"
+ },
+ {
+  "slug": "bruce-lee",
+  "name": "Bruce Lee",
+  "setId": "bruce-lee",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 3,
+  "ability": {
+   "name": null,
+   "text": "At the end of your turn, you may move Bruce Lee 1 space."
+  },
+  "color": "#b2592c"
+ },
+ {
+  "slug": "nikola-tesla",
+  "name": "Nikola Tesla",
+  "setId": "adventures-tales-to-amaze",
+  "artist": "Marie Bergeron",
+  "attack": "Range",
+  "hp": 14,
+  "move": 2,
+  "ability": {
+   "name": "Electrical Overflow",
+   "text": "Start the game with 1 coil charged. At the end of your turn, charge 1 coil. At the start of your turn, if both coils are charged, deal 1 damage to each opposing fighter adjacent to Tesla and move them up to 1 space."
+  },
+  "color": "#995d47"
+ },
+ {
+  "slug": "dr-jill-trent",
+  "name": "Dr. Jill Trent & Daisy",
+  "setId": "adventures-tales-to-amaze",
+  "artist": "Anne Benjamin",
+  "attack": "Melee",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Daisy",
+   "attack": "Melee",
+   "hp": 6
+  },
+  "ability": {
+   "name": "Gadgetology",
+   "text": "At the start of your turn, activate one of your gadgets. Whenever Jill Trent attacks, resolve the active gadget's effect."
+  },
+  "color": "#915841"
+ },
+ {
+  "slug": "annie-christmas",
+  "name": "Annie Christmas & Charlie",
+  "setId": "adventures-tales-to-amaze",
+  "artist": "Ashley Floreal",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Charlie",
+   "attack": "Range",
+   "hp": 8
+  },
+  "ability": {
+   "name": "Necklace Of Pearls",
+   "text": "Add +2 to the value of Annie's attacks if she has less health than the defender."
+  },
+  "color": "#965946"
+ },
+ {
+  "slug": "golden-bat",
+  "name": "Golden Bat",
+  "setId": "adventures-tales-to-amaze",
+  "artist": "Satoshi Kamanaka",
+  "attack": "Melee",
+  "hp": 18,
+  "move": 3,
+  "ability": {
+   "name": "The First Superhero",
+   "text": "If you haven't taken a Maneuver action this turn, add +2 to the value of Golden Bat's attacks."
+  },
+  "color": "#a5493a"
+ },
+ {
+  "slug": "tomoe-gozen",
+  "name": "Tomoe Gozen",
+  "setId": "suns-origin",
+  "artist": "Yuta Onoda",
+  "attack": "Range",
+  "hp": 14,
+  "move": 2,
+  "ability": {
+   "name": "Attack Of Opportunity",
+   "text": "When an opposing hero leaves Tomoe Gozen's zone, deal 1 damage to that hero."
+  },
+  "color": "#3f6a72"
+ },
+ {
+  "slug": "oda-nobunaga",
+  "name": "Oda Nobunaga & Honor Guard",
+  "setId": "suns-origin",
+  "artist": "Yuta Onoda",
+  "attack": "Melee",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Honor Guard",
+   "attack": "Melee",
+   "hp": 6
+  },
+  "ability": {
+   "name": "Master Strategist",
+   "text": "Other friendly fighters in Oda Nobunaga's zone add +1 to the value of their played combat cards. (Oda Nobunaga does not benefit from this ability.)"
+  },
+  "color": "#394e72"
+ },
+ {
+  "slug": "shakespeare",
+  "name": "Shakespeare & Actor",
+  "setId": "slings-and-arrows",
+  "artist": "Zoë van Dijk",
+  "attack": "Melee",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Actor",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": "Iambic Pentameter",
+   "text": "After you attack or defend, add your card to your line. When your line has 10 or more syllables, discard your line. If there are exactly 10 syllables, resolve the completion effect on the last card."
+  },
+  "color": "#b29a64"
+ },
+ {
+  "slug": "titania",
+  "name": "Titania & Oberon",
+  "setId": "slings-and-arrows",
+  "artist": "Zoë van Dijk",
+  "attack": "Range",
+  "hp": 12,
+  "move": 2,
+  "sidekick": {
+   "name": "Oberon",
+   "attack": "Melee",
+   "hp": 6
+  },
+  "ability": {
+   "name": "Fairy Magic",
+   "text": "If you do not have a face-up glamour at the start of your turn, flip the top card of your glamour deck face-up. Its effect is ongoing while it remains face-up."
+  },
+  "color": "#854054"
+ },
+ {
+  "slug": "the-wayward-sisters",
+  "name": "The Wayward Sisters",
+  "setId": "slings-and-arrows",
+  "artist": "Zoë van Dijk",
+  "attack": "Melee",
+  "hp": 6,
+  "move": 2,
+  "ability": {
+   "name": "Bubbling Brew",
+   "text": "Your cards go into your cauldron instead of your discard pile. After you attack, you may cast one spell that you have the ingredients for. If you do, discard all the cards in your cauldron."
+  },
+  "color": "#91b234"
+ },
+ {
+  "slug": "hamlet",
+  "name": "Hamlet & Rosencrantz & Guildenstern",
+  "setId": "slings-and-arrows",
+  "artist": "Zoë van Dijk",
+  "attack": "Melee",
+  "hp": 15,
+  "move": 2,
+  "sidekick": {
+   "name": "Rosencrantz & Guildenstern",
+   "attack": "Melee",
+   "hp": 6
+  },
+  "ability": {
+   "name": "The Question",
+   "text": "At the start of your turn, choose TO BE or NOT TO BE. If you choose NOT TO BE, deal 2 damage to one of your fighters. TO BE: when you maneuver, draw 1 additional card. NOT TO BE: add +2 to the value of Hamlet's attacks."
+  },
+  "color": "#853c6f"
+ },
+ {
+  "slug": "geralt-of-rivia",
+  "name": "Geralt of Rivia & Dandelion",
+  "setId": "the-witcher-steel-silver",
+  "artist": "Brick Alexander",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 2,
+  "sidekick": {
+   "name": "Dandelion",
+   "attack": "Range",
+   "hp": 5
+  },
+  "ability": {
+   "name": "Always Prepared",
+   "text": "At the start of the game, choose your gear. Select a POTION, ARMOR, and SWORD, and shuffle 2 copies of each into your deck."
+  },
+  "color": "#875849"
+ },
+ {
+  "slug": "ancient-leshen",
+  "name": "Ancient Leshen & Wolf",
+  "setId": "the-witcher-steel-silver",
+  "artist": "Brick Alexander",
+  "attack": "Range",
+  "hp": 13,
+  "move": 1,
+  "sidekick": {
+   "name": "Wolf",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": "Heart Of The Forest",
+   "text": "Add +3 to the value of the Leshen's attacks if it already attacked this turn. Your Wolves have a move value of 3."
+  },
+  "color": "#69723b"
+ },
+ {
+  "slug": "ciri",
+  "name": "Ciri & Ihuarraquax",
+  "setId": "the-witcher-steel-silver",
+  "artist": "Zoë van Dijk",
+  "attack": "Melee",
+  "hp": 15,
+  "move": 2,
+  "sidekick": {
+   "name": "Ihuarraquax",
+   "attack": "Melee",
+   "hp": 7
+  },
+  "ability": {
+   "name": "Uncontainable Power",
+   "text": "Effects on Ciri's cards cannot be canceled."
+  },
+  "color": "#5f938a"
+ },
+ {
+  "slug": "eredin",
+  "name": "Eredin & Red Rider",
+  "setId": "the-witcher-realms-fall",
+  "artist": "Bailie Rosenlund",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Red Rider",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": "King Of The Wild Hunt",
+   "text": "While all of your Red Riders are defeated, Eredin is ENRAGED. If Eredin is ENRAGED, add +1 to the value of your combat cards, and your move value is 3."
+  },
+  "color": "#723f49"
+ },
+ {
+  "slug": "yennefer-triss",
+  "name": "Yennefer & Triss",
+  "setId": "the-witcher-realms-fall",
+  "artist": "Eliza Bolli",
+  "attack": "Range",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Triss",
+   "attack": "Range",
+   "hp": 6
+  },
+  "ability": {
+   "name": null,
+   "text": "At the beginning of the game, choose Yennefer or Triss to be your hero. SORCERESS OF VENGERBERG: IMMEDIATELY: if Yennefer is attacking, you may BOOST her attack (this effect cannot be canceled). MERIGOLD THE FEARLESS: after Triss plays a scheme, deal 2 damage to a fighter adjacent to Triss."
+  },
+  "color": "#45718a"
+ },
+ {
+  "slug": "philippa",
+  "name": "Philippa & Dijkstra",
+  "setId": "the-witcher-realms-fall",
+  "artist": "Logan Lubera",
+  "attack": "Range",
+  "hp": 12,
+  "move": 2,
+  "sidekick": {
+   "name": "Dijkstra",
+   "attack": "Melee",
+   "hp": 6
+  },
+  "ability": {
+   "name": "Two Steps Ahead",
+   "text": "At the end of your turn, you may draw until you have a hand of 4 cards."
+  },
+  "color": "#9f645e"
+ },
+ {
+  "slug": "deadpool",
+  "name": "Deadpool",
+  "setId": "deadpool",
+  "artist": "Jason Taylor",
+  "attack": "Melee",
+  "hp": 10,
+  "move": 2,
+  "ability": {
+   "name": null,
+   "text": "After you attack, Deadpool recovers 1 health. Also, if your opponent's real name is Logan, all your attacks are +5."
+  },
+  "color": "#982d30"
+ },
+ {
+  "slug": "michelangelo",
+  "name": "Michelangelo & April O'Neil",
+  "setId": "adventures-teenage-mutant-ninja-turtles",
+  "artist": "Heather Vaughan",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 3,
+  "sidekick": {
+   "name": "April O'Neil",
+   "attack": "Range",
+   "hp": 6
+  },
+  "ability": {
+   "name": "Pizza Party",
+   "text": "After you attack or scheme, draw 1 card. Your starting and maximum hand size is 3."
+  },
+  "color": "#b2772c"
+ },
+ {
+  "slug": "raphael",
+  "name": "Raphael & Casey Jones",
+  "setId": "adventures-teenage-mutant-ninja-turtles",
+  "artist": "Khary Randolph",
+  "attack": "Melee",
+  "hp": 17,
+  "move": 2,
+  "sidekick": {
+   "name": "Casey Jones",
+   "attack": "Range",
+   "hp": 8
+  },
+  "ability": {
+   "name": "Anger Issues",
+   "text": "On each of your turns, the first time you lose combat, gain 1 action."
+  },
+  "color": "#9f3327"
+ },
+ {
+  "slug": "donatello",
+  "name": "Donatello & Metalhead",
+  "setId": "adventures-teenage-mutant-ninja-turtles",
+  "artist": "Marie Bergeron",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Metalhead",
+   "attack": "Melee",
+   "hp": 7
+  },
+  "ability": {
+   "name": "Inventive",
+   "text": "When you maneuver, you may draw 2 cards instead of 1. If you do, put a card in your hand on the bottom of your deck. After you play an invention, tuck it under this card. For the rest of the game, its invention bonus applies."
+  },
+  "color": "#6a45aa"
+ },
+ {
+  "slug": "leonardo",
+  "name": "Leonardo & Splinter",
+  "setId": "adventures-teenage-mutant-ninja-turtles",
+  "artist": "Yuta Onoda",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 2,
+  "sidekick": {
+   "name": "Splinter",
+   "attack": "Melee",
+   "hp": 9
+  },
+  "ability": {
+   "name": "Team Tactics",
+   "text": "At the start of your turn, move any fighter up to 1 space."
+  },
+  "color": "#3b81b1"
+ },
+ {
+  "slug": "krang",
+  "name": "Krang",
+  "setId": "tmnt-shredder-vs-krang",
+  "artist": "Kwanchai Moriya",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 1,
+  "ability": {
+   "name": "Dooooom!",
+   "text": "Krang has 3 doomsday machines. Start with one machine active. After you roll the Dice of Ultimate Destruction, you can deactivate an active machine to reroll the die. Add +1 to your move value for each active machine."
+  },
+  "color": "#b2894e"
+ },
+ {
+  "slug": "shredder",
+  "name": "Shredder & Bebop & Rocksteady",
+  "setId": "tmnt-shredder-vs-krang",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 15,
+  "move": 3,
+  "sidekick": {
+   "name": "Bebop & Rocksteady",
+   "attack": "Melee",
+   "hp": 7
+  },
+  "ability": {
+   "name": "Master Of The Clan",
+   "text": "At the start of your turn, deploy a Foot soldier to a path adjacent to a friendly fighter. You may attack opposing fighters adjacent to Foot soldiers. If an opponent boosts their maneuver, they may remove any Foot soldier their hero moves through."
+  },
+  "color": "#633c79"
+ },
+ {
+  "slug": "muhammad-ali",
+  "name": "Muhammad Ali",
+  "setId": "muhammad-ali-vs-bruce-lee",
+  "artist": "Rob Zilla III",
+  "attack": "Melee",
+  "hp": 16,
+  "move": 3,
+  "ability": {
+   "name": null,
+   "text": "Begin the game with your stance on Float Like a Butterfly. After you attack, if you won the combat, change stances. FLOAT LIKE A BUTTERFLY: you can attack from 2 spaces away. STING LIKE A BEE: add +2 to your attacks."
+  },
+  "color": "#ad4f3d"
+ },
+ {
+  "slug": "rosie-the-riveter",
+  "name": "Rosie the Riveter & Wendy the Welder",
+  "setId": "stars-and-stripes",
+  "artist": "The Brave Union",
+  "attack": "Melee",
+  "hp": 15,
+  "move": 2,
+  "sidekick": {
+   "name": "Wendy the Welder",
+   "attack": "Melee",
+   "hp": 7
+  },
+  "ability": {
+   "name": "Freedom Xk-Ii Mech Suit",
+   "text": "You have 4 upgrade tokens. Start the game with all 4 inactive. At the start of your turn, activate an upgrade. At the end of your turn, if all 4 upgrades are active, deactivate all of them."
+  },
+  "color": "#46519e"
+ },
+ {
+  "slug": "john-henry",
+  "name": "John Henry",
+  "setId": "stars-and-stripes",
+  "artist": "The Brave Union",
+  "attack": "Melee",
+  "hp": 17,
+  "move": 2,
+  "ability": {
+   "name": "Steel-Driving Man",
+   "text": "You have 10 track tokens. At the start of your turn, summon a track token in a space in John Henry's zone. When you move John Henry, do not count spaces with track tokens."
+  },
+  "color": "#724033"
+ },
+ {
+  "slug": "wyatt-earp",
+  "name": "Wyatt Earp & Doc Holliday",
+  "setId": "stars-and-stripes",
+  "artist": "The Brave Union",
+  "attack": "Range",
+  "hp": 15,
+  "move": 2,
+  "sidekick": {
+   "name": "Doc Holliday",
+   "attack": "Range",
+   "hp": 8
+  },
+  "ability": {
+   "name": "Showdown",
+   "text": "After you attack and win combat, choose one effect (not the same one twice in a turn): draw 1 card; gain 1 free action to attack; move your fighter up to 1 space."
+  },
+  "color": "#586eab"
+ },
+ {
+  "slug": "george-washington",
+  "name": "George Washington & Culper Spy",
+  "setId": "stars-and-stripes",
+  "artist": "The Brave Union",
+  "attack": "Melee",
+  "hp": 14,
+  "move": 2,
+  "sidekick": {
+   "name": "Culper Spy",
+   "attack": "Melee",
+   "hp": 1
+  },
+  "ability": {
+   "name": "Espionage",
+   "text": "You start with 4 ruse tokens. When you attack, you may use a ruse token, placing it next to the card. Before your opponent chooses whether or not to defend, they may discard 1 random card to remove the ruse token."
+  },
+  "color": "#b2514a"
+ },
+ {
+  "slug": "abe-sapien",
+  "name": "Abe Sapien & B.P.R.D. Agent Carla",
+  "setId": "hellboy",
+  "artist": "Bailie Rosenlund",
+  "attack": "Range",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "B.P.R.D. Agent Carla",
+   "attack": "Range",
+   "hp": 1
+  },
+  "ability": {
+   "name": "Uncanny Intuition",
+   "text": "You have two Intuition tokens. When Abe deals combat damage to an adjacent fighter, activate a token. When Abe is attacked, if you have an active token, deactivate it, then draw 1 card, and the attack is played face up."
+  },
+  "color": "#426b72"
+ },
+ {
+  "slug": "liz-sherman",
+  "name": "Liz Sherman",
+  "setId": "hellboy",
+  "artist": "Danielle Weires",
+  "attack": "Range",
+  "hp": 16,
+  "move": 3,
+  "ability": {
+   "name": "Wildfire",
+   "text": "Whenever you discard a burning card from your hand or deck, put it into your hand. At start of your turn, discard the bottom card of your deck. If it's a burning card, deal 1 damage to another fighter in Liz's zone. Otherwise, move Liz up to 2 spaces."
+  },
+  "color": "#894d5a"
+ },
+ {
+  "slug": "baba-yaga",
+  "name": "Baba Yaga & Koschei",
+  "setId": "hellboy",
+  "artist": "Michael Manomivibul",
+  "attack": "Range",
+  "hp": 13,
+  "move": 2,
+  "sidekick": {
+   "name": "Koschei",
+   "attack": "Melee",
+   "hp": 3
+  },
+  "ability": {
+   "name": "Fateful Bargains!",
+   "text": "If Baba Yaga and Koschei share a zone and Baba Yaga would take effect damage you may have Koschei take that damage instead."
+  },
+  "color": "#3a5d72"
+ },
+ {
+  "slug": "hellboy",
+  "name": "Hellboy & Lobster Johnson",
+  "setId": "hellboy",
+  "artist": "Oliver Barrett",
+  "attack": "Melee",
+  "hp": 18,
+  "move": 2,
+  "sidekick": {
+   "name": "Lobster Johnson",
+   "attack": "Range",
+   "hp": 6
+  },
+  "ability": {
+   "name": "Ahh Crap!",
+   "text": "At the start of the game, place the Hellboy Special Ability Token over this card with the OCCULT DETECTIVE side up."
+  },
+  "color": "#b2472e"
+ },
+ {
+  "slug": "big-bad-wolf",
+  "name": "Big Bad Wolf",
+  "setId": "once-upon-a-time",
+  "artist": null,
+  "attack": null,
+  "hp": null,
+  "move": null,
+  "color": "#52525b"
+ },
+ {
+  "slug": "mulan",
+  "name": "Mulan",
+  "setId": "once-upon-a-time",
+  "artist": null,
+  "attack": null,
+  "hp": null,
+  "move": null,
+  "color": "#52525b"
+ },
+ {
+  "slug": "pinocchio",
+  "name": "Pinocchio",
+  "setId": "once-upon-a-time",
+  "artist": null,
+  "attack": null,
+  "hp": null,
+  "move": null,
+  "color": "#52525b"
+ },
+ {
+  "slug": "snow-white",
+  "name": "Snow White",
+  "setId": "once-upon-a-time",
+  "artist": null,
+  "attack": null,
+  "hp": null,
+  "move": null,
+  "color": "#52525b"
+ }
+]

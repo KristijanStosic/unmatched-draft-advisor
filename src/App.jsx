@@ -15,8 +15,16 @@ import {
   Layers3,
   Map as MapIcon,
   Scale,
+  Shuffle,
+  ChevronDown,
+  Wrench,
+  BookOpen,
+  Skull,
+  Ghost,
 } from "lucide-react";
 import RandomMapGenerator from "@/components/RandomMapGenerator";
+import MatchupGenerator from "@/components/MatchupGenerator";
+import GameInfo from "@/components/GameInfo";
 import RandomHeroGenerator from "@/components/RandomHeroGenerator";
 import DeckTracker from "@/components/DeckTracker";
 import HeroCard from "@/components/HeroCard";
@@ -31,14 +39,40 @@ import { loadRoster, saveRoster, clearRoster } from "@/lib/storage";
 const MATCHUPS_FILE = "hero-matchups-unmatched.csv";
 const OVERALL_FILE = "hero-win-rates-unmatched.csv";
 
-// Header navigation helpers: items are grouped (Draft / Tools / Stats) in a segmented bar.
-function NavGroup({ label, children }) {
+// Header navigation: items are grouped. On desktop every group is a dropdown,
+// on phones the hamburger panel lists the groups one under another.
+const GAME_TEXT = {
+  "game-heroes": ["Heroes", "Every hero with HP, move, attack type, sidekick and special ability."],
+  "game-maps": ["Maps", "All boards with their start spaces. Adventure boards also show the villain space."],
+  "game-sets": ["Sets", "Every set with its heroes, plus the villains, minions and maps of Adventures sets."],
+  "game-villains": ["Villains", "Adventure villains: health by player count, win and lose conditions and mechanics."],
+  "game-minions": ["Minions", "Adventure minions with their card lists."],
+};
+
+function NavGroup({ label, icon: Icon, active = false, open, onToggle, children }) {
   return (
-    <div role="group" aria-label={label}>
-      <p className="mb-1 px-1 text-[11px] font-semibold text-zinc-500 md:hidden">
+    <div role="group" aria-label={label} data-nav-group className="relative">
+      <p className="mb-1 px-1 text-[11px] font-semibold tracking-wide text-zinc-500 uppercase md:hidden">
         {label}
       </p>
-      <div className="flex flex-wrap gap-1 rounded-xl border border-zinc-700/60 bg-zinc-900/60 p-1">
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={onToggle}
+        className={`hidden min-h-10 cursor-pointer items-center gap-2 rounded-xl border px-3.5 py-1.5 text-sm font-semibold transition-colors outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:inline-flex ${
+          active || open
+            ? "border-amber-400/60 bg-amber-400/15 text-amber-200"
+            : "border-zinc-700/60 bg-zinc-900/60 text-zinc-200 hover:bg-zinc-800"
+        }`}
+      >
+        <Icon className="size-4" aria-hidden="true" />
+        {label}
+        <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
+      </button>
+      <div
+        className={`flex flex-col gap-1 rounded-xl border border-zinc-700/60 bg-zinc-900/60 p-1 md:absolute md:top-full md:right-0 md:z-40 md:mt-2 md:min-w-56 md:border-zinc-600 md:bg-zinc-900 md:p-1.5 md:shadow-2xl md:shadow-black/50 ${open ? "md:flex" : "md:hidden"}`}
+      >
         {children}
       </div>
     </div>
@@ -52,7 +86,7 @@ function NavItem({ icon: Icon, active = false, onClick, children, label }) {
       onClick={onClick}
       aria-current={active ? "page" : undefined}
       aria-label={label}
-      className={`inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${
+      className={`inline-flex min-h-11 w-full cursor-pointer items-center justify-start gap-2 rounded-lg px-3 py-1.5 text-left text-sm font-semibold whitespace-nowrap transition-colors outline-none focus-visible:ring-2 focus-visible:ring-amber-300 md:min-h-9 ${
         active
           ? "bg-amber-400 text-zinc-950 shadow-sm shadow-black/20"
           : "text-zinc-300 hover:bg-zinc-800 hover:text-zinc-50"
@@ -71,6 +105,7 @@ export default function App() {
   const [roster, setRoster] = useState(loadRoster);
   const [screen, setScreen] = useState("roster");
   const [navigationOpen, setNavigationOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState(null);
   const navigationToggle = useRef(null);
   const [search, setSearch] = useState("");
   const [isLoading, setIsLoading] = useState(true);
@@ -174,7 +209,17 @@ export default function App() {
     if (nextScreen !== "hero-generator") setSearch("");
     if (navigationOpen) navigationToggle.current?.focus();
     setNavigationOpen(false);
+    setOpenGroup(null);
   }
+  const toggleGroup = (name) => setOpenGroup((current) => (current === name ? null : name));
+  useEffect(() => {
+    if (!openGroup) return undefined;
+    const close = (event) => {
+      if (!event.target.closest?.("[data-nav-group]")) setOpenGroup(null);
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [openGroup]);
 
   return (
     <>
@@ -182,7 +227,9 @@ export default function App() {
         <header
           className="sticky top-0 z-20 border-b border-zinc-700/70 bg-zinc-950/80 shadow-lg shadow-black/10 backdrop-blur-md"
           onKeyDown={(event) => {
-            if (event.key !== "Escape" || !navigationOpen) return;
+            if (event.key !== "Escape") return;
+            setOpenGroup(null);
+            if (!navigationOpen) return;
             setNavigationOpen(false);
             navigationToggle.current?.focus();
           }}
@@ -225,7 +272,7 @@ export default function App() {
                 aria-label="Navigation"
                 className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-center md:gap-2"
               >
-                <NavGroup label="Draft">
+                <NavGroup label="Draft" icon={Swords} active={["roster", "simulator"].includes(screen)} open={openGroup === "Draft"} onToggle={() => toggleGroup("Draft")}>
                   <NavItem
                     icon={Users}
                     active={screen === "roster"}
@@ -241,7 +288,7 @@ export default function App() {
                     Draft Simulator
                   </NavItem>
                 </NavGroup>
-                <NavGroup label="Tools">
+                <NavGroup label="Tools" icon={Wrench} active={["maps", "matchup-generator", "hero-generator", "deck-tracker"].includes(screen)} open={openGroup === "Tools"} onToggle={() => toggleGroup("Tools")}>
                   <NavItem
                     icon={MapIcon}
                     active={screen === "maps"}
@@ -249,6 +296,14 @@ export default function App() {
                     label="Random Map Generator"
                   >
                     Random Maps
+                  </NavItem>
+                  <NavItem
+                    icon={Shuffle}
+                    active={screen === "matchup-generator"}
+                    onClick={() => selectScreen("matchup-generator")}
+                    label="Random Matchup Generator"
+                  >
+                    Random Matchups
                   </NavItem>
                   <NavItem
                     icon={Dices}
@@ -267,12 +322,30 @@ export default function App() {
                     Deck Tracker
                   </NavItem>
                 </NavGroup>
-                <NavGroup label="Statistics">
+                <NavGroup label="Game" icon={BookOpen} active={screen.startsWith("game-")} open={openGroup === "Game"} onToggle={() => toggleGroup("Game")}>
+                  <NavItem icon={Users} active={screen === "game-heroes"} onClick={() => selectScreen("game-heroes")}>
+                    Heroes
+                  </NavItem>
+                  <NavItem icon={MapIcon} active={screen === "game-maps"} onClick={() => selectScreen("game-maps")}>
+                    Maps
+                  </NavItem>
+                  <NavItem icon={Layers3} active={screen === "game-sets"} onClick={() => selectScreen("game-sets")}>
+                    Sets
+                  </NavItem>
+                  <NavItem icon={Skull} active={screen === "game-villains"} onClick={() => selectScreen("game-villains")}>
+                    Villains
+                  </NavItem>
+                  <NavItem icon={Ghost} active={screen === "game-minions"} onClick={() => selectScreen("game-minions")}>
+                    Minions
+                  </NavItem>
+                </NavGroup>
+                <NavGroup label="Statistics" icon={BarChart3} open={openGroup === "Statistics"} onToggle={() => toggleGroup("Statistics")}>
                   <NavItem
                     icon={BarChart3}
                     label="Overall Statistics"
                     onClick={() => {
                       setNavigationOpen(false);
+                      setOpenGroup(null);
                       showStats("overall");
                     }}
                   >
@@ -283,6 +356,7 @@ export default function App() {
                     label="Matchup Explorer"
                     onClick={() => {
                       setNavigationOpen(false);
+                      setOpenGroup(null);
                       setMatchupsOpen(true);
                     }}
                   >
@@ -297,7 +371,11 @@ export default function App() {
           <section className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-2xl font-bold">
-                {screen === "hero-generator"
+                {screen.startsWith("game-")
+                  ? GAME_TEXT[screen][0]
+                  : screen === "matchup-generator"
+                  ? "Random Matchup Generator"
+                  : screen === "hero-generator"
                   ? "Random Hero Generator"
                   : screen === "deck-tracker"
                     ? "Deck Tracker"
@@ -308,7 +386,11 @@ export default function App() {
                         : "Draft Simulator"}
               </h2>
               <p className="mt-1 text-sm text-zinc-400">
-                {screen === "hero-generator"
+                {screen.startsWith("game-")
+                  ? GAME_TEXT[screen][1]
+                  : screen === "matchup-generator"
+                  ? "Draw a random 1 v 1 or 2 v 2 from chosen sets and see it on the map."
+                  : screen === "hero-generator"
                   ? "Build tiers and draw heroes without repeats."
                   : screen === "deck-tracker"
                     ? "Track card copies and discard piles for a selected hero."
@@ -319,10 +401,12 @@ export default function App() {
                         : "Choose 4, 5 or 6 heroes per player, with pre-bans inside the simulator."}
               </p>
             </div>
-            <div className="flex gap-2">
-              <Badge variant="outline">{heroes.length} heroes</Badge>
-              <Badge variant="outline">{matchups.length} matchups</Badge>
-            </div>
+            {!screen.startsWith("game-") && (
+              <div className="flex gap-2">
+                <Badge variant="outline">{heroes.length} heroes</Badge>
+                <Badge variant="outline">{matchups.length} matchups</Badge>
+              </div>
+            )}
           </section>
           {error && (
             <div
@@ -336,13 +420,19 @@ export default function App() {
           <div hidden={screen !== "maps"}>
             <RandomMapGenerator />
           </div>
+          <div hidden={screen !== "matchup-generator"}>
+            <MatchupGenerator heroes={heroes} index={index} isLoading={isLoading} />
+          </div>
           <div hidden={screen !== "hero-generator"}>
             <RandomHeroGenerator heroes={heroes} isLoading={isLoading} />
           </div>
           <div hidden={screen !== "deck-tracker"}>
             <DeckTracker heroes={heroes} isLoading={isLoading} />
           </div>
-          {screen === "maps" ||
+          {screen.startsWith("game-") ? (
+            <GameInfo section={screen} />
+          ) : screen === "maps" ||
+          screen === "matchup-generator" ||
           screen === "hero-generator" ||
           screen === "deck-tracker" ? null : screen === "simulator" ? (
             <DraftFlow

@@ -6,7 +6,7 @@ const maps = JSON.parse(fs.readFileSync(new URL('../src/data/maps.json', import.
 
 test('manifest covers all deployed images and has unique identifiers', () => {
   assert.equal(new Set(maps.map(m => m.id)).size, maps.length);
-  assert.deepEqual(maps.map(m => m.file).sort(), fs.readdirSync(new URL('../public/data/maps', import.meta.url)).filter(f => /\.jpg$/i.test(f)).sort());
+  assert.deepEqual(maps.map(m => m.file).sort(), fs.readdirSync(new URL('../public/maps', import.meta.url)).filter(f => /\.jpg$/i.test(f)).sort());
   for (const map of maps) assert.ok(map.name);
 });
 test('every table gets the same count without duplicates, including the full pool', () => {

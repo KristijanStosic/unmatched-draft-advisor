@@ -191,7 +191,7 @@ export default function RandomMapGenerator() {
                 >
                   <div className="map-generator-image">
                   <img
-                    src={`${import.meta.env.BASE_URL}data/maps/${map.file}`}
+                    src={`${import.meta.env.BASE_URL}maps/${map.file}`}
                     alt={map.name}
                     loading="lazy"
                     className="h-full w-full object-contain rounded-md"

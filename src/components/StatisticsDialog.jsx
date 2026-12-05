@@ -28,7 +28,7 @@ export default function StatisticsDialog({
             ...item,
             image:
               heroMap.get(item.slug)?.image ||
-              `${import.meta.env.BASE_URL}images/${item.slug}.jpg`,
+              `${import.meta.env.BASE_URL}card-back-images/${item.slug}.jpg`,
           }))
           .sort((a, b) => (b.winRate ?? -1) - (a.winRate ?? -1))
       : mode === "roster"

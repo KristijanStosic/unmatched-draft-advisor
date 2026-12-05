@@ -1,0 +1,337 @@
+[
+  {
+    "id": "battle-of-legends-volume-one",
+    "name": "Battle of Legends, Volume One",
+    "year": "2020",
+    "heroes": [
+      "alice",
+      "sinbad",
+      "king-arthur",
+      "medusa"
+    ],
+    "released": "2019-09",
+    "image": "sets/battle-of-legends-volume-one.jpg"
+  },
+  {
+    "id": "battle-of-legends-volume-two",
+    "name": "Battle of Legends, Volume Two",
+    "year": "2021",
+    "heroes": [
+      "achilles",
+      "bloody-mary",
+      "sun-wukong",
+      "yennenga"
+    ],
+    "released": "2022-01",
+    "image": "sets/battle-of-legends-volume-two.jpg"
+  },
+  {
+    "id": "battle-of-legends-volume-three",
+    "name": "Battle of Legends, Volume Three",
+    "year": "2025",
+    "heroes": [
+      "blackbeard",
+      "pandora",
+      "loki",
+      "chupacabra"
+    ],
+    "released": "2025-10",
+    "image": "sets/battle-of-legends-volume-three.jpg"
+  },
+  {
+    "id": "cobble-fog",
+    "name": "Cobble & Fog",
+    "year": "2020",
+    "heroes": [
+      "jekyll-hyde",
+      "sherlock-holmes",
+      "invisible-man",
+      "dracula"
+    ],
+    "released": "2020-07",
+    "image": "sets/cobble-fog.jpg"
+  },
+  {
+    "id": "little-red-riding-hood-vs-beowulf",
+    "name": "Little Red Riding Hood vs. Beowulf",
+    "year": "2021",
+    "heroes": [
+      "little-red-riding-hood",
+      "beowulf"
+    ],
+    "released": "2020-12",
+    "image": "sets/little-red-riding-hood-vs-beowulf.jpg"
+  },
+  {
+    "id": "robin-hood-vs-bigfoot",
+    "name": "Robin Hood vs. Bigfoot",
+    "year": "2020",
+    "heroes": [
+      "bigfoot",
+      "robin-hood"
+    ],
+    "released": "2019-10",
+    "image": "sets/robin-hood-vs-bigfoot.jpg"
+  },
+  {
+    "id": "jurassic-park-sattler-vs-trex",
+    "name": "Jurassic Park: Sattler vs. T. Rex",
+    "year": "2021",
+    "heroes": [
+      "dr-sattler",
+      "t-rex"
+    ],
+    "released": "2022-05",
+    "image": "sets/jurassic-park-sattler-vs-trex.jpg"
+  },
+  {
+    "id": "jurassic-park-ingen-vs-raptors",
+    "name": "Jurassic Park: InGen vs. Raptors",
+    "year": "2021",
+    "heroes": [
+      "ingen",
+      "raptors"
+    ],
+    "released": "2020-04",
+    "image": "sets/jurassic-park-ingen-vs-raptors.jpg"
+  },
+  {
+    "id": "buffy-the-vampire-slayer",
+    "name": "Buffy the Vampire Slayer",
+    "year": "2021",
+    "heroes": [
+      "angel",
+      "willow",
+      "buffy",
+      "spike"
+    ],
+    "released": "2020-10",
+    "image": "sets/buffy-the-vampire-slayer.jpg"
+  },
+  {
+    "id": "hells-kitchen",
+    "name": "Hell's Kitchen",
+    "year": "2022",
+    "heroes": [
+      "bullseye",
+      "daredevil",
+      "elektra"
+    ],
+    "released": "2022-04",
+    "image": "sets/hells-kitchen.jpg"
+  },
+  {
+    "id": "redemption-row",
+    "name": "Redemption Row",
+    "year": "2022",
+    "heroes": [
+      "ghost-rider",
+      "luke-cage",
+      "moon-knight"
+    ],
+    "released": "2022-04",
+    "image": "sets/redemption-row.jpg"
+  },
+  {
+    "id": "brains-and-brawn",
+    "name": "Brains and Brawn",
+    "year": "2023",
+    "heroes": [
+      "she-hulk",
+      "spider-man",
+      "doctor-strange"
+    ],
+    "released": "2023-06",
+    "image": "sets/brains-and-brawn.jpg"
+  },
+  {
+    "id": "for-king-and-country",
+    "name": "For King and Country",
+    "year": "2023",
+    "heroes": [
+      "black-widow",
+      "winter-soldier",
+      "black-panther"
+    ],
+    "released": "2023-04",
+    "image": "sets/for-king-and-country.jpg"
+  },
+  {
+    "id": "teen-spirit",
+    "name": "Teen Spirit",
+    "year": "2023",
+    "heroes": [
+      "cloak-dagger",
+      "squirrel-girl",
+      "ms-marvel"
+    ],
+    "released": "2023-03",
+    "image": "sets/teen-spirit.jpg"
+  },
+  {
+    "id": "houdini-vs-the-genie",
+    "name": "Houdini vs. The Genie",
+    "year": "2022",
+    "heroes": [
+      "houdini",
+      "the-genie"
+    ],
+    "released": "2022-12",
+    "image": "sets/houdini-vs-the-genie.jpg"
+  },
+  {
+    "id": "bruce-lee",
+    "name": "Bruce Lee",
+    "year": "2022",
+    "heroes": [
+      "bruce-lee"
+    ],
+    "released": "2019-10",
+    "image": "sets/bruce-lee.jpg"
+  },
+  {
+    "id": "adventures-tales-to-amaze",
+    "name": "Adventures: Tales to Amaze",
+    "year": "2023",
+    "heroes": [
+      "nikola-tesla",
+      "dr-jill-trent",
+      "annie-christmas",
+      "golden-bat"
+    ],
+    "released": "2023-08",
+    "image": "sets/adventures-tales-to-amaze.jpg"
+  },
+  {
+    "id": "suns-origin",
+    "name": "Sun's Origin",
+    "year": "2024",
+    "heroes": [
+      "tomoe-gozen",
+      "oda-nobunaga"
+    ],
+    "released": "2024-01",
+    "image": "sets/suns-origin.jpg"
+  },
+  {
+    "id": "slings-and-arrows",
+    "name": "Slings and Arrows",
+    "year": "2024",
+    "heroes": [
+      "shakespeare",
+      "titania",
+      "the-wayward-sisters",
+      "hamlet"
+    ],
+    "released": "2024-03",
+    "image": "sets/slings-and-arrows.jpg"
+  },
+  {
+    "id": "the-witcher-steel-silver",
+    "name": "The Witcher: Steel & Silver",
+    "year": "2024",
+    "heroes": [
+      "geralt-of-rivia",
+      "ancient-leshen",
+      "ciri"
+    ],
+    "released": "2024-12",
+    "image": "sets/the-witcher-steel-silver.jpg"
+  },
+  {
+    "id": "the-witcher-realms-fall",
+    "name": "The Witcher: Realms Fall",
+    "year": "2024",
+    "heroes": [
+      "eredin",
+      "yennefer-triss",
+      "philippa"
+    ],
+    "released": "2024-12",
+    "image": "sets/the-witcher-realms-fall.jpg"
+  },
+  {
+    "id": "deadpool",
+    "name": "Deadpool",
+    "year": "2025",
+    "heroes": [
+      "deadpool"
+    ],
+    "released": "2021-07",
+    "image": "sets/deadpool.jpg"
+  },
+  {
+    "id": "adventures-teenage-mutant-ninja-turtles",
+    "name": "Adventures: Teenage Mutant Ninja Turtles",
+    "year": "2025",
+    "heroes": [
+      "michelangelo",
+      "raphael",
+      "donatello",
+      "leonardo"
+    ],
+    "released": "2025-09",
+    "image": "sets/adventures-teenage-mutant-ninja-turtles.jpg"
+  },
+  {
+    "id": "tmnt-shredder-vs-krang",
+    "name": "TMNT: Shredder vs. Krang",
+    "year": "2025",
+    "heroes": [
+      "krang",
+      "shredder"
+    ],
+    "released": "2025-09",
+    "image": "sets/tmnt-shredder-vs-krang.jpg"
+  },
+  {
+    "id": "muhammad-ali-vs-bruce-lee",
+    "name": "Muhammad Ali vs. Bruce Lee",
+    "year": "2025",
+    "heroes": [
+      "muhammad-ali",
+      "bruce-lee"
+    ],
+    "released": "2025-12",
+    "image": "sets/muhammad-ali-vs-bruce-lee.jpg"
+  },
+  {
+    "id": "stars-and-stripes",
+    "name": "Stars and Stripes",
+    "year": "2026",
+    "heroes": [
+      "rosie-the-riveter",
+      "john-henry",
+      "wyatt-earp",
+      "george-washington"
+    ],
+    "released": "2026-03",
+    "image": "sets/stars-and-stripes.jpg"
+  },
+  {
+    "id": "hellboy",
+    "name": "Hellboy",
+    "year": "2026",
+    "heroes": [
+      "abe-sapien",
+      "liz-sherman",
+      "baba-yaga",
+      "hellboy"
+    ],
+    "released": "2026-08",
+    "image": "sets/hellboy.jpg"
+  },
+  {
+    "id": "once-upon-a-time",
+    "name": "Once Upon a Time",
+    "year": "2026",
+    "heroes": [
+      "big-bad-wolf",
+      "mulan",
+      "pinocchio",
+      "snow-white"
+    ],
+    "released": "2026-08",
+    "image": null
+  }
+]

@@ -1,0 +1,128 @@
+{
+  "villains": [
+    {
+      "id": "mothman",
+      "name": "Mothman",
+      "set": "adventures-tales-to-amaze",
+      "map": "point-pleasant"
+    },
+    {
+      "id": "martian-invader",
+      "name": "Martian Invader",
+      "set": "adventures-tales-to-amaze",
+      "map": "mcminnville"
+    },
+    {
+      "id": "krang",
+      "name": "Krang",
+      "set": "adventures-teenage-mutant-ninja-turtles",
+      "map": "technodrome"
+    },
+    {
+      "id": "shredder",
+      "name": "Shredder",
+      "set": "adventures-teenage-mutant-ninja-turtles",
+      "map": "new-york-city"
+    }
+  ],
+  "minions": [
+    {
+      "id": "the-loveland-frog",
+      "name": "The Loveland Frog",
+      "set": "adventures-tales-to-amaze"
+    },
+    {
+      "id": "ant-queen",
+      "name": "Ant Queen",
+      "set": "adventures-tales-to-amaze"
+    },
+    {
+      "id": "blob",
+      "name": "Blob",
+      "set": "adventures-tales-to-amaze"
+    },
+    {
+      "id": "jersey-devil",
+      "name": "Jersey Devil",
+      "set": "adventures-tales-to-amaze"
+    },
+    {
+      "id": "skunk-ape",
+      "name": "Skunk Ape",
+      "set": "adventures-tales-to-amaze"
+    },
+    {
+      "id": "tarantula",
+      "name": "Tarantula",
+      "set": "adventures-tales-to-amaze"
+    },
+    {
+      "id": "baxter-stockman",
+      "name": "Baxter Stockman",
+      "set": "adventures-teenage-mutant-ninja-turtles"
+    },
+    {
+      "id": "leatherhead",
+      "name": "Leatherhead",
+      "set": "adventures-teenage-mutant-ninja-turtles"
+    },
+    {
+      "id": "rat-king",
+      "name": "Rat King",
+      "set": "adventures-teenage-mutant-ninja-turtles"
+    },
+    {
+      "id": "bebop-rocksteady",
+      "name": "Bebop & Rocksteady",
+      "set": "adventures-teenage-mutant-ninja-turtles"
+    },
+    {
+      "id": "slash",
+      "name": "Slash",
+      "set": "adventures-teenage-mutant-ninja-turtles"
+    },
+    {
+      "id": "wingnut",
+      "name": "Wingnut",
+      "set": "adventures-teenage-mutant-ninja-turtles"
+    }
+  ],
+  "sets": {
+    "adventures-tales-to-amaze": {
+      "villains": [
+        "mothman",
+        "martian-invader"
+      ],
+      "minions": [
+        "the-loveland-frog",
+        "ant-queen",
+        "blob",
+        "jersey-devil",
+        "skunk-ape",
+        "tarantula"
+      ],
+      "maps": [
+        "mcminnville",
+        "point-pleasant"
+      ]
+    },
+    "adventures-teenage-mutant-ninja-turtles": {
+      "villains": [
+        "krang",
+        "shredder"
+      ],
+      "minions": [
+        "baxter-stockman",
+        "leatherhead",
+        "rat-king",
+        "bebop-rocksteady",
+        "slash",
+        "wingnut"
+      ],
+      "maps": [
+        "technodrome",
+        "new-york-city"
+      ]
+    }
+  }
+}

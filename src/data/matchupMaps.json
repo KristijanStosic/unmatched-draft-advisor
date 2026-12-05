@@ -1,0 +1,1506 @@
+[
+  {
+    "id": "alamo",
+    "name": "Alamo",
+    "file": "alamo.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 449,
+        "y": 673
+      },
+      {
+        "n": 2,
+        "x": 472,
+        "y": 103
+      },
+      {
+        "n": 3,
+        "x": 1268,
+        "y": 677
+      },
+      {
+        "n": 4,
+        "x": 1144,
+        "y": 69
+      }
+    ],
+    "title": "The Alamo",
+    "setId": "stars-and-stripes",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 8,
+      "spaces": 37,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 8
+    }
+  },
+  {
+    "id": "azuchi-castle",
+    "name": "Azuchi Castle",
+    "file": "azuchi-castle.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1255,
+        "y": 663
+      },
+      {
+        "n": 2,
+        "x": 468,
+        "y": 353
+      }
+    ],
+    "title": "Azuchi Castle (X)",
+    "setId": "suns-origin",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 8,
+      "spaces": 31,
+      "moveCenter": 5,
+      "rangedCenter": 4,
+      "hardCutoffs": 6,
+      "illustrator": "Yuta Onoda"
+    }
+  },
+  {
+    "id": "baskerville-manor",
+    "name": "Baskerville Manor",
+    "file": "baskerville-manor.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1067,
+        "y": 529
+      },
+      {
+        "n": 2,
+        "x": 380,
+        "y": 223
+      },
+      {
+        "n": 3,
+        "x": 667,
+        "y": 667
+      },
+      {
+        "n": 4,
+        "x": 281,
+        "y": 452
+      }
+    ],
+    "title": "Baskerville Manor (V)",
+    "setId": "cobble-fog",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 7,
+      "spaces": 32,
+      "moveCenter": 4,
+      "rangedCenter": 2,
+      "hardCutoffs": 8,
+      "illustrator": "Ian O'Toole"
+    }
+  },
+  {
+    "id": "bprd-headquarters",
+    "name": "B.P.R.D Headquarters",
+    "file": "bprd-headquarters.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 101,
+        "y": 211
+      },
+      {
+        "n": 2,
+        "x": 1034,
+        "y": 789
+      },
+      {
+        "n": 3,
+        "x": 75,
+        "y": 751
+      },
+      {
+        "n": 4,
+        "x": 1042,
+        "y": 129
+      }
+    ],
+    "title": "B.P.R.D. HQ",
+    "setId": "hellboy",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 9,
+      "spaces": 32,
+      "moveCenter": 4,
+      "rangedCenter": 2,
+      "hardCutoffs": 8,
+      "illustrator": "Roland MacDonald"
+    }
+  },
+  {
+    "id": "fayrlund-forest",
+    "name": "Fayrlund Forest",
+    "file": "fayrlund-forest.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1258,
+        "y": 239
+      },
+      {
+        "n": 2,
+        "x": 309,
+        "y": 728
+      },
+      {
+        "n": 3,
+        "x": 751,
+        "y": 638
+      },
+      {
+        "n": 4,
+        "x": 99,
+        "y": 79
+      }
+    ],
+    "title": "Fayrlund Forest (XIII)",
+    "setId": "the-witcher-steel-silver",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 8,
+      "spaces": 30,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 12,
+      "illustrator": "Nastya Lehn"
+    }
+  },
+  {
+    "id": "globe-theatre",
+    "name": "Globe Theatre",
+    "file": "globe-theatre.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1240,
+        "y": 787
+      },
+      {
+        "n": 2,
+        "x": 502,
+        "y": 116
+      },
+      {
+        "n": 3,
+        "x": 947,
+        "y": 440
+      },
+      {
+        "n": 4,
+        "x": 226,
+        "y": 658
+      }
+    ],
+    "title": "Globe Theatre (XI)",
+    "setId": "slings-and-arrows",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 10,
+      "spaces": 32,
+      "moveCenter": 5,
+      "rangedCenter": 4,
+      "hardCutoffs": 23,
+      "illustrator": "Nastya Lehn"
+    }
+  },
+  {
+    "id": "hanging-gardens",
+    "name": "Hanging Gardens",
+    "file": "hanging-gardens.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 647,
+        "y": 82
+      },
+      {
+        "n": 2,
+        "x": 557,
+        "y": 784
+      },
+      {
+        "n": 3,
+        "x": 133,
+        "y": 274
+      },
+      {
+        "n": 4,
+        "x": 1243,
+        "y": 617
+      }
+    ],
+    "title": "Hanging Gardens (VIII)",
+    "setId": "battle-of-legends-volume-two",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 8,
+      "spaces": 33,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 8,
+      "illustrator": "Garrett Kaida"
+    }
+  },
+  {
+    "id": "helicarrier",
+    "name": "Helicarrier",
+    "file": "helicarrier.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 117,
+        "y": 257
+      },
+      {
+        "n": 2,
+        "x": 1213,
+        "y": 328
+      },
+      {
+        "n": 3,
+        "x": 533,
+        "y": 716
+      },
+      {
+        "n": 4,
+        "x": 700,
+        "y": 136
+      }
+    ],
+    "title": "Helicarrier",
+    "setId": "for-king-and-country",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 7,
+      "spaces": 29,
+      "moveCenter": 5,
+      "rangedCenter": 2,
+      "hardCutoffs": 4,
+      "illustrator": "Ian O'Toole"
+    }
+  },
+  {
+    "id": "hells-kitchen",
+    "name": "Hell’s Kitchen",
+    "file": "hells-kitchen.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 296,
+        "y": 773
+      },
+      {
+        "n": 2,
+        "x": 1141,
+        "y": 99
+      },
+      {
+        "n": 3,
+        "x": 225,
+        "y": 80
+      },
+      {
+        "n": 4,
+        "x": 1208,
+        "y": 761
+      }
+    ],
+    "title": "Hell's Kitchen",
+    "setId": "hells-kitchen",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 7,
+      "spaces": 30,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 7,
+      "illustrator": "Ian O'Toole"
+    }
+  },
+  {
+    "id": "heorot",
+    "name": "Heorot",
+    "file": "heorot.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 910,
+        "y": 370
+      },
+      {
+        "n": 2,
+        "x": 89,
+        "y": 367
+      }
+    ],
+    "title": "Heorot (VII)",
+    "setId": "little-red-riding-hood-vs-beowulf",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 7,
+      "spaces": 30,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 6,
+      "illustrator": "Ian O'Toole"
+    }
+  },
+  {
+    "id": "kaer-morhen",
+    "name": "Kaer Morhen",
+    "file": "kaer-morhen.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 322,
+        "y": 295
+      },
+      {
+        "n": 2,
+        "x": 1145,
+        "y": 711
+      },
+      {
+        "n": 3,
+        "x": 130,
+        "y": 731
+      },
+      {
+        "n": 4,
+        "x": 901,
+        "y": 241
+      }
+    ],
+    "title": "Kaer Morhen (XII)",
+    "setId": "the-witcher-steel-silver",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 8,
+      "spaces": 32,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 6,
+      "illustrator": "Garrett Kaida"
+    }
+  },
+  {
+    "id": "king-solomons-mine",
+    "name": "King Solomon’s Mine",
+    "file": "king-solomons-mine.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 230,
+        "y": 526
+      },
+      {
+        "n": 2,
+        "x": 1208,
+        "y": 119
+      }
+    ],
+    "title": "King Solomon's Mine (IX)",
+    "setId": "houdini-vs-the-genie",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 7,
+      "spaces": 29,
+      "moveCenter": 4,
+      "rangedCenter": 1,
+      "hardCutoffs": 7,
+      "illustrator": "Brian Patterson"
+    }
+  },
+  {
+    "id": "marmoreal",
+    "name": "Marmoreal",
+    "file": "marmoreal.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 158,
+        "y": 381
+      },
+      {
+        "n": 2,
+        "x": 963,
+        "y": 724
+      },
+      {
+        "n": 3,
+        "x": 517,
+        "y": 71
+      },
+      {
+        "n": 4,
+        "x": 1021,
+        "y": 255
+      }
+    ],
+    "title": "Marmoreal (II)",
+    "setId": "battle-of-legends-volume-one",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 8,
+      "spaces": 31,
+      "moveCenter": 6,
+      "rangedCenter": 3,
+      "hardCutoffs": 4,
+      "illustrator": "Alexander Wells"
+    }
+  },
+  {
+    "id": "mcminnville",
+    "name": "McMinnville",
+    "file": "mcminnville.jpg",
+    "width": 1337,
+    "height": 924,
+    "spots": [
+      {
+        "n": 1,
+        "x": 243,
+        "y": 71
+      },
+      {
+        "n": 2,
+        "x": 1120,
+        "y": 856
+      },
+      {
+        "n": 3,
+        "x": 89,
+        "y": 698
+      },
+      {
+        "n": 4,
+        "x": 1004,
+        "y": 86
+      }
+    ],
+    "villain": {
+      "x": 556,
+      "y": 515
+    },
+    "minionSpots": [
+      {
+        "x": 664,
+        "y": 625
+      },
+      {
+        "x": 441,
+        "y": 626
+      },
+      {
+        "x": 471,
+        "y": 374
+      },
+      {
+        "x": 333,
+        "y": 452
+      },
+      {
+        "x": 791,
+        "y": 484
+      },
+      {
+        "x": 675,
+        "y": 280
+      }
+    ],
+    "adventure": true,
+    "title": "McMinnville OR",
+    "setId": "adventures-tales-to-amaze",
+    "size": "large",
+    "players": "2–5 players",
+    "info": {
+      "zones": 10,
+      "spaces": 42,
+      "moveCenter": 6,
+      "rangedCenter": 4,
+      "hardCutoffs": 18,
+      "illustrator": "Nastya Lehn"
+    }
+  },
+  {
+    "id": "naglfar",
+    "name": "Naglfar",
+    "file": "naglfar.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1174,
+        "y": 182
+      },
+      {
+        "n": 2,
+        "x": 111,
+        "y": 724
+      },
+      {
+        "n": 3,
+        "x": 535,
+        "y": 191
+      },
+      {
+        "n": 4,
+        "x": 694,
+        "y": 733
+      }
+    ],
+    "title": "Naglfar (XIV)",
+    "setId": "the-witcher-realms-fall",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 7,
+      "spaces": 28,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 12,
+      "illustrator": "Garrett Kaida"
+    }
+  },
+  {
+    "id": "navy-pier",
+    "name": "Navy Pier",
+    "file": "navy-pier.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 217,
+        "y": 237
+      },
+      {
+        "n": 2,
+        "x": 1253,
+        "y": 759
+      },
+      {
+        "n": 3,
+        "x": 267,
+        "y": 769
+      },
+      {
+        "n": 4,
+        "x": 1172,
+        "y": 91
+      }
+    ],
+    "title": "Navy Pier",
+    "setId": "teen-spirit",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 6,
+      "spaces": 30,
+      "moveCenter": 5,
+      "rangedCenter": 2,
+      "hardCutoffs": 3,
+      "illustrator": "Ian O'Toole"
+    }
+  },
+  {
+    "id": "new-york-city",
+    "name": "New York City",
+    "file": "new-york-city.jpg",
+    "width": 1337,
+    "height": 924,
+    "spots": [
+      {
+        "n": 1,
+        "x": 134,
+        "y": 718
+      },
+      {
+        "n": 2,
+        "x": 1046,
+        "y": 94
+      },
+      {
+        "n": 3,
+        "x": 204,
+        "y": 248
+      },
+      {
+        "n": 4,
+        "x": 1220,
+        "y": 656
+      }
+    ],
+    "villain": {
+      "x": 678,
+      "y": 416
+    },
+    "minionSpots": [
+      {
+        "x": 788,
+        "y": 332
+      },
+      {
+        "x": 578,
+        "y": 512
+      },
+      {
+        "x": 670,
+        "y": 260
+      },
+      {
+        "x": 788,
+        "y": 528
+      },
+      {
+        "x": 524,
+        "y": 344
+      },
+      {
+        "x": 640,
+        "y": 636
+      }
+    ],
+    "adventure": true,
+    "title": "New York City",
+    "setId": "adventures-teenage-mutant-ninja-turtles",
+    "size": "large",
+    "players": "2–5 players",
+    "info": {
+      "zones": 8,
+      "spaces": 44,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 15
+    }
+  },
+  {
+    "id": "pandemonium",
+    "name": "Pandemonium",
+    "file": "pandemonium.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1255,
+        "y": 437
+      },
+      {
+        "n": 2,
+        "x": 619,
+        "y": 65
+      },
+      {
+        "n": 3,
+        "x": 500,
+        "y": 784
+      },
+      {
+        "n": 4,
+        "x": 141,
+        "y": 304
+      }
+    ],
+    "title": "Pandemonium",
+    "setId": "hellboy",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 8,
+      "spaces": 32,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 9,
+      "illustrator": "Nastya Lehn"
+    }
+  },
+  {
+    "id": "point-pleasant",
+    "name": "Point Pleasant",
+    "file": "point-pleasant.jpg",
+    "width": 1337,
+    "height": 924,
+    "spots": [
+      {
+        "n": 1,
+        "x": 121,
+        "y": 129
+      },
+      {
+        "n": 2,
+        "x": 1052,
+        "y": 826
+      },
+      {
+        "n": 3,
+        "x": 286,
+        "y": 856
+      },
+      {
+        "n": 4,
+        "x": 1238,
+        "y": 104
+      }
+    ],
+    "villain": {
+      "x": 623,
+      "y": 397
+    },
+    "minionSpots": [
+      {
+        "x": 556,
+        "y": 267
+      },
+      {
+        "x": 739,
+        "y": 499
+      },
+      {
+        "x": 586,
+        "y": 549
+      },
+      {
+        "x": 425,
+        "y": 398
+      },
+      {
+        "x": 821,
+        "y": 373
+      },
+      {
+        "x": 775,
+        "y": 230
+      }
+    ],
+    "adventure": true,
+    "title": "Point Pleasant",
+    "setId": "adventures-tales-to-amaze",
+    "size": "large",
+    "players": "2–5 players",
+    "info": {
+      "zones": 7,
+      "spaces": 42,
+      "moveCenter": 5,
+      "rangedCenter": 2,
+      "hardCutoffs": 5,
+      "illustrator": "Nastya Lehn"
+    }
+  },
+  {
+    "id": "raptor-paddock",
+    "name": "Raptor Paddock",
+    "file": "raptor-paddock.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1193,
+        "y": 118
+      },
+      {
+        "n": 2,
+        "x": 387,
+        "y": 513
+      }
+    ],
+    "title": "Raptor Paddock / Splash Paddock",
+    "setId": "jurassic-park-ingen-vs-raptors",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 6,
+      "spaces": 28,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 13,
+      "illustrator": "Simon Prades"
+    }
+  },
+  {
+    "id": "sanctum-sanctorum",
+    "name": "Sanctum Sanctorum",
+    "file": "sanctum-sanctorum.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1215,
+        "y": 130
+      },
+      {
+        "n": 2,
+        "x": 278,
+        "y": 647
+      },
+      {
+        "n": 3,
+        "x": 1019,
+        "y": 507
+      },
+      {
+        "n": 4,
+        "x": 118,
+        "y": 110
+      }
+    ],
+    "title": "Sanctum Sanctorum",
+    "setId": "brains-and-brawn",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 7,
+      "spaces": 29,
+      "moveCenter": 4,
+      "rangedCenter": 2,
+      "hardCutoffs": 0,
+      "illustrator": "Ian O'Toole"
+    }
+  },
+  {
+    "id": "santas-workshop",
+    "name": "Santa's Workshop",
+    "file": "santas-workshop.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1101,
+        "y": 629
+      },
+      {
+        "n": 2,
+        "x": 199,
+        "y": 265
+      },
+      {
+        "n": 3,
+        "x": 305,
+        "y": 589
+      },
+      {
+        "n": 4,
+        "x": 1217,
+        "y": 289
+      }
+    ],
+    "title": "Santa's Workshop (XVII)",
+    "setId": "battle-of-legends-volume-three",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 6,
+      "spaces": 34,
+      "moveCenter": 4,
+      "rangedCenter": 2,
+      "hardCutoffs": 7,
+      "illustrator": "Simon Prades"
+    }
+  },
+  {
+    "id": "sarpedon",
+    "name": "Sarpedon",
+    "file": "sarpedon.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 343,
+        "y": 415
+      },
+      {
+        "n": 2,
+        "x": 849,
+        "y": 644
+      },
+      {
+        "n": 3,
+        "x": 369,
+        "y": 122
+      },
+      {
+        "n": 4,
+        "x": 1048,
+        "y": 261
+      }
+    ],
+    "title": "Sarpedon (I)",
+    "setId": "battle-of-legends-volume-one",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 6,
+      "spaces": 38,
+      "moveCenter": 6,
+      "rangedCenter": 3,
+      "hardCutoffs": 15,
+      "illustrator": "Alexander Wells"
+    }
+  },
+  {
+    "id": "sherwood-forest",
+    "name": "Sherwood Forest",
+    "file": "sherwood-forest.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 652,
+        "y": 209
+      },
+      {
+        "n": 2,
+        "x": 220,
+        "y": 272
+      }
+    ],
+    "title": "Sherwood Forest (III)",
+    "setId": "robin-hood-vs-bigfoot",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 7,
+      "spaces": 30,
+      "moveCenter": 6,
+      "rangedCenter": 3,
+      "hardCutoffs": 0,
+      "illustrator": "Juan Esteban Rodríguez"
+    }
+  },
+  {
+    "id": "soho",
+    "name": "Soho",
+    "file": "soho.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 403,
+        "y": 91
+      },
+      {
+        "n": 2,
+        "x": 1201,
+        "y": 321
+      },
+      {
+        "n": 3,
+        "x": 97,
+        "y": 621
+      },
+      {
+        "n": 4,
+        "x": 949,
+        "y": 646
+      }
+    ],
+    "title": "Soho (VI)",
+    "setId": "cobble-fog",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 7,
+      "spaces": 29,
+      "moveCenter": 6,
+      "rangedCenter": 2,
+      "hardCutoffs": 7,
+      "illustrator": "Ian O'Toole"
+    }
+  },
+  {
+    "id": "streets-of-novigrad",
+    "name": "Streets Of Novigrad",
+    "file": "streets-of-novigrad.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 208,
+        "y": 299
+      },
+      {
+        "n": 2,
+        "x": 1261,
+        "y": 724
+      },
+      {
+        "n": 3,
+        "x": 598,
+        "y": 613
+      },
+      {
+        "n": 4,
+        "x": 1017,
+        "y": 364
+      }
+    ],
+    "title": "Streets of Novigrad (XV)",
+    "setId": "the-witcher-realms-fall",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 8,
+      "spaces": 34,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 8,
+      "illustrator": "Nastya Lehn"
+    }
+  },
+  {
+    "id": "sunnydale-high",
+    "name": "Sunnydale High",
+    "file": "sunnydale-high.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 347,
+        "y": 320
+      },
+      {
+        "n": 2,
+        "x": 994,
+        "y": 646
+      },
+      {
+        "n": 3,
+        "x": 919,
+        "y": 173
+      },
+      {
+        "n": 4,
+        "x": 332,
+        "y": 595
+      }
+    ],
+    "title": "Sunnydale High",
+    "setId": "buffy-the-vampire-slayer",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 6,
+      "spaces": 31,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 5,
+      "illustrator": "Heather Vaughan"
+    }
+  },
+  {
+    "id": "t-rex-paddock",
+    "name": "T. Rex Paddock",
+    "file": "t-rex-paddock.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 92,
+        "y": 205
+      },
+      {
+        "n": 2,
+        "x": 1256,
+        "y": 349
+      }
+    ],
+    "title": "T. Rex Paddock / T. Wrecks",
+    "setId": "jurassic-park-sattler-vs-trex",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 6,
+      "spaces": 26,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 2,
+      "illustrator": "Simon Prades"
+    }
+  },
+  {
+    "id": "technodrome",
+    "name": "Technodrome",
+    "file": "technodrome.jpg",
+    "width": 1337,
+    "height": 924,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1212,
+        "y": 282
+      },
+      {
+        "n": 2,
+        "x": 1042,
+        "y": 814
+      },
+      {
+        "n": 3,
+        "x": 684,
+        "y": 116
+      },
+      {
+        "n": 4,
+        "x": 360,
+        "y": 812
+      }
+    ],
+    "villain": {
+      "x": 110,
+      "y": 410
+    },
+    "minionSpots": [
+      {
+        "x": 112,
+        "y": 278
+      },
+      {
+        "x": 118,
+        "y": 560
+      },
+      {
+        "x": 344,
+        "y": 410
+      },
+      {
+        "x": 320,
+        "y": 528
+      },
+      {
+        "x": 332,
+        "y": 288
+      },
+      {
+        "x": 114,
+        "y": 148
+      }
+    ],
+    "adventure": true,
+    "title": "Technodrome",
+    "setId": "adventures-teenage-mutant-ninja-turtles",
+    "size": "large",
+    "players": "2–5 players",
+    "info": {
+      "zones": 7,
+      "spaces": 42,
+      "moveCenter": 5,
+      "rangedCenter": 2,
+      "hardCutoffs": 15
+    }
+  },
+  {
+    "id": "the-bronze",
+    "name": "The Bronze",
+    "file": "the-bronze.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 255,
+        "y": 106
+      },
+      {
+        "n": 2,
+        "x": 868,
+        "y": 454
+      },
+      {
+        "n": 3,
+        "x": 760,
+        "y": 790
+      },
+      {
+        "n": 4,
+        "x": 1265,
+        "y": 231
+      }
+    ],
+    "title": "The Bronze",
+    "setId": "buffy-the-vampire-slayer",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 6,
+      "spaces": 35,
+      "moveCenter": 6,
+      "rangedCenter": 3,
+      "hardCutoffs": 11,
+      "illustrator": "Heather Vaughan"
+    }
+  },
+  {
+    "id": "the-raft",
+    "name": "The Raft",
+    "file": "the-raft.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 130,
+        "y": 742
+      },
+      {
+        "n": 2,
+        "x": 1220,
+        "y": 281
+      },
+      {
+        "n": 3,
+        "x": 106,
+        "y": 164
+      },
+      {
+        "n": 4,
+        "x": 1205,
+        "y": 757
+      }
+    ],
+    "title": "The Raft",
+    "setId": "redemption-row",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 8,
+      "spaces": 31,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 5,
+      "illustrator": "Ian O'Toole"
+    }
+  },
+  {
+    "id": "the-white-house",
+    "name": "The White House",
+    "file": "the-white-house.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1259,
+        "y": 691
+      },
+      {
+        "n": 2,
+        "x": 259,
+        "y": 403
+      },
+      {
+        "n": 3,
+        "x": 1119,
+        "y": 141
+      },
+      {
+        "n": 4,
+        "x": 119,
+        "y": 713
+      }
+    ],
+    "title": "The White House",
+    "setId": "stars-and-stripes",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 7,
+      "spaces": 32,
+      "moveCenter": 4,
+      "rangedCenter": 2,
+      "hardCutoffs": 13
+    }
+  },
+  {
+    "id": "thrilla-in-manilla",
+    "name": "Thrilla In Manilla",
+    "file": "thrilla-in-manilla.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 86,
+        "y": 105
+      },
+      {
+        "n": 2,
+        "x": 1262,
+        "y": 639
+      }
+    ],
+    "title": "Thrilla In Manilla (XIX)",
+    "setId": "muhammad-ali-vs-bruce-lee",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 7,
+      "spaces": 30,
+      "moveCenter": 5,
+      "rangedCenter": 3,
+      "hardCutoffs": 2
+    }
+  },
+  {
+    "id": "tsing-shan-monastery",
+    "name": "Tsing Shan Monastery",
+    "file": "tsing-shan-monastery.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 159,
+        "y": 77
+      },
+      {
+        "n": 2,
+        "x": 1229,
+        "y": 79
+      }
+    ],
+    "title": "Tsing Shan Monastery (XVIII)",
+    "setId": "muhammad-ali-vs-bruce-lee",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 6,
+      "spaces": 30,
+      "moveCenter": 5,
+      "rangedCenter": 2,
+      "hardCutoffs": 4
+    }
+  },
+  {
+    "id": "venice",
+    "name": "Venice",
+    "file": "venice.jpg",
+    "width": 1337,
+    "height": 866,
+    "spots": [
+      {
+        "n": 1,
+        "x": 1237,
+        "y": 169
+      },
+      {
+        "n": 2,
+        "x": 91,
+        "y": 568
+      },
+      {
+        "n": 3,
+        "x": 995,
+        "y": 791
+      },
+      {
+        "n": 4,
+        "x": 427,
+        "y": 87
+      }
+    ],
+    "title": "Venice (XVI)",
+    "setId": "battle-of-legends-volume-three",
+    "size": "medium",
+    "players": "2–4 players",
+    "info": {
+      "zones": 8,
+      "spaces": 33,
+      "moveCenter": 5,
+      "rangedCenter": 2,
+      "hardCutoffs": 2,
+      "illustrator": "Simon Prades"
+    }
+  },
+  {
+    "id": "yukon",
+    "name": "Yukon",
+    "file": "yukon.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 925,
+        "y": 514
+      },
+      {
+        "n": 2,
+        "x": 355,
+        "y": 75
+      }
+    ],
+    "title": "Yukon (IV)",
+    "setId": "robin-hood-vs-bigfoot",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 7,
+      "spaces": 31,
+      "moveCenter": 7,
+      "rangedCenter": 4,
+      "hardCutoffs": 4,
+      "illustrator": "Juan Esteban Rodríguez"
+    }
+  }
+]

@@ -15,6 +15,11 @@
     "file": "baskerville-manor.jpg"
   },
   {
+    "id": "bprd-headquarters",
+    "name": "B.P.R.D Headquarters",
+    "file": "bprd-headquarters.jpg"
+  },
+  {
     "id": "fayrlund-forest",
     "name": "Fayrlund Forest",
     "file": "fayrlund-forest.jpg"
@@ -36,7 +41,7 @@
   },
   {
     "id": "hells-kitchen",
-    "name": "Hell’s Kitchen",
+    "name": "Hell\u2019s Kitchen",
     "file": "hells-kitchen.jpg"
   },
   {
@@ -51,7 +56,7 @@
   },
   {
     "id": "king-solomons-mine",
-    "name": "King Solomon’s Mine",
+    "name": "King Solomon\u2019s Mine",
     "file": "king-solomons-mine.jpg"
   },
   {
@@ -61,7 +66,7 @@
   },
   {
     "id": "mcminnville",
-    "name": "Mcminnville",
+    "name": "McMinnville",
     "file": "mcminnville.jpg"
   },
   {
@@ -73,6 +78,16 @@
     "id": "navy-pier",
     "name": "Navy Pier",
     "file": "navy-pier.jpg"
+  },
+  {
+    "id": "new-york-city",
+    "name": "New York City",
+    "file": "new-york-city.jpg"
+  },
+  {
+    "id": "pandemonium",
+    "name": "Pandemonium",
+    "file": "pandemonium.jpg"
   },
   {
     "id": "point-pleasant",
@@ -90,9 +105,24 @@
     "file": "sanctum-sanctorum.jpg"
   },
   {
+    "id": "santas-workshop",
+    "name": "Santa's Workshop",
+    "file": "santas-workshop.jpg"
+  },
+  {
+    "id": "sarpedon",
+    "name": "Sarpedon",
+    "file": "sarpedon.jpg"
+  },
+  {
     "id": "sherwood-forest",
     "name": "Sherwood Forest",
     "file": "sherwood-forest.jpg"
+  },
+  {
+    "id": "soho",
+    "name": "Soho",
+    "file": "soho.jpg"
   },
   {
     "id": "streets-of-novigrad",
@@ -108,6 +138,11 @@
     "id": "t-rex-paddock",
     "name": "T. Rex Paddock",
     "file": "t-rex-paddock.jpg"
+  },
+  {
+    "id": "technodrome",
+    "name": "Technodrome",
+    "file": "technodrome.jpg"
   },
   {
     "id": "the-bronze",
@@ -143,30 +178,5 @@
     "id": "yukon",
     "name": "Yukon",
     "file": "yukon.jpg"
-  },
-  {
-    "id": "soho",
-    "name": "Soho",
-    "file": "soho.jpg"
-  },
-  {
-    "id": "santas-workshop",
-    "name": "Santa's Workshop",
-    "file": "santas-workshop.jpg"
-  },
-  {
-    "id": "sarpedon",
-    "name": "Sarpedon",
-    "file": "sarpedon.jpg"
-  },
-  {
-    "id": "pandemonium",
-    "name": "Pandemonium",
-    "file": "pandemonium.jpg"
-  },
-  {
-    "id": "bprd-headquarters",
-    "name": "B.P.R.D Headquarters",
-    "file": "bprd-headquarters.jpg"
   }
 ]
