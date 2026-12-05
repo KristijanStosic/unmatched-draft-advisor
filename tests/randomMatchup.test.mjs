@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import sets from "../src/data/sets.json" with { type: "json" };
 import maps from "../src/data/matchupMaps.json" with { type: "json" };
 import adventure from "../src/data/adventure.json" with { type: "json" };
-import { pickAdventure, adventureMaps, mapsFor, setsWithHeroes, heroPool, isFair, fairPairs, pickOneVsOne, pickTwoVsTwo, pickMatchupMap, placements } from "../src/lib/randomMatchup.js";
+import { pickAdventure, adventureMaps, mapsFor, setsWithHeroes, heroPool, isFair, fairPairs, pickOneVsOne, pickTwoVsTwo, pickMatchupMap, placements, mapGroups, chosenMaps } from "../src/lib/randomMatchup.js";
 
 const idx = new Map();
 const set = (a, b, wins, games = 20) => { idx.set(`${a}|${b}`, { games, wins }); idx.set(`${b}|${a}`, { games, wins: games - wins }); };
@@ -78,7 +78,7 @@ test("placements: 1v1 uses spots 1-2, 2v2 alternates teams by turn order", () =>
 test("adventure maps: only boards with a villain space and enough minion spaces", () => {
   const adv = adventureMaps(maps);
   assert.deepEqual(adv.map(m => m.id).sort(), ["mcminnville", "new-york-city", "point-pleasant", "technodrome"]);
-  for (const m of adv) assert.ok(m.minionSpots.length >= 4);
+  for (const m of adv) assert.equal(m.minionSpots.length, { mcminnville: 4, "point-pleasant": 5, "new-york-city": 4, technodrome: 5 }[m.id]);
 });
 
 test("adventure-only boards are not offered for versus games", () => {
@@ -131,4 +131,11 @@ test("adventure: each villain only appears on its own map", () => {
     seen.add(r.villain.id);
   }
   assert.equal(seen.size, 4);
+});
+
+test("mapGroups groups maps by set and chosenMaps filters the pool", () => {
+  const sets = [{ id: "s1", name: "One" }, { id: "s2", name: "Two" }, { id: "s3", name: "Empty" }];
+  const maps = [{ id: "a", setId: "s1" }, { id: "b", setId: "s2" }, { id: "c", setId: "s1" }];
+  assert.deepEqual(mapGroups(sets, maps).map((g) => [g.id, g.heroes]), [["s1", ["a", "c"]], ["s2", ["b"]]]);
+  assert.deepEqual(chosenMaps(maps, new Set(["b", "c"])).map((m) => m.id), ["b", "c"]);
 });

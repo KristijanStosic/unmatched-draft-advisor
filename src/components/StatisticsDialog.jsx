@@ -1,4 +1,3 @@
-import MatchupRating from '@/components/MatchupRating';
 import { useState } from "react";
 import {
   Dialog,
@@ -19,7 +18,6 @@ export default function StatisticsDialog({
   overallStats,
 }) {
   const [mode, setMode] = useState(initialMode);
-  const [selected, setSelected] = useState(null);
   const heroMap = new Map(heroes.map((h) => [h.slug, h]));
   const rows =
     mode === "overall"
@@ -34,7 +32,6 @@ export default function StatisticsDialog({
       : mode === "roster"
         ? rosterStats
         : [];
-  const selectedRow = rows.find((h) => h.slug === selected);
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto border-amber-900/50 bg-zinc-800 text-zinc-100 sm:max-w-3xl">
@@ -52,7 +49,6 @@ export default function StatisticsDialog({
               variant={mode === key ? "default" : "outline"}
               onClick={() => {
                 setMode(key);
-                setSelected(null);
               }}
             >
               {label}
@@ -64,8 +60,7 @@ export default function StatisticsDialog({
             ? "Overall statistics all heroes from  the roster"
             : mode === "roster"
               ? "Results against all heroes withtout influence of bans."
-              : "Results against all heroes that are not banned."}{" "}
-          Klikni na heroja za detalje.
+              : "Results against all heroes that are not banned."}
         </p>
         <div className="overflow-x-auto rounded-lg border border-zinc-800">
           <table className="w-full text-left text-sm">
@@ -80,13 +75,7 @@ export default function StatisticsDialog({
             </thead>
             <tbody>
               {rows.map((h, i) => (
-                <tr
-                  key={h.slug}
-                  onClick={() =>
-                    setSelected(h.slug === selected ? null : h.slug)
-                  }
-                  className={`cursor-pointer border-t border-zinc-800 hover:bg-zinc-900 ${selected === h.slug ? "bg-amber-950/40" : ""}`}
-                >
+                <tr key={h.slug} className="border-t border-zinc-800 hover:bg-zinc-900">
                   <td className="p-2 text-zinc-500">{i + 1}</td>
                   <td className="p-2 font-medium">{h.name}</td>
                   <td
@@ -103,35 +92,6 @@ export default function StatisticsDialog({
             </tbody>
           </table>
         </div>
-        {selectedRow && (
-          <div className="space-y-2 rounded-lg border border-amber-900/40 bg-zinc-900/70 p-3">
-            <h3 className="font-semibold">
-              {selectedRow.name} — {fmt(selectedRow.winRate)}
-            </h3>
-            {selectedRow.details?.length ? (
-              <div className="max-h-52 overflow-y-auto">
-                {selectedRow.details.map((d) => (
-                  <div
-                    key={d.slug}
-                    className="flex justify-between border-b border-zinc-800 py-1 text-sm"
-                  >
-                    <span>{d.name}</span>
-                    <span>
-                      {fmt(d.winRate)} · {d.games} games{" "}
-                      <MatchupRating rate={d.winRate} games={d.games} />
-                    </span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-sm text-zinc-400">
-                {mode === "overall"
-                  ? "Overall CSV contains total results; details of the opponent are available in roster draft section."
-                  : "No matchup data for rest of the opponents."}
-              </p>
-            )}
-          </div>
-        )}
       </DialogContent>
     </Dialog>
   );

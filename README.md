@@ -105,3 +105,28 @@ Validation: 26/26 tests pass; production build passes; ESLint passes for all cha
 - Kada je na potezu protivnik, panel prikazuje njegov verovatan izbor, a ispod se beleži šta je stvarno izabrao.
 - **Stepper faza** (Pre-bans → Picks → Opponent ban → Self ban → Final) i baner "Your turn / Opponent's turn".
 - **Paleta boja** je centralizovana u `src/index.css` (`@theme`, zinc skala je prebojena u plavo-ljubičastu). Za druge boje promeni samo te hex vrednosti.
+
+## Pages and addresses
+
+The app uses React Router. Every page has its own address, so links can be bookmarked and shared and the browser's Back button works:
+
+| Address | Page |
+| --- | --- |
+| `/` | Roster |
+| `/draft` | Draft Simulator |
+| `/tools/maps`, `/tools/matchups`, `/tools/heroes`, `/tools/deck-tracker` | Random generators and Deck Tracker (they keep their state while you visit another page) |
+| `/game/heroes`, `/game/heroes/<hero-slug>` | Hero list and hero page |
+| `/game/maps`, `/game/maps/<map-id>` | Map list and map page |
+| `/game/sets`, `/game/sets/<set-id>` | Set list and set page |
+
+List filters live in the address (`/game/heroes?q=alice&attack=ranged`). Menu entries are defined in `src/lib/navigation.js`; pages are loaded on demand.
+
+## Sidekick portraits
+
+Put a portrait in `public/sidekicks/` named after the sidekick: `bess.jpg`. When a hero has several figures of the same sidekick, number them: `culper-spy-1.jpg`, `culper-spy-2.jpg`, ... and all of them are shown as overlapping circles. `src/data/sidekickImages.json` is generated automatically by `npm run dev` / `npm run build` (or `npm run sidekicks`). Names that cannot be derived from the sidekick's name are listed in `src/lib/sidekicks.js`.
+
+## Hero background
+
+In `src/data/heroes.json` the `color` field of a hero is either a single color (`"#714d81"`, a gradient is made from it) or a complete CSS
+gradient used as it is, e.g. `"linear-gradient(90deg, rgb(216, 56, 32) 0%, rgb(119, 31, 18) 100%)"`. It styles the card on the heroes list
+and the header of the hero page.

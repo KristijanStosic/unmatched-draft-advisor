@@ -178,5 +178,10 @@
     "id": "yukon",
     "name": "Yukon",
     "file": "yukon.jpg"
+  },
+  {
+    "id": "yukon-1900",
+    "name": "Yukon-1900",
+    "file": "yukon-1900.jpg"
   }
 ]

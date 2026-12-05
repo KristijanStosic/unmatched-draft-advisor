@@ -14,6 +14,17 @@ export function setsWithHeroes(sets, available) {
     .filter((set) => set.heroes.length > 0);
 }
 
+// Maps grouped by the set they belong to, in the order of sets.json: [{id,name,heroes:[mapId]}]
+// (the "heroes" key keeps the same shape the set picker already uses for items).
+export function mapGroups(sets, maps) {
+  return sets
+    .map((set) => ({ id: set.id, name: set.name, heroes: maps.filter((m) => m.setId === set.id).map((m) => m.id) }))
+    .filter((g) => g.heroes.length > 0);
+}
+
+// Maps whose id is in the chosen ids.
+export const chosenMaps = (maps, chosen) => maps.filter((m) => chosen.has(m.id));
+
 // Unique heroes from the chosen slugs, in the order of the sets.
 export function heroPool(sets, selected) {
   const chosen = new Set(selected);

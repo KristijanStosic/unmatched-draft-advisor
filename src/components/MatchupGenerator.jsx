@@ -6,7 +6,7 @@ import setsData from "@/data/sets.json";
 import matchupMaps from "@/data/matchupMaps.json";
 import adventureData from "@/data/adventure.json";
 import {
-  FAIR_MAX, FAIR_MIN, MAX_PLAYERS, TEAM_SPOTS, adventureMaps, fairPairs, heroPool, mapsFor, pickAdventure,
+  FAIR_MAX, FAIR_MIN, MAX_PLAYERS, TEAM_SPOTS, adventureMaps, chosenMaps, fairPairs, heroPool, mapGroups, mapsFor, pickAdventure,
   pickMatchupMap, pickOneVsOne, pickTwoVsTwo, placements, setsWithHeroes,
 } from "@/lib/randomMatchup";
 
@@ -19,7 +19,7 @@ const MODES = [
 ];
 
 /* Dropdown with every set (expandable) and its heroes as checkboxes. */
-function SetPicker({ sets, selected, onChange, names }) {
+function SetPicker({ sets, selected, onChange, names, label = "Sets & heroes", unit = "heroes" }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(() => new Set());
   const root = useRef(null);
@@ -50,13 +50,14 @@ function SetPicker({ sets, selected, onChange, names }) {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-10 w-full min-w-64 cursor-pointer items-center justify-between gap-3 rounded-lg border border-zinc-700 bg-zinc-950 px-3 text-sm font-semibold hover:border-amber-400/60"
+        className="flex h-10 w-full cursor-pointer items-center gap-3 rounded-lg border border-zinc-700 bg-zinc-950 px-3 text-sm font-semibold hover:border-amber-400/60"
       >
-        <span>Sets &amp; heroes · <span className="text-amber-300">{allSlugs.filter((s) => selected.has(s)).length}/{allSlugs.length} heroes</span></span>
+        <span className="truncate">{label}</span>
+        <span className="ml-auto shrink-0 whitespace-nowrap text-amber-300">{allSlugs.filter((s) => selected.has(s)).length}/{allSlugs.length} {unit}</span>
         <ChevronDown className={`size-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden="true" />
       </button>
       {open && (
-        <div className="absolute z-30 mt-1 w-full min-w-72 rounded-xl border border-zinc-700 bg-zinc-900 p-2 shadow-2xl sm:w-96">
+        <div className="absolute left-0 z-30 mt-1 w-full min-w-72 rounded-xl border border-zinc-700 bg-zinc-900 p-2 shadow-2xl">
           <div className="mb-2 flex gap-2">
             <Button type="button" size="sm" variant="outline" className="cursor-pointer" onClick={() => toggleHeroes(allSlugs, true)}>Select all</Button>
             <Button type="button" size="sm" variant="outline" className="cursor-pointer" onClick={() => toggleHeroes(allSlugs, false)}>Clear</Button>
@@ -129,8 +130,8 @@ function Portrait({ hero, className = "" }) {
 }
 
 const SIDE = {
-  a: { ring: "from-emerald-200 via-emerald-400 to-teal-600", glow: "shadow-emerald-500/50", diamond: "bg-emerald-400 text-emerald-950 border-emerald-100" },
-  b: { ring: "from-rose-200 via-rose-400 to-orange-600", glow: "shadow-rose-500/50", diamond: "bg-rose-400 text-rose-950 border-rose-100" },
+  a: { ring: "from-emerald-200 via-emerald-400 to-teal-600", glow: "shadow-emerald-500/50", diamond: "bg-emerald-400 text-emerald-950 border-emerald-100", bubble: "border-emerald-300 bg-emerald-950/95 text-emerald-50", tail: "border-emerald-300 bg-emerald-950" },
+  b: { ring: "from-rose-200 via-rose-400 to-orange-600", glow: "shadow-rose-500/50", diamond: "bg-rose-400 text-rose-950 border-rose-100", bubble: "border-rose-300 bg-rose-950/95 text-rose-50", tail: "border-rose-300 bg-rose-950" },
 };
 
 const initials = (name) => name.split(/[\s&]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -181,9 +182,16 @@ function MapBoard({ map, items, bySlug, npcs = [] }) {
               {/* Number in a diamond, like the start markers printed on the board */}
               <span
                 aria-label={`Start space ${n}`}
-                className={`absolute -top-[6%] -left-[6%] flex size-[34%] min-h-6 min-w-6 rotate-45 items-center justify-center rounded-md border-2 shadow-lg shadow-black/50 ${c.diamond}`}
+                className={`absolute -top-[4%] -left-[4%] flex size-[24%] min-h-5 min-w-5 rotate-45 items-center justify-center rounded border-2 shadow-lg shadow-black/50 ${c.diamond}`}
               >
-                <span className="-rotate-45 text-sm font-black sm:text-lg md:text-xl">{n}</span>
+                <span className="-rotate-45 text-[11px] font-black sm:text-sm md:text-base">{n}</span>
+              </span>
+              {/* Name in a speech bubble (below the token when it sits near the top edge) */}
+              <span
+                className={`pointer-events-none absolute left-1/2 z-10 w-max max-w-[170%] -translate-x-1/2 rounded-lg border px-1.5 py-0.5 text-center text-[10px] leading-tight font-bold shadow-lg shadow-black/50 sm:text-xs md:px-2 md:text-sm ${c.bubble} ${spot.y / map.height < 0.22 ? "top-full mt-1" : "bottom-full mb-1"}`}
+              >
+                {hero?.name ?? slug}
+                <span aria-hidden="true" className={`absolute left-1/2 size-2 -translate-x-1/2 rotate-45 border ${c.tail} ${spot.y / map.height < 0.22 ? "-top-1 border-r-0 border-b-0" : "-bottom-1 border-t-0 border-l-0"}`} />
               </span>
             </div>
           </div>
@@ -326,6 +334,7 @@ export default function MatchupGenerator({ heroes, index, isLoading }) {
   const [fair, setFair] = useState(false);
   const [players, setPlayers] = useState(2);
   const [selected, setSelected] = useState(null); // null = everything (until the user changes it)
+  const [selectedMaps, setSelectedMaps] = useState(null); // same idea for the map pool
   const [result, setResult] = useState(null);
   const [generating, setGenerating] = useState(false);
   const [message, setMessage] = useState("");
@@ -340,14 +349,19 @@ export default function MatchupGenerator({ heroes, index, isLoading }) {
   const pool = useMemo(() => heroPool(sets, chosen), [sets, chosen]);
   const spotsNeeded = MODES.find((m) => m.id === mode).spots;
   const adventure = mode === "adventure";
-  const usableMaps = adventure ? adventureMaps(matchupMaps) : mapsFor(matchupMaps, spotsNeeded);
+  const groups = useMemo(() => mapGroups(setsData, matchupMaps), []);
+  const mapNames = useMemo(() => new Map(matchupMaps.map((m) => [m.id, m.name])), []);
+  const allMapIds = useMemo(() => new Set(matchupMaps.map((m) => m.id)), []);
+  const chosenMapIds = selectedMaps ?? allMapIds;
+  const mapPool = useMemo(() => chosenMaps(matchupMaps, chosenMapIds), [chosenMapIds]);
+  const usableMaps = adventure ? adventureMaps(mapPool) : mapsFor(mapPool, spotsNeeded);
   const fairCount = useMemo(() => (mode === "1v1" && fair ? fairPairs(pool, index).length : 0), [mode, fair, pool, index]);
 
   const problem = isLoading ? "Loading hero data…"
     : mode === "1v1" && pool.length < 2 ? "Select at least 2 heroes."
     : mode === "2v2" && pool.length < 4 ? "Select at least 4 heroes for a 2 v 2."
     : adventure && pool.length < players ? `Select at least ${players} hero${players === 1 ? "" : "es"} for ${players} player${players === 1 ? "" : "s"}.`
-    : !usableMaps.length ? "No map with enough start spaces is available yet."
+    : !usableMaps.length ? (mapPool.length === matchupMaps.length ? "No map with enough start spaces is available yet." : adventure ? "Select at least one Adventure map in the map pool." : `Select at least one map with ${spotsNeeded} start spaces in the map pool.`)
     : mode === "1v1" && fair && fairCount === 0 ? `No ${FAIR_MIN}–${FAIR_MAX}% matchup exists in this selection. Add more heroes or turn off Fair matchup.`
     : "";
 
@@ -357,12 +371,12 @@ export default function MatchupGenerator({ heroes, index, isLoading }) {
     setMessage("");
     timer.current = setTimeout(() => {
       if (adventure) {
-        const game = pickAdventure({ pool, players, villains: adventureData.villains, minions: adventureData.minions, maps: matchupMaps });
+        const game = pickAdventure({ pool, players, villains: adventureData.villains, minions: adventureData.minions, maps: mapPool });
         setResult(game ? { mode, game, map: game.map, id: Date.now() } : null);
         setGenerating(false);
         return;
       }
-      const map = pickMatchupMap(matchupMaps, spotsNeeded);
+      const map = pickMatchupMap(mapPool, spotsNeeded);
       const match = mode === "1v1" ? pickOneVsOne(pool, index, { fair }) : pickTwoVsTwo(pool);
       setResult(match && map ? { mode, fair, match, map, id: Date.now() } : null);
       setGenerating(false);
@@ -383,9 +397,6 @@ export default function MatchupGenerator({ heroes, index, isLoading }) {
               </button>
             ))}
           </div>
-          <div className="min-w-64 flex-1 sm:max-w-sm">
-            <SetPicker sets={sets} selected={chosen} onChange={setSelected} names={names} />
-          </div>
           {mode === "1v1" && (
             <label className="flex h-10 cursor-pointer items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-950 px-3 text-sm font-semibold">
               <input type="checkbox" checked={fair} onChange={(e) => setFair(e.target.checked)} className="size-4 accent-amber-400" />
@@ -403,9 +414,13 @@ export default function MatchupGenerator({ heroes, index, isLoading }) {
             </div>
           )}
           <Button type="button" size="lg" onClick={generate} disabled={Boolean(problem) || generating} aria-busy={generating}
-            className="h-10 cursor-pointer gap-2 border border-amber-400 bg-amber-400 px-6 font-semibold text-zinc-950 hover:bg-amber-300 disabled:opacity-50">
+            className="ml-auto h-10 cursor-pointer gap-2 border border-amber-400 bg-amber-400 px-6 font-semibold text-zinc-950 hover:bg-amber-300 disabled:opacity-50">
             {generating ? <><span className="map-spinner" aria-hidden="true" /> Generating…</> : <><Dices className="size-4" aria-hidden="true" /> Generate</>}
           </Button>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <SetPicker sets={sets} selected={chosen} onChange={setSelected} names={names} />
+          <SetPicker sets={groups} selected={chosenMapIds} onChange={setSelectedMaps} names={mapNames} label="Maps" unit="maps" />
         </div>
         <p className="text-xs text-zinc-400">
           {pool.length} heroes in the pool · {usableMaps.length} map{usableMaps.length === 1 ? "" : "s"} {adventure ? "with a villain space" : `with ${spotsNeeded} start spaces`}

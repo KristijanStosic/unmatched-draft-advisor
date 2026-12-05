@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { memo, useState } from "react";
 import { Check, Ban } from "lucide-react";
 
-export default function HeroCard({
+function HeroCard({
   hero,
   isSelected,
   onToggle,
@@ -54,3 +54,5 @@ export default function HeroCard({
     </button>
   );
 }
+
+export default memo(HeroCard);

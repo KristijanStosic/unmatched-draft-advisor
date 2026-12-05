@@ -2,7 +2,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { RotateCcw, Save, Trash2, BarChart3 } from "lucide-react";
+import { RotateCcw, Save, Trash2 } from "lucide-react";
 
 export default function RosterPanel({
   heroes,
@@ -10,7 +10,6 @@ export default function RosterPanel({
   onSave,
   onReset,
   isSaved,
-  onStatistics,
 }) {
   return (
     <Card className="border-amber-900/40 bg-zinc-900 text-zinc-100">
@@ -33,16 +32,16 @@ export default function RosterPanel({
             Roster is empty. Add heroes to the list
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {heroes.map((hero) => (
               <div
                 key={hero.slug}
-                className="flex items-center gap-3 rounded-lg border border-zinc-800 p-2 hover:cursor-pointer"
+                className="flex items-center gap-2 rounded-lg border border-zinc-800 p-1.5 hover:cursor-pointer"
               >
                 <img
                   src={hero.image}
                   alt=""
-                  className="h-14 w-10 rounded object-cover"
+                  className="h-12 w-9 shrink-0 rounded object-cover"
                   onError={(event) => {
                     event.currentTarget.style.visibility = "hidden";
                   }}
@@ -67,7 +66,6 @@ export default function RosterPanel({
         )}
 
         <div className="flex flex-wrap gap-2">
-          <Button className="cursor-pointer" variant="outline" onClick={onStatistics}><BarChart3 className="mr-2 h-4 w-4" />Statistics</Button>
           <Button className="hover:cursor-pointer" onClick={onSave}>
             <Save className="mr-2 h-4 w-4" />
             Save roster

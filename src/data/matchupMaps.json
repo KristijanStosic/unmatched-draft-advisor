@@ -35,8 +35,7 @@
       "zones": 8,
       "spaces": 37,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 8
+      "rangedCenter": 3
     }
   },
   {
@@ -65,9 +64,7 @@
       "zones": 8,
       "spaces": 31,
       "moveCenter": 5,
-      "rangedCenter": 4,
-      "hardCutoffs": 6,
-      "illustrator": "Yuta Onoda"
+      "rangedCenter": 4
     }
   },
   {
@@ -106,9 +103,7 @@
       "zones": 7,
       "spaces": 32,
       "moveCenter": 4,
-      "rangedCenter": 2,
-      "hardCutoffs": 8,
-      "illustrator": "Ian O'Toole"
+      "rangedCenter": 2
     }
   },
   {
@@ -147,9 +142,7 @@
       "zones": 9,
       "spaces": 32,
       "moveCenter": 4,
-      "rangedCenter": 2,
-      "hardCutoffs": 8,
-      "illustrator": "Roland MacDonald"
+      "rangedCenter": 2
     }
   },
   {
@@ -188,9 +181,7 @@
       "zones": 8,
       "spaces": 30,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 12,
-      "illustrator": "Nastya Lehn"
+      "rangedCenter": 3
     }
   },
   {
@@ -229,9 +220,7 @@
       "zones": 10,
       "spaces": 32,
       "moveCenter": 5,
-      "rangedCenter": 4,
-      "hardCutoffs": 23,
-      "illustrator": "Nastya Lehn"
+      "rangedCenter": 4
     }
   },
   {
@@ -270,9 +259,7 @@
       "zones": 8,
       "spaces": 33,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 8,
-      "illustrator": "Garrett Kaida"
+      "rangedCenter": 3
     }
   },
   {
@@ -311,9 +298,7 @@
       "zones": 7,
       "spaces": 29,
       "moveCenter": 5,
-      "rangedCenter": 2,
-      "hardCutoffs": 4,
-      "illustrator": "Ian O'Toole"
+      "rangedCenter": 2
     }
   },
   {
@@ -352,9 +337,7 @@
       "zones": 7,
       "spaces": 30,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 7,
-      "illustrator": "Ian O'Toole"
+      "rangedCenter": 3
     }
   },
   {
@@ -383,9 +366,7 @@
       "zones": 7,
       "spaces": 30,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 6,
-      "illustrator": "Ian O'Toole"
+      "rangedCenter": 3
     }
   },
   {
@@ -424,9 +405,7 @@
       "zones": 8,
       "spaces": 32,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 6,
-      "illustrator": "Garrett Kaida"
+      "rangedCenter": 3
     }
   },
   {
@@ -455,9 +434,7 @@
       "zones": 7,
       "spaces": 29,
       "moveCenter": 4,
-      "rangedCenter": 1,
-      "hardCutoffs": 7,
-      "illustrator": "Brian Patterson"
+      "rangedCenter": 1
     }
   },
   {
@@ -496,9 +473,7 @@
       "zones": 8,
       "spaces": 31,
       "moveCenter": 6,
-      "rangedCenter": 3,
-      "hardCutoffs": 4,
-      "illustrator": "Alexander Wells"
+      "rangedCenter": 3
     }
   },
   {
@@ -547,16 +522,8 @@
         "y": 374
       },
       {
-        "x": 333,
-        "y": 452
-      },
-      {
         "x": 791,
         "y": 484
-      },
-      {
-        "x": 675,
-        "y": 280
       }
     ],
     "adventure": true,
@@ -568,9 +535,7 @@
       "zones": 10,
       "spaces": 42,
       "moveCenter": 6,
-      "rangedCenter": 4,
-      "hardCutoffs": 18,
-      "illustrator": "Nastya Lehn"
+      "rangedCenter": 4
     }
   },
   {
@@ -609,9 +574,7 @@
       "zones": 7,
       "spaces": 28,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 12,
-      "illustrator": "Garrett Kaida"
+      "rangedCenter": 3
     }
   },
   {
@@ -650,9 +613,7 @@
       "zones": 6,
       "spaces": 30,
       "moveCenter": 5,
-      "rangedCenter": 2,
-      "hardCutoffs": 3,
-      "illustrator": "Ian O'Toole"
+      "rangedCenter": 2
     }
   },
   {
@@ -701,16 +662,8 @@
         "y": 260
       },
       {
-        "x": 788,
-        "y": 528
-      },
-      {
         "x": 524,
         "y": 344
-      },
-      {
-        "x": 640,
-        "y": 636
       }
     ],
     "adventure": true,
@@ -722,8 +675,7 @@
       "zones": 8,
       "spaces": 44,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 15
+      "rangedCenter": 3
     }
   },
   {
@@ -762,9 +714,7 @@
       "zones": 8,
       "spaces": 32,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 9,
-      "illustrator": "Nastya Lehn"
+      "rangedCenter": 3
     }
   },
   {
@@ -819,10 +769,6 @@
       {
         "x": 821,
         "y": 373
-      },
-      {
-        "x": 775,
-        "y": 230
       }
     ],
     "adventure": true,
@@ -834,9 +780,7 @@
       "zones": 7,
       "spaces": 42,
       "moveCenter": 5,
-      "rangedCenter": 2,
-      "hardCutoffs": 5,
-      "illustrator": "Nastya Lehn"
+      "rangedCenter": 2
     }
   },
   {
@@ -865,9 +809,7 @@
       "zones": 6,
       "spaces": 28,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 13,
-      "illustrator": "Simon Prades"
+      "rangedCenter": 3
     }
   },
   {
@@ -906,9 +848,7 @@
       "zones": 7,
       "spaces": 29,
       "moveCenter": 4,
-      "rangedCenter": 2,
-      "hardCutoffs": 0,
-      "illustrator": "Ian O'Toole"
+      "rangedCenter": 2
     }
   },
   {
@@ -947,9 +887,7 @@
       "zones": 6,
       "spaces": 34,
       "moveCenter": 4,
-      "rangedCenter": 2,
-      "hardCutoffs": 7,
-      "illustrator": "Simon Prades"
+      "rangedCenter": 2
     }
   },
   {
@@ -988,9 +926,7 @@
       "zones": 6,
       "spaces": 38,
       "moveCenter": 6,
-      "rangedCenter": 3,
-      "hardCutoffs": 15,
-      "illustrator": "Alexander Wells"
+      "rangedCenter": 3
     }
   },
   {
@@ -1019,9 +955,7 @@
       "zones": 7,
       "spaces": 30,
       "moveCenter": 6,
-      "rangedCenter": 3,
-      "hardCutoffs": 0,
-      "illustrator": "Juan Esteban Rodríguez"
+      "rangedCenter": 3
     }
   },
   {
@@ -1060,9 +994,7 @@
       "zones": 7,
       "spaces": 29,
       "moveCenter": 6,
-      "rangedCenter": 2,
-      "hardCutoffs": 7,
-      "illustrator": "Ian O'Toole"
+      "rangedCenter": 2
     }
   },
   {
@@ -1101,9 +1033,7 @@
       "zones": 8,
       "spaces": 34,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 8,
-      "illustrator": "Nastya Lehn"
+      "rangedCenter": 3
     }
   },
   {
@@ -1142,9 +1072,7 @@
       "zones": 6,
       "spaces": 31,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 5,
-      "illustrator": "Heather Vaughan"
+      "rangedCenter": 3
     }
   },
   {
@@ -1173,9 +1101,7 @@
       "zones": 6,
       "spaces": 26,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 2,
-      "illustrator": "Simon Prades"
+      "rangedCenter": 3
     }
   },
   {
@@ -1230,10 +1156,6 @@
       {
         "x": 332,
         "y": 288
-      },
-      {
-        "x": 114,
-        "y": 148
       }
     ],
     "adventure": true,
@@ -1245,8 +1167,7 @@
       "zones": 7,
       "spaces": 42,
       "moveCenter": 5,
-      "rangedCenter": 2,
-      "hardCutoffs": 15
+      "rangedCenter": 2
     }
   },
   {
@@ -1285,9 +1206,7 @@
       "zones": 6,
       "spaces": 35,
       "moveCenter": 6,
-      "rangedCenter": 3,
-      "hardCutoffs": 11,
-      "illustrator": "Heather Vaughan"
+      "rangedCenter": 3
     }
   },
   {
@@ -1326,9 +1245,7 @@
       "zones": 8,
       "spaces": 31,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 5,
-      "illustrator": "Ian O'Toole"
+      "rangedCenter": 3
     }
   },
   {
@@ -1367,8 +1284,7 @@
       "zones": 7,
       "spaces": 32,
       "moveCenter": 4,
-      "rangedCenter": 2,
-      "hardCutoffs": 13
+      "rangedCenter": 2
     }
   },
   {
@@ -1397,8 +1313,7 @@
       "zones": 7,
       "spaces": 30,
       "moveCenter": 5,
-      "rangedCenter": 3,
-      "hardCutoffs": 2
+      "rangedCenter": 3
     }
   },
   {
@@ -1427,8 +1342,7 @@
       "zones": 6,
       "spaces": 30,
       "moveCenter": 5,
-      "rangedCenter": 2,
-      "hardCutoffs": 4
+      "rangedCenter": 2
     }
   },
   {
@@ -1467,9 +1381,7 @@
       "zones": 8,
       "spaces": 33,
       "moveCenter": 5,
-      "rangedCenter": 2,
-      "hardCutoffs": 2,
-      "illustrator": "Simon Prades"
+      "rangedCenter": 2
     }
   },
   {
@@ -1498,9 +1410,36 @@
       "zones": 7,
       "spaces": 31,
       "moveCenter": 7,
-      "rangedCenter": 4,
-      "hardCutoffs": 4,
-      "illustrator": "Juan Esteban Rodríguez"
+      "rangedCenter": 4
+    }
+  },
+  {
+    "id": "yukon-1900",
+    "name": "Yukon-1900",
+    "file": "yukon-1900.jpg",
+    "width": 1337,
+    "height": 742,
+    "spots": [
+      {
+        "n": 1,
+        "x": 925,
+        "y": 514
+      },
+      {
+        "n": 2,
+        "x": 355,
+        "y": 75
+      }
+    ],
+    "title": "Yukon-1900",
+    "setId": "robin-hood-vs-bigfoot",
+    "size": "small",
+    "players": "1v1",
+    "info": {
+      "zones": 7,
+      "spaces": 31,
+      "moveCenter": 7,
+      "rangedCenter": 4
     }
   }
 ]

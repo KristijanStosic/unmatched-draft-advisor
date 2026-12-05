@@ -4,6 +4,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { runDeckSync } from "./scripts/syncDecks.mjs"
+import { runSidekickSync } from "./scripts/syncSidekicks.mjs"
 
 const root = fileURLToPath(new URL(".", import.meta.url))
 const decksDirectory = join(root, "public", "decks")
@@ -31,8 +32,30 @@ function deckSync() {
   }
 }
 
+// Same idea for sidekick portraits: keeps src/data/sidekickImages.json in sync with public/sidekicks.
+function sidekickSync() {
+  const sync = () => runSidekickSync({ root }).catch((error) => console.error("[sidekicks]", error.message))
+  return {
+    name: "sidekick-sync",
+    async buildStart() {
+      await sync()
+    },
+    configureServer(server) {
+      server.watcher.add(join(root, "public", "sidekicks"))
+      let timer
+      const onChange = (file) => {
+        if (!file.replaceAll("\\", "/").includes("/public/sidekicks/")) return
+        if (!/\.(avif|jpe?g|png|webp)$/i.test(file)) return
+        clearTimeout(timer)
+        timer = setTimeout(sync, 200)
+      }
+      server.watcher.on("add", onChange).on("unlink", onChange)
+    },
+  }
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), deckSync()],
+  plugins: [react(), tailwindcss(), deckSync(), sidekickSync()],
   resolve: {
     alias: {
       // Replaces path.resolve(__dirname, "./src")

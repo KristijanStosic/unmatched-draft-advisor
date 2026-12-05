@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Map Coordinates Helper</title>
+<style>
+  /* Layout: sticky toolbar on top, scrollable zoomable map, JSON output below. Phone first. */
+  :root {
+    --bg: #f5f5f4; --panel: #ffffff; --fg: #1c1917; --muted: #6b645e; --line: #d6d3d1;
+    --btn: #e7e5e4; --accent: #b45309; --accent-fg: #ffffff;
+    --spot: #22c55e; --villain: #a855f7; --minion: #f59e0b; --code-bg: #1c1917; --code-fg: #bef264;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #18181b; --panel: #27272a; --fg: #e4e4e7; --muted: #a1a1aa; --line: #3f3f46;
+      --btn: #3f3f46; --accent: #f59e0b; --accent-fg: #1c1917; --code-bg: #09090b; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #18181b; --panel: #27272a; --fg: #e4e4e7; --muted: #a1a1aa; --line: #3f3f46;
+    --btn: #3f3f46; --accent: #f59e0b; --accent-fg: #1c1917; --code-bg: #09090b; color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif;
+    padding-block: 0 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  h1 { font-size: 18px; margin: 14px 0 4px; }
+  p { margin: 4px 0 10px; color: var(--muted); line-height: 1.45; }
+  .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); padding: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+  button, .file { font: inherit; font-size: 14px; background: var(--btn); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; cursor: pointer; touch-action: manipulation; }
+  button.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+  button:focus-visible, .file:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .viewer { margin-top: 10px; max-height: 62vh; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); touch-action: pan-x pan-y; }
+  #stage { position: relative; line-height: 0; width: 100%; }
+  #img { width: 100%; height: auto; display: block; cursor: crosshair; user-select: none; -webkit-user-drag: none; }
+  .dot { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font: 700 12px/1 Inter, system-ui, sans-serif; color: #000; border: 2px solid #000; pointer-events: none; }
+  .ring { position: absolute; transform: translate(-50%, -50%); border: 2px solid var(--accent); border-radius: 50%; pointer-events: none; opacity: .8; }
+  .spot { background: var(--spot); } .villain { background: var(--villain); } .minion { background: var(--minion); }
+  .empty { padding: 28px 16px; text-align: center; color: var(--muted); line-height: 1.5; }
+  textarea { width: 100%; height: 280px; background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: 12px/1.4 ui-monospace, Menlo, monospace; resize: vertical; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  #msg { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<h1>Map coordinates helper</h1>
+<p>Open a map image, choose what you are placing, then tap anywhere inside a circle. The tool finds the circle's black outline and snaps to its exact center. Zoom in only if circles are small. The JSON at the bottom is ready to paste into <code>matchupMaps.json</code>.</p>
+
+<div class="bar">
+  <label class="file" for="file">Open map image</label>
+  <input id="file" type="file" accept="image/*">
+  <button id="m-spot" class="on" type="button">Start spaces 1–4</button>
+  <button id="m-villain" type="button">Villain (5)</button>
+  <button id="m-minion" type="button">Minions</button>
+  <button id="zin" type="button" aria-label="Zoom in">Zoom +</button>
+  <button id="zout" type="button" aria-label="Zoom out">Zoom −</button>
+  <button id="undo" type="button">Undo</button>
+  <button id="clear" type="button">Clear</button>
+</div>
+
+<div class="viewer" id="viewer">
+  <div id="stage">
+    <img id="img" alt="Map">
+    <div class="empty" id="empty">No image yet. Tap “Open map image” and choose the map picture from your phone.</div>
+  </div>
+</div>
+
+<div class="row"><span id="size"></span></div>
+<p style="margin-top:14px">JSON for this map:</p>
+<textarea id="out" readonly aria-label="Generated JSON"></textarea>
+<div class="row"><button id="copy" type="button">Copy JSON</button><span id="msg"></span></div>
+
+<script>
+const W = 1337;
+const SNAP = (() => {
+  function gray(data, w, h) {
+    const g = new Uint8Array(w * h);
+    for (let i = 0, p = 0; i < g.length; i++, p += 4) g[i] = (data[p] * 77 + data[p + 1] * 151 + data[p + 2] * 28) >> 8;
+    return g;
+  }
+  // Snap a tap to the circle around it: the ring of black outline that encloses the tap point.
+  function circleAround(g, w, h, t) {
+    const dark = (x, y) => x >= 0 && y >= 0 && x < w && y < h && g[y * w + x] < 60;
+    const N = 72, cs = [], sn = [];
+    for (let i = 0; i < N; i++) { cs.push(Math.cos(i * 2 * Math.PI / N)); sn.push(Math.sin(i * 2 * Math.PI / N)); }
+    const score = (cx, cy, r) => {
+      let hit = 0, tot = 0;
+      for (let i = 0; i < N; i++) {
+        const x = cx + r * cs[i], y = cy + r * sn[i];
+        if (x < 0 || y < 0 || x >= w || y >= h) continue;
+        tot++;
+        if (dark(Math.round(x), Math.round(y)) || dark(Math.round(x - cs[i]), Math.round(y - sn[i])) || dark(Math.round(x + cs[i]), Math.round(y + sn[i]))) hit++;
+      }
+      return tot >= N * 0.6 ? hit / tot : 0;
+    };
+    let best = { score: 0 };
+    for (let r = 30; r <= 72; r += 2) for (let cy = t.y - r + 4; cy <= t.y + r - 4; cy += 3) for (let cx = t.x - r + 4; cx <= t.x + r - 4; cx += 3) {
+      if (Math.hypot(cx - t.x, cy - t.y) > r - 4) continue;
+      const sc = score(cx, cy, r);
+      if (sc > best.score + 0.015 || (sc >= best.score - 0.015 && r > (best.r || 0) + 2 && sc >= 0.9)) best = { x: cx, y: cy, r, score: Math.max(sc, best.score || 0) };
+    }
+    if (!best.r) return null;
+    let ref = best;
+    for (let r = best.r - 3; r <= best.r + 3; r++) for (let cy = best.y - 3; cy <= best.y + 3; cy++) for (let cx = best.x - 3; cx <= best.x + 3; cx++) {
+      const sc = score(cx, cy, r);
+      if (sc > ref.score + 0.001) ref = { x: cx, y: cy, r, score: sc };
+    }
+    return ref;
+  }
+  return { gray, circleAround };
+})();
+const img = document.getElementById("img"), stage = document.getElementById("stage");
+const out = document.getElementById("out"), empty = document.getElementById("empty");
+const msg = document.getElementById("msg");
+let mode = "spot", zoom = 1, spots = [], villain = null, minions = [];
+img.hidden = true;
+
+function setMode(m) { mode = m; for (const k of ["spot", "villain", "minion"]) document.getElementById("m-" + k).classList.toggle("on", k === m); }
+for (const k of ["spot", "villain", "minion"]) document.getElementById("m-" + k).onclick = () => setMode(k);
+
+let G = null, GH = 0;
+function prepare() {
+  const h = Math.round(img.naturalHeight * W / img.naturalWidth);
+  const c = document.createElement("canvas"); c.width = W; c.height = h;
+  const t = c.getContext("2d", { willReadFrequently: true });
+  t.drawImage(img, 0, 0, W, h);
+  G = SNAP.gray(t.getImageData(0, 0, W, h).data, W, h); GH = h;
+}
+function applyZoom() { stage.style.width = (zoom * 100) + "%"; }
+document.getElementById("zin").onclick = () => { zoom = Math.min(5, zoom + 0.5); applyZoom(); };
+document.getElementById("zout").onclick = () => { zoom = Math.max(1, zoom - 0.5); applyZoom(); };
+
+document.getElementById("file").onchange = (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  img.onload = () => { prepare(); img.hidden = false; empty.hidden = true; spots = []; villain = null; minions = []; zoom = 1; applyZoom(); render(); };
+  img.onerror = () => { empty.hidden = false; empty.textContent = "That file could not be opened as an image."; };
+  img.src = url;
+};
+
+let busy = false;
+img.addEventListener("click", (e) => {
+  if (!img.naturalWidth || !G || busy) return;
+  const r = img.getBoundingClientRect(), k = W / img.naturalWidth;
+  let x = Math.round((e.clientX - r.left) / r.width * img.naturalWidth * k);
+  let y = Math.round((e.clientY - r.top) / r.height * img.naturalHeight * k);
+  busy = true; msg.textContent = "Finding the circle…";
+  setTimeout(() => {
+    let rad = 0;
+    try {
+      const c = SNAP.circleAround(G, W, GH, { x, y });
+      if (c && c.score >= 0.85) { x = c.x; y = c.y; rad = c.r; }
+    } catch (err) {}
+    const snapped = rad > 0;
+    if (mode === "spot") spots.push({ n: spots.length + 1, x, y, r: rad });
+    else if (mode === "villain") villain = { x, y, r: rad };
+    else minions.push({ x, y, r: rad });
+    busy = false; render();
+    msg.textContent = snapped ? "Snapped to the circle center." : "No circle found there, used your exact tap.";
+  }, 20);
+});
+
+document.getElementById("undo").onclick = () => { if (mode === "spot") spots.pop(); else if (mode === "villain") villain = null; else minions.pop(); render(); };
+document.getElementById("clear").onclick = () => { spots = []; villain = null; minions = []; render(); };
+document.getElementById("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(out.value); msg.textContent = "Copied."; }
+  catch (e) { out.focus(); out.select(); msg.textContent = "Selected. Use your phone's Copy."; }
+};
+
+function dot(cls, label, p, h) {
+  if (p.r) {
+    const ring = document.createElement("div");
+    ring.className = "ring";
+    ring.style.width = (p.r * 2 / W * 100) + "%"; ring.style.aspectRatio = "1";
+    ring.style.left = (p.x / W * 100) + "%"; ring.style.top = (p.y / h * 100) + "%";
+    stage.appendChild(ring);
+  }
+  const d = document.createElement("div");
+  d.className = "dot " + cls; d.textContent = label;
+  d.style.left = (p.x / W * 100) + "%"; d.style.top = (p.y / h * 100) + "%";
+  stage.appendChild(d);
+}
+function render() {
+  stage.querySelectorAll(".dot,.ring").forEach((d) => d.remove());
+  if (!img.naturalWidth) { out.value = ""; return; }
+  const h = Math.round(img.naturalHeight * W / img.naturalWidth);
+  spots.forEach((p) => dot("spot", p.n, p, h));
+  if (villain) dot("villain", "5", villain, h);
+  minions.forEach((p, i) => dot("minion", i + 1, p, h));
+  document.getElementById("size").textContent = `Image ${img.naturalWidth}×${img.naturalHeight}px → app space ${W}×${h}`;
+  const j = { width: W, height: h };
+  const strip = ({ r, ...o }) => o;
+  if (spots.length) j.spots = spots.map(strip);
+  if (villain) j.villain = strip(villain);
+  if (minions.length) j.minionSpots = minions.map(strip);
+  out.value = JSON.stringify(j, null, 2);
+  msg.textContent = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,14 +1,12 @@
 import { Children, useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, ChevronDown, ChevronRight, Heart, Footprints, Swords, Crosshair, Skull, Users, X, Search, Map as MapIcon } from "lucide-react";
+import { ArrowLeft, Check, ChevronDown, ChevronRight, Heart, Footprints, Swords, Crosshair, Skull, Users, Search } from "lucide-react";
 import heroData from "@/data/heroes.json";
 import sets from "@/data/sets.json";
 import matchupMaps from "@/data/matchupMaps.json";
 import adventure from "@/data/adventure.json";
-import npcData from "@/data/npcs.json";
 
 const BASE = import.meta.env.BASE_URL;
 const heroBySlug = new Map(heroData.map((h) => [h.slug, h]));
-const npcById = new Map([...adventure.villains, ...adventure.minions].map((n) => [n.id, n]));
 const setById = new Map(sets.map((s) => [s.id, s]));
 const mapById = new Map(matchupMaps.map((m) => [m.id, m]));
 const villainByMap = new Map(adventure.villains.map((v) => [v.map, v]));
@@ -37,50 +35,50 @@ function Chip({ children, tone = "zinc", className = "", solid = false, big = fa
   );
 }
 
-function Stat({ icon: Icon, label, value }) {
-  return (
-    <div className="flex flex-1 flex-col items-center rounded-xl border border-zinc-700 bg-zinc-900/80 px-3 py-2">
-      <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-zinc-400">
-        <Icon className="size-3.5" aria-hidden="true" /> {label}
-      </span>
-      <span className="text-xl font-extrabold text-amber-300">{value ?? "–"}</span>
-    </div>
-  );
-}
+// function Stat({ icon: Icon, label, value }) {
+//   return (
+//     <div className="flex flex-1 flex-col items-center rounded-xl border border-zinc-700 bg-zinc-900/80 px-3 py-2">
+//       <span className="flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wide text-zinc-400">
+//         <Icon className="size-3.5" aria-hidden="true" /> {label}
+//       </span>
+//       <span className="text-xl font-extrabold text-amber-300">{value ?? "–"}</span>
+//     </div>
+//   );
+// }
 
-function AttackChip({ type, solid = false, big = false }) {
+function AttackChip({ type, big = false }) {
   if (!type) return null;
   const ranged = /range/i.test(type);
   return (
-    <Chip tone={ranged ? "purple" : "red"} solid={solid} big={big}>
+    <span className={`inline-flex items-center gap-1 rounded-full border font-semibold ${big ? "px-3.5 py-1.5 text-sm" : "px-2.5 py-1 text-xs"} ${ranged ? "border-sky-300/60 bg-sky-300/25 text-sky-100" : "border-red-400/60 bg-red-500/30 text-red-100"}`}>
       {ranged ? <Crosshair className="size-3.5" aria-hidden="true" /> : <Swords className="size-3.5" aria-hidden="true" />}
       {ranged ? "Ranged" : "Melee"}
-    </Chip>
+    </span>
   );
 }
 
-function Modal({ onClose, children, label }) {
-  useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prev;
-    };
-  }, [onClose]);
-  return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={label}>
-      <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-zinc-700 bg-zinc-950 shadow-2xl sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
-        <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-10 cursor-pointer rounded-full border border-zinc-600 bg-zinc-900/90 p-2 text-zinc-200 hover:bg-zinc-800">
-          <X className="size-4" aria-hidden="true" />
-        </button>
-        {children}
-      </div>
-    </div>
-  );
-}
+// function Modal({ onClose, children, label }) {
+//   useEffect(() => {
+//     const onKey = (e) => e.key === "Escape" && onClose();
+//     window.addEventListener("keydown", onKey);
+//     const prev = document.body.style.overflow;
+//     document.body.style.overflow = "hidden";
+//     return () => {
+//       window.removeEventListener("keydown", onKey);
+//       document.body.style.overflow = prev;
+//     };
+//   }, [onClose]);
+//   return (
+//     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label={label}>
+//       <div className="relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-zinc-700 bg-zinc-950 shadow-2xl sm:rounded-2xl" onClick={(e) => e.stopPropagation()}>
+//         <button type="button" onClick={onClose} aria-label="Close" className="absolute right-3 top-3 z-10 cursor-pointer rounded-full border border-zinc-600 bg-zinc-900/90 p-2 text-zinc-200 hover:bg-zinc-800">
+//           <X className="size-4" aria-hidden="true" />
+//         </button>
+//         {children}
+//       </div>
+//     </div>
+//   );
+// }
 
 function Img({ src, alt, className = "", fallback }) {
   const [bad, setBad] = useState(false);
@@ -99,7 +97,7 @@ function Toolbar({ children, count, noun }) {
 
 function SearchBox({ value, onChange, placeholder }) {
   return (
-    <label className="relative min-w-[12rem] flex-1 sm:max-w-xs">
+    <label className="relative min-w-48 flex-1 sm:max-w-xs">
       <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
       <input className={`${inputCls} w-full pl-9`} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} />
     </label>
@@ -252,9 +250,8 @@ function HeroRow({ hero, onOpen }) {
         <div className="flex flex-wrap gap-2">
           {known ? (
             <>
-              <AttackChip type={hero.attack} solid />
+              <AttackChip type={hero.attack} />
               <Chip solid><Heart className="size-3.5 fill-rose-400 text-rose-400" aria-hidden="true" />{hero.hp}</Chip>
-              <Chip solid><Footprints className="size-3.5" aria-hidden="true" />{hero.move}</Chip>
             </>
           ) : (
             <Chip solid>Stats not published yet</Chip>
@@ -288,12 +285,11 @@ function HeroPage({ hero, onBack, go }) {
             <div className="flex flex-wrap gap-2">
               {hero.hp != null && (
                 <>
-                  <AttackChip type={hero.attack} solid big />
+                  <AttackChip type={hero.attack} big />
                   <Chip solid big><Heart className="size-4 fill-rose-400 text-rose-400" aria-hidden="true" />{hero.hp} HP</Chip>
                   <Chip solid big><Footprints className="size-4" aria-hidden="true" />Move {hero.move}</Chip>
                 </>
               )}
-              {hero.artist && hero.artist !== "-" && <Chip solid big>Art: {hero.artist}</Chip>}
             </div>
           </div>
           <div className="order-1 flex justify-center sm:order-2">
@@ -374,7 +370,6 @@ function MapCard({ map, onOpen }) {
       <p className="mt-0.5 text-sm font-semibold text-zinc-400">{setNameOf(map.setId)}</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         <Chip><Users className="size-3.5" aria-hidden="true" />{map.players}</Chip>
-        <Chip tone="amber">{map.spots.length} start spaces</Chip>
         {v && <Chip tone="purple"><Skull className="size-3.5" aria-hidden="true" />{v.name}</Chip>}
       </div>
       <div className="mt-3 overflow-hidden rounded-lg border-4 border-black bg-black" style={{ aspectRatio: `${map.width} / ${map.height}` }}>
@@ -395,21 +390,19 @@ function MapPage({ map, onBack, go }) {
         <h2 className="text-3xl font-black text-zinc-50 sm:text-4xl">{map.title}</h2>
         <button type="button" onClick={() => go("set", map.setId)} className="mt-1 cursor-pointer text-sm font-bold text-amber-400 underline-offset-4 hover:underline">{setNameOf(map.setId)}</button>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Chip tone="amber">{map.spots.length} start spaces</Chip>
-          {villain && <Chip tone="purple"><Skull className="size-3.5" aria-hidden="true" />Adventure · {villain.name}</Chip>}
+            {villain && <Chip tone="purple"><Skull className="size-3.5" aria-hidden="true" />Adventure · {villain.name}</Chip>}
         </div>
       </div>
       {map.info && (
         <div className="space-y-3">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-            {[["Players", map.players], ["Zones", map.info.zones], ["Spaces", map.info.spaces], ["Size", SIZE_LABEL[map.size][0].replace(" maps", "")], ["Move center", map.info.moveCenter], ["Ranged center", map.info.rangedCenter], ["Hard cutoffs", map.info.hardCutoffs]].map(([k, v]) => (
-              <div key={k} className="rounded-xl border border-zinc-700 bg-zinc-900/80 px-3 py-3 text-center">
-                <p className="text-xl font-extrabold text-amber-300">{v}</p>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-zinc-400">{k}</p>
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-6 lg:max-w-3xl">
+            {[["Players", map.players], ["Zones", map.info.zones], ["Spaces", map.info.spaces], ["Size", SIZE_LABEL[map.size][0].replace(" maps", "")], ["Move center", map.info.moveCenter], ["Ranged center", map.info.rangedCenter]].map(([k, v]) => (
+              <div key={k} className="rounded-lg border border-zinc-700 bg-zinc-900/80 px-2 py-1.5 text-center">
+                <p className="text-sm font-extrabold leading-tight text-amber-300">{v}</p>
+                <p className="text-[10px] font-semibold uppercase leading-tight tracking-wide text-zinc-400">{k}</p>
               </div>
             ))}
           </div>
-          {map.info.illustrator && <p className="text-sm text-zinc-400">Illustrated by <span className="font-semibold text-zinc-200">{map.info.illustrator}</span></p>}
         </div>
       )}
       <div className="relative overflow-hidden rounded-2xl border-4 border-black bg-black shadow-xl shadow-black/40" style={{ aspectRatio: `${map.width} / ${map.height}` }}>
@@ -544,84 +537,6 @@ function SetPage({ set, onBack, go }) {
   );
 }
 
-function HpByPlayers({ hp }) {
-  return (
-    <div>
-      <p className="mb-1.5 text-xs font-bold uppercase tracking-widest text-zinc-400">HP by player count</p>
-      <div className="grid grid-cols-4 gap-2">
-        {hp.map((v, i) => (
-          <div key={i} className="rounded-xl border border-zinc-700 bg-zinc-900/80 py-2 text-center">
-            <p className="text-[11px] font-semibold text-zinc-400">{i + 1}P</p>
-            <p className="flex items-center justify-center gap-1 text-xl font-extrabold text-amber-300"><Heart className="size-4" aria-hidden="true" />{v}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function NpcView({ kind, initial = null }) {
-  const villain = kind === "villains";
-  const list = (npcData[kind] || []).map((n) => ({ ...adventure[kind].find((x) => x.id === n.id), ...n }));
-  const [open, setOpen] = useState(() => list.find((n) => n.id === initial) || null);
-  const accent = villain ? "text-purple-300" : "text-orange-300";
-  return (
-    <div className="space-y-4">
-      <Toolbar count={list.length} noun={kind} />
-      <div className={`grid gap-4 ${villain ? "lg:grid-cols-2" : "sm:grid-cols-2 xl:grid-cols-3"}`}>
-        {list.map((n) => (
-          <button key={n.id} type="button" onClick={() => setOpen(n)} className={`group flex cursor-pointer overflow-hidden rounded-2xl border bg-zinc-900/60 text-left transition hover:-translate-y-1 hover:shadow-xl ${villain ? "border-purple-500/40 hover:border-purple-400 hover:shadow-purple-500/20" : "border-orange-500/30 hover:border-orange-400 hover:shadow-orange-500/20"}`}>
-            <Img src={`${BASE}adventure/${kind}/${n.id}.jpg`} alt={n.name} className="aspect-[3/4] w-32 shrink-0 object-cover sm:w-40" />
-            <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
-              <p className={`text-xs font-bold uppercase tracking-widest ${accent}`}>{setById.get(n.set)?.name}</p>
-              <p className="text-lg font-black leading-tight text-zinc-50">{n.name}</p>
-              {villain && (
-                <div className="flex flex-wrap gap-1.5">
-                  {n.difficulty && <Chip tone={n.difficulty === "Easy" ? "green" : "amber"}>{n.difficulty}</Chip>}
-                  <Chip tone="amber"><Heart className="size-3" aria-hidden="true" />{n.hpByPlayers[0]}–{n.hpByPlayers[3]}</Chip>
-                  {n.map && <Chip tone="green"><MapIcon className="size-3" aria-hidden="true" />{mapById.get(n.map)?.name}</Chip>}
-                </div>
-              )}
-              <p className="line-clamp-4 text-sm text-zinc-300">{n.text}</p>
-            </div>
-          </button>
-        ))}
-      </div>
-      {open && (
-        <Modal onClose={() => setOpen(null)} label={open.name}>
-          <div className="grid sm:grid-cols-[16rem_1fr]">
-            <Img src={`${BASE}adventure/${kind}/${open.id}.jpg`} alt={open.name} className="aspect-[3/4] w-full object-cover sm:h-full" />
-            <div className="space-y-4 p-5 pr-14 sm:p-6 sm:pr-14">
-              <div>
-                <p className={`text-xs font-bold uppercase tracking-widest ${accent}`}>{villain ? "Villain" : "Minion"} · {setById.get(open.set)?.name}</p>
-                <h3 className="text-2xl font-black text-zinc-50">{open.name}</h3>
-              </div>
-              <p className="text-justify text-sm leading-relaxed text-zinc-200 hyphens-auto" lang="en">{open.text}</p>
-              {villain && (
-                <>
-                  <HpByPlayers hp={open.hpByPlayers} />
-                  <div className="flex flex-wrap gap-2">
-                    {open.difficulty && <Chip tone={open.difficulty === "Easy" ? "green" : "amber"}>Difficulty: {open.difficulty}</Chip>}
-                    {open.map && <Chip tone="green"><MapIcon className="size-3.5" aria-hidden="true" />Plays on {mapById.get(open.map)?.name}</Chip>}
-                  </div>
-                  {open.win && <p className="text-sm text-zinc-300"><span className="font-bold text-emerald-300">Win:</span> {open.win}</p>}
-                  {open.lose && <p className="text-sm text-zinc-300"><span className="font-bold text-rose-300">Lose:</span> {open.lose}</p>}
-                  {open.mechanics?.map((m) => (
-                    <div key={m.title} className="rounded-xl border border-purple-500/30 bg-purple-500/5 p-4">
-                      <p className="text-xs font-bold uppercase tracking-widest text-purple-300">{m.title}</p>
-                      <p className="mt-1.5 text-sm leading-relaxed text-zinc-200">{m.text}</p>
-                    </div>
-                  ))}
-                </>
-              )}
-            </div>
-          </div>
-        </Modal>
-      )}
-    </div>
-  );
-}
-
 export default function GameInfo(props) {
   return (
     <div className="overflow-x-clip">
@@ -652,21 +567,11 @@ function GameInfoInner({ section }) {
     if (view.type === "map" && mapById.has(view.id)) return <MapPage key={view.id} map={mapById.get(view.id)} onBack={back} go={go} />;
     if (view.type === "set" && setById.has(view.id)) return <SetPage key={view.id} set={setById.get(view.id)} onBack={back} go={go} />;
   }
-  if (view && (view.type === "villain" || view.type === "minion")) {
-    return (
-      <div className="space-y-5">
-        <BackButton onClick={back}>Back</BackButton>
-        <NpcView key={view.id} kind={view.type === "villain" ? "villains" : "minions"} initial={view.id} />
-      </div>
-    );
-  }
   return (
     <div>
       {section === "game-heroes" && <Heroes go={go} />}
       {section === "game-maps" && <MapsView go={go} />}
       {section === "game-sets" && <SetsView go={go} />}
-      {section === "game-villains" && <NpcView kind="villains" />}
-      {section === "game-minions" && <NpcView kind="minions" />}
     </div>
   );
 }

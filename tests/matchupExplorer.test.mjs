@@ -28,3 +28,10 @@ test('head-to-head results reverse perspective and retain games; missing data is
   assert.equal(matchup(index,'b','a').games,10000);
   assert.equal(matchup(index,'b','c'),null);
 });
+
+import { teamMatchups } from "../src/lib/matchupExplorer.js";
+test("teamMatchups returns the four cross pairings", () => {
+  const rows = teamMatchups(new Map(), ["a", "b"], ["c", "d"]);
+  assert.deepEqual(rows.map((r) => `${r.a}${r.b}`), ["ac", "ad", "bc", "bd"]);
+  assert.equal(teamMatchups(new Map(), ["a", ""], ["c", "d"]).length, 2);
+});

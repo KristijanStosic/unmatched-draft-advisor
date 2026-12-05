@@ -40,3 +40,16 @@ export function closeMatchups(heroes, index, heroSlug = "", minimumGames = 1) {
       a.b.name.localeCompare(b.b.name),
   );
 }
+
+// 2 vs 2: the four cross pairings (left hero vs right hero). Entries may be "" (not chosen).
+export function teamMatchups(index, left, right) {
+  const rows = [];
+  for (const a of left) {
+    for (const b of right) {
+      if (!a || !b || a === b) continue;
+      const data = matchup(index, a, b);
+      rows.push({ a, b, games: data?.games ?? null, wins: data?.wins ?? null, rate: data?.rate ?? null });
+    }
+  }
+  return rows;
+}
