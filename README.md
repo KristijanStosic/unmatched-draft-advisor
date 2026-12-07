@@ -73,7 +73,7 @@ Za Git deploy: postavi izvorni projekat u svoj repozitorijum, poveži ga sa Netl
 
 ## Buduće ažuriranje podataka
 Samo vlasnik sa pristupom Netlify nalogu/repozitorijumu objavljuje promene:
-1. Zameni public/data/hero-matchups-unmatched.csv i/ili public/data/hero-win-rates-unmatched.csv. Zadrži tačna imena, CSV kolone i format postojećih datoteka.
+1. Ubaci nove CSV fajlove u public/data, pod originalnim imenima (hero-variant-matchups-unmatched.csv, hero-variant-win-rates-unmatched.csv) bez preimenovanja; ako postoje i stara imena (hero-matchups-unmatched.csv, hero-win-rates-unmatched.csv), "variant" fajlovi imaju prednost, pa stare obriši ili prepiši. Zadrži tačna imena, CSV kolone i format postojećih datoteka.
 2. Pokreni npm run build (preporučeno i npm test).
 3. Za Drop objavi ceo nov dist folder na ISTOM Netlify sajtu; za Git deploy commit/push pokreće novi build.
 4. Posle završenog deploya osveži stranicu. Već otvorena stranica zadržava podatke u memoriji do ponovnog učitavanja.
@@ -130,3 +130,15 @@ Put a portrait in `public/sidekicks/` named after the sidekick: `bess.jpg`. When
 In `src/data/heroes.json` the `color` field of a hero is either a single color (`"#714d81"`, a gradient is made from it) or a complete CSS
 gradient used as it is, e.g. `"linear-gradient(90deg, rgb(216, 56, 32) 0%, rgb(119, 31, 18) 100%)"`. It styles the card on the heroes list
 and the header of the hero page.
+
+## Varijante heroja u CSV-u
+Matchup CSV ima kolone `Hero A Parent Slug` i `Hero B Parent Slug`, a win-rate CSV `Parent Hero` i `Parent Slug`. Heroj sa popunjenim parent slugom je varijanta (npr. Yennefer i Triss su varijante heroja Yennefer & Triss, Buffy Giles i Buffy Xander varijante heroja Buffy). Aplikacija:
+- sama sabira varijante u roditelja (Yennefer & Triss, Buffy), pa roster, draft, ban i generatori i dalje rade sa roditeljima;
+- u Matchups prozoru (Hero vs Hero, Close matchups, 2 vs 2) nudi i varijante posebno i roditelja;
+- u Statistics > Overall prikazuje varijante i roditelja.
+Stari CSV format (bez parent kolona) i dalje radi.
+
+## Hero Tiers (Tools > Hero Tiers, /tools/tiers)
+Dve liste (Include i Exclude) sa kartama heroja. Klikom izabereš heroje, a strelice između lista ih prebacuju. Izaberi generator (dugmad, ispod je opis), unesi broj igrača (igrači × 2 heroja) i broj tierova pa Generate. Heroji se biraju samo iz Include liste; Exclude zamenjuje banned listu iz originalne aplikacije.
+
+Prepisano iz *unmatched-draft-scorer* (Python) bez izmene logike: Sale's, Komarica's, Fair-enough, MBMP, Land of Unknown i Pure random generator, bodovanje (tiers/linear) i podela na tierove (Upper/Middle/Lower Tier ili Tier 1..n, heroji abecedno, ostatak ide u više tierove). Opcije: *Order by strength*, *Show scores*, *Copy names* po tieru. Kod: src/lib/draftScoring.js, src/lib/draftGenerators.js, testovi tests/draftGenerators.test.mjs. Nema ekvivalenta za „mandatory“ heroje iz originala.

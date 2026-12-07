@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { matchup } from "@/lib/draftStrategy";
+import { groupVariants, heroLabel } from "@/lib/heroGroups";
 import { closeMatchups, heroPoolMatchups, teamMatchups } from "@/lib/matchupExplorer";
 
 const pct = (n) => (n == null ? "N/A" : `${n.toFixed(1)}%`);
@@ -17,9 +18,14 @@ const selectClass =
 export default function MatchupExplorer({ open, onOpenChange, heroes, index, available, banned }) {
   const [poolHero, setPoolHero] = useState("");
   const poolHeroes = useMemo(
-    () => heroes
-      .filter((hero) => available.includes(hero.slug) && !banned.includes(hero.slug))
-      .sort((a, b) => a.name.localeCompare(b.name)),
+    () => groupVariants(
+      heroes
+        .filter((hero) => {
+          const family = hero.parent || hero.slug;
+          return (available.includes(hero.slug) || available.includes(family)) && !banned.includes(hero.slug) && !banned.includes(family);
+        })
+        .sort((a, b) => a.name.localeCompare(b.name)),
+    ),
     [heroes, available, banned],
   );
   const selectedHero = poolHeroes.find((hero) => hero.slug === poolHero);
@@ -42,7 +48,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
   const [minimum, setMinimum] = useState(1);
   const [search, setSearch] = useState("");
   const sorted = useMemo(
-    () => [...heroes].sort((a, b) => a.name.localeCompare(b.name)),
+    () => groupVariants([...heroes].sort((a, b) => a.name.localeCompare(b.name))),
     [heroes],
   );
   const a = heroes.find((h) => h.slug === first),
@@ -98,7 +104,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                       .filter((h) => h.slug !== exclude)
                       .map((h) => (
                         <option key={h.slug} value={h.slug}>
-                          {h.name}
+                          {heroLabel(h)}
                         </option>
                       ))}
                   </select>
@@ -147,7 +153,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                   <select className={selectClass} value={team[i]} onChange={(e) => setSlot(i, e.target.value)}>
                     <option value="">Choose a hero</option>
                     {sorted.filter((h) => !team.some((t, j) => j !== i && t === h.slug)).map((h) => (
-                      <option key={h.slug} value={h.slug}>{h.name}</option>
+                      <option key={h.slug} value={h.slug}>{heroLabel(h)}</option>
                     ))}
                   </select>
                 </label>
@@ -210,7 +216,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                 onChange={(event) => setPoolHero(event.target.value)}>
                 <option value="">Choose a hero</option>
                 {poolHeroes.map((hero) => (
-                  <option key={hero.slug} value={hero.slug}>{hero.name}</option>
+                  <option key={hero.slug} value={hero.slug}>{heroLabel(hero)}</option>
                 ))}
               </select>
             </label>
@@ -270,7 +276,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                   <option value="">All heroes</option>
                   {sorted.map((h) => (
                     <option key={h.slug} value={h.slug}>
-                      {h.name}
+                      {heroLabel(h)}
                     </option>
                   ))}
                 </select>

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { groupVariants, heroLabel } from "@/lib/heroGroups";
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -18,20 +20,27 @@ export default function StatisticsDialog({
   overallStats,
 }) {
   const [mode, setMode] = useState(initialMode);
+  const [sort, setSort] = useState({ key: "winRate", dir: "desc" });
+  // First click on a column sorts it from the largest value, the next one reverses it.
+  const sortBy = (key) => setSort((old) => (old.key === key ? { key, dir: old.dir === "desc" ? "asc" : "desc" } : { key, dir: "desc" }));
   const heroMap = new Map(heroes.map((h) => [h.slug, h]));
-  const rows =
+  const unsorted =
     mode === "overall"
       ? [...overallStats.values()]
           .map((item) => ({
             ...item,
             image:
               heroMap.get(item.slug)?.image ||
-              `${import.meta.env.BASE_URL}card-back-images/${item.slug}.jpg`,
+              `${import.meta.env.BASE_URL}card-back-images/${item.parent || item.slug}.jpg`,
           }))
-          .sort((a, b) => (b.winRate ?? -1) - (a.winRate ?? -1))
       : mode === "roster"
         ? rosterStats
         : [];
+  const rows = groupVariants([...unsorted].sort((a, b) => {
+    const x = a[sort.key], y = b[sort.key];
+    if (x == null || y == null) return (x == null) - (y == null) || a.name.localeCompare(b.name);
+    return (sort.dir === "desc" ? y - x : x - y) || (b.games ?? 0) - (a.games ?? 0) || a.name.localeCompare(b.name);
+  }));
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto border-amber-900/50 bg-zinc-800 text-zinc-100 sm:max-w-3xl">
@@ -68,8 +77,14 @@ export default function StatisticsDialog({
               <tr>
                 <th className="p-2">#</th>
                 <th className="p-2">Hero</th>
-                <th className="p-2 text-right">WR</th>
-                <th className="p-2 text-right">Games</th>
+                {[["winRate", "WR"], ["games", "Games"]].map(([key, label]) => (
+                  <th key={key} className="p-2 text-right" aria-sort={sort.key === key ? (sort.dir === "desc" ? "descending" : "ascending") : "none"}>
+                    <button type="button" onClick={() => sortBy(key)} className="inline-flex cursor-pointer items-center gap-1 rounded px-1 font-semibold hover:text-amber-300">
+                      {label}
+                      {sort.key !== key ? <ArrowUpDown className="size-3.5 opacity-50" aria-hidden="true" /> : sort.dir === "desc" ? <ArrowDown className="size-3.5 text-amber-300" aria-hidden="true" /> : <ArrowUp className="size-3.5 text-amber-300" aria-hidden="true" />}
+                    </button>
+                  </th>
+                ))}
                 <th className="p-2 text-right">Coverage</th>
               </tr>
             </thead>
@@ -77,7 +92,7 @@ export default function StatisticsDialog({
               {rows.map((h, i) => (
                 <tr key={h.slug} className="border-t border-zinc-800 hover:bg-zinc-900">
                   <td className="p-2 text-zinc-500">{i + 1}</td>
-                  <td className="p-2 font-medium">{h.name}</td>
+                  <td className={`p-2 font-medium ${h.parent ? "pl-6 text-zinc-300" : ""}`}>{heroLabel(h)}</td>
                   <td
                     className={`p-2 text-right font-semibold ${h.winRate >= 55 ? "text-emerald-400" : ""}`}
                   >

@@ -1,24 +1,34 @@
 import { useEffect, useState } from "react";
 import { parseMatchupCsv, parseOverallWinRatesCsv } from "@/lib/csvParser";
 
-const MATCHUPS_FILE = "hero-matchups-unmatched.csv";
-const OVERALL_FILE = "hero-win-rates-unmatched.csv";
+// The "variant" files (from the data source) win when both are in public/data; the old names still work.
+const MATCHUPS_FILES = ["hero-variant-matchups-unmatched.csv", "hero-matchups-unmatched.csv"];
+const OVERALL_FILES = ["hero-variant-win-rates-unmatched.csv", "hero-win-rates-unmatched.csv"];
+
+/* The first file that exists. A missing file can come back as the app's index.html, which is not a CSV. */
+async function fetchFirstCsv(names) {
+  for (const name of names) {
+    const response = await fetch(`${import.meta.env.BASE_URL}data/${name}`, { cache: "no-store" });
+    if (!response.ok) continue;
+    const text = await response.text();
+    if (!/^\s*</.test(text)) return text;
+  }
+  throw new Error(`Nedostaje CSV fajl u public/data (${names[names.length - 1]}).`);
+}
 
 /* Loads the two CSV files from public/data once, when the app starts. */
 export function useHeroData() {
-  const [state, setState] = useState({ heroes: [], matchups: [], overall: new Map(), isLoading: true, error: "" });
+  const [state, setState] = useState({ heroes: [], allHeroes: [], matchups: [], overall: new Map(), isLoading: true, error: "" });
 
   useEffect(() => {
     let active = true;
     async function load() {
       try {
-        const paths = [MATCHUPS_FILE, OVERALL_FILE].map((name) => `${import.meta.env.BASE_URL}data/${name}`);
-        const responses = await Promise.all(paths.map((path) => fetch(path, { cache: "no-store" })));
-        if (!responses[0].ok || !responses[1].ok) throw new Error("Nedostaje jedan od CSV fajlova u public/data.");
-        const [matchText, overallText] = await Promise.all(responses.map((response) => response.text()));
-        const parsed = parseMatchupCsv(matchText);
+        const [matchText, overallText] = await Promise.all([fetchFirstCsv(MATCHUPS_FILES), fetchFirstCsv(OVERALL_FILES)]);
         const overall = parseOverallWinRatesCsv(overallText);
-        if (active) setState({ heroes: parsed.heroes, matchups: parsed.matchups, overall, isLoading: false, error: "" });
+        const parentNames = Object.fromEntries([...overall.values()].filter((item) => item.variants).map((item) => [item.slug, item.name]));
+        const parsed = parseMatchupCsv(matchText, parentNames);
+        if (active) setState({ heroes: parsed.heroes, allHeroes: parsed.allHeroes, matchups: parsed.matchups, overall, isLoading: false, error: "" });
       } catch (e) {
         if (active) setState((old) => ({ ...old, isLoading: false, error: e.message }));
       }

@@ -27,7 +27,7 @@ function useOnceTrue(value) {
 
 export default function AppLayout() {
   const { pathname } = useLocation();
-  const { heroes, matchups, overall, index, validRoster, draftBans, error } = useAppData();
+  const { heroes, allHeroes, matchups, overall, index, validRoster, draftBans, error } = useAppData();
   const [statsOpen, setStatsOpen] = useState(false);
   const [statsMode, setStatsMode] = useState("roster");
   const [matchupsOpen, setMatchupsOpen] = useState(false);
@@ -98,7 +98,7 @@ export default function AppLayout() {
         </main>
         {matchupsLoaded && (
           <Suspense fallback={null}>
-            <MatchupExplorer available={validRoster} banned={draftBans} open={matchupsOpen} onOpenChange={setMatchupsOpen} heroes={heroes} index={index} />
+            <MatchupExplorer available={validRoster} banned={draftBans} open={matchupsOpen} onOpenChange={setMatchupsOpen} heroes={allHeroes} index={index} />
           </Suspense>
         )}
         {statsLoaded && (

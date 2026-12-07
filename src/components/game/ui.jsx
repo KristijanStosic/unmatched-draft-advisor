@@ -48,7 +48,7 @@ export function Toolbar({ children, count, noun }) {
 
 export function SearchBox({ value, onChange, placeholder }) {
   return (
-    <label className="relative min-w-[12rem] flex-1 sm:max-w-xs">
+    <label className="relative min-w-48 flex-1 sm:max-w-xs">
       <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
       <input className={`${inputCls} w-full pl-9`} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} />
     </label>

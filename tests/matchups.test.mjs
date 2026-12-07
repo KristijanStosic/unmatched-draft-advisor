@@ -33,3 +33,20 @@ test('invalid and zero-game records do not invent percentages', () => {
   const invalid = buildMatchupIndex([{ 'Hero A Slug': 'achilles', 'Hero B Slug': 'alice', Games: 0, 'Hero A Wins': 0 }]);
   assert.equal(getMatchupRows(hero, [alice], invalid)[0].winRate, null);
 });
+
+test("hero variants also count for their parent in the matchup index", async () => {
+  const { buildMatchupIndex } = await import("../src/lib/draftAnalysis.js");
+  const header = ["Hero A Slug", "Hero A Parent Slug", "Hero B Slug", "Hero B Parent Slug", "Games", "Hero A Wins"];
+  const row = (a, pa, b, pb, games, wins) => Object.fromEntries(header.map((k, i) => [k, [a, pa, b, pb, games, wins][i]]));
+  const index = buildMatchupIndex([
+    row("achilles", "", "yennefer", "yennefer-triss", "107", "52"),
+    row("achilles", "", "triss", "yennefer-triss", "20", "10"),
+    row("alice", "", "buffy-giles", "buffy", "3", "2"),
+  ]);
+  assert.deepEqual(index.get("achilles|yennefer"), { games: 107, wins: 52 });
+  assert.deepEqual(index.get("yennefer|achilles"), { games: 107, wins: 55 });
+  assert.deepEqual(index.get("achilles|yennefer-triss"), { games: 127, wins: 62 });
+  assert.deepEqual(index.get("yennefer-triss|achilles"), { games: 127, wins: 65 });
+  assert.deepEqual(index.get("buffy|alice"), { games: 3, wins: 1 });
+  assert.equal(index.get("yennefer|triss"), undefined);
+});

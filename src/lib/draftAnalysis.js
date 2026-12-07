@@ -42,8 +42,15 @@ export function buildMatchupIndex(matchups) {
       wins > games
     )
       continue;
-    add(a, b, games, wins);
-    add(b, a, games, games - wins);
+    // A variant also counts for its parent: "Yennefer" and "Triss" rows both add up to "Yennefer & Triss".
+    const parentA = String(row["Hero A Parent Slug"] || "").trim().toLowerCase();
+    const parentB = String(row["Hero B Parent Slug"] || "").trim().toLowerCase();
+    for (const x of parentA && parentA !== a ? [a, parentA] : [a])
+      for (const y of parentB && parentB !== b ? [b, parentB] : [b]) {
+        if (x === y) continue;
+        add(x, y, games, wins);
+        add(y, x, games, games - wins);
+      }
   }
   return index;
 }

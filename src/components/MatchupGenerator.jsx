@@ -182,7 +182,7 @@ function MapBoard({ map, items, bySlug, npcs = [] }) {
               {/* Number in a diamond, like the start markers printed on the board */}
               <span
                 aria-label={`Start space ${n}`}
-                className={`absolute -top-[4%] -left-[4%] flex size-[24%] min-h-5 min-w-5 rotate-45 items-center justify-center rounded border-2 shadow-lg shadow-black/50 ${c.diamond}`}
+                className={`absolute top-[-4%] left-[-4%] flex size-[24%] min-h-5 min-w-5 rotate-45 items-center justify-center rounded border-2 shadow-lg shadow-black/50 ${c.diamond}`}
               >
                 <span className="-rotate-45 text-[11px] font-black sm:text-sm md:text-base">{n}</span>
               </span>
@@ -210,7 +210,7 @@ function MapBoard({ map, items, bySlug, npcs = [] }) {
                 <NpcPortrait npc={npc} kind={kind} className="size-full rounded-full border-2 border-zinc-950/80 text-sm sm:text-xl" />
               </div>
               {villain && (
-                <span aria-label="Villain space 5" className="absolute -top-[6%] -left-[6%] flex size-[34%] min-h-6 min-w-6 rotate-45 items-center justify-center rounded-md border-2 border-fuchsia-100 bg-fuchsia-400 text-fuchsia-950 shadow-lg shadow-black/50">
+                <span aria-label="Villain space 5" className="absolute top-[-6%] left-[-6%] flex size-[34%] min-h-6 min-w-6 rotate-45 items-center justify-center rounded-md border-2 border-fuchsia-100 bg-fuchsia-400 text-fuchsia-950 shadow-lg shadow-black/50">
                   <span className="-rotate-45 text-sm font-black sm:text-lg md:text-xl">5</span>
                 </span>
               )}

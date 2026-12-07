@@ -1,0 +1,174 @@
+import { memo, useMemo, useState } from "react";
+import { ArrowLeft, ArrowRight, Shuffle } from "lucide-react";
+import HeroCard from "@/components/HeroCard";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { GENERATORS, generateRoster, splitTiers } from "@/lib/draftGenerators";
+import { createScorer } from "@/lib/draftScoring";
+
+const GRID = "grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] auto-rows-max content-start gap-2";
+const clampInt = (value, min, max) => Math.min(max, Math.max(min, Math.floor(Number(value)) || min));
+
+/* A box of hero cards; clicking a card selects it, the arrows between the boxes move the selected ones. */
+const HeroBox = memo(function HeroBox({ title, letter, tone, heroes, selected, onToggle, onSelectAll, onClear }) {
+  return (
+    <section aria-label={`${title} heroes`} className="flex min-w-0 flex-1 flex-col rounded-xl border border-zinc-800 bg-zinc-950/60">
+      <header className="flex flex-wrap items-center gap-2 border-b border-zinc-800 p-3">
+        <span className={`grid size-7 place-items-center rounded-md text-sm font-black ${tone}`} aria-hidden="true">{letter}</span>
+        <h2 className="font-bold">{title}</h2>
+        <span className="text-sm text-zinc-400">{heroes.length} heroes</span>
+        <div className="ml-auto flex gap-1">
+          <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={onSelectAll} disabled={!heroes.length}>Select all</Button>
+          <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={onClear} disabled={!heroes.some((h) => selected.has(h.slug))}>Clear</Button>
+        </div>
+      </header>
+      <div className={`${GRID} max-h-[28rem] min-h-40 overflow-y-auto p-3`}>
+        {heroes.map((hero) => (
+          <HeroCard key={hero.slug} hero={hero} isSelected={selected.has(hero.slug)} onToggle={onToggle} />
+        ))}
+        {!heroes.length && <p className="col-span-full p-4 text-center text-sm text-zinc-500">No heroes here.</p>}
+      </div>
+    </section>
+  );
+});
+
+export default function TierGenerator({ heroes, index, isLoading }) {
+  const [excluded, setExcluded] = useState(() => new Set());
+  const [selected, setSelected] = useState(() => new Set());
+  const [players, setPlayers] = useState(10);
+  const [tierCount, setTierCount] = useState(2);
+  const [generator, setGenerator] = useState(GENERATORS[0].name);
+  const [showScores, setShowScores] = useState(false);
+  const [byScore, setByScore] = useState(false);
+  const [result, setResult] = useState(null);
+  const [error, setError] = useState("");
+  const [copied, setCopied] = useState("");
+  const scorer = useMemo(() => createScorer(index), [index]);
+  const bySlug = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes]);
+  const current = GENERATORS.find((g) => g.name === generator);
+
+  const include = useMemo(() => heroes.filter((h) => !excluded.has(h.slug)), [heroes, excluded]);
+  const exclude = useMemo(() => heroes.filter((h) => excluded.has(h.slug)), [heroes, excluded]);
+
+  const toggle = (slug) => setSelected((old) => { const next = new Set(old); next.has(slug) ? next.delete(slug) : next.add(slug); return next; });
+  // The arrows move the selected heroes of the box they leave: right = to Exclude, left = back to Include.
+  const move = (toExclude) => {
+    const source = toExclude ? include : exclude;
+    const moving = source.filter((h) => selected.has(h.slug)).map((h) => h.slug);
+    if (!moving.length) return;
+    setExcluded((old) => { const next = new Set(old); moving.forEach((slug) => (toExclude ? next.add(slug) : next.delete(slug))); return next; });
+    setSelected((old) => { const next = new Set(old); moving.forEach((slug) => next.delete(slug)); return next; });
+  };
+  const selectAll = (list) => setSelected((old) => new Set([...old, ...list.map((h) => h.slug)]));
+  const clear = (list) => setSelected((old) => { const next = new Set(old); list.forEach((h) => next.delete(h.slug)); return next; });
+  const selectedIn = (list) => list.filter((h) => selected.has(h.slug)).length;
+
+  const wanted = players * 2;
+  const generate = () => {
+    try {
+      const drawn = generateRoster({ generator, count: wanted, pool: include.map((h) => h.slug), scorer });
+      setResult({ ...drawn, generator });
+      setError("");
+    } catch (e) {
+      setResult(null);
+      setError(e.message);
+    }
+  };
+  const nameOf = (slug) => bySlug.get(slug)?.name ?? slug;
+  const tiers = useMemo(
+    () => (result ? splitTiers(result.scored, tierCount, byScore, nameOf) : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [result, tierCount, byScore, bySlug],
+  );
+  const copyNames = async (tier) => {
+    try {
+      await navigator.clipboard.writeText(tier.heroes.map((h) => nameOf(h.hero)).join("\n"));
+      setCopied(tier.label);
+      setTimeout(() => setCopied(""), 1500);
+    } catch {
+      setCopied("");
+    }
+  };
+
+  if (isLoading && !heroes.length) return <div className="p-10 text-center text-zinc-400">Loading CSV data...</div>;
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
+        <HeroBox title="Include" letter="I" tone="bg-emerald-500 text-zinc-950" heroes={include} selected={selected} onToggle={toggle} onSelectAll={() => selectAll(include)} onClear={() => clear(include)} />
+        <div className="flex shrink-0 items-center justify-center gap-3 lg:flex-col">
+          <Button type="button" variant="outline" size="icon" className="cursor-pointer" aria-label="Move selected heroes to Exclude" title="Move selected to Exclude" onClick={() => move(true)} disabled={!selectedIn(include)}>
+            <ArrowRight className="size-5 max-lg:rotate-90" aria-hidden="true" />
+          </Button>
+          <Button type="button" variant="outline" size="icon" className="cursor-pointer" aria-label="Move selected heroes to Include" title="Move selected to Include" onClick={() => move(false)} disabled={!selectedIn(exclude)}>
+            <ArrowLeft className="size-5 max-lg:rotate-90" aria-hidden="true" />
+          </Button>
+        </div>
+        <HeroBox title="Exclude" letter="E" tone="bg-rose-500 text-zinc-950" heroes={exclude} selected={selected} onToggle={toggle} onSelectAll={() => selectAll(exclude)} onClear={() => clear(exclude)} />
+      </div>
+
+      <div className="space-y-2 rounded-xl border border-zinc-800 bg-zinc-950/60 p-4">
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Generator">
+          {GENERATORS.map((g) => (
+            <Button key={g.name} type="button" size="sm" variant={g.name === generator ? "default" : "outline"} aria-pressed={g.name === generator} className="cursor-pointer" onClick={() => setGenerator(g.name)}>
+              {g.name}
+            </Button>
+          ))}
+        </div>
+        <p className="text-sm text-zinc-400">{current.description}</p>
+      </div>
+
+      <div className="flex flex-wrap items-end gap-4 rounded-xl border border-zinc-800 bg-zinc-950/60 p-4">
+        <label className="space-y-1 text-sm">
+          <span className="block text-zinc-300">Players</span>
+          <Input type="number" min={1} max={60} value={players} onChange={(e) => setPlayers(clampInt(e.target.value, 1, 60))} className="w-28 border-zinc-700 bg-zinc-900" />
+        </label>
+        <label className="space-y-1 text-sm">
+          <span className="block text-zinc-300">Tiers</span>
+          <Input type="number" min={1} max={12} value={tierCount} onChange={(e) => setTierCount(clampInt(e.target.value, 1, 12))} className="w-28 border-zinc-700 bg-zinc-900" />
+        </label>
+        <p className="min-w-0 flex-1 text-sm text-zinc-400">
+          {wanted} heroes ({players} players × 2) from {include.length} included
+          {include.length < wanted && <span className="font-semibold text-amber-400"> — only {include.length} available, so fewer will be drawn</span>}.
+        </p>
+        <Button type="button" className="cursor-pointer" onClick={generate} disabled={!include.length}>
+          <Shuffle className="size-4" aria-hidden="true" /> Generate
+        </Button>
+      </div>
+
+      {error && <p role="alert" className="text-sm font-semibold text-amber-400">{error}</p>}
+
+      {result && (
+        <section aria-label="Generated tiers" className="space-y-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h2 className="text-lg font-bold">{result.scored.length} heroes in {tiers.length} {tiers.length === 1 ? "tier" : "tiers"} <span className="text-sm font-normal text-zinc-400">· {result.generator}</span></h2>
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-300"><input type="checkbox" checked={byScore} onChange={(e) => setByScore(e.target.checked)} /> Order by strength</label>
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-300"><input type="checkbox" checked={showScores} onChange={(e) => setShowScores(e.target.checked)} /> Show scores</label>
+          </div>
+          {showScores && <p className="text-sm text-zinc-400">Spread (best minus worst hero): {result.spread.toFixed(2)}</p>}
+          <div className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))]">
+            {tiers.map((tier) => (
+              <div key={tier.label} className="rounded-xl border border-amber-900/50 bg-zinc-900/70 p-3">
+                <h3 className="mb-3 flex items-baseline gap-2 font-bold text-amber-300">
+                  {tier.label}<span className="text-sm font-normal text-zinc-400">{tier.heroes.length} heroes</span>
+                  <Button type="button" size="sm" variant="ghost" className="ml-auto cursor-pointer" onClick={() => copyNames(tier)}>{copied === tier.label ? "Copied" : "Copy names"}</Button>
+                </h3>
+                <ul className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-2">
+                  {tier.heroes.map(({ hero: slug, points }) => {
+                    const hero = bySlug.get(slug);
+                    return (
+                      <li key={slug} className="min-w-0 text-center">
+                        <img src={hero?.image} alt={nameOf(slug)} className="aspect-3/4 w-full rounded-md border border-zinc-800 object-cover" />
+                        <p className="mt-1 truncate text-xs font-semibold" title={nameOf(slug)}>{nameOf(slug)}</p>
+                        {showScores && <p className="text-xs text-zinc-400">{points.toFixed(2)}</p>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

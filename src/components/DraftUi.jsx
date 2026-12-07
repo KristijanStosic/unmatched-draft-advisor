@@ -15,6 +15,7 @@ const PHASE_META = {
 };
 
 // Which stages exist for a format, in order.
+// eslint-disable-next-line react-refresh/only-export-components
 export function stagesFor({ preBans, hasPostBans }) {
   return [
     ...(preBans > 0 ? ["pre"] : []),

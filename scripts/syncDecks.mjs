@@ -158,14 +158,23 @@ async function readFolders(decksDirectory) {
   return folders;
 }
 
+async function exists(path) {
+  try {
+    await readFile(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function readHeroSlugs(csvPath) {
   try {
     const text = await readFile(csvPath, "utf8");
     const [header, ...rows] = text.replace(/^\uFEFF/, "").split(/\r?\n/).filter(Boolean);
-    const column = header.split(",").findIndex((name) => name.replace(/"/g, "").trim() === "Hero Slug");
-    if (column < 0) return [];
-    // Slugs never contain commas, so a plain split is safe for this column.
-    return [...new Set(rows.map((row) => row.split(",")[column]?.replace(/"/g, "").trim().toLowerCase()).filter(Boolean))];
+    const names = header.split(",").map((name) => name.replace(/"/g, "").trim());
+    // Slugs never contain commas, so a plain split is safe. "Parent Slug" holds the card of a hero variant.
+    const columns = ["Hero Slug", "Parent Slug"].map((name) => names.indexOf(name)).filter((column) => column >= 0);
+    return [...new Set(rows.flatMap((row) => { const cells = row.split(","); return columns.map((column) => cells[column]?.replace(/"/g, "").trim().toLowerCase()); }).filter(Boolean))];
   } catch {
     return [];
   }
@@ -183,7 +192,7 @@ export async function runDeckSync({ root, quiet = false } = {}) {
   const { decks, log } = syncDecks({
     folders: await readFolders(join(base, "public", "decks")),
     existing,
-    heroSlugs: await readHeroSlugs(join(base, "public", "data", "hero-win-rates-unmatched.csv")),
+    heroSlugs: await readHeroSlugs(join(base, "public", "data", (await exists(join(base, "public", "data", "hero-variant-win-rates-unmatched.csv"))) ? "hero-variant-win-rates-unmatched.csv" : "hero-win-rates-unmatched.csv")),
   });
   const next = `${JSON.stringify(decks, null, 2)}\n`;
   let current = "";

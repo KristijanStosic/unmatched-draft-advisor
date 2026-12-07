@@ -4,7 +4,7 @@ import { BarChart3, BookOpen, ChevronDown, Dices, Layers3, Map as MapIcon, Menu,
 import { Button } from "@/components/ui/button";
 import { NAV_GROUPS, PAGES, pageFor } from "@/lib/navigation";
 
-const ICONS = { users: Users, swords: Swords, map: MapIcon, shuffle: Shuffle, dices: Dices, layers: Layers3 };
+const ICONS = { users: Users, swords: Swords, map: MapIcon, shuffle: Shuffle, dices: Dices, layers: Layers3, tiers: Users };
 const GROUP_ICONS = { Draft: Swords, Tools: Wrench, Game: BookOpen, Statistics: BarChart3 };
 
 const itemClass = (active) =>

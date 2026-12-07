@@ -35,3 +35,10 @@ test("teamMatchups returns the four cross pairings", () => {
   assert.deepEqual(rows.map((r) => `${r.a}${r.b}`), ["ac", "ad", "bc", "bd"]);
   assert.equal(teamMatchups(new Map(), ["a", ""], ["c", "d"]).length, 2);
 });
+
+test("pool matchups of a hero variant skip its own card", async () => {
+  const { heroPoolMatchups } = await import("../src/lib/matchupExplorer.js");
+  const heroes = [{ slug: "yennefer-triss", name: "Yennefer & Triss" }, { slug: "triss", name: "Triss", parent: "yennefer-triss" }, { slug: "achilles", name: "Achilles" }];
+  const rows = heroPoolMatchups(heroes, new Map(), "triss", ["yennefer-triss", "achilles"]);
+  assert.deepEqual(rows.map((r) => r.opponent.slug), ["achilles"]);
+});
