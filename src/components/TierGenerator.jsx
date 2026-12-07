@@ -1,11 +1,18 @@
-import { memo, useMemo, useState } from "react";
+import { memo, useCallback, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Shuffle } from "lucide-react";
 import HeroCard from "@/components/HeroCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { GENERATORS, generateRoster, splitTiers } from "@/lib/draftGenerators";
-import { createScorer } from "@/lib/draftScoring";
+import { DEFAULT_SETTINGS, createScorer, customMap, defaultSettings } from "@/lib/draftScoring";
+import DistributionPanel from "@/components/math/DistributionPanel";
+import MatchupsPanel from "@/components/math/MatchupsPanel";
+import Ranking from "@/components/math/Ranking";
+import ScoringPanel from "@/components/math/ScoringPanel";
+import ScorerPanel from "@/components/math/ScorerPanel";
 
+const MATH_PASSWORD = "Unmatched <3";
+const MATH_TABS = [["generator", "Generator"], ["scorer", "Draft Scorer"], ["scoring", "Scoring"], ["matchups", "Matchups"], ["distribution", "Distribution"]];
 const GRID = "grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] auto-rows-max content-start gap-2";
 const clampInt = (value, min, max) => Math.min(max, Math.max(min, Math.floor(Number(value)) || min));
 
@@ -38,12 +45,20 @@ export default function TierGenerator({ heroes, index, isLoading }) {
   const [players, setPlayers] = useState(10);
   const [tierCount, setTierCount] = useState(2);
   const [generator, setGenerator] = useState(GENERATORS[0].name);
-  const [showScores, setShowScores] = useState(false);
+  const [math, setMath] = useState(false); // math mode: scores, ranking and the math tabs
+  const [mathTab, setMathTab] = useState("generator");
+  const [asking, setAsking] = useState(false);
+  const [password, setPassword] = useState("");
+  const [wrongPassword, setWrongPassword] = useState(false);
+  const [settings, setSettings] = useState(defaultSettings);
+  const [custom, setCustom] = useState([]);
   const [byScore, setByScore] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState("");
-  const scorer = useMemo(() => createScorer(index), [index]);
+  // Outside math mode everybody gets the default maths and the loaded data as it is.
+  const scorer = useMemo(() => (math ? createScorer(index, settings, customMap(custom)) : createScorer(index, DEFAULT_SETTINGS)), [index, math, settings, custom]);
+  const loadedWr = useMemo(() => createScorer(index).getWr, [index]);
   const bySlug = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes]);
   const current = GENERATORS.find((g) => g.name === generator);
 
@@ -74,12 +89,20 @@ export default function TierGenerator({ heroes, index, isLoading }) {
       setError(e.message);
     }
   };
-  const nameOf = (slug) => bySlug.get(slug)?.name ?? slug;
+  const nameOf = useCallback((slug) => bySlug.get(slug)?.name ?? slug, [bySlug]);
   const tiers = useMemo(
     () => (result ? splitTiers(result.scored, tierCount, byScore, nameOf) : []),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [result, tierCount, byScore, bySlug],
+    [result, tierCount, byScore, nameOf],
   );
+  const unlock = (e) => {
+    e.preventDefault();
+    if (password.trim() !== MATH_PASSWORD) return setWrongPassword(true);
+    setMath(true);
+    setAsking(false);
+    setPassword("");
+    setWrongPassword(false);
+  };
+  const leaveMath = () => { setMath(false); setMathTab("generator"); };
   const copyNames = async (tier) => {
     try {
       await navigator.clipboard.writeText(tier.heroes.map((h) => nameOf(h.hero)).join("\n"));
@@ -91,8 +114,45 @@ export default function TierGenerator({ heroes, index, isLoading }) {
   };
 
   if (isLoading && !heroes.length) return <div className="p-10 text-center text-zinc-400">Loading CSV data...</div>;
+  const gate = (
+    <div className="flex flex-wrap items-center justify-end gap-2">
+      {math ? (
+        <>
+          <div className="mr-auto flex flex-wrap gap-1" role="tablist" aria-label="Math mode">
+            {MATH_TABS.map(([key, label]) => (
+              <Button key={key} type="button" size="sm" role="tab" aria-selected={mathTab === key} variant={mathTab === key ? "default" : "outline"} className="cursor-pointer" onClick={() => setMathTab(key)}>{label}</Button>
+            ))}
+          </div>
+          <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={leaveMath}>Leave math mode</Button>
+        </>
+      ) : asking ? (
+        <form onSubmit={unlock} className="flex flex-wrap items-center gap-2">
+          <Input type="password" autoFocus autoComplete="off" value={password} placeholder="Password" aria-label="Math mode password" aria-invalid={wrongPassword}
+            onChange={(e) => { setPassword(e.target.value); setWrongPassword(false); }} className="w-44 border-zinc-700 bg-zinc-900" />
+          <Button type="submit" size="sm" className="cursor-pointer">Unlock</Button>
+          <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={() => { setAsking(false); setPassword(""); setWrongPassword(false); }}>Cancel</Button>
+          {wrongPassword && <span role="alert" className="text-sm text-amber-400">Wrong password.</span>}
+        </form>
+      ) : (
+        <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={() => setAsking(true)}>See math</Button>
+      )}
+    </div>
+  );
+
+  if (math && mathTab !== "generator") {
+    return (
+      <div className="space-y-6">
+        {gate}
+        {mathTab === "scorer" && <ScorerPanel heroes={heroes} scorer={scorer} nameOf={nameOf} />}
+        {mathTab === "scoring" && <ScoringPanel settings={settings} setSettings={setSettings} />}
+        {mathTab === "matchups" && <MatchupsPanel heroes={heroes} custom={custom} setCustom={setCustom} loadedWr={loadedWr} nameOf={nameOf} />}
+        {mathTab === "distribution" && <DistributionPanel pool={include.map((h) => h.slug)} defaultCount={wanted} scorer={scorer} nameOf={nameOf} />}
+      </div>
+    );
+  }
   return (
     <div className="space-y-6">
+      {gate}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
         <HeroBox title="Include" letter="I" tone="bg-emerald-500 text-zinc-950" heroes={include} selected={selected} onToggle={toggle} onSelectAll={() => selectAll(include)} onClear={() => clear(include)} />
         <div className="flex shrink-0 items-center justify-center gap-3 lg:flex-col">
@@ -142,9 +202,8 @@ export default function TierGenerator({ heroes, index, isLoading }) {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <h2 className="text-lg font-bold">{result.scored.length} heroes in {tiers.length} {tiers.length === 1 ? "tier" : "tiers"} <span className="text-sm font-normal text-zinc-400">· {result.generator}</span></h2>
             <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-300"><input type="checkbox" checked={byScore} onChange={(e) => setByScore(e.target.checked)} /> Order by strength</label>
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-300"><input type="checkbox" checked={showScores} onChange={(e) => setShowScores(e.target.checked)} /> Show scores</label>
           </div>
-          {showScores && <p className="text-sm text-zinc-400">Spread (best minus worst hero): {result.spread.toFixed(2)}</p>}
+          {math && <p className="text-sm text-zinc-400">Spread (best minus worst hero): {result.spread.toFixed(2)}</p>}
           <div className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(18rem,1fr))]">
             {tiers.map((tier) => (
               <div key={tier.label} className="rounded-xl border border-amber-900/50 bg-zinc-900/70 p-3">
@@ -159,7 +218,7 @@ export default function TierGenerator({ heroes, index, isLoading }) {
                       <li key={slug} className="min-w-0 text-center">
                         <img src={hero?.image} alt={nameOf(slug)} className="aspect-3/4 w-full rounded-md border border-zinc-800 object-cover" />
                         <p className="mt-1 truncate text-xs font-semibold" title={nameOf(slug)}>{nameOf(slug)}</p>
-                        {showScores && <p className="text-xs text-zinc-400">{points.toFixed(2)}</p>}
+                        {math && <p className="text-xs text-zinc-400">{points.toFixed(2)}</p>}
                       </li>
                     );
                   })}
@@ -167,6 +226,7 @@ export default function TierGenerator({ heroes, index, isLoading }) {
               </div>
             ))}
           </div>
+          {math && <Ranking scored={result.scored} scoring={result.scoring} criteria={settings.criteria} nameOf={nameOf} />}
         </section>
       )}
     </div>

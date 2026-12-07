@@ -52,3 +52,36 @@ test("splitTiers: even split, extras to higher tiers, labels, alphabetical", () 
   assert.deepEqual(splitTiers(scored, 4).map((x) => x.label), ["Tier 1", "Tier 2", "Tier 3", "Tier 4"]);
   assert.deepEqual(splitTiers(scored, 2, true)[0].heroes.map((h) => h.hero), ["d", "c", "b"]);
 });
+
+import { customMap, withCustomMatchup, DEFAULT_SETTINGS, defaultSettings } from "../src/lib/draftScoring.js";
+import { createContext, tallyRosters } from "../src/lib/draftGenerators.js";
+
+test("custom matchups replace the loaded data in both directions", () => {
+  const list = withCustomMatchup([], { a: "h0", b: "h1", wr: 70, games: 40 });
+  const custom = createScorer(index, DEFAULT_SETTINGS, customMap(list));
+  assert.deepEqual(custom.getWr("h0", "h1"), { wr: 70, games: 40 });
+  assert.deepEqual(custom.getWr("h1", "h0"), { wr: 30, games: 40 });
+  assert.notEqual(custom.loadedWr("h0", "h1").wr, 70);
+  // a reversed save replaces the earlier pair; games may be empty
+  const again = withCustomMatchup(list, { a: "h1", b: "h0", wr: 55, games: null });
+  assert.equal(again.length, 1);
+  assert.equal(createScorer(index, DEFAULT_SETTINGS, customMap(again)).matchupPoints(55, null, "linear"), 0.5);
+  assert.throws(() => withCustomMatchup([], { a: "h0", b: "h0", wr: 50, games: 1 }), /different/);
+  assert.throws(() => withCustomMatchup([], { a: "h0", b: "h1", wr: 101, games: 1 }), /between/);
+  assert.throws(() => withCustomMatchup([], { a: "h0", b: "h1", wr: 50, games: -1 }), /Games/);
+});
+
+test("settings change the maths and defaults stay untouched", () => {
+  const s = defaultSettings();
+  s.criteria[0].pts = 5;
+  assert.equal(createScorer(index, s).matchupPoints(65, 20, "tiers"), 5);
+  assert.equal(DEFAULT_SETTINGS.criteria[0].pts, 1);
+  s.linearPpPerPoint = 20;
+  assert.equal(createScorer(index, s).matchupPoints(70, 5, "linear"), 0.5);
+});
+
+test("tallyRosters counts every picked hero", () => {
+  const counts = Object.fromEntries(heroes.map((h) => [h, 0]));
+  tallyRosters(GENERATORS[5], createContext(scorer, heroes, 4, seeded(5)), 50, counts);
+  assert.equal(Object.values(counts).reduce((a, b) => a + b), 200);
+});

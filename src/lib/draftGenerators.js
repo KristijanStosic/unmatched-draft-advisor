@@ -190,3 +190,8 @@ export function splitTiers(scored, n = 2, byScore = false, nameOf = (hero) => he
     };
   });
 }
+
+/** Picks `runs` rosters with a generator and adds every picked hero to `counts` (hero -> times picked). */
+export function tallyRosters(generator, ctx, runs, counts) {
+  for (let i = 0; i < runs; i++) for (const hero of generator.pick(ctx)) counts[hero] += 1;
+}

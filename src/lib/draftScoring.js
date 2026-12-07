@@ -4,9 +4,9 @@
 
 export const DEFAULT_SETTINGS = {
   criteria: [
-    { threshold: 60, pts: 1 },
-    { threshold: 45, pts: 0.5 },
-    { threshold: 0, pts: -1 },
+    { threshold: 60, pts: 1, color: "#57DB1C" },
+    { threshold: 45, pts: 0.5, color: "#3020B7" },
+    { threshold: 0, pts: -1, color: "#D20707" },
   ],
   confMinGames: 5, // Sale's: matchups under this many games are multiplied by confCoeff
   confCoeff: 0,
@@ -23,16 +23,29 @@ export const DEFAULT_SETTINGS = {
   unknownAttempts: 200,
 };
 
+export const MAX_TIERS = 8;
+export const TIER_COLORS = [
+  ["Bright Red", "#D20707"], ["Dark Red", "#7E1414"], ["Light Red", "#F85A5A"], ["Bright Purple", "#5C4AF1"],
+  ["Deep Blue", "#3020B7"], ["Dark Blue", "#251A8A"], ["Light Blue", "#4FABF8"], ["Light Green", "#91F877"],
+  ["Dark Green", "#199A17"], ["Bright Green", "#57DB1C"],
+];
+
+/** Fresh copy of the default settings (the criteria list is editable). */
+export const defaultSettings = () => ({ ...DEFAULT_SETTINGS, criteria: DEFAULT_SETTINGS.criteria.map((c) => ({ ...c })) });
+
 /**
  * `index` is the app's matchup index (buildMatchupIndex): "a|b" -> { games, wins } for hero a against b.
+ * `custom` (math mode) is a Map "a|b" -> { wr, games|null } that replaces the loaded data for that pair, both directions.
  * Returns the scoring functions for those matchups.
  */
-export function createScorer(index, settings = DEFAULT_SETTINGS) {
+export function createScorer(index, settings = DEFAULT_SETTINGS, custom = null) {
   const s = settings;
   const criteria = [...s.criteria].sort((a, b) => b.threshold - a.threshold);
 
   /** { wr, games } of a against b (win rate in %), or null when the heroes never met. */
   function getWr(a, b) {
+    const own = custom?.get(`${a}|${b}`);
+    if (own) return { wr: own.wr, games: own.games };
     const data = index.get(`${a}|${b}`);
     return data?.games ? { wr: (data.wins / data.games) * 100, games: data.games } : null;
   }
@@ -84,5 +97,30 @@ export function createScorer(index, settings = DEFAULT_SETTINGS) {
   const scoreRoster = (roster, scoring = "tiers") =>
     roster.map((hero) => scoreHero(hero, roster, scoring)).sort((a, b) => b.points - a.points);
 
-  return { settings: s, getWr, matchupPoints, mbmpValue, scoreHero, scoreRoster };
+  /** Same as getWr but from the loaded data only. */
+  function loadedWr(a, b) {
+    const data = index.get(`${a}|${b}`);
+    return data?.games ? { wr: (data.wins / data.games) * 100, games: data.games } : null;
+  }
+
+  return { settings: s, getWr, loadedWr, matchupPoints, mbmpValue, scoreHero, scoreRoster };
+}
+
+/** Custom matchups as a list [{ a, b, wr, games|null }] (a wins wr % of games) -> the Map createScorer expects. */
+export function customMap(list) {
+  const map = new Map();
+  for (const { a, b, wr, games } of list) {
+    map.set(`${a}|${b}`, { wr, games });
+    map.set(`${b}|${a}`, { wr: 100 - wr, games });
+  }
+  return map;
+}
+
+/** Adds or replaces a custom matchup (a replaces any b vs a). Throws an Error for the user on bad input. */
+export function withCustomMatchup(list, { a, b, wr, games }) {
+  if (!a || !b) throw new Error("Pick both heroes.");
+  if (a === b) throw new Error("Pick two different heroes.");
+  if (!Number.isFinite(wr) || wr < 0 || wr > 100) throw new Error("Win rate must be between 0 and 100.");
+  if (games != null && (!Number.isInteger(games) || games < 0)) throw new Error("Games must be a whole number, 0 or more.");
+  return [...list.filter((m) => !(m.a === a && m.b === b) && !(m.a === b && m.b === a)), { a, b, wr, games }];
 }
