@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-import { BarChart3, BookOpen, ChevronDown, Dices, Layers3, Map as MapIcon, Menu, Scale, Shuffle, Swords, Users, Wrench, X } from "lucide-react";
+import { BarChart3, BookOpen, ChevronDown, Dices, Layers3, Map as MapIcon, Menu, Scale, Shuffle, Swords, Trophy, Users, Wrench, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NAV_GROUPS, PAGES, pageFor } from "@/lib/navigation";
 
-const ICONS = { users: Users, swords: Swords, map: MapIcon, shuffle: Shuffle, dices: Dices, layers: Layers3, tiers: Users };
+const ICONS = { users: Users, swords: Swords, map: MapIcon, shuffle: Shuffle, dices: Dices, layers: Layers3, tiers: Users, trophy: Trophy };
 const GROUP_ICONS = { Draft: Swords, Tools: Wrench, Game: BookOpen, Statistics: BarChart3 };
 
 const itemClass = (active) =>

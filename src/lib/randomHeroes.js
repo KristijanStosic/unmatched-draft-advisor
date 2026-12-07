@@ -47,3 +47,23 @@ export function wheelRotation(size, winnerIndex, random = Math.random) {
   const position = 0.02 + random() * 0.96;
   return 6 * 360 - (winnerIndex + position) * (360 / size);
 }
+
+const looseName = (text) => text.toLowerCase().replace(/&/g, "and").replace(/[^\p{L}\p{N}]+/gu, "");
+
+/**
+ * Matches pasted hero names (one per line, or separated by commas / semicolons, optional "1." numbering)
+ * to heroes. Returns { slugs (in pasted order, no duplicates), unknown (names that matched nothing) }.
+ */
+export function matchHeroNames(text, heroes) {
+  const byName = new Map(heroes.map((hero) => [looseName(hero.name), hero.slug]));
+  const slugs = [];
+  const unknown = [];
+  for (const raw of text.split(/[\n\r\t;,]+/)) {
+    const name = raw.replace(/^\s*(?:\d+[.)]|[-*•])\s*/, "").trim();
+    if (!name) continue;
+    const slug = byName.get(looseName(name));
+    if (!slug) unknown.push(name);
+    else if (!slugs.includes(slug)) slugs.push(slug);
+  }
+  return { slugs, unknown };
+}

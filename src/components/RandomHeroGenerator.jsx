@@ -2,7 +2,7 @@ import { memo, useCallback, useDeferredValue, useEffect, useMemo, useRef, useSta
 import HeroCard from "@/components/HeroCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { drawHeroIndex, loadHeroTiers, remainingHeroes, saveHeroTiers, wheelRotation } from "@/lib/randomHeroes";
+import { drawHeroIndex, loadHeroTiers, matchHeroNames, remainingHeroes, saveHeroTiers, wheelRotation } from "@/lib/randomHeroes";
 import "./RandomHeroGenerator.css";
 
 const WHEEL_MS = 5800;
@@ -57,6 +57,8 @@ export default function RandomHeroGenerator({ heroes, isLoading }) {
   const [selectedId, setSelectedId] = useState("");
   const [newName, setNewName] = useState("");
   const [search, setSearch] = useState("");
+  const [pasted, setPasted] = useState("");
+  const [pasteResult, setPasteResult] = useState(null);
   const [mode, setMode] = useState("wheel");
   const [draw, setDraw] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -135,6 +137,19 @@ export default function RandomHeroGenerator({ heroes, isLoading }) {
       return { ...item, members };
     }), true);
   }, [tierId, updateTiers]);
+
+  // Names pasted from the Hero Tiers "Copy names" button (or any list) go into the active tier.
+  function addPasted(event) {
+    event.preventDefault();
+    const { slugs, unknown } = matchHeroNames(pasted, heroes);
+    const fresh = slugs.filter((slug) => !members.has(slug));
+    if (fresh.length) {
+      setDraw(null);
+      editTier({ members: [...tier.members, ...fresh] });
+    }
+    setPasteResult({ added: fresh.length, already: slugs.length - fresh.length, unknown });
+    setPasted(unknown.join("\n"));
+  }
 
   const finishDraw = useCallback(() => {
     drawing.current = false;
@@ -285,6 +300,22 @@ export default function RandomHeroGenerator({ heroes, isLoading }) {
               <Input aria-label="Find a hero" placeholder="Find a hero…" value={search}
                 onChange={(event) => setSearch(event.target.value)} className="max-w-60" />
             </div>
+            <form onSubmit={addPasted} className="space-y-2">
+              <label className="grid gap-1.5 text-sm text-zinc-300">
+                Paste hero names (one per line, e.g. copied from Hero Tiers)
+                <textarea value={pasted} rows={3} onChange={(event) => { setPasted(event.target.value); setPasteResult(null); }}
+                  className="rounded-md border border-zinc-700 bg-zinc-950 px-3 py-2" />
+              </label>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button type="submit" disabled={busy || !pasted.trim()}>Add pasted heroes</Button>
+                {pasteResult && (
+                  <p role="status" className="text-sm text-zinc-300">
+                    Added {pasteResult.added}{pasteResult.already ? `, ${pasteResult.already} already in the tier` : ""}.
+                    {pasteResult.unknown.length > 0 && <span className="text-amber-400"> Not found: {pasteResult.unknown.join(", ")}.</span>}
+                  </p>
+                )}
+              </div>
+            </form>
             <div className="hero-tier-catalog grid max-h-96 grid-cols-[repeat(auto-fill,minmax(88px,1fr))] gap-2 overflow-auto p-1">
               {catalog.map((hero) => (
                 <TierHeroCard key={hero.slug} hero={hero} isSelected={members.has(hero.slug)} onToggle={toggleHero} />

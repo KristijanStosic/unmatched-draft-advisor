@@ -9,6 +9,7 @@ export const PAGES = [
   { path: "/tools/matchups", group: "Tools", label: "Random Matchups", ariaLabel: "Random Matchup Generator", icon: "shuffle", title: "Random Matchup Generator", description: "Draw a random 1 v 1 or 2 v 2 from chosen sets and see it on the map." },
   { path: "/tools/heroes", group: "Tools", label: "Random Heroes", ariaLabel: "Random Hero Generator", icon: "dices", title: "Random Hero Generator", description: "Build tiers and draw heroes without repeats." },
   { path: "/tools/tiers", group: "Tools", label: "Hero Tiers", ariaLabel: "Hero Tier Generator", icon: "tiers", title: "Hero Tier Generator", description: "Include or exclude heroes, draw two heroes per player and split them into tiers." },
+  { path: "/tools/swiss", group: "Tools", label: "Swiss Tournament", ariaLabel: "Swiss Tournament", icon: "trophy", title: "Swiss Tournament", description: "Run Swiss tournaments in groups: pairings, results, tie-breakers and standings." },
   { path: "/tools/deck-tracker", group: "Tools", label: "Deck Tracker", ariaLabel: "Deck Tracker", icon: "layers", title: "Deck Tracker", description: "Track card copies and discard piles for a selected hero." },
   { path: "/game/heroes", group: "Game", label: "Heroes", icon: "users", title: "Heroes", description: "Every hero with HP, move, attack type, sidekick and special ability." },
   { path: "/game/maps", group: "Game", label: "Maps", icon: "map", title: "Maps", description: "All boards with their start spaces. Adventure boards also show the villain space." },

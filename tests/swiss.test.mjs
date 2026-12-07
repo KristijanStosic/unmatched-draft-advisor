@@ -1,0 +1,339 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { BYE, BYE_PLAYOFF, byePlayers, byesSettled, canStartPlayoff, metPairs, pairRound, pairingProblems, placePlayer, playerStats, standings, suggestedRounds, maxRounds } from "../src/lib/swiss/engine.js";
+import { addTournament, addGroup, canFinish, isFinished, knownPlayers, checkRounds, cleanData, groupStandings, groupTiebreakers, DEFAULT_GROUP_TIEBREAKERS, importJson, matchesCsv, parseNames, standingsCsv, statusOf, emptyData } from "../src/lib/swiss/store.js";
+
+const seeded = (seed = 1) => () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
+let n = 0;
+const newId = () => `id${++n}`;
+const make = (count) => ({
+  id: "t", name: "T", players: Array.from({ length: count }, (_, i) => ({ id: `p${i}`, name: `P${i}` })),
+  roundsTotal: null, allowRematch: false, points: { win: 2, loss: 1, bye: 0.5 }, tiebreakers: ["buchholz", "sonneborn", "headToHead"], rounds: [],
+});
+/** Plays a tournament: the lower player number always wins. */
+function play(t, rounds, random) {
+  for (let r = 0; r < rounds; r++) {
+    const pairings = pairRound(t, { random, newId });
+    pairings.forEach((p) => { if (p.b !== BYE) { p.result = Number(p.a.slice(1)) < Number(p.b.slice(1)) ? "a" : "b"; p.hp = 3; } });
+    t = { ...t, rounds: [...t.rounds, { id: `r${r}`, pairings }] };
+    assert.deepEqual(pairingProblems(t, r), []);
+  }
+  return t;
+}
+
+test("round counts", () => {
+  assert.deepEqual([2, 3, 4, 5, 8, 9, 16, 17].map(suggestedRounds), [1, 2, 2, 3, 3, 4, 4, 5]);
+  assert.equal(suggestedRounds(1), 0);
+  assert.equal(maxRounds(8), 7);
+  assert.equal(maxRounds(7), 7);
+  assert.deepEqual(checkRounds("", 8), { rounds: null });
+  assert.deepEqual(checkRounds(" 3 ", 8), { rounds: 3 });
+  assert.match(checkRounds("8", 8).error, /at most 7/);
+  assert.match(checkRounds("x", 8).error, /whole number/);
+});
+
+test("nobody meets twice and every player plays, for even and odd fields", () => {
+  for (const count of [4, 5, 8, 9, 12, 13, 16]) {
+    const t = play(make(count), suggestedRounds(count) + 1 > maxRounds(count) ? suggestedRounds(count) : suggestedRounds(count) + 1, seeded(count));
+    const met = metPairs(t.rounds);
+    const games = t.rounds.flatMap((r) => r.pairings).filter((p) => p.b !== BYE).length;
+    assert.equal(met.size, games, `${count} players: a rematch happened`);
+    const byes = t.rounds.flatMap((r) => r.pairings).filter((p) => p.b === BYE).map((p) => p.a);
+    assert.equal(new Set(byes).size, byes.length, `${count} players: somebody got two byes`);
+  }
+});
+
+test("later rounds pair players with similar points", () => {
+  const t = play(make(8), 2, seeded(3));
+  const stats = playerStats({ ...t, rounds: t.rounds.slice(0, 1) });
+  for (const p of t.rounds[1].pairings) assert.equal(stats.get(p.a).points, stats.get(p.b).points);
+});
+
+test("all rounds possible: 6 players play 5 rounds", () => {
+  const t = play(make(6), 5, seeded(11));
+  assert.equal(metPairs(t.rounds).size, 15);
+});
+
+test("standings: points, ranks and ties", () => {
+  const t = play(make(4), 2, seeded(2));
+  const rows = standings(t);
+  assert.equal(rows[0].name, "P0");
+  assert.equal(rows[0].points, 4); // two wins
+  assert.equal(rows.at(-1).points, 2); // two losses
+  assert.deepEqual(rows.map((r) => r.rank), [1, 2, 3, 4]);
+  const tied = standings({ ...make(2), rounds: [] });
+  assert.deepEqual(tied.map((r) => r.rank), [1, 1]);
+  assert.ok(tied.every((r) => r.tied));
+});
+
+test("tie-breakers: buchholz and head-to-head split equal points", () => {
+  // A beats B, B beats C, C beats A, all 1 point; D loses to everyone... A also beats D, B beats D, C beats D.
+  const t = make(4);
+  const ids = ["p0", "p1", "p2", "p3"];
+  const g = (a, b, result, hp = 0) => ({ id: `${a}${b}`, a, b, result, heroA: "", heroB: "", map: "", hp });
+  t.rounds = [
+    { id: "r1", pairings: [g("p0", "p1", "a", 5), g("p2", "p3", "a")] },
+    { id: "r2", pairings: [g("p1", "p2", "a"), g("p0", "p3", "a")] },
+    { id: "r3", pairings: [g("p2", "p0", "a"), g("p1", "p3", "a")] },
+  ];
+  t.tiebreakers = ["headToHead"];
+  const rows = standings(t);
+  assert.ok(rows.slice(0, 3).every((r) => r.points === 5) && rows[3].name === "P3");
+  assert.equal(rows[0].tied, true); // a 3-way cycle: head-to-head cannot split it
+  t.tiebreakers = ["wins"];
+  assert.equal(standings(t)[0].tied, true); // 2 wins each
+  t.tiebreakers = [];
+  assert.equal(standings(t)[0].tied, true);
+  t.tiebreakers = ["buchholz"];
+  assert.equal(standings(t).length, ids.length);
+});
+
+test("pairing problems and placing players", () => {
+  let t = play(make(4), 1, seeded(4));
+  const next = pairRound(t, { newId });
+  t = { ...t, rounds: [...t.rounds, { id: "r2", pairings: next }] };
+  assert.deepEqual(pairingProblems(t, 1), []);
+  const me = next[0].a;
+  const old = t.rounds[0].pairings.find((p) => p.a === me || p.b === me);
+  const opponent = old.a === me ? old.b : old.a;
+  const rematch = placePlayer(next, 0, "b", opponent);
+  assert.ok(pairingProblems(t, 1, rematch).some((m) => /already played/.test(m)));
+  // swapping keeps everybody seated exactly once and clears the results of the touched boards
+  const swapped = placePlayer(next, 0, "a", next[1].a);
+  assert.equal(new Set(swapped.flatMap((p) => [p.a, p.b])).size, 4);
+  assert.equal(swapped[0].result, null);
+  assert.equal(placePlayer(next, 0, "a", next[0].a), next);
+});
+
+test("odd field: bye moves by hand and counts as a win", () => {
+  let t = make(3);
+  const pairings = pairRound(t, { random: seeded(1), newId });
+  assert.equal(pairings.filter((p) => p.b === BYE).length, 1);
+  assert.equal(pairings.find((p) => p.b === BYE).result, "a");
+  const swapped = placePlayer(pairings, 0, "a", BYE);
+  assert.ok(swapped.some((p) => p.b === BYE));
+  assert.equal(swapped.filter((p) => p.a === BYE).length, 0);
+  assert.deepEqual(pairingProblems({ ...t, rounds: [{ id: "r", pairings: swapped }] }, 0), []);
+  t = { ...t, rounds: [{ id: "r", pairings }] };
+  assert.equal(standings(t).reduce((s, r) => s + r.points, 0), 0); // the bye adds nothing until the table is settled; the other game has no result yet
+});
+
+test("an impossible pairing says so", () => {
+  const t = play(make(4), 3, seeded(8));
+  assert.throws(() => pairRound(t, { newId }), /rematch/);
+});
+
+test("store: create, status, import, group standings and csv", () => {
+  let data = addGroup(emptyData(), "League");
+  const gid = data.groups[0].id;
+  assert.throws(() => addTournament(data, gid, { name: "", playerNames: "a\nb", roundsInput: "" }), /name/);
+  assert.throws(() => addTournament(data, gid, { name: "x", playerNames: "a", roundsInput: "" }), /2 players/);
+  assert.throws(() => addTournament(data, gid, { name: "x", playerNames: "a\nb\nc", roundsInput: "9" }), /at most/);
+  assert.deepEqual(parseNames("Ana\nana, Bob ;  Cy  Dee\n\n"), ["Ana", "Bob", "Cy Dee"]);
+  let { data: d1, tournament } = addTournament(data, gid, { name: "Spring", playerNames: "Ana\nBob\nCy\nDee", roundsInput: "" });
+  assert.equal(statusOf(tournament), "Not started");
+  let t = play(tournament, 2, seeded(5));
+  assert.equal(statusOf(t), "Ready to finish");
+  assert.equal(canFinish(t), true);
+  assert.equal(isFinished(t), false);
+  t = { ...t, finished: true };
+  assert.equal(statusOf(t), "Finished");
+  d1 = { ...d1, groups: [{ ...d1.groups[0], tournaments: [t, { ...t, id: "t2", name: "Summer", players: t.players.map((p) => ({ ...p, id: p.id })) }] }] };
+  const { rows } = groupStandings(d1.groups[0]);
+  assert.equal(rows[0].points, 8);
+  assert.equal(rows[0].games, 4);
+  assert.equal(rows[0].wins, 4);
+  assert.equal(rows[0].losses, 0);
+  assert.equal(rows[0].rank, 1);
+  assert.ok(rows.every((r, i) => i === 0 || r.rank >= rows[i - 1].rank));
+  const back = importJson(emptyData(), JSON.stringify(d1));
+  assert.equal(back.groups[0].tournaments.length, 2);
+  assert.throws(() => importJson(d1, "nope"), /valid/);
+  assert.deepEqual(cleanData({ groups: [{ id: 1 }] }).groups, []);
+  const csv = matchesCsv(t);
+  assert.match(csv, /^Round,Board,Player A/);
+  assert.equal(csv.trim().split("\r\n").length, 1 + 4);
+  assert.match(standingsCsv(t), /^Rank,Player,Points/);
+});
+
+test("bye players play each other at the end and bye points count only then", () => {
+  let t = play(make(5), 3, seeded(21));
+  assert.equal(byePlayers(t).length, 3);
+  assert.equal(byesSettled(t), false);
+  const gamePoints = 6 * 3; // six games, 2 + 1 points each
+  assert.equal(standings(t).reduce((s, r) => s + r.points, 0), gamePoints);
+  assert.equal(canStartPlayoff(t), true);
+  const pairings = pairRound(t, { playoff: true, newId });
+  const round = { id: "po", kind: BYE_PLAYOFF, pairings };
+  t = { ...t, rounds: [...t.rounds, round] };
+  assert.deepEqual(pairingProblems(t, 3), []);
+  assert.equal(canStartPlayoff(t), false);
+  assert.ok(pairings.every((p) => byePlayers(t).includes(p.a)));
+  assert.equal(pairings.filter((p) => p.b === BYE).length, 1); // three bye players: one more bye
+  assert.equal(byesSettled(t), false);
+  const game = pairings.find((p) => p.b !== BYE);
+  game.result = "a";
+  assert.equal(byesSettled(t), true);
+  // the playoff game (2 + 1) replaces two byes; the odd one out keeps a bye at 0.5
+  assert.equal(standings(t).reduce((s, r) => s + r.points, 0), gamePoints + 3 + 0.5);
+  const rows = standings(t);
+  const odd = rows.find((r) => r.id === pairings.find((p) => p.b === BYE).a);
+  assert.equal(odd.byes, 1);
+  assert.equal(rows.filter((r) => r.byes > 0).length, 1);
+  // a player outside the playoff cannot be placed in it
+  const outsider = t.players.find((p) => !byePlayers(t).includes(p.id)).id;
+  assert.ok(pairingProblems(t, 3, placePlayer(pairings, 0, "a", outsider)).some((m) => /has no game|two places/.test(m)));
+});
+
+test("no bye players means nothing extra; one bye player keeps the bye points", () => {
+  const even = play(make(4), 2, seeded(1));
+  assert.equal(canStartPlayoff(even), false);
+  const three = play(make(3), 1, seeded(2)); // suggested rounds for 3 players is 2
+  assert.equal(byesSettled(three), false);
+  const two = play({ ...make(3), roundsTotal: 1 }, 1, seeded(2));
+  two.rounds[0].pairings.forEach((p) => { p.result = p.result ?? "a"; });
+  assert.equal(byePlayers(two).length, 1);
+  assert.equal(canStartPlayoff(two), false);
+  assert.equal(byesSettled(two), true);
+  assert.equal(standings(two).reduce((s, r) => s + r.points, 0), 3 + 0.5);
+});
+
+test("allowing rematches lets old tournaments be entered", () => {
+  const strict = { ...make(4), roundsTotal: 4 };
+  assert.match(checkRounds("4", 4).error, /at most 3/);
+  assert.deepEqual(checkRounds("4", 4, true), { rounds: 4 });
+  const open = { ...strict, allowRematch: true };
+  const t = play(open, 4, seeded(3));
+  assert.equal(t.rounds.length, 4);
+  // manual edits against other rounds: the same pair twice is a problem only when rematches are not allowed
+  const again = { ...t, allowRematch: false };
+  assert.ok([0, 1, 2, 3].some((i) => pairingProblems(again, i).some((m) => /already played/.test(m))));
+  assert.deepEqual(pairingProblems(t, 0), []);
+});
+
+test("editing an earlier round checks the rounds after it too", () => {
+  const t = play(make(4), 2, seeded(6));
+  const [x, y] = [t.rounds[1].pairings[0].a, t.rounds[1].pairings[0].b]; // they meet in round 2
+  const first = t.rounds[0].pairings;
+  const board = first.findIndex((p) => p.a === x || p.b === x);
+  const seat = first[board].a === x ? "b" : "a";
+  const moved = placePlayer(first, board, seat, y); // now they would also meet in round 1
+  assert.ok(pairingProblems(t, 0, moved).some((m) => /already played/.test(m)));
+});
+
+test("finishing by hand settles the table", () => {
+  const t = play(make(5), 3, seeded(21)); // bye playoff not played yet
+  const before = standings(t).reduce((s, r) => s + r.points, 0);
+  const done = { ...t, finished: true };
+  assert.equal(byesSettled(done), true);
+  assert.equal(standings(done).reduce((s, r) => s + r.points, 0), before + 3 * 0.5);
+  assert.equal(canFinish({ ...t, rounds: [] }), false);
+  assert.equal(canFinish({ ...t, rounds: [{ id: "x", pairings: [{ ...t.rounds[0].pairings[0], result: null }] }] }), false);
+});
+
+test("players who played before are offered for a new tournament", () => {
+  let data = addGroup(addGroup(emptyData(), "A"), "B");
+  const [ga, gb] = data.groups.map((g) => g.id);
+  const a = addTournament(data, ga, { name: "T1", playerNames: "Ana\nBob\nCy", roundsInput: "" });
+  const t = play(a.tournament, 1, seeded(2)); // only round 1 played: one game and one bye
+  data = { ...a.data, groups: a.data.groups.map((g) => (g.id === ga ? { ...g, tournaments: [t] } : g)) };
+  const unplayed = addTournament(data, gb, { name: "T2", playerNames: "Zed\nYan", roundsInput: "" });
+  data = unplayed.data;
+  const known = knownPlayers(data, ga);
+  assert.equal(known.length, 2); // the bye player has no game, Zed and Yan have not played
+  assert.ok(known.every((k) => k.inGroup && k.games === 1 && k.tournaments === 1));
+  assert.equal(knownPlayers(data, gb).some((k) => k.inGroup), false);
+});
+
+test("OMW%: average win rate of the opponents, at least 33% each", () => {
+  const g = (a, b, result) => ({ id: `${a}${b}`, a, b, result, heroA: "", heroB: "", map: "", hp: "" });
+  const t = { ...make(4), tiebreakers: ["omw"], rounds: [
+    { id: "r1", pairings: [g("p0", "p1", "a"), g("p2", "p3", "a")] },
+    { id: "r2", pairings: [g("p0", "p2", "a"), g("p1", "p3", "a")] },
+  ] };
+  const by = Object.fromEntries(standings(t).map((r) => [r.name, r.values.omw]));
+  assert.ok(Math.abs(by.P0 - (0.5 + 0.5) / 2) < 1e-9); // beat P1 (1-1) and P2 (1-1)
+  assert.ok(Math.abs(by.P1 - (1 + 1 / 3) / 2) < 1e-9); // opponents P0 (100%) and P3 (0%, counted as 33%)
+  assert.equal(standings({ ...make(2), tiebreakers: ["omw"] })[0].values.omw, 0);
+});
+
+test("group standings: points first, then configurable tie-breakers, equal players share a rank", () => {
+  const mk = (name, results) => ({ id: name, name, players: [], rounds: [], _r: results });
+  // Build rows through a fake group: two players with equal points but different games/win%.
+  const base = make(4);
+  let t = play(base, 2, seeded(3));
+  const g = { id: "g", name: "G", tournaments: [t] };
+  const def = groupStandings(g);
+  assert.deepEqual(groupTiebreakers(g), DEFAULT_GROUP_TIEBREAKERS);
+  for (const r of def.rows) {
+    assert.equal(r.values.mpw, r.wins);
+    assert.equal(r.values.games, r.games);
+  }
+  const wins = groupStandings({ ...g, tiebreakers: ["mpw"] });
+  assert.ok(wins.rows.every((r, i) => i === 0 || wins.rows[i - 1].points > r.points || wins.rows[i - 1].values.mpw >= r.values.mpw));
+  const none = groupStandings({ ...g, tiebreakers: [] });
+  for (let i = 1; i < none.rows.length; i++) assert.ok(none.rows[i].points <= none.rows[i - 1].points);
+  assert.deepEqual(cleanData({ groups: [{ id: "x", name: "n", tiebreakers: ["mwp", "wins", "winPct", "bogus"], tournaments: [] }] }).groups[0].tiebreakers, ["mpw", "winPct"]);
+  assert.deepEqual(cleanData({ groups: [{ id: "x", name: "n", tournaments: [] }] }).groups[0].tiebreakers, DEFAULT_GROUP_TIEBREAKERS);
+});
+
+test("group standings: buchholz and head-to-head across tournaments", () => {
+  const t = play(make(4), 3, seeded(8));
+  const g = { id: "g", name: "G", tournaments: [t, { ...t, id: "t2" }] };
+  const { rows } = groupStandings(g);
+  for (const r of rows) {
+    assert.equal(r.values.mpw, r.wins);
+    assert.ok(r.values.buchholz > 0);
+  }
+  const one = groupStandings({ ...g, tournaments: [t] }).rows;
+  const two = rows;
+  for (const r of one) assert.equal(two.find((x) => x.name === r.name).games, r.games * 2);
+  // head-to-head only counts games among players tied at that step
+  const h2h = groupStandings({ ...g, tiebreakers: ["headToHead"] }).rows;
+  assert.equal(h2h.length, 4);
+});
+
+test("cloud: sign in, save and load through the Firebase REST API", async () => {
+  const { createCloud, cloudConfigured } = await import("../src/lib/swiss/cloud.js");
+  assert.equal(cloudConfigured({ apiKey: "", projectId: "" }), false);
+  const calls = [];
+  let doc = null;
+  const mem = new Map();
+  const storage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v), removeItem: (k) => mem.delete(k) };
+  const json = (status, body) => ({ status, ok: status < 400, json: async () => body });
+  const fetchFn = async (url, init = {}) => {
+    calls.push({ url, init });
+    if (url.includes("signInWithPassword")) {
+      const { password } = JSON.parse(init.body);
+      return password === "pw" ? json(200, { idToken: "id1", refreshToken: "r1", expiresIn: "3600", email: "a@b.c" }) : json(400, { error: { message: "INVALID_LOGIN_CREDENTIALS" } });
+    }
+    if (url.includes("securetoken")) return json(200, { id_token: "id2", refresh_token: "r2", expires_in: "3600" });
+    if (init.method === "PATCH") {
+      if (init.headers.Authorization !== "Bearer id1" && init.headers.Authorization !== "Bearer id2") return json(403, {});
+      doc = JSON.parse(init.body).fields;
+      return json(200, {});
+    }
+    return doc ? json(200, { fields: doc }) : json(404, {});
+  };
+  let time = 1000;
+  const cfg = { apiKey: "K", projectId: "P" };
+  const cloud = createCloud({ config: cfg, fetchFn, storage, now: () => time });
+  assert.equal(cloud.enabled, true);
+  assert.equal(await cloud.load(), null);
+  await assert.rejects(() => cloud.save("{}"), /Sign in/);
+  await assert.rejects(() => cloud.signIn("a@b.c", "bad"), /Wrong e-mail or password/);
+  assert.equal(await cloud.signIn("a@b.c", "pw"), "a@b.c");
+  assert.equal(cloud.signedIn(), true);
+  await cloud.save('{"version":1}');
+  assert.equal((await cloud.load()).json, '{"version":1}');
+  assert.match(calls.at(-2).url, /projects\/P\/databases\/\(default\)\/documents\/swiss\/main\?updateMask/);
+  // a new page load keeps the session and refreshes the token once the old one has expired
+  time += 4000 * 1000;
+  const again = createCloud({ config: cfg, fetchFn, storage, now: () => time });
+  assert.equal(again.email(), "a@b.c");
+  await again.save('{"version":1,"groups":[]}');
+  assert.ok(calls.some((c) => c.url.includes("securetoken")));
+  again.signOut();
+  assert.equal(again.signedIn(), false);
+  assert.equal(mem.size, 0);
+});

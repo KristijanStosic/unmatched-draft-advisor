@@ -144,3 +144,55 @@ Dve liste (Include i Exclude) sa kartama heroja. Klikom izabereš heroje, a stre
 Prepisano iz *unmatched-draft-scorer* (Python) bez izmene logike: Sale's, Komarica's, Fair-enough, MBMP, Land of Unknown i Pure random generator, bodovanje (tiers/linear) i podela na tierove (Upper/Middle/Lower Tier ili Tier 1..n, heroji abecedno, ostatak ide u više tierove). Opcije: *Order by strength* i *Copy names* po tieru. Kod: src/lib/draftScoring.js, src/lib/draftGenerators.js, testovi tests/draftGenerators.test.mjs. Nema ekvivalenta za „mandatory“ heroje iz originala.
 
 **Math Mode:** dugme *See math* (gore desno) traži lozinku `Unmatched <3`. Otključava poene i rang listu u rezultatu i tabove: *Draft Scorer* (ručni roster), *Scoring* (izmena tier bodovanja, linearnog bodovanja, broja pokušaja generatora), *Matchups* (ručna izmena win rate-a i broja partija za par heroja) i *Distribution* (koliko često svaki generator bira svakog heroja iz Include liste). Podešavanja i custom matchupi važe samo dok je math mode uključen. Lozinka je samo kapija u pregledaču, ne prava zaštita.
+
+
+## Random Hero Generator: nalepljena imena
+U kartici *Tier Heroes* postoji polje za lepljenje imena heroja (jedno po redu, može i sa zarezom ili brojevima). Klik na *Add pasted heroes* dodaje ih u aktivni tier, pa se pojave u wheel-u; imena koja nisu pronađena ostaju u polju. Ručno biranje karata radi kao i do sada. Imena iz *Copy names* u Hero Tiers se mogu direktno nalepiti.
+
+## Swiss Tournament (Tools > Swiss Tournament, /tools/swiss)
+Grupe sadrže turnire. Za svaki turnir: ime, igrači (jedno ime po redu) i broj rundi (prazno = automatski, ceil(log2(igrača)); najviše n−1 rundi, odnosno n kod neparnog broja igrača).
+
+- **Runde:** runda 1 je nasumična, svaka sledeća uparuje igrače sa sličnim brojem poena, a ko je već igrao međusobno ne može ponovo (ni ručno). Neparan broj igrača: najniže rangirani igrač koji još nije imao bye dobija bye (1 poen). *Next round* je moguć kad su svi rezultati unešeni. *Pair again* ponovo uparuje rundu bez rezultata, *Delete round* briše poslednju rundu.
+- **Ručno uparivanje:** *Edit pairings* – izbor igrača u mestu zamenjuje ga sa onim ko je sedeo tu; pokušaj revanša se odbija. Izmenjeni mečevi gube rezultat.
+- **Rezultat meča:** klik na pobednika (nema remija); u detaljima heroji oba igrača, mapa i HP sa kojim je pobednik završio. Rezultate moguće je menjati u svakoj rundi.
+- **Poeni:** pobeda 2, poraz 1, bye 0.5 (nema remija) (menja se po turniru u *Players & settings*).
+- **Bye playoff (neparan broj igrača):** runda u kojoj je igrač dobio bye ne računa se ni kao pobeda ni kao poeni dok traju regularne runde. Posle poslednje runde dugme *Start bye playoff* upari igrače koji su imali bye međusobno (ako ih je neparno, jedan opet dobija bye). Rezultat tog meča zamenjuje bye: tek kad se odigra, tabela je konačna. Bye poeni (0.5) ostaju samo za bye koji nije zamenjen mečem (jedini igrač sa bye-om, ili višak u playoffu).
+- **Unos već odigranih turnira:** kod kreiranja štikliraj *Entering a tournament that was already played* (ili *Allow rematches* u podešavanjima): dozvoljava revanše i bilo koji broj rundi. Parove u svakoj rundi možeš ručno menjati (provera uzima u obzir i ostale runde).
+- **Tie-breakeri** (Players & settings, redosled i uključivanje): Buchholz, Sonneborn-Berger, Head-to-head, Wins (svaki se uključuje/isključuje i redosled se menja). HP se i dalje beleži po meču, ali nije tie-breaker.
+- **Standings:** po turniru (i posle svake runde) i ukupni za grupu (poeni, broj odigranih partija, W-L). Igrači se spajaju po imenu.
+- **Čuvanje:** automatski u pregledaču (localStorage). *Export backup* / *Import backup* prave i učitavaju JSON fajl (uvoz zamenjuje grupe sa istim id-jem); po turniru se izvoze *Games CSV* i *Standings CSV* (otvaraju se u Excelu).
+- Kod: src/lib/swiss/engine.js (pravila i uparivanje), store.js (podaci, čuvanje, CSV), src/components/swiss/, testovi tests/swiss.test.mjs.
+
+### Swiss: završetak turnira i poznati igrači
+- **Finish tournament** (gore desno u turniru; dvostruki klik za potvrdu) je moguć kad su svi rezultati uneseni. Završen turnir je „Finished“: njegova tabela je konačna (bye poeni se računaju čak i ako bye playoff nije odigran). Do tada je status „Ready to finish“. *Reopen tournament* vraća turnir u izmenu. Dok je završen, ne mogu se dodavati nove runde.
+- **Igrači koji su već igrali:** pri kreiranju turnira ispod polja za igrače stoje imena svih koji su u bilo kom turniru (bilo koja grupa) odigrali bar jedan meč. Klik dodaje/uklanja ime u polju, a *Add this group's players* i *Add all* dodaju više njih odjednom. Igrač koji je imao samo bye ne računa se.
+
+### Swiss: OMW% i izjednačena mesta
+Novi tie-breaker **Opponent Match Win % (OMW%)**: prosečan procenat pobeda protivnika (svaki najmanje 33%, bye se ne računa); nagrađuje igrače koji su igrali jače protivnike. Podrazumevani redosled za nove turnire: OMW%, Buchholz, Sonneborn-Berger, Head-to-head (svaki se uključuje/isključuje i pomera). Opcioni: Wins, Buchholz cut 1, HP left. Igrači koji su jednaki po poenima i svim uključenim tie-breakerima dele mesto (oznaka „=“); uključi još tie-breakera da ih razdvojiš. 
+
+### Swiss: ukupna tabela grupe (glavna tabela)
+Kolone: #, Player, W-L, Pts, Played, pa Wins, Buchholz i H2H (kad su uključeni). Poeni su uvek prvi kriterijum (poraz nosi 1 bod, pa se nagrađuje onaj ko redovno dolazi i igra). Tie-breakeri za jednake poene se uključuju i pomeraju u „Tie-breakers of this table“ (čuvaju se po grupi): **Win %**, **Played**, **Wins (MPW)** (broj dobijenih mečeva, bez predaja i bye-ova), **Buchholz** (zbir ukupnih poena svih protivnika) i **H2H** (pobede u mečevima među igračima koji su još izjednačeni). Svi se računaju preko svih turnira grupe. Podrazumevano: Win %, Played, Wins, Buchholz, H2H. Igrači jednaki po svemu dele mesto („=“).
+
+### Swiss: online čuvanje (Firebase)
+Bez podešavanja podaci ostaju samo u browseru (kao do sada). Sa Firebase-om se čuvaju online: **svako ko otvori sajt vidi iste podatke, a menjati i snimati može samo admin** (e-mail + lozinka). Radi sa Netlify-jem jer je sve u browseru (REST pozivi ka Firebase-u, bez dodatnih paketa i bez Netlify promenljivih), pa važi i za Netlify Drop.
+
+Podešavanje (jednom, besplatan Spark plan je dovoljan):
+1. https://console.firebase.google.com → *Add project*.
+2. *Build → Firestore Database → Create database* (bilo koja lokacija, production mode).
+3. *Build → Authentication → Get started → Sign-in method → Email/Password → Enable*. Zatim *Users → Add user* sa svojim e-mailom i lozinkom (to je admin).
+4. *Firestore → Rules*, zameni sve ovim (stavi svoj e-mail) i *Publish*:
+   ```
+   rules_version = '2';
+   service cloud.firestore {
+     match /databases/{database}/documents {
+       match /swiss/main {
+         allow read: if true;
+         allow write: if request.auth != null && request.auth.token.email == "TVOJ@EMAIL.COM";
+       }
+     }
+   }
+   ```
+5. *Project settings (zupčanik) → General → Your apps → Web app (</>)* → registruj app; iz `firebaseConfig` prepiši `apiKey` i `projectId` u `src/lib/swiss/firebaseConfig.js`. Ti podaci nisu tajna; zaštitu daju pravila iz koraka 4.
+6. Ponovo napravi build i objavi na Netlify.
+
+Korišćenje: u Swiss alatu se pojavi traka „Online storage“. Prijavi se kao admin; od tada se svaka izmena sama snima online (status „Saved online.“). Ostali posetioci vide podatke samo za čitanje (unos bez prijave se ne snima). Prva prijava šalje podatke iz tvog browsera online ako ih tamo još nema; ako ih ima, pita koje podatke zadržati. Lokalno čuvanje i Export/Import backup ostaju kao rezervna kopija. Podaci su jedan dokument (limit oko 1 MB, dovoljno za stotine turnira); ako dva uređaja menjaju istovremeno, pobeđuje poslednje snimanje.
