@@ -168,10 +168,10 @@ Grupe sadrže turnire. Za svaki turnir: ime, igrači (jedno ime po redu) i broj 
 - **Igrači koji su već igrali:** pri kreiranju turnira ispod polja za igrače stoje imena svih koji su u bilo kom turniru (bilo koja grupa) odigrali bar jedan meč. Klik dodaje/uklanja ime u polju, a *Add this group's players* i *Add all* dodaju više njih odjednom. Igrač koji je imao samo bye ne računa se.
 
 ### Swiss: OMW% i izjednačena mesta
-Novi tie-breaker **Opponent Match Win % (OMW%)**: prosečan procenat pobeda protivnika (svaki najmanje 33%, bye se ne računa); nagrađuje igrače koji su igrali jače protivnike. Podrazumevani redosled za nove turnire: OMW%, Buchholz, Sonneborn-Berger, Head-to-head (svaki se uključuje/isključuje i pomera). Opcioni: Wins, Buchholz cut 1, HP left. Igrači koji su jednaki po poenima i svim uključenim tie-breakerima dele mesto (oznaka „=“); uključi još tie-breakera da ih razdvojiš. 
+Novi tie-breaker **Opponent Match Win % (OMW%)**: prosečan procenat pobeda protivnika (svaki najmanje 33%, bye se ne računa); nagrađuje igrače koji su igrali jače protivnike. Podrazumevani redosled za nove turnire: Points (uvek prvi), Wins, Buchholz, Head-to-head (svaki se uključuje/isključuje i pomera; OMW%, Sonneborn-Berger i ostali su isključeni dok ih ne upališ). Opcioni: Wins, Buchholz cut 1, HP left. Igrači koji su jednaki po poenima i svim uključenim tie-breakerima dele mesto (oznaka „=“); uključi još tie-breakera da ih razdvojiš. 
 
 ### Swiss: ukupna tabela grupe (glavna tabela)
-Kolone: #, Player, W-L, Pts, Played, pa Wins, Buchholz i H2H (kad su uključeni). Poeni su uvek prvi kriterijum (poraz nosi 1 bod, pa se nagrađuje onaj ko redovno dolazi i igra). Tie-breakeri za jednake poene se uključuju i pomeraju u „Tie-breakers of this table“ (čuvaju se po grupi): **Win %**, **Played**, **Wins (MPW)** (broj dobijenih mečeva, bez predaja i bye-ova), **Buchholz** (zbir ukupnih poena svih protivnika) i **H2H** (pobede u mečevima među igračima koji su još izjednačeni). Svi se računaju preko svih turnira grupe. Podrazumevano: Win %, Played, Wins, Buchholz, H2H. Igrači jednaki po svemu dele mesto („=“).
+Kolone: #, Player, W-L, Pts, Played, pa Wins, Buchholz i H2H (kad su uključeni). Poeni su uvek prvi kriterijum (poraz nosi 1 bod, pa se nagrađuje onaj ko redovno dolazi i igra). Tie-breakeri za jednake poene se uključuju i pomeraju u „Tie-breakers of this table“ (čuvaju se po grupi): **Win %**, **Played**, **Wins (MPW)** (broj dobijenih mečeva, bez predaja i bye-ova), **Buchholz** (zbir ukupnih poena svih protivnika) i **H2H** (pobede u mečevima među igračima koji su još izjednačeni). Svi se računaju preko svih turnira grupe. Podrazumevano uključeno: Wins, Buchholz, H2H (Win % i Played upališ po potrebi). Igrači jednaki po svemu dele mesto („=“).
 
 ### Swiss: online čuvanje (Firebase)
 Bez podešavanja podaci ostaju samo u browseru (kao do sada). Sa Firebase-om se čuvaju online: **svako ko otvori sajt vidi iste podatke, a menjati i snimati može samo admin** (e-mail + lozinka). Radi sa Netlify-jem jer je sve u browseru (REST pozivi ka Firebase-u, bez dodatnih paketa i bez Netlify promenljivih), pa važi i za Netlify Drop.
@@ -192,7 +192,12 @@ Podešavanje (jednom, besplatan Spark plan je dovoljan):
      }
    }
    ```
-5. *Project settings (zupčanik) → General → Your apps → Web app (</>)* → registruj app; iz `firebaseConfig` prepiši `apiKey` i `projectId` u `src/lib/swiss/firebaseConfig.js`. Ti podaci nisu tajna; zaštitu daju pravila iz koraka 4.
+5. *Project settings (zupčanik) → General → Your apps → Web app (</>)* → registruj app; iz `firebaseConfig` prepiši `apiKey` i `projectId` u fajl `.env.local` pored `package.json` (primer je u `.env.example`):
+   ```
+   VITE_FIREBASE_API_KEY=...
+   VITE_FIREBASE_PROJECT_ID=...
+   ```
+   `.env.local` ne ide na GitHub i ne briše se kad zameniš fajlove projekta. Ti podaci nisu tajna, zaštitu daju pravila iz koraka 4.
 6. Ponovo napravi build i objavi na Netlify.
 
 Korišćenje: u Swiss alatu se pojavi traka „Online storage“. Prijavi se kao admin; od tada se svaka izmena sama snima online (status „Saved online.“). Ostali posetioci vide podatke samo za čitanje (unos bez prijave se ne snima). Prva prijava šalje podatke iz tvog browsera online ako ih tamo još nema; ako ih ima, pita koje podatke zadržati. Lokalno čuvanje i Export/Import backup ostaju kao rezervna kopija. Podaci su jedan dokument (limit oko 1 MB, dovoljno za stotine turnira); ako dva uređaja menjaju istovremeno, pobeđuje poslednje snimanje.

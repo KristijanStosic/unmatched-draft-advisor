@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from "react";
 import { Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import matchupMaps from "@/data/matchupMaps.json";
 import { groupVariants } from "@/lib/heroGroups";
@@ -9,7 +8,7 @@ import CloudBar from "./CloudBar";
 import GroupView from "./GroupView";
 import TournamentView from "./TournamentView";
 import useCloudSync from "./useCloudSync";
-import { Message, Panel, download } from "./ui";
+import { Btn, Message, Panel, download } from "./ui";
 
 const MAPS = [...matchupMaps].sort((a, b) => a.name.localeCompare(b.name));
 
@@ -77,8 +76,8 @@ export default function SwissTournament({ allHeroes, heroes }) {
       <CloudBar cloud={cloud} />
       <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
         <span>{cloud.enabled ? "Also saved in this browser." : "Saved automatically in this browser."}</span>
-        <Button type="button" size="sm" className="cursor-pointer" onClick={() => download("swiss-tournaments-backup.json", exportJson(data), "application/json")}>Export backup</Button>
-        <Button type="button" size="sm" className="cursor-pointer" onClick={() => fileInput.current?.click()}>Import backup</Button>
+        <Btn type="button" onClick={() => download("swiss-tournaments-backup.json", exportJson(data), "application/json")}>Export backup</Btn>
+        <Btn type="button" onClick={() => fileInput.current?.click()}>Import backup</Btn>
         <input ref={fileInput} type="file" accept="application/json,.json" hidden onChange={importFile} />
         <Message kind={note.kind}>{note.text}</Message>
       </div>
@@ -89,14 +88,14 @@ export default function SwissTournament({ allHeroes, heroes }) {
             <form onSubmit={createGroup} className="flex flex-wrap items-end gap-3">
               <label className="grid gap-1.5 text-sm text-zinc-300">New group
                 <Input value={newGroup} placeholder="e.g. Winter league" onChange={(e) => setNewGroup(e.target.value)} className="w-64 border-zinc-700 bg-zinc-950" /></label>
-              <Button type="submit" className="cursor-pointer" disabled={!newGroup.trim()}><Plus className="size-4" aria-hidden="true" /> Create group</Button>
+              <Btn type="submit" disabled={!newGroup.trim()}><Plus className="size-4" aria-hidden="true" /> Create group</Btn>
             </form>
           </Panel>
           {!data.groups.length && <p className="text-zinc-400">No groups yet. A group holds several tournaments and adds their standings together.</p>}
           <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {data.groups.map((g) => (
               <li key={g.id}>
-                <button type="button" onClick={() => { setGroupId(g.id); setTournamentId(null); }} className="w-full cursor-pointer rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-left transition-colors hover:border-amber-400/60">
+                <button type="button" onClick={() => { setGroupId(g.id); setTournamentId(null); }} className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-left transition-colors hover:border-amber-400/60">
                   <span className="block text-lg font-bold">{g.name}</span>
                   <span className="text-sm text-zinc-400">{g.tournaments.length} {g.tournaments.length === 1 ? "tournament" : "tournaments"}</span>
                 </button>

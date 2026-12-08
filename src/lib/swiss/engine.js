@@ -17,7 +17,7 @@ export const TIEBREAKERS = {
   headToHead: { label: "Head-to-head", help: "Points in the games between the tied players." },
   wins: { label: "Wins", help: "Number of games won (a bye is not a win)." },
 };
-export const DEFAULT_TIEBREAKERS = ["omw", "buchholz", "sonneborn", "headToHead"];
+export const DEFAULT_TIEBREAKERS = ["wins", "buchholz", "headToHead"];
 
 /** The usual number of Swiss rounds: enough for one player to stay unbeaten, ceil(log2(players)). */
 export const suggestedRounds = (players) => (players < 2 ? 0 : Math.ceil(Math.log2(players)));

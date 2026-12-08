@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BYE, byePlayers, canStartPlayoff, isBye, isPlayoff, pairRound, pointsOf, pairingProblems, placePlayer, playoffRound, regularRounds, roundComplete, roundPlayers, totalRounds } from "@/lib/swiss/engine";
-import { ConfirmButton, Message, SELECT } from "./ui";
+import { Btn, ConfirmButton, Message, SELECT } from "./ui";
 
 const RESULTS = [["a", "◀ Won"], ["b", "Won ▶"]];
 
@@ -32,11 +31,11 @@ function Board({ board, number, players, bye: byePoints, edit, onChange, onPlace
         ) : (
           <div role="group" aria-label={`Result of board ${number}`} className="flex justify-center gap-1">
             {RESULTS.map(([value, label]) => (
-              <Button key={value} type="button" size="sm" variant={board.result === value ? "outline" : "default"} aria-pressed={board.result === value}
-                className={`cursor-pointer ${board.result === value ? "border-emerald-400 text-emerald-300" : ""}`}
+              <Btn key={value} type="button" aria-pressed={board.result === value}
+                className={board.result === value ? "border-emerald-400/70 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25" : ""}
                 onClick={() => onChange({ result: board.result === value ? null : value })}>
                 {label}
-              </Button>
+              </Btn>
             ))}
           </div>
         )}
@@ -44,7 +43,7 @@ function Board({ board, number, players, bye: byePoints, edit, onChange, onPlace
       </div>
       {!bye && (
         <div className="mt-2 pl-0 sm:pl-10">
-          <button type="button" className="cursor-pointer text-sm text-amber-300 hover:underline" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button type="button" className="text-sm text-amber-300 hover:underline" aria-expanded={open} onClick={() => setOpen(!open)}>
             {open ? "Hide game details" : summary || "Add heroes, map and HP"}
           </button>
           {open && (
@@ -131,14 +130,16 @@ export default function RoundsTab({ t, onChange, heroes, maps }) {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         {t.rounds.map((r, i) => (
-          <Button key={r.id} type="button" size="sm" aria-pressed={i === index} variant={i === index ? "outline" : "default"} className="cursor-pointer" onClick={() => { setSelected(i); setEdit(false); setMessage({ kind: "ok", text: "" }); }}>
+          <Btn key={r.id} type="button" aria-pressed={i === index} selected={i === index} onClick={() => { setSelected(i); setEdit(false); setMessage({ kind: "ok", text: "" }); }}>
             {roundTitle(i)}{roundComplete(r) ? " ✓" : ""}
-          </Button>
+          </Btn>
         ))}
-        <Button type="button" size="sm" className="cursor-pointer bg-amber-500 text-zinc-950 hover:bg-amber-400" disabled={Boolean(nextBlocked)} onClick={addRound}>
-          {!t.rounds.length ? "Start round 1" : startingPlayoff ? "Start bye playoff" : "Next round"}
-        </Button>
-        <span className="text-sm text-zinc-400">{regular.length} of {total} rounds</span>
+        <div className="ml-auto flex items-center gap-3">
+          <span className="text-sm text-zinc-400">{regular.length} of {total} rounds</span>
+          <Btn type="button" primary disabled={Boolean(nextBlocked)} onClick={addRound}>
+            {!t.rounds.length ? "Start round 1" : startingPlayoff ? "Start bye playoff" : "Next round"}
+          </Btn>
+        </div>
       </div>
       {nextBlocked && <p className="text-sm text-zinc-400">{nextBlocked}</p>}
       <Message kind={message.kind}>{message.text}</Message>
@@ -146,10 +147,10 @@ export default function RoundsTab({ t, onChange, heroes, maps }) {
       {!round && <p className="text-zinc-400">No rounds yet. Start round 1 to pair the {t.players.length} players at random.</p>}
       {round && (
         <>
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="mr-2 text-lg font-bold">{roundTitle(index)}</h3>
-            <Button type="button" size="sm" variant={edit ? "outline" : "default"} aria-pressed={edit} className="cursor-pointer" onClick={() => setEdit(!edit)}>{edit ? "Done editing pairings" : "Edit pairings"}</Button>
-            <Button type="button" size="sm" className="cursor-pointer" disabled={hasResults} title={hasResults ? "Clear the results of this round first" : ""} onClick={repair}>Pair again</Button>
+          <div className="flex flex-wrap items-center gap-2 border-t border-zinc-800 pt-4">
+            <h3 className="mr-auto text-lg font-bold">{roundTitle(index)}</h3>
+            <Btn type="button" selected={edit} aria-pressed={edit} onClick={() => setEdit(!edit)}>{edit ? "Done editing pairings" : "Edit pairings"}</Btn>
+            <Btn type="button" disabled={hasResults} title={hasResults ? "Clear the results of this round first" : ""} onClick={repair}>Pair again</Btn>
             <ConfirmButton label="Delete round" disabled={!last} title={last ? "" : "Only the last round can be deleted"} onConfirm={removeLast} />
           </div>
           {edit && <p className="text-sm text-zinc-400">Pick a player in a seat: whoever sat there takes the picked player&apos;s old seat. Players who already met cannot be paired again. Changed boards lose their result.</p>}

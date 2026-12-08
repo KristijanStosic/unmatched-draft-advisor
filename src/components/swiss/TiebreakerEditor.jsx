@@ -1,5 +1,5 @@
+import { Btn } from "./ui";
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 /* Checkboxes and arrows for a list of tie-breakers. `catalog` is { key: { label, help } }, `value` the enabled keys in order. */
 export default function TiebreakerEditor({ catalog, value, onChange, intro }) {
@@ -24,12 +24,12 @@ export default function TiebreakerEditor({ catalog, value, onChange, intro }) {
           const on = value.includes(key);
           return (
             <li key={key} className="flex items-center gap-2 rounded-lg border border-zinc-800 bg-zinc-950/60 px-3 py-2">
-              <input type="checkbox" id={`tb-${key}-${catalog[key].label}`} checked={on} className="size-4 cursor-pointer accent-amber-400" onChange={() => onChange(on ? value.filter((k) => k !== key) : [...value, key])} />
+              <input type="checkbox" id={`tb-${key}-${catalog[key].label}`} checked={on} className="size-4 accent-amber-400" onChange={() => onChange(on ? value.filter((k) => k !== key) : [...value, key])} />
               <label htmlFor={`tb-${key}-${catalog[key].label}`} className="min-w-0 flex-1 cursor-pointer"><span className="font-semibold">{catalog[key].label}</span> <span className="text-sm text-zinc-400">{catalog[key].help}</span></label>
               {on && (
                 <>
-                  <Button type="button" size="icon" variant="ghost" className="cursor-pointer" aria-label={`Move ${catalog[key].label} up`} disabled={value[0] === key} onClick={() => move(key, -1)}><ArrowUp className="size-4" /></Button>
-                  <Button type="button" size="icon" variant="ghost" className="cursor-pointer" aria-label={`Move ${catalog[key].label} down`} disabled={value.at(-1) === key} onClick={() => move(key, 1)}><ArrowDown className="size-4" /></Button>
+                  <Btn type="button" size="icon" variant="ghost" aria-label={`Move ${catalog[key].label} up`} disabled={value[0] === key} onClick={() => move(key, -1)}><ArrowUp className="size-4" /></Btn>
+                  <Btn type="button" size="icon" variant="ghost" aria-label={`Move ${catalog[key].label} down`} disabled={value.at(-1) === key} onClick={() => move(key, 1)}><ArrowDown className="size-4" /></Btn>
                 </>
               )}
             </li>

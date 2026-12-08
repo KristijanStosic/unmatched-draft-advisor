@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { X } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DEFAULT_POINTS, TIEBREAKERS, maxRounds, pointsOf, suggestedRounds } from "@/lib/swiss/engine";
 import { checkRounds, matchesCsv, standingsCsv } from "@/lib/swiss/store";
 import TiebreakerEditor from "./TiebreakerEditor";
-import { ConfirmButton, Field, Message, Panel, download, fileName } from "./ui";
+import { Btn, ConfirmButton, Field, Message, Panel, download, fileName } from "./ui";
 
 export default function SettingsTab({ t, onChange, onDelete, heroName, mapName }) {
   const [name, setName] = useState(t.name);
@@ -51,7 +50,7 @@ export default function SettingsTab({ t, onChange, onDelete, heroName, mapName }
           <Field label="Number of rounds" hint={`Empty = automatic (${suggestedRounds(t.players.length)} for ${t.players.length} players). ${t.allowRematch ? "Rematches are allowed." : `At most ${maxRounds(t.players.length)}.`}`}>
             <Input type="number" min={1} value={rounds} placeholder="Automatic" onChange={(e) => setRounds(e.target.value)} className="w-36 border-zinc-700 bg-zinc-950" />
           </Field>
-          <Button type="submit" className="cursor-pointer">Save</Button>
+          <Btn type="submit">Save</Btn>
         </form>
       </Panel>
 
@@ -62,10 +61,10 @@ export default function SettingsTab({ t, onChange, onDelete, heroName, mapName }
           {[["win", "Win"], ["loss", "Loss"], ["bye", "Bye"]].map(([key, label]) => (
             <PointsBox key={`${key}-${pointsOf(t)[key]}`} label={label} value={pointsOf(t)[key]} onSave={(v) => onChange((tour) => ({ ...tour, points: { ...pointsOf(tour), [key]: v } }))} />
           ))}
-          <Button type="button" variant="ghost" className="cursor-pointer self-end" onClick={() => onChange((tour) => ({ ...tour, points: { ...DEFAULT_POINTS } }))}>Reset to 2 / 1 / 0.5</Button>
+          <Btn type="button" variant="ghost" className="self-end" onClick={() => onChange((tour) => ({ ...tour, points: { ...DEFAULT_POINTS } }))}>Reset to 2 / 1 / 0.5</Btn>
         </div>
-        <label className="flex cursor-pointer items-start gap-2 text-sm text-zinc-300">
-          <input type="checkbox" className="mt-0.5 size-4 cursor-pointer accent-amber-400" checked={Boolean(t.allowRematch)} onChange={(e) => onChange((tour) => ({ ...tour, allowRematch: e.target.checked }))} />
+        <label className="flex items-start gap-2 text-sm text-zinc-300">
+          <input type="checkbox" className="mt-0.5 size-4 accent-amber-400" checked={Boolean(t.allowRematch)} onChange={(e) => onChange((tour) => ({ ...tour, allowRematch: e.target.checked }))} />
           <span>Allow rematches <span className="text-zinc-500">— for entering a tournament that was already played. Automatic pairing still avoids rematches when it can.</span></span>
         </label>
       </Panel>
@@ -82,22 +81,22 @@ export default function SettingsTab({ t, onChange, onDelete, heroName, mapName }
           {t.players.map((p) => (
             <li key={p.id} className="flex gap-2">
               <PlayerName key={p.name} value={p.name} onSave={(v) => rename(p.id, v)} />
-              {!started && <Button type="button" size="icon" variant="ghost" className="cursor-pointer" aria-label={`Remove ${p.name}`} disabled={t.players.length <= 2} onClick={() => removePlayer(p.id)}><X className="size-4" /></Button>}
+              {!started && <Btn type="button" size="icon" variant="ghost" aria-label={`Remove ${p.name}`} disabled={t.players.length <= 2} onClick={() => removePlayer(p.id)}><X className="size-4" /></Btn>}
             </li>
           ))}
         </ul>
         {!started && (
           <form onSubmit={addPlayer} className="flex gap-2">
             <Input aria-label="New player" placeholder="New player name" value={newPlayer} onChange={(e) => setNewPlayer(e.target.value)} className="max-w-64 border-zinc-700 bg-zinc-950" />
-            <Button type="submit" className="cursor-pointer" disabled={!newPlayer.trim()}>Add player</Button>
+            <Btn type="submit" disabled={!newPlayer.trim()}>Add player</Btn>
           </form>
         )}
       </Panel>
 
       <Panel className="flex flex-wrap items-center gap-2">
         <h3 className="mr-2 font-semibold">Export</h3>
-        <Button type="button" size="sm" className="cursor-pointer" onClick={() => download(`${fileName(t.name)}-matches.csv`, matchesCsv(t, { heroName, mapName }))}>Games CSV</Button>
-        <Button type="button" size="sm" className="cursor-pointer" onClick={() => download(`${fileName(t.name)}-standings.csv`, standingsCsv(t))}>Standings CSV</Button>
+        <Btn type="button" onClick={() => download(`${fileName(t.name)}-matches.csv`, matchesCsv(t, { heroName, mapName }))}>Games CSV</Btn>
+        <Btn type="button" onClick={() => download(`${fileName(t.name)}-standings.csv`, standingsCsv(t))}>Standings CSV</Btn>
         <ConfirmButton label="Delete tournament" onConfirm={onDelete} className="ml-auto" />
       </Panel>
     </div>
