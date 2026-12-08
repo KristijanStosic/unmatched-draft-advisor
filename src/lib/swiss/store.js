@@ -10,7 +10,7 @@ const newId = () => crypto.randomUUID();
 const text = (v, fallback = "") => (typeof v === "string" ? v : fallback);
 function cleanPairing(p) {
   if (typeof p?.id !== "string" || typeof p.a !== "string" || typeof p.b !== "string") return null;
-  return { id: p.id, a: p.a, b: p.b, result: ["a", "b"].includes(p.result) ? p.result : null, heroA: text(p.heroA), heroB: text(p.heroB), map: text(p.map), hp: p.hp === "" || p.hp == null ? "" : Number(p.hp) || 0 };
+  return { id: p.id, a: p.a, b: p.b, result: ["a", "b"].includes(p.result) ? p.result : null, heroA: text(p.heroA), heroB: text(p.heroB), map: text(p.map), hp: p.hp === "" || p.hp == null ? "" : Number(p.hp) || 0, loserHp: p.loserHp === "" || p.loserHp == null ? "" : Number(p.loserHp) || 0 };
 }
 function cleanTournament(t) {
   if (typeof t?.id !== "string" || !Array.isArray(t.players)) return null;
@@ -217,14 +217,14 @@ export function groupStandings(group) {
 const csvCell = (v) => { const s = String(v ?? ""); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
 const csv = (rows) => `${rows.map((r) => r.map(csvCell).join(",")).join("\r\n")}\r\n`;
 
-/** Every game of a tournament: round, board, players, heroes, result, map and winner's HP. `labels` = { heroName, mapName }. */
+/** Every game of a tournament: round, board, players, heroes, result, map and the HP both players finished with. `labels` = { heroName, mapName }. */
 export function matchesCsv(t, { heroName = (x) => x, mapName = (x) => x } = {}) {
   const nameOf = (id) => (id === "bye" ? "BYE" : t.players.find((p) => p.id === id)?.name ?? "?");
-  const rows = [["Round", "Board", "Player A", "Hero A", "Player B", "Hero B", "Result", "Winner", "Map", "Winner HP left"]];
+  const rows = [["Round", "Board", "Player A", "Hero A", "Player B", "Hero B", "Result", "Winner", "Map", "Winner HP left", "Loser HP left"]];
   t.rounds.forEach((r, ri) => r.pairings.forEach((p, i) => {
     const roundLabel = isPlayoff(r) ? "Bye playoff" : ri + 1;
     const winner = isBye(p) ? nameOf(p.a) : p.result === "a" ? nameOf(p.a) : p.result === "b" ? nameOf(p.b) : "";
-    rows.push([roundLabel, i + 1, nameOf(p.a), heroName(p.heroA), nameOf(p.b), heroName(p.heroB), isBye(p) ? "Bye" : p.result ?? "", winner, mapName(p.map), p.hp]);
+    rows.push([roundLabel, i + 1, nameOf(p.a), heroName(p.heroA), nameOf(p.b), heroName(p.heroB), isBye(p) ? "Bye" : p.result ?? "", winner, mapName(p.map), p.hp, p.loserHp ?? ""]);
   }));
   return csv(rows);
 }

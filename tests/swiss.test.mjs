@@ -337,3 +337,13 @@ test("cloud: sign in, save and load through the Firebase REST API", async () => 
   assert.equal(again.signedIn(), false);
   assert.equal(mem.size, 0);
 });
+
+test("loser HP is kept, cleaned and exported", () => {
+  const t = play(make(4), 1, seeded(2));
+  const board = { ...t.rounds[0].pairings[0], result: "a", hp: 3, loserHp: 0 };
+  const data = { groups: [{ id: "g", name: "G", tournaments: [{ ...t, rounds: [{ ...t.rounds[0], pairings: [board, ...t.rounds[0].pairings.slice(1)] }] }] }] };
+  const back = cleanData(JSON.parse(JSON.stringify(data)));
+  assert.equal(back.groups[0].tournaments[0].rounds[0].pairings[0].loserHp, 0);
+  assert.equal(cleanData({ groups: [{ id: "g", name: "G", tournaments: [{ ...t, rounds: [{ ...t.rounds[0], pairings: [{ ...board, loserHp: "x" }] }] }] }] }).groups[0].tournaments[0].rounds[0].pairings[0].loserHp, 0);
+  assert.match(matchesCsv(data.groups[0].tournaments[0]), /Loser HP left/);
+});

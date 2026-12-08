@@ -3,43 +3,48 @@ import { Input } from "@/components/ui/input";
 import { BYE, byePlayers, canStartPlayoff, isBye, isPlayoff, pairRound, pointsOf, pairingProblems, placePlayer, playoffRound, regularRounds, roundComplete, roundPlayers, totalRounds } from "@/lib/swiss/engine";
 import { Btn, ConfirmButton, Message, SELECT } from "./ui";
 
-const RESULTS = [["a", "◀ Won"], ["b", "Won ▶"]];
-
 function Board({ board, number, players, bye: byePoints, edit, onChange, onPlace, heroOptions, mapOptions, nameOf, heroName, mapName }) {
   const [open, setOpen] = useState(false);
   const bye = isBye(board);
   const byeValue = byePoints;
   const winnerHp = board.result === "a" || board.result === "b";
-  const summary = [board.heroA && `${heroName(board.heroA)}${board.heroB ? ` vs ${heroName(board.heroB)}` : ""}`, board.map && mapName(board.map), winnerHp && board.hp !== "" && `${board.hp} HP left`].filter(Boolean).join(" · ");
+  const summary = [board.heroA && `${heroName(board.heroA)}${board.heroB ? ` vs ${heroName(board.heroB)}` : ""}`, board.map && mapName(board.map), winnerHp && (board.hp !== "" || board.loserHp !== "") && `HP left ${board.hp === "" ? "?" : board.hp}${board.loserHp === "" ? "" : ` / ${board.loserHp}`} (winner / loser)`].filter(Boolean).join(" · ");
   const seat = (side) => (
     <select aria-label={`Board ${number} ${side === "a" ? "first" : "second"} player`} className={SELECT} value={board[side]} onChange={(e) => onPlace(side, e.target.value)}>
       {side === "b" && <option value={BYE}>— Bye —</option>}
       {players.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
     </select>
   );
-  const name = (side) => (
-    <span className={`min-w-0 truncate font-semibold ${board.result === side ? "text-emerald-300" : ""}`}>{nameOf(board[side])}</span>
-  );
 
   return (
     <li className="rounded-xl border border-zinc-800 bg-zinc-950/60 p-3">
       <div className="grid items-center gap-2 sm:grid-cols-[2.5rem_1fr_auto_1fr]">
         <span className="text-sm text-zinc-500">#{number}</span>
-        <div className="min-w-0 sm:text-right">{edit ? seat("a") : name("a")}</div>
-        {bye ? (
-          <span title={`Counts as nothing in the regular rounds. Worth ${byeValue} only if the player gets no game in the bye playoff.`} className="rounded-md bg-zinc-800 px-3 py-1 text-center text-sm text-zinc-300">Bye</span>
+        {edit ? (
+          <>
+            <div className="min-w-0">{seat("a")}</div>
+            <span className="text-center text-sm text-zinc-500">vs</span>
+            <div className="min-w-0">{seat("b")}</div>
+          </>
+        ) : bye ? (
+          <>
+            <span className="min-w-0 truncate font-semibold">{nameOf(board.a)}</span>
+            <span title={`Counts as nothing in the regular rounds. Worth ${byeValue} only if the player gets no game in the bye playoff.`} className="rounded-md bg-zinc-800 px-3 py-1 text-center text-sm text-zinc-300">Bye</span>
+            <span className="text-zinc-500">—</span>
+          </>
         ) : (
-          <div role="group" aria-label={`Result of board ${number}`} className="flex justify-center gap-1">
-            {RESULTS.map(([value, label]) => (
-              <Btn key={value} type="button" aria-pressed={board.result === value}
-                className={board.result === value ? "border-emerald-400/70 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25" : ""}
-                onClick={() => onChange({ result: board.result === value ? null : value })}>
-                {label}
+          <div role="group" aria-label={`Winner of board ${number}`} className="grid gap-2 sm:col-span-3 sm:grid-cols-[1fr_auto_1fr]">
+            {["a", "b"].map((side) => (
+              <Btn key={side} type="button" aria-pressed={board.result === side} title={board.result === side ? "Click again to clear the result" : `${nameOf(board[side])} won`}
+                className={`h-10 min-w-0 justify-center px-3 text-sm font-semibold ${board.result === side ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30" : ""} ${side === "b" ? "order-3" : "order-1"}`}
+                onClick={() => onChange({ result: board.result === side ? null : side })}>
+                {board.result === side && <span aria-hidden="true">✓</span>}
+                <span className="truncate">{nameOf(board[side])}</span>
               </Btn>
             ))}
+            <span className="text-center text-sm text-zinc-500 order-2">vs</span>
           </div>
         )}
-        <div className="min-w-0">{edit ? seat("b") : bye ? <span className="text-zinc-500">—</span> : name("b")}</div>
       </div>
       {!bye && (
         <div className="mt-2 pl-0 sm:pl-10">
@@ -47,16 +52,18 @@ function Board({ board, number, players, bye: byePoints, edit, onChange, onPlace
             {open ? "Hide game details" : summary || "Add heroes, map and HP"}
           </button>
           {open && (
-            <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <label className="grid gap-1 text-xs text-zinc-400">Hero of {nameOf(board.a)}
                 <select className={SELECT} value={board.heroA} onChange={(e) => onChange({ heroA: e.target.value })}>{heroOptions}</select></label>
               <label className="grid gap-1 text-xs text-zinc-400">Hero of {nameOf(board.b)}
                 <select className={SELECT} value={board.heroB} onChange={(e) => onChange({ heroB: e.target.value })}>{heroOptions}</select></label>
               <label className="grid gap-1 text-xs text-zinc-400">Map
                 <select className={SELECT} value={board.map} onChange={(e) => onChange({ map: e.target.value })}>{mapOptions}</select></label>
-              <label className="grid gap-1 text-xs text-zinc-400">Winner&apos;s HP left
-                <Input type="number" min={0} disabled={!winnerHp} value={board.hp} placeholder={winnerHp ? "HP" : "Pick a winner first"}
-                  onChange={(e) => onChange({ hp: e.target.value === "" ? "" : Math.max(0, Math.floor(Number(e.target.value)) || 0) })} className="border-zinc-700 bg-zinc-950" /></label>
+              {[["hp", "Winner's HP left"], ["loserHp", "Loser's HP left"]].map(([key, text]) => (
+                <label key={key} className="grid gap-1 text-xs text-zinc-400">{text}
+                  <Input type="number" min={0} disabled={!winnerHp} value={board[key] ?? ""} placeholder={winnerHp ? "HP" : "Pick a winner first"}
+                    onChange={(e) => onChange({ [key]: e.target.value === "" ? "" : Math.max(0, Math.floor(Number(e.target.value)) || 0) })} className="border-zinc-700 bg-zinc-950" /></label>
+              ))}
             </div>
           )}
         </div>
@@ -117,7 +124,7 @@ export default function RoundsTab({ t, onChange, heroes, maps }) {
   const patch = (boardIndex, changes) => setRound(round.pairings.map((p, i) => {
     if (i !== boardIndex) return p;
     const next = { ...p, ...changes };
-    if ("result" in changes && changes.result !== "a" && changes.result !== "b") next.hp = "";
+    if ("result" in changes && changes.result !== "a" && changes.result !== "b") { next.hp = ""; next.loserHp = ""; }
     return next;
   }));
   const removeLast = () => {
