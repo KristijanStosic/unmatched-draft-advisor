@@ -51,12 +51,13 @@ export function metPairs(rounds, except = -1) {
   return met;
 }
 
-/** True once the final table is known: all regular rounds are played and the bye playoff (if needed) is played. */
+/** True once the final table is known: all regular rounds are played and the bye playoff (if used and needed) is played. */
 export function byesSettled(t, upTo = t.rounds.length) {
   if (t.finished && upTo >= t.rounds.length) return true; // finishing by hand settles the table
   const part = { ...t, rounds: t.rounds.slice(0, upTo) };
   const regular = regularRounds(part);
   if (regular.length < totalRounds(t) || !regular.every(roundComplete)) return false;
+  if (t.usePlayoff === false) return true; // no bye playoff: the final table is known after the last round
   const playoff = playoffRound(part);
   return byePlayers(part).length < 2 || Boolean(playoff && roundComplete(playoff));
 }
@@ -64,7 +65,7 @@ export function byesSettled(t, upTo = t.rounds.length) {
 /** Whether the bye playoff can be created now: regular rounds done, two or more bye players, none created yet. */
 export function canStartPlayoff(t) {
   const regular = regularRounds(t);
-  return regular.length >= totalRounds(t) && regular.every(roundComplete) && byePlayers(t).length >= 2 && !playoffRound(t);
+  return t.usePlayoff !== false && regular.length >= totalRounds(t) && regular.every(roundComplete) && byePlayers(t).length >= 2 && !playoffRound(t);
 }
 
 /**

@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { BYE, byePlayers, canStartPlayoff, isBye, isPlayoff, pairRound, pointsOf, pairingProblems, placePlayer, playoffRound, regularRounds, roundComplete, roundPlayers, totalRounds } from "@/lib/swiss/engine";
 import { Btn, ConfirmButton, Message, SELECT } from "./ui";
 
-function Board({ board, number, players, bye: byePoints, edit, onChange, onPlace, heroOptions, mapOptions, nameOf, heroName, mapName }) {
+function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChange, onPlace, heroOptions, mapOptions, nameOf, heroName, mapName }) {
   const [open, setOpen] = useState(false);
   const bye = isBye(board);
   const byeValue = byePoints;
@@ -29,7 +29,7 @@ function Board({ board, number, players, bye: byePoints, edit, onChange, onPlace
         ) : bye ? (
           <>
             <span className="min-w-0 truncate font-semibold">{nameOf(board.a)}</span>
-            <span title={`Counts as nothing in the regular rounds. Worth ${byeValue} only if the player gets no game in the bye playoff.`} className="rounded-md bg-zinc-800 px-3 py-1 text-center text-sm text-zinc-300">Bye</span>
+            <span title={playoffOn ? `Counts as nothing in the regular rounds. Worth ${byeValue} only if the player gets no game in the bye playoff.` : `Worth ${byeValue} once the last round is played.`} className="rounded-md bg-zinc-800 px-3 py-1 text-center text-sm text-zinc-300">Bye</span>
             <span className="text-zinc-500">—</span>
           </>
         ) : (
@@ -166,7 +166,7 @@ export default function RoundsTab({ t, onChange, heroes, maps }) {
           {!last && <p className="text-sm text-amber-300/90">Later rounds were paired with the results as they were; changing results here does not re-pair them.</p>}
           <ol className="space-y-2">
             {round.pairings.map((board, i) => (
-              <Board key={board.id} board={board} number={i + 1} players={members} bye={pointsOf(t).bye} edit={edit} onChange={(c) => patch(i, c)} onPlace={(side, id) => place(i, side, id)}
+              <Board key={board.id} board={board} number={i + 1} players={members} bye={pointsOf(t).bye} playoffOn={t.usePlayoff !== false} edit={edit} onChange={(c) => patch(i, c)} onPlace={(side, id) => place(i, side, id)}
                 heroOptions={heroOptions} mapOptions={mapOptions} nameOf={nameOf} heroName={heroName} mapName={mapName} />
             ))}
           </ol>

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { DEFAULT_POINTS, TIEBREAKERS, maxRounds, pointsOf, suggestedRounds } from "@/lib/swiss/engine";
+import { DEFAULT_POINTS, TIEBREAKERS, maxRounds, playoffRound, pointsOf, suggestedRounds } from "@/lib/swiss/engine";
 import { checkRounds, matchesCsv, standingsCsv } from "@/lib/swiss/store";
 import TiebreakerEditor from "./TiebreakerEditor";
 import { Btn, ConfirmButton, Field, Message, Panel, download, fileName } from "./ui";
@@ -56,16 +56,20 @@ export default function SettingsTab({ t, onChange, onDelete, heroName, mapName }
 
       <Panel className="space-y-3">
         <h3 className="font-semibold">Points</h3>
-        <p className="text-sm text-zinc-400">Points are recalculated at once. A bye round counts as nothing while the rounds are played. The game in the bye playoff replaces it; only a bye that is not replaced by such a game (a single bye player, or the odd one out of the playoff) gets the bye points, once the table is final.</p>
+        <p className="text-sm text-zinc-400">Points are recalculated at once. A bye round counts as nothing while the rounds are played. With the bye playoff on, the game in it replaces the bye; only a bye that is not replaced by such a game (a single bye player, or the odd one out of the playoff) gets the bye points, once the table is final. With the playoff off, every bye gets the bye points as soon as the last round is played.</p>
         <div className="flex flex-wrap gap-3">
           {[["win", "Win"], ["loss", "Loss"], ["bye", "Bye"]].map(([key, label]) => (
             <PointsBox key={`${key}-${pointsOf(t)[key]}`} label={label} value={pointsOf(t)[key]} onSave={(v) => onChange((tour) => ({ ...tour, points: { ...pointsOf(tour), [key]: v } }))} />
           ))}
-          <Btn type="button" variant="ghost" className="self-end" onClick={() => onChange((tour) => ({ ...tour, points: { ...DEFAULT_POINTS } }))}>Reset to 2 / 1 / 0.5</Btn>
+          <Btn type="button" variant="ghost" className="self-end" onClick={() => onChange((tour) => ({ ...tour, points: { ...DEFAULT_POINTS } }))}>Reset to 2 / 1 / 0</Btn>
         </div>
         <label className="flex items-start gap-2 text-sm text-zinc-300">
           <input type="checkbox" className="mt-0.5 size-4 accent-amber-400" checked={Boolean(t.allowRematch)} onChange={(e) => onChange((tour) => ({ ...tour, allowRematch: e.target.checked }))} />
           <span>Allow rematches <span className="text-zinc-500">— for entering a tournament that was already played. Automatic pairing still avoids rematches when it can.</span></span>
+        </label>
+        <label className="flex items-start gap-2 text-sm text-zinc-300">
+          <input type="checkbox" className="mt-0.5 size-4 accent-amber-400" checked={t.usePlayoff !== false} disabled={Boolean(playoffRound(t))} onChange={(e) => onChange((tour) => ({ ...tour, usePlayoff: e.target.checked }))} />
+          <span>Bye playoff at the end <span className="text-zinc-500">— {playoffRound(t) ? "the playoff round already exists; delete it to switch this off." : "the players who had a bye play each other after the last round. Off: the final table is recalculated right after the last round, and a bye is worth the bye points."}</span></span>
         </label>
       </Panel>
 

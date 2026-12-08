@@ -12,6 +12,7 @@ function NewTournament({ onCreate, known }) {
   const [rounds, setRounds] = useState("");
   const [error, setError] = useState("");
   const [played, setPlayed] = useState(false);
+  const [playoff, setPlayoff] = useState(true);
   const [filter, setFilter] = useState("");
   const count = parseNames(players).length;
   const hint = count >= 2 && !rounds.trim() ? `Automatic: ${suggestedRounds(count)} rounds for ${count} players.` : count >= 2 ? played ? "Rematches are allowed." : `At most ${maxRounds(count)} rounds.` : "";
@@ -26,7 +27,7 @@ function NewTournament({ onCreate, known }) {
   const submit = (event) => {
     event.preventDefault();
     try {
-      onCreate({ name, playerNames: players, roundsInput: rounds, allowRematch: played });
+      onCreate({ name, playerNames: players, roundsInput: rounds, allowRematch: played, usePlayoff: playoff });
       setName(""); setPlayers(""); setRounds(""); setError(""); setPlayed(false);
     } catch (e) { setError(e.message); }
   };
@@ -65,6 +66,10 @@ function NewTournament({ onCreate, known }) {
         <label className="flex items-start gap-2 text-sm text-zinc-300 md:col-span-3">
           <input type="checkbox" className="mt-0.5 size-4 accent-amber-400" checked={played} onChange={(e) => setPlayed(e.target.checked)} />
           <span>Entering a tournament that was already played <span className="text-zinc-500">— allows rematches and any number of rounds, so you can edit every pairing by hand.</span></span>
+        </label>
+        <label className="flex items-start gap-2 text-sm text-zinc-300 md:col-span-3">
+          <input type="checkbox" className="mt-0.5 size-4 accent-amber-400" checked={playoff} onChange={(e) => setPlayoff(e.target.checked)} />
+          <span>Bye playoff at the end <span className="text-zinc-500">— with an odd number of players, those who had a bye play each other after the last round. Off: the final table is calculated right after the last round and a bye is worth the bye points.</span></span>
         </label>
       </form>
       <Message>{error}</Message>

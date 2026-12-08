@@ -44,7 +44,7 @@ export default function TournamentView({ group, t, onBack, onChange, onDelete, h
           )}
           <StandingsTable rows={rows} tiebreakers={t.tiebreakers} />
           {rows.some((r) => r.tied) && <p className="text-sm text-zinc-400">A place with “=” is shared: those players are equal on points and every tie-breaker. Switch on more tie-breakers in Players &amp; settings to separate them.</p>}
-          {pendingByes && <p className="text-sm text-amber-300/90">The bye rounds count as nothing for now: the players who had a bye play each other after the last round, and the final table is recalculated with that result.</p>}
+          {pendingByes && <p className="text-sm text-amber-300/90">{t.usePlayoff === false ? "The bye rounds count as nothing for now: once the last round is played, each bye is worth the bye points and the final table is recalculated." : "The bye rounds count as nothing for now: the players who had a bye play each other after the last round, and the final table is recalculated with that result."}</p>}
           <p className="text-sm text-zinc-500">Only games with a result count. Win {pointsOf(t).win}, loss {pointsOf(t).loss}, bye {pointsOf(t).bye}.</p>
         </div>
       )}

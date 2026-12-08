@@ -19,6 +19,7 @@ function cleanTournament(t) {
     id: t.id, name: text(t.name, "Tournament"), createdAt: text(t.createdAt), players,
     roundsTotal: Number.isInteger(t.roundsTotal) && t.roundsTotal > 0 ? t.roundsTotal : null,
     allowRematch: t.allowRematch === true,
+    usePlayoff: t.usePlayoff !== false,
     finished: t.finished === true,
     points: Object.fromEntries(Object.keys(DEFAULT_POINTS).map((k) => [k, Number.isFinite(t.points?.[k]) ? t.points[k] : DEFAULT_POINTS[k]])),
     usePoints: t.usePoints !== false,
@@ -82,7 +83,7 @@ export function checkRounds(input, playerCount, allowRematch = false) {
   return { rounds: n };
 }
 
-export function addTournament(data, groupId, { name, playerNames, roundsInput, allowRematch = false }) {
+export function addTournament(data, groupId, { name, playerNames, roundsInput, allowRematch = false, usePlayoff = true }) {
   const names = Array.isArray(playerNames) ? playerNames : parseNames(playerNames);
   if (!name.trim()) throw new Error("Give the tournament a name.");
   if (names.length < 2) throw new Error("Add at least 2 players (one name per line).");
@@ -91,7 +92,7 @@ export function addTournament(data, groupId, { name, playerNames, roundsInput, a
   const players = names.map((n) => ({ id: newId(), name: n }));
   const tournament = {
     id: newId(), name: name.trim(), createdAt: new Date().toISOString(),
-    players, roundsTotal: checked.rounds, allowRematch: allowRematch === true,
+    players, roundsTotal: checked.rounds, allowRematch: allowRematch === true, usePlayoff: usePlayoff !== false,
     points: { ...DEFAULT_POINTS }, tiebreakers: [...DEFAULT_TIEBREAKERS], rounds: [],
   };
   return { data: mapGroup(data, groupId, (g) => ({ ...g, tournaments: [...g.tournaments, tournament] })), tournament };

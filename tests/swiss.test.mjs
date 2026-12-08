@@ -374,3 +374,24 @@ test("points can be switched off as the first criterion, and a bye is worth 0 by
   const clean = (usePoints) => cleanData({ groups: [{ id: "x", name: "n", tournaments: [], usePoints }] }).groups[0].usePoints;
   assert.deepEqual([clean(false), clean(true), clean(undefined)], [false, true, true]);
 });
+
+test("the bye playoff can be switched off: the table is final after the last round and byes get their points", () => {
+  const base = { ...make(5), roundsTotal: 3, points: { win: 2, loss: 1, bye: 0.5 } };
+  const t = play(base, 3, seeded(21));
+  assert.equal(byePlayers(t).length, 3);
+  assert.equal(canStartPlayoff(t), true);
+  assert.equal(byesSettled(t), false);
+  const off = { ...t, usePlayoff: false };
+  assert.equal(canStartPlayoff(off), false);
+  assert.equal(byesSettled(off), true);
+  assert.equal(byesSettled({ ...off, rounds: off.rounds.slice(0, 2) }), false);
+  const stats = playerStats(off);
+  for (const s of stats.values()) assert.equal(s.points, s.wins * 2 + s.losses + s.byes * 0.5);
+  assert.equal([...stats.values()].reduce((sum, s) => sum + s.byes, 0), 3);
+  assert.equal(statusOf(off), "Ready to finish");
+  assert.equal(statusOf(t), "Bye playoff");
+  assert.equal(cleanData({ groups: [{ id: "g", name: "G", tournaments: [{ ...off }] }] }).groups[0].tournaments[0].usePlayoff, false);
+  const data = addGroup(emptyData(), "G");
+  assert.equal(addTournament(data, data.groups[0].id, { name: "n", playerNames: "a\nb\nc", roundsInput: "", usePlayoff: false }).tournament.usePlayoff, false);
+  assert.equal(addTournament(data, data.groups[0].id, { name: "n", playerNames: "a\nb\nc", roundsInput: "" }).tournament.usePlayoff, true);
+});

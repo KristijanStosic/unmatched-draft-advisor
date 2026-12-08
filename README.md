@@ -207,3 +207,6 @@ Korišćenje: u Swiss alatu se pojavi traka „Online storage“. Prijavi se kao
 
 ### Swiss: Points kao uključivi kriterijum
 Red „Points“ u listi tie-breakera (i u turniru i u overall tabeli) ima štikliranje. Uključen je uvek prvi kriterijum. Isključen: poeni se ne koriste za poredak i rangiraju samo uključeni tie-breakeri. Novi turniri imaju bye = 0 poena (menja se u *Players & settings*; već napravljeni turniri zadržavaju svoje vrednosti).
+
+### Swiss: bye playoff kao opcija
+Po turniru (u formi za novi turnir i u *Players & settings*) postoji štikliranje **Bye playoff at the end**, podrazumevano uključeno. Uključeno: kao do sada, igrači koji su imali bye igraju međusobno posle poslednje runde i njihova partija zamenjuje bye. Isključeno: playoff runda se ne nudi, konačni standings se preračunavaju odmah čim su odigrane sve regularne runde, a svaki bye nosi bye poene iz podešavanja (podrazumevano 0). Opcija se ne može isključiti dok playoff runda već postoji (prvo je obriši).
