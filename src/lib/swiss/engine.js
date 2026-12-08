@@ -6,7 +6,7 @@
 
 export const BYE = "bye";
 export const BYE_PLAYOFF = "byePlayoff"; // kind of the extra round in which the players who had a bye play each other
-export const DEFAULT_POINTS = { win: 2, loss: 1, bye: 0.5 };
+export const DEFAULT_POINTS = { win: 2, loss: 1, bye: 0 };
 
 export const TIEBREAKERS = {
   omw: { label: "Opponent Match Win % (OMW%)", help: "Average match-win percentage of your opponents, each counted as at least 33%. Rewards players who faced stronger opponents.", percent: true },
@@ -143,13 +143,21 @@ function breakTies(group, criteria, stats) {
  * share a rank and have `tied: true`), points, record and the value of each tie-breaker in the tournament's order.
  */
 export function standings(t, upTo = t.rounds.length) {
-  const stats = playerStats(t, upTo);
-  const criteria = t.tiebreakers ?? DEFAULT_TIEBREAKERS;
+  return rankPlayers(playerStats(t, upTo), t.tiebreakers ?? DEFAULT_TIEBREAKERS, [], t.usePoints !== false);
+}
+
+/**
+ * Ranks a Map of player stats (`usePoints` false skips the points step: only the tie-breakers rank) ({ id, name, points, wins, losses, hp, games: [{ opp, score }] }, `opp` being a key of the
+ * same map): points first, then the tie-breakers in order. Used for a tournament and, with the games of all its
+ * tournaments added up, for the overall table of a group.
+ */
+export function rankPlayers(stats, criteria, extra = [], usePoints = true) {
+  const keys = [...criteria, ...extra.filter((k) => !criteria.includes(k))]; // extra: values only shown, not used to rank
   const byPoints = [...stats.values()].sort((a, b) => b.points - a.points);
   const groups = [];
   for (const s of byPoints) {
     const last = groups.at(-1);
-    if (last && last[0].points === s.points) last.push(s);
+    if (last && (!usePoints || last[0].points === s.points)) last.push(s); // without points everybody starts tied
     else groups.push([s]);
   }
   const rows = [];
@@ -158,7 +166,7 @@ export function standings(t, upTo = t.rounds.length) {
     [...tied].sort((a, b) => a.name.localeCompare(b.name)).forEach((s) => {
       rows.push({
         ...s, rank, tied: tied.length > 1,
-        values: Object.fromEntries(criteria.map((key) => [key, tiebreakValue(key, s, stats, tied)])),
+        values: Object.fromEntries(keys.map((key) => [key, tiebreakValue(key, s, stats, tied)])),
       });
     });
   }

@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { BYE, BYE_PLAYOFF, byePlayers, byesSettled, canStartPlayoff, metPairs, pairRound, pairingProblems, placePlayer, playerStats, standings, suggestedRounds, maxRounds } from "../src/lib/swiss/engine.js";
-import { addTournament, addGroup, canFinish, isFinished, knownPlayers, checkRounds, cleanData, groupStandings, groupTiebreakers, DEFAULT_GROUP_TIEBREAKERS, importJson, matchesCsv, parseNames, standingsCsv, statusOf, emptyData } from "../src/lib/swiss/store.js";
+import { DEFAULT_POINTS, DEFAULT_TIEBREAKERS, TIEBREAKERS } from "../src/lib/swiss/engine.js";
+import { addTournament, addGroup, canFinish, isFinished, knownPlayers, checkRounds, cleanData, groupStandings, groupTiebreakers, groupColumns, DEFAULT_GROUP_COLUMNS, GROUP_COLUMNS, importJson, matchesCsv, parseNames, standingsCsv, statusOf, emptyData } from "../src/lib/swiss/store.js";
 
 const seeded = (seed = 1) => () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
 let n = 0;
@@ -257,42 +258,6 @@ test("OMW%: average win rate of the opponents, at least 33% each", () => {
   assert.equal(standings({ ...make(2), tiebreakers: ["omw"] })[0].values.omw, 0);
 });
 
-test("group standings: points first, then configurable tie-breakers, equal players share a rank", () => {
-  const mk = (name, results) => ({ id: name, name, players: [], rounds: [], _r: results });
-  // Build rows through a fake group: two players with equal points but different games/win%.
-  const base = make(4);
-  let t = play(base, 2, seeded(3));
-  const g = { id: "g", name: "G", tournaments: [t] };
-  const def = groupStandings(g);
-  assert.deepEqual(groupTiebreakers(g), DEFAULT_GROUP_TIEBREAKERS);
-  for (const r of def.rows) {
-    assert.equal(r.values.mpw, r.wins);
-    assert.equal(r.values.games, r.games);
-  }
-  const wins = groupStandings({ ...g, tiebreakers: ["mpw"] });
-  assert.ok(wins.rows.every((r, i) => i === 0 || wins.rows[i - 1].points > r.points || wins.rows[i - 1].values.mpw >= r.values.mpw));
-  const none = groupStandings({ ...g, tiebreakers: [] });
-  for (let i = 1; i < none.rows.length; i++) assert.ok(none.rows[i].points <= none.rows[i - 1].points);
-  assert.deepEqual(cleanData({ groups: [{ id: "x", name: "n", tiebreakers: ["mwp", "wins", "winPct", "bogus"], tournaments: [] }] }).groups[0].tiebreakers, ["mpw", "winPct"]);
-  assert.deepEqual(cleanData({ groups: [{ id: "x", name: "n", tournaments: [] }] }).groups[0].tiebreakers, DEFAULT_GROUP_TIEBREAKERS);
-});
-
-test("group standings: buchholz and head-to-head across tournaments", () => {
-  const t = play(make(4), 3, seeded(8));
-  const g = { id: "g", name: "G", tournaments: [t, { ...t, id: "t2" }] };
-  const { rows } = groupStandings(g);
-  for (const r of rows) {
-    assert.equal(r.values.mpw, r.wins);
-    assert.ok(r.values.buchholz > 0);
-  }
-  const one = groupStandings({ ...g, tournaments: [t] }).rows;
-  const two = rows;
-  for (const r of one) assert.equal(two.find((x) => x.name === r.name).games, r.games * 2);
-  // head-to-head only counts games among players tied at that step
-  const h2h = groupStandings({ ...g, tiebreakers: ["headToHead"] }).rows;
-  assert.equal(h2h.length, 4);
-});
-
 test("cloud: sign in, save and load through the Firebase REST API", async () => {
   const { createCloud, cloudConfigured } = await import("../src/lib/swiss/cloud.js");
   assert.equal(cloudConfigured({ apiKey: "", projectId: "" }), false);
@@ -346,4 +311,66 @@ test("loser HP is kept, cleaned and exported", () => {
   assert.equal(back.groups[0].tournaments[0].rounds[0].pairings[0].loserHp, 0);
   assert.equal(cleanData({ groups: [{ id: "g", name: "G", tournaments: [{ ...t, rounds: [{ ...t.rounds[0], pairings: [{ ...board, loserHp: "x" }] }] }] }] }).groups[0].tournaments[0].rounds[0].pairings[0].loserHp, 0);
   assert.match(matchesCsv(data.groups[0].tournaments[0]), /Loser HP left/);
+});
+
+
+test("group standings use the same tie-breakers as a tournament, added up over all tournaments", () => {
+  const t = play(make(4), 3, seeded(8));
+  const g = { id: "g", name: "G", tournaments: [t, { ...t, id: "t2" }] };
+  assert.deepEqual(groupTiebreakers(g), DEFAULT_TIEBREAKERS);
+  const one = groupStandings({ ...g, tournaments: [t] }).rows;
+  const two = groupStandings(g).rows;
+  for (const r of one) {
+    const double = two.find((x) => x.name === r.name);
+    assert.equal(double.games, r.games * 2);
+    assert.equal(double.points, r.points * 2);
+  }
+  for (const key of Object.keys(TIEBREAKERS)) {
+    const rows = groupStandings({ ...g, tiebreakers: [key] }).rows;
+    assert.equal(rows.length, 4);
+    for (const r of rows) assert.equal(typeof r.values[key], "number");
+    assert.ok(rows.every((r, i) => i === 0 || rows[i - 1].points >= r.points));
+  }
+  const buchholz = groupStandings({ ...g, tiebreakers: ["buchholz"] }).rows;
+  for (const r of buchholz) assert.ok(r.values.buchholz > 0);
+  assert.equal(groupStandings({ ...g, tiebreakers: [] }).rows.length, 4);
+  const clean = (list) => cleanData({ groups: [{ id: "x", name: "n", tournaments: [], tiebreakers: list }] }).groups[0].tiebreakers;
+  assert.deepEqual(clean(["winPct", "games", "mpw", "buchholz", "headToHead"]), ["wins", "buchholz", "headToHead"]);
+  assert.deepEqual(clean(["winPct", "games"]), DEFAULT_TIEBREAKERS);
+  assert.deepEqual(clean([]), []);
+  assert.deepEqual(clean(undefined), DEFAULT_TIEBREAKERS);
+});
+
+test("group columns are shown independently of the tie-breakers; Win % is display only", () => {
+  const t = play(make(4), 3, seeded(8));
+  const g = { id: "g", name: "G", tournaments: [t], tiebreakers: ["wins"] };
+  assert.deepEqual(groupColumns(g), DEFAULT_GROUP_COLUMNS);
+  const rows = groupStandings(g).rows;
+  for (const r of rows) {
+    assert.equal(r.values.winPct, r.games ? r.wins / r.games : 0);
+    for (const key of ["omw", "buchholz", "sonneborn", "buchholzCut1", "headToHead", "hp", "wins"]) assert.equal(typeof r.values[key], "number");
+  }
+  // the order does not depend on the columns, Win % never ranks, points always come first
+  assert.ok(rows.every((r, i) => i === 0 || rows[i - 1].points >= r.points));
+  assert.deepEqual(groupStandings({ ...g, columns: [] }).rows.map((r) => r.name), rows.map((r) => r.name));
+  const clean = (columns) => cleanData({ groups: [{ id: "x", name: "n", tournaments: [], columns }] }).groups[0].columns;
+  assert.deepEqual(clean(["buchholz", "points", "bogus", "winPct"]), ["points", "winPct", "buchholz"]);
+  assert.deepEqual(clean([]), []);
+  assert.deepEqual(clean(undefined), DEFAULT_GROUP_COLUMNS);
+  assert.ok(Object.keys(GROUP_COLUMNS).includes("winPct"));
+});
+
+test("points can be switched off as the first criterion, and a bye is worth 0 by default", () => {
+  assert.equal(DEFAULT_POINTS.bye, 0);
+  const t = play(make(4), 3, seeded(8));
+  const withPoints = standings({ ...t, tiebreakers: ["wins"] });
+  assert.ok(withPoints.every((r, i) => i === 0 || withPoints[i - 1].points >= r.points));
+  const without = standings({ ...t, tiebreakers: ["buchholz"], usePoints: false });
+  assert.ok(without.every((r, i) => i === 0 || without[i - 1].values.buchholz >= r.values.buchholz));
+  assert.equal(standings({ ...t, tiebreakers: [], usePoints: false }).every((r) => r.rank === 1), true);
+  const g = { id: "g", name: "G", tournaments: [t], tiebreakers: ["buchholz"], usePoints: false };
+  const rows = groupStandings(g).rows;
+  assert.ok(rows.every((r, i) => i === 0 || rows[i - 1].values.buchholz >= r.values.buchholz));
+  const clean = (usePoints) => cleanData({ groups: [{ id: "x", name: "n", tournaments: [], usePoints }] }).groups[0].usePoints;
+  assert.deepEqual([clean(false), clean(true), clean(undefined)], [false, true, true]);
 });

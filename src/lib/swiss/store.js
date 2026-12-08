@@ -1,5 +1,5 @@
 // Swiss tournaments: the saved data (groups with tournaments), changes to it, group standings, import and CSV.
-import { BYE_PLAYOFF, DEFAULT_POINTS, playerStats, DEFAULT_TIEBREAKERS, TIEBREAKERS, byesSettled, canStartPlayoff, isBye, isPlayoff, maxRounds, playoffRound, regularRounds, roundComplete, standings, suggestedRounds, totalRounds } from "./engine.js";
+import { BYE_PLAYOFF, DEFAULT_POINTS, playerStats, DEFAULT_TIEBREAKERS, TIEBREAKERS, byesSettled, canStartPlayoff, isBye, isPlayoff, maxRounds, playoffRound, regularRounds, rankPlayers, roundComplete, standings, suggestedRounds, totalRounds } from "./engine.js";
 
 export const STORAGE_KEY = "unmatched-swiss-v1";
 export const emptyData = () => ({ version: 1, groups: [] });
@@ -21,6 +21,7 @@ function cleanTournament(t) {
     allowRematch: t.allowRematch === true,
     finished: t.finished === true,
     points: Object.fromEntries(Object.keys(DEFAULT_POINTS).map((k) => [k, Number.isFinite(t.points?.[k]) ? t.points[k] : DEFAULT_POINTS[k]])),
+    usePoints: t.usePoints !== false,
     tiebreakers: Array.isArray(t.tiebreakers) ? t.tiebreakers.filter((k) => k in TIEBREAKERS) : DEFAULT_TIEBREAKERS,
     rounds: (Array.isArray(t.rounds) ? t.rounds : []).filter((r) => typeof r?.id === "string" && Array.isArray(r.pairings))
       .map((r) => ({ id: r.id, ...(r.kind === BYE_PLAYOFF ? { kind: BYE_PLAYOFF } : {}), pairings: r.pairings.map(cleanPairing).filter(Boolean) })),
@@ -30,7 +31,7 @@ function cleanTournament(t) {
 export function cleanData(raw) {
   const groups = (Array.isArray(raw?.groups) ? raw.groups : [])
     .filter((g) => typeof g?.id === "string" && typeof g.name === "string")
-    .map((g) => ({ id: g.id, name: g.name, tiebreakers: Array.isArray(g.tiebreakers) ? [...new Set(g.tiebreakers.map((k) => (k === "mwp" || k === "wins" ? "mpw" : k)).filter((k) => k in GROUP_TIEBREAKERS))] : DEFAULT_GROUP_TIEBREAKERS, tournaments: (Array.isArray(g.tournaments) ? g.tournaments : []).map(cleanTournament).filter(Boolean) }));
+    .map((g) => ({ id: g.id, name: g.name, usePoints: g.usePoints !== false, columns: Array.isArray(g.columns) ? GROUP_COLUMN_KEYS.filter((k) => g.columns.includes(k)) : DEFAULT_GROUP_COLUMNS, tiebreakers: cleanGroupTiebreakers(g.tiebreakers), tournaments: (Array.isArray(g.tournaments) ? g.tournaments : []).map(cleanTournament).filter(Boolean) }));
   return { version: 1, groups };
 }
 export function loadData() {
@@ -54,7 +55,7 @@ export function importJson(data, source) {
 // ── changes (each returns new data) ──
 
 const mapGroup = (data, groupId, fn) => ({ ...data, groups: data.groups.map((g) => (g.id === groupId ? fn(g) : g)) });
-export const addGroup = (data, name) => ({ ...data, groups: [...data.groups, { id: newId(), name: name.trim(), tiebreakers: [...DEFAULT_GROUP_TIEBREAKERS], tournaments: [] }] });
+export const addGroup = (data, name) => ({ ...data, groups: [...data.groups, { id: newId(), name: name.trim(), usePoints: true, columns: [...DEFAULT_GROUP_COLUMNS], tiebreakers: [...DEFAULT_TIEBREAKERS], tournaments: [] }] });
 export const renameGroup = (data, groupId, name) => mapGroup(data, groupId, (g) => ({ ...g, name: name.trim() || g.name }));
 export const deleteGroup = (data, groupId) => ({ ...data, groups: data.groups.filter((g) => g.id !== groupId) });
 export const updateTournament = (data, groupId, tournamentId, fn) =>
@@ -136,32 +137,47 @@ export function knownPlayers(data, groupId) {
 
 const nameKey = (name) => name.trim().toLowerCase();
 
-/** Tie-breakers of the overall standings (after points), in the group's order. */
-export const GROUP_TIEBREAKERS = {
-  winPct: { label: "Win %", help: "Wins divided by games played." },
-  games: { label: "Played", help: "More games played ranks higher." },
-  mpw: { label: "Wins (MPW)", help: "Number of match series won, excluding forfeit wins and byes. Rewards wins from matches actually played at the table." },
-  buchholz: { label: "Buchholz", help: "Sum of the total points of everyone you played." },
-  headToHead: { label: "H2H", help: "Wins in the games between the tied players." },
+/** The overall table of a group uses the same tie-breakers as a tournament, in the group's own order. */
+/** Columns of the overall table, in table order: shown or hidden independently of the tie-breakers (Points still ranks first when hidden). */
+export const GROUP_COLUMNS = {
+  wl: { label: "W-L", help: "Wins - losses." },
+  points: { label: "Pts", help: "Total points." },
+  games: { label: "Played", help: "Games played." },
+  winPct: { label: "Win %", help: "Wins divided by games played (shown only, never used to rank)." },
+  wins: { label: TIEBREAKERS.wins.label, help: TIEBREAKERS.wins.help },
+  omw: { label: "OMW%", help: TIEBREAKERS.omw.help },
+  buchholz: { label: TIEBREAKERS.buchholz.label, help: TIEBREAKERS.buchholz.help },
+  buchholzCut1: { label: "Buchholz cut 1", help: TIEBREAKERS.buchholzCut1.help },
+  sonneborn: { label: "Sonneborn-Berger", help: TIEBREAKERS.sonneborn.help },
+  headToHead: { label: "H2H", help: TIEBREAKERS.headToHead.help },
+  hp: { label: "HP left", help: TIEBREAKERS.hp.help },
 };
-/** Tie-breakers that get a column in the table when they are switched on, in this order. */
-export const GROUP_COLUMNS = ["games", "winPct", "mpw", "buchholz", "headToHead"];
-export const DEFAULT_GROUP_TIEBREAKERS = ["winPct", "games", "mpw", "buchholz", "headToHead"];
-export const groupTiebreakers = (group) => group.tiebreakers ?? DEFAULT_GROUP_TIEBREAKERS;
+export const DEFAULT_GROUP_COLUMNS = ["wl", "points", "games", "winPct", "wins", "buchholz", "headToHead"];
+const GROUP_COLUMN_KEYS = Object.keys(GROUP_COLUMNS);
+export const groupColumns = (group) => group.columns ?? DEFAULT_GROUP_COLUMNS;
+export const setGroupColumns = (data, groupId, list) => mapGroup(data, groupId, (g) => ({ ...g, columns: list }));
+export const groupTiebreakers = (group) => group.tiebreakers ?? DEFAULT_TIEBREAKERS;
+export const setGroupUsePoints = (data, groupId, on) => mapGroup(data, groupId, (g) => ({ ...g, usePoints: on }));
 export const setGroupTiebreakers = (data, groupId, list) => mapGroup(data, groupId, (g) => ({ ...g, tiebreakers: list }));
+
+/** Tie-breaker list of a saved group; keys of earlier versions (Win %, Played, MPW) are converted or dropped. */
+function cleanGroupTiebreakers(list) {
+  if (!Array.isArray(list)) return DEFAULT_TIEBREAKERS;
+  const mapped = [...new Set(list.map((k) => (k === "mpw" ? "wins" : k)).filter((k) => k in TIEBREAKERS))];
+  return mapped.length || !list.length ? mapped : DEFAULT_TIEBREAKERS;
+}
 
 /**
  * Standings over all tournaments of a group; players are the same person when their names match (ignoring case).
- * Rows best first: { rank, name, points, games, wins, losses, values }. Points decide first, then the group's
- * tie-breakers in order (each only between players still tied); players equal on all of them share a rank
- * (tied: true) and are listed by name. `values` holds every tie-breaker, H2H measured among the players tied at that step.
+ * The games of every tournament are added up and ranked like one tournament: points first, then the group's
+ * tie-breakers (each only between players still tied). Rows best first: { rank, name, points, games (a number),
+ * wins, losses, tied, values }; players equal on everything share a rank and are listed by name.
  */
 export function groupStandings(group) {
-  const criteria = groupTiebreakers(group);
   const people = new Map();
   const person = (name) => {
     const key = nameKey(name);
-    if (!people.has(key)) people.set(key, { key, name, points: 0, games: 0, wins: 0, losses: 0, opps: [] });
+    if (!people.has(key)) people.set(key, { id: key, name, points: 0, wins: 0, losses: 0, hp: 0, byes: 0, games: [] });
     return people.get(key);
   };
   for (const t of group.tournaments) {
@@ -169,46 +185,11 @@ export function groupStandings(group) {
     const stats = playerStats(t);
     for (const row of standings(t)) {
       const p = person(row.name);
-      p.points += row.points; p.wins += row.wins; p.losses += row.losses; p.games += row.wins + row.losses;
-      for (const g of stats.get(row.id).games) p.opps.push({ key: nameKey(stats.get(g.opp).name), score: g.score });
+      p.points += row.points; p.wins += row.wins; p.losses += row.losses; p.hp += row.hp; p.byes += row.byes;
+      for (const g of stats.get(row.id).games) p.games.push({ opp: nameKey(stats.get(g.opp).name), score: g.score });
     }
   }
-  const all = [...people.values()];
-  const value = (k, p, tied) => {
-    switch (k) {
-      case "winPct": return p.games ? p.wins / p.games : 0;
-      case "games": return p.games;
-      case "mpw": return p.wins;
-      case "buchholz": return p.opps.reduce((sum, g) => sum + (people.get(g.key)?.points ?? 0), 0);
-      case "headToHead": return p.opps.filter((g) => tied.some((o) => o.key === g.key)).reduce((sum, g) => sum + g.score, 0);
-      default: return 0;
-    }
-  };
-  const split = (tied, keys) => {
-    if (tied.length < 2 || !keys.length) return [tied];
-    const [k, ...rest] = keys;
-    const valued = tied.map((p) => ({ p, v: value(k, p, tied) })).sort((x, y) => y.v - x.v);
-    const parts = [];
-    for (const item of valued) {
-      const last = parts.at(-1);
-      if (last && Math.abs(last.v - item.v) < 1e-9) last.items.push(item.p);
-      else parts.push({ v: item.v, items: [item.p] });
-    }
-    return parts.flatMap((part) => split(part.items, rest));
-  };
-  const byPoints = [];
-  for (const p of [...all].sort((a, b) => b.points - a.points)) {
-    const last = byPoints.at(-1);
-    if (last && last[0].points === p.points) last.push(p); else byPoints.push([p]);
-  }
-  const rows = [];
-  for (const tied of byPoints.flatMap((g) => split(g, criteria))) {
-    const rank = rows.length + 1;
-    [...tied].sort((a, b) => a.name.localeCompare(b.name)).forEach((p) => {
-      const { opps, key, ...rest } = p;
-      rows.push({ ...rest, rank, tied: tied.length > 1, values: Object.fromEntries(Object.keys(GROUP_TIEBREAKERS).map((k) => [k, value(k, p, tied)])) });
-    });
-  }
+  const rows = rankPlayers(people, groupTiebreakers(group), Object.keys(TIEBREAKERS), group.usePoints !== false).map((r) => ({ ...r, games: r.wins + r.losses, values: { ...r.values, winPct: r.wins + r.losses ? r.wins / (r.wins + r.losses) : 0 } }));
   return { rows };
 }
 

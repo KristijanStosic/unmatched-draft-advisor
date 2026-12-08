@@ -71,7 +71,7 @@ export default function SettingsTab({ t, onChange, onDelete, heroName, mapName }
 
       <Panel className="space-y-3">
         <h3 className="font-semibold">Tie-breakers</h3>
-        <TiebreakerEditor catalog={TIEBREAKERS} value={t.tiebreakers} onChange={set} intro="Players with equal points are ordered by the checked tie-breakers, from the top one down. The standings update at once." />
+        <TiebreakerEditor catalog={TIEBREAKERS} value={t.tiebreakers} onChange={set} pointsOn={t.usePoints !== false} onPointsChange={(on) => onChange((tour) => ({ ...tour, usePoints: on }))} intro="Players with equal points are ordered by the checked tie-breakers, from the top one down. The standings update at once." />
       </Panel>
 
       <Panel className="space-y-3">

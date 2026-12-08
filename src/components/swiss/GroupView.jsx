@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
-import { GROUP_COLUMNS, GROUP_TIEBREAKERS, groupStandings, groupTiebreakers, parseNames, statusOf } from "@/lib/swiss/store";
+import { TIEBREAKERS } from "@/lib/swiss/engine";
+import { GROUP_COLUMNS, groupColumns, groupStandings, groupTiebreakers, parseNames, statusOf } from "@/lib/swiss/store";
 import TiebreakerEditor from "./TiebreakerEditor";
 import { maxRounds, suggestedRounds } from "@/lib/swiss/engine";
 import { BackLink, Btn, ConfirmButton, Field, Message, Panel, Tabs, fmt } from "./ui";
@@ -71,13 +72,21 @@ function NewTournament({ onCreate, known }) {
   );
 }
 
-const COLUMN_LABEL = { games: "Played", winPct: "Win %", mpw: "Wins", buchholz: "Buchholz", headToHead: "H2H" };
+const PERCENT = new Set(["winPct", "omw"]);
+const cell = (key, r) => {
+  if (key === "wl") return `${r.wins}-${r.losses}`;
+  if (key === "points") return fmt(r.points);
+  if (key === "games") return r.games;
+  const v = r.values[key];
+  return PERCENT.has(key) ? `${(v * 100).toFixed(1)}%` : fmt(v);
+};
 
-export default function GroupView({ group, known, onTiebreakers, onBack, onOpen, onCreate, onRename, onDelete }) {
+export default function GroupView({ group, known, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onRename, onDelete }) {
   const [tab, setTab] = useState("tournaments");
   const [renaming, setRenaming] = useState(null);
   const total = useMemo(() => groupStandings(group), [group]);
-  const shown = GROUP_COLUMNS.filter((k) => groupTiebreakers(group).includes(k));
+  const shown = Object.keys(GROUP_COLUMNS).filter((k) => groupColumns(group).includes(k));
+  const hasTies = total.rows.some((r) => r.tied);
   return (
     <div className="space-y-5">
       <div className="space-y-3">
@@ -124,16 +133,14 @@ export default function GroupView({ group, known, onTiebreakers, onBack, onOpen,
               <div className="overflow-x-auto rounded-xl border border-zinc-800">
                 <table className="w-full min-w-[20rem] text-sm">
                   <thead className="border-b border-zinc-800 bg-zinc-900/80 text-zinc-400">
-                    <tr>{["#", "Player", "W-L", "Pts", ...shown.map((k) => COLUMN_LABEL[k])].map((h) => <th key={h} className="px-2 py-2 text-left font-medium">{h}</th>)}</tr>
+                    <tr>{[["#", ""], ["Player", ""], ...shown.map((k) => [GROUP_COLUMNS[k].label, GROUP_COLUMNS[k].help])].map(([h, help]) => <th key={h} title={help} className="px-2 py-2 text-left font-medium">{h}</th>)}</tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-800">
                     {total.rows.map((r) => (
                       <tr key={r.name} className={r.rank === 1 ? "bg-amber-400/10" : ""}>
                         <td className="px-2 py-2 tabular-nums text-zinc-300">{r.rank}{r.tied ? "=" : ""}</td>
                         <td className="px-2 py-2 font-semibold">{r.name}</td>
-                        <td className="px-2 py-2 tabular-nums text-zinc-300">{r.wins}-{r.losses}</td>
-                        <td className="px-2 py-2 font-bold text-amber-300 tabular-nums">{fmt(r.points)}</td>
-                        {shown.map((k) => <td key={k} className="px-2 py-2 tabular-nums text-zinc-300">{k === "winPct" ? `${(r.values[k] * 100).toFixed(1)}%` : fmt(r.values[k])}</td>)}
+                        {shown.map((k) => <td key={k} className={`px-2 py-2 tabular-nums ${k === "points" ? "font-bold text-amber-300" : "text-zinc-300"}`}>{cell(k, r)}</td>)}
                       </tr>
                     ))}
                   </tbody>
@@ -142,9 +149,17 @@ export default function GroupView({ group, known, onTiebreakers, onBack, onOpen,
               <p className="text-sm text-zinc-500">Points and games add up over all tournaments that have started. Equal points are separated by the tie-breakers below; a place with “=” is shared. Players are matched by name.</p>
             </>
           ) : <p className="text-zinc-400">Standings appear once a tournament in this group has a round.</p>}
-          <details className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
-            <summary className="font-semibold">Tie-breakers of this table</summary>
-            <div className="mt-3"><TiebreakerEditor catalog={GROUP_TIEBREAKERS} value={groupTiebreakers(group)} onChange={onTiebreakers} intro="Players with equal total points are ordered by the checked tie-breakers, from the top one down." /></div>
+          <details open={hasTies || undefined} className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
+            <summary className="cursor-pointer font-semibold">Columns and tie-breakers of this table{hasTies ? " (some players share a place)" : ""}</summary>
+            <fieldset className="mt-3 space-y-2">
+              <legend className="text-sm text-zinc-400">Columns shown. This only changes what you see; the order of the table comes from Points and the tie-breakers below, even when their columns are hidden.</legend>
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                {Object.keys(GROUP_COLUMNS).map((k) => (
+                  <label key={k} title={GROUP_COLUMNS[k].help} className="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" className="size-4 accent-amber-400" checked={shown.includes(k)} onChange={() => onColumns(Object.keys(GROUP_COLUMNS).filter((c) => (c === k ? !shown.includes(k) : shown.includes(c))))} />{GROUP_COLUMNS[k].label}</label>
+                ))}
+              </div>
+            </fieldset>
+            <div className="mt-4"><TiebreakerEditor catalog={TIEBREAKERS} value={groupTiebreakers(group)} onChange={onTiebreakers} pointsOn={group.usePoints !== false} onPointsChange={onUsePoints} intro="The same tie-breakers as in a tournament, counted over all tournaments of the group. Players with equal total points are ordered by the checked ones, from the top down." /></div>
           </details>
         </div>
       )}

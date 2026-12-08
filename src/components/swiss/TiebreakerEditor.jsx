@@ -2,7 +2,7 @@ import { Btn } from "./ui";
 import { ArrowDown, ArrowUp } from "lucide-react";
 
 /* Checkboxes and arrows for a list of tie-breakers. `catalog` is { key: { label, help } }, `value` the enabled keys in order. */
-export default function TiebreakerEditor({ catalog, value, onChange, intro }) {
+export default function TiebreakerEditor({ catalog, value, onChange, intro, pointsOn = true, onPointsChange }) {
   const order = [...value, ...Object.keys(catalog).filter((k) => !value.includes(k))];
   const move = (key, dir) => {
     const list = [...value];
@@ -17,8 +17,8 @@ export default function TiebreakerEditor({ catalog, value, onChange, intro }) {
       <p className="text-sm text-zinc-400">{intro}</p>
       <ul className="space-y-1">
         <li className="flex items-center gap-2 rounded-lg border border-amber-400/40 bg-amber-400/10 px-3 py-2">
-          <input type="checkbox" checked disabled className="size-4 accent-amber-400" aria-label="Points (always first)" />
-          <span className="min-w-0 flex-1"><span className="font-semibold">Points</span> <span className="text-sm text-zinc-400">Always the first criterion; the tie-breakers below only decide between players with equal points.</span></span>
+          <input type="checkbox" id="tb-points" checked={pointsOn} disabled={!onPointsChange} onChange={() => onPointsChange(!pointsOn)} className="size-4 cursor-pointer accent-amber-400" />
+          <label htmlFor="tb-points" className="min-w-0 flex-1 cursor-pointer"><span className="font-semibold">Points</span> <span className="text-sm text-zinc-400">{pointsOn ? "Always the first criterion; the tie-breakers below only decide between players with equal points." : "Off: points are ignored and only the tie-breakers below rank the players."}</span></label>
         </li>
         {order.map((key) => {
           const on = value.includes(key);
