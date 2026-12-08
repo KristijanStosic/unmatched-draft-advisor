@@ -4,5 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # The Firebase web key and project id are public by design (they end up in the site); do not let Netlify's secrets scan fail the build on them.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_FIREBASE_API_KEY,VITE_FIREBASE_PROJECT_ID"
 
 # Redirects and cache headers live in public/ so Netlify Drop uses them too.

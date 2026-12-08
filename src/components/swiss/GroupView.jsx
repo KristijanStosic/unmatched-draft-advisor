@@ -71,6 +71,8 @@ function NewTournament({ onCreate, known }) {
   );
 }
 
+const COLUMN_LABEL = { games: "Played", winPct: "Win %", mpw: "Wins", buchholz: "Buchholz", headToHead: "H2H" };
+
 export default function GroupView({ group, known, onTiebreakers, onBack, onOpen, onCreate, onRename, onDelete }) {
   const [tab, setTab] = useState("tournaments");
   const [renaming, setRenaming] = useState(null);
@@ -122,7 +124,7 @@ export default function GroupView({ group, known, onTiebreakers, onBack, onOpen,
               <div className="overflow-x-auto rounded-xl border border-zinc-800">
                 <table className="w-full min-w-[20rem] text-sm">
                   <thead className="border-b border-zinc-800 bg-zinc-900/80 text-zinc-400">
-                    <tr>{["#", "Player", "W-L", "Pts", "Played", ...shown.map((k) => (k === "mpw" ? "Wins" : GROUP_TIEBREAKERS[k].label))].map((h) => <th key={h} className="px-2 py-2 text-left font-medium">{h}</th>)}</tr>
+                    <tr>{["#", "Player", "W-L", "Pts", ...shown.map((k) => COLUMN_LABEL[k])].map((h) => <th key={h} className="px-2 py-2 text-left font-medium">{h}</th>)}</tr>
                   </thead>
                   <tbody className="divide-y divide-zinc-800">
                     {total.rows.map((r) => (
@@ -131,8 +133,7 @@ export default function GroupView({ group, known, onTiebreakers, onBack, onOpen,
                         <td className="px-2 py-2 font-semibold">{r.name}</td>
                         <td className="px-2 py-2 tabular-nums text-zinc-300">{r.wins}-{r.losses}</td>
                         <td className="px-2 py-2 font-bold text-amber-300 tabular-nums">{fmt(r.points)}</td>
-                        <td className="px-2 py-2 tabular-nums text-zinc-300">{r.games}</td>
-                        {shown.map((k) => <td key={k} className="px-2 py-2 tabular-nums text-zinc-300">{fmt(r.values[k])}</td>)}
+                        {shown.map((k) => <td key={k} className="px-2 py-2 tabular-nums text-zinc-300">{k === "winPct" ? `${(r.values[k] * 100).toFixed(1)}%` : fmt(r.values[k])}</td>)}
                       </tr>
                     ))}
                   </tbody>

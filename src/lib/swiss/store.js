@@ -144,9 +144,9 @@ export const GROUP_TIEBREAKERS = {
   buchholz: { label: "Buchholz", help: "Sum of the total points of everyone you played." },
   headToHead: { label: "H2H", help: "Wins in the games between the tied players." },
 };
-/** Tie-breakers that get a column in the table (Played is always there). */
-export const GROUP_COLUMNS = ["mpw", "buchholz", "headToHead"];
-export const DEFAULT_GROUP_TIEBREAKERS = ["mpw", "buchholz", "headToHead"];
+/** Tie-breakers that get a column in the table when they are switched on, in this order. */
+export const GROUP_COLUMNS = ["games", "winPct", "mpw", "buchholz", "headToHead"];
+export const DEFAULT_GROUP_TIEBREAKERS = ["winPct", "games", "mpw", "buchholz", "headToHead"];
 export const groupTiebreakers = (group) => group.tiebreakers ?? DEFAULT_GROUP_TIEBREAKERS;
 export const setGroupTiebreakers = (data, groupId, list) => mapGroup(data, groupId, (g) => ({ ...g, tiebreakers: list }));
 
