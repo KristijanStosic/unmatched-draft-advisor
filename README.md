@@ -210,3 +210,9 @@ Red „Points“ u listi tie-breakera (i u turniru i u overall tabeli) ima štik
 
 ### Swiss: bye playoff kao opcija
 Po turniru (u formi za novi turnir i u *Players & settings*) postoji štikliranje **Bye playoff at the end**, podrazumevano uključeno. Uključeno: kao do sada, igrači koji su imali bye igraju međusobno posle poslednje runde i njihova partija zamenjuje bye. Isključeno: playoff runda se ne nudi, konačni standings se preračunavaju odmah čim su odigrane sve regularne runde, a svaki bye nosi bye poene iz podešavanja (podrazumevano 0). Opcija se ne može isključiti dok playoff runda već postoji (prvo je obriši).
+
+### Swiss: partije van turnira (tab „Matches“)
+U grupi postoji tab **Matches** za partije između dva igrača koje nisu deo nijednog turnira. Upišeš datum, Player 1 i Player 2 (predlažu se poznata imena, a može i novo), klikneš na ime pobednika, pa po želji heroje, mapu, HP pobednika i HP gubitnika. Čim klikneš „Add game“ partija se upisuje u **overall standings** te grupe, koji se prikazuje odmah ispod forme (isto je i u tabu „Overall standings“), pa služi kao konačna tabela. Partije se mogu menjati i brisati, a „Games CSV“ ih izvozi.
+- Poeni za te partije se podešavaju u „Points for these games“ (podrazumevano pobeda 2, poraz 1); turniri zadržavaju poene svog turnira.
+- Partija se računa kao i svaka druga: W-L, Played, Win %, Wins, HP, a i Buchholz, OMW%, Sonneborn-Berger i H2H uzimaju u obzir te protivnike. Igrači se spajaju po imenu sa turnirima.
+- Swiss turniri su ostali isti; ovo je potpuno nezavisno od njih i čuva se u istoj grupi (JSON backup i Firebase to prenose).

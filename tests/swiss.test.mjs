@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { BYE, BYE_PLAYOFF, byePlayers, byesSettled, canStartPlayoff, metPairs, pairRound, pairingProblems, placePlayer, playerStats, standings, suggestedRounds, maxRounds } from "../src/lib/swiss/engine.js";
 import { DEFAULT_POINTS, DEFAULT_TIEBREAKERS, TIEBREAKERS } from "../src/lib/swiss/engine.js";
-import { addTournament, addGroup, canFinish, isFinished, knownPlayers, checkRounds, cleanData, groupStandings, groupTiebreakers, groupColumns, DEFAULT_GROUP_COLUMNS, GROUP_COLUMNS, importJson, matchesCsv, parseNames, standingsCsv, statusOf, emptyData } from "../src/lib/swiss/store.js";
+import { addMatch, updateMatch, deleteMatch, setMatchPoints, friendlyMatchesCsv, addTournament, addGroup, canFinish, isFinished, knownPlayers, checkRounds, cleanData, groupStandings, groupTiebreakers, groupColumns, DEFAULT_GROUP_COLUMNS, GROUP_COLUMNS, importJson, matchesCsv, parseNames, standingsCsv, statusOf, emptyData } from "../src/lib/swiss/store.js";
 
 const seeded = (seed = 1) => () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
 let n = 0;
@@ -394,4 +394,49 @@ test("the bye playoff can be switched off: the table is final after the last rou
   const data = addGroup(emptyData(), "G");
   assert.equal(addTournament(data, data.groups[0].id, { name: "n", playerNames: "a\nb\nc", roundsInput: "", usePlayoff: false }).tournament.usePlayoff, false);
   assert.equal(addTournament(data, data.groups[0].id, { name: "n", playerNames: "a\nb\nc", roundsInput: "" }).tournament.usePlayoff, true);
+});
+
+test("games outside tournaments count in the overall standings", () => {
+  let data = addGroup(emptyData(), "G");
+  const gid = data.groups[0].id;
+  assert.deepEqual(groupStandings(data.groups[0]).rows, []);
+  const game = (a, b, result, extra = {}) => ({ date: "2026-12-08", a, b, result, heroA: "h1", heroB: "h2", map: "m1", hp: 5, loserHp: 0, ...extra });
+  data = addMatch(data, gid, game("Ana", "Bob", "a"));
+  data = addMatch(data, gid, game("Ana", "Cy", "b", { hp: 3, loserHp: 2 }));
+  data = addMatch(data, gid, game("bob", "CY", "a"));
+  const rows = groupStandings(data.groups[0]).rows;
+  const by = Object.fromEntries(rows.map((r) => [r.name, r]));
+  assert.deepEqual([by.Ana, by.Bob, by.Cy].map((r) => [r.points, r.wins, r.losses, r.games]), [[3, 1, 1, 2], [3, 1, 1, 2], [3, 1, 1, 2]]);
+  assert.equal(by.Ana.values.hp + by.Bob.values.hp + by.Cy.values.hp, 13);
+  assert.equal(rows.length, 3);
+  // custom points
+  data = setMatchPoints(data, gid, { win: 3, loss: 0 });
+  assert.deepEqual(groupStandings(data.groups[0]).rows.find((r) => r.name === "Ana").points, 3);
+  // validation
+  assert.throws(() => addMatch(data, gid, game("Ana", "ana", "a")), /different/);
+  assert.throws(() => addMatch(data, gid, game("Ana", "", "a")), /both players/);
+  assert.throws(() => addMatch(data, gid, game("Ana", "Bob", null)), /who won/);
+  // edit, delete, clean, known players, csv
+  const id = data.groups[0].matches[0].id;
+  data = updateMatch(data, gid, id, game("Ana", "Bob", "b"));
+  assert.equal(data.groups[0].matches[0].result, "b");
+  assert.deepEqual(knownPlayers(data, gid).map((k) => k.name), ["Ana", "Bob", "Cy"]);
+  assert.equal(cleanData(JSON.parse(JSON.stringify(data))).groups[0].matches.length, 3);
+  assert.equal(cleanData({ groups: [{ id: "x", name: "n", tournaments: [], matches: [{ id: "m", a: "A", b: "A", result: "a" }, { id: "n", a: "A", b: "B", result: "a", hp: "x" }] }] }).groups[0].matches.length, 1);
+  assert.equal(cleanData({ groups: [{ id: "x", name: "n", tournaments: [] }] }).groups[0].matches.length, 0);
+  assert.match(friendlyMatchesCsv(data.groups[0]), /Winner HP left/);
+  data = deleteMatch(data, gid, id);
+  assert.equal(data.groups[0].matches.length, 2);
+});
+
+test("a game outside tournaments adds to tournament points of the same player", () => {
+  const t = play(make(4), 2, seeded(5));
+  let data = { ...emptyData(), groups: [{ id: "g", name: "G", tournaments: [t] }] };
+  data = cleanData(data);
+  const before = groupStandings(data.groups[0]).rows.find((r) => r.name === "P0");
+  data = addMatch(data, "g", { date: "", a: "P0", b: "P1", result: "a", heroA: "", heroB: "", map: "", hp: "", loserHp: "" });
+  const after = groupStandings(data.groups[0]).rows.find((r) => r.name === "P0");
+  assert.equal(after.points, before.points + 2);
+  assert.equal(after.games, before.games + 1);
+  assert.equal(after.wins, before.wins + 1);
 });

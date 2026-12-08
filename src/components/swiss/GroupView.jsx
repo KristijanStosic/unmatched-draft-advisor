@@ -2,9 +2,11 @@ import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { TIEBREAKERS } from "@/lib/swiss/engine";
 import { GROUP_COLUMNS, groupColumns, groupStandings, groupTiebreakers, parseNames, statusOf } from "@/lib/swiss/store";
+import MatchesTab from "./MatchesTab";
+import OverallTable from "./OverallTable";
 import TiebreakerEditor from "./TiebreakerEditor";
 import { maxRounds, suggestedRounds } from "@/lib/swiss/engine";
-import { BackLink, Btn, ConfirmButton, Field, Message, Panel, Tabs, fmt } from "./ui";
+import { BackLink, Btn, ConfirmButton, Field, Message, Panel, Tabs } from "./ui";
 
 function NewTournament({ onCreate, known }) {
   const [name, setName] = useState("");
@@ -77,16 +79,7 @@ function NewTournament({ onCreate, known }) {
   );
 }
 
-const PERCENT = new Set(["winPct", "omw"]);
-const cell = (key, r) => {
-  if (key === "wl") return `${r.wins}-${r.losses}`;
-  if (key === "points") return fmt(r.points);
-  if (key === "games") return r.games;
-  const v = r.values[key];
-  return PERCENT.has(key) ? `${(v * 100).toFixed(1)}%` : fmt(v);
-};
-
-export default function GroupView({ group, known, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onRename, onDelete }) {
+export default function GroupView({ group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onRename, onDelete }) {
   const [tab, setTab] = useState("tournaments");
   const [renaming, setRenaming] = useState(null);
   const total = useMemo(() => groupStandings(group), [group]);
@@ -112,7 +105,7 @@ export default function GroupView({ group, known, onTiebreakers, onUsePoints, on
         <ConfirmButton label="Delete group" confirmLabel={`Click again: delete ${group.tournaments.length} tournaments`} onConfirm={onDelete} className="ml-auto" />
       </div>
       </div>
-      <Tabs label="Group" value={tab} onChange={setTab} tabs={[["tournaments", `Tournaments (${group.tournaments.length})`], ["total", "Overall standings"]]} />
+      <Tabs label="Group" value={tab} onChange={setTab} tabs={[["tournaments", `Tournaments (${group.tournaments.length})`], ["matches", `Matches (${group.matches.length})`], ["total", "Overall standings"]]} />
 
       {tab === "tournaments" && (
         <div className="space-y-4">
@@ -131,29 +124,15 @@ export default function GroupView({ group, known, onTiebreakers, onUsePoints, on
         </div>
       )}
 
+      {tab === "matches" && (
+        <MatchesTab group={group} known={known} heroes={heroes} maps={maps} onAdd={onAddMatch} onUpdate={onUpdateMatch} onDelete={onDeleteMatch} onPoints={onMatchPoints}>
+          <OverallTable group={group} rows={total.rows} />
+        </MatchesTab>
+      )}
+
       {tab === "total" && (
         <div className="space-y-3">
-          {total.rows.length ? (
-            <>
-              <div className="overflow-x-auto rounded-xl border border-zinc-800">
-                <table className="w-full min-w-[20rem] text-sm">
-                  <thead className="border-b border-zinc-800 bg-zinc-900/80 text-zinc-400">
-                    <tr>{[["#", ""], ["Player", ""], ...shown.map((k) => [GROUP_COLUMNS[k].label, GROUP_COLUMNS[k].help])].map(([h, help]) => <th key={h} title={help} className="px-2 py-2 text-left font-medium">{h}</th>)}</tr>
-                  </thead>
-                  <tbody className="divide-y divide-zinc-800">
-                    {total.rows.map((r) => (
-                      <tr key={r.name} className={r.rank === 1 ? "bg-amber-400/10" : ""}>
-                        <td className="px-2 py-2 tabular-nums text-zinc-300">{r.rank}{r.tied ? "=" : ""}</td>
-                        <td className="px-2 py-2 font-semibold">{r.name}</td>
-                        {shown.map((k) => <td key={k} className={`px-2 py-2 tabular-nums ${k === "points" ? "font-bold text-amber-300" : "text-zinc-300"}`}>{cell(k, r)}</td>)}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-sm text-zinc-500">Points and games add up over all tournaments that have started. Equal points are separated by the tie-breakers below; a place with “=” is shared. Players are matched by name.</p>
-            </>
-          ) : <p className="text-zinc-400">Standings appear once a tournament in this group has a round.</p>}
+          <OverallTable group={group} rows={total.rows} />
           <details open={hasTies || undefined} className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
             <summary className="cursor-pointer font-semibold">Columns and tie-breakers of this table{hasTies ? " (some players share a place)" : ""}</summary>
             <fieldset className="mt-3 space-y-2">

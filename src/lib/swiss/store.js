@@ -12,6 +12,17 @@ function cleanPairing(p) {
   if (typeof p?.id !== "string" || typeof p.a !== "string" || typeof p.b !== "string") return null;
   return { id: p.id, a: p.a, b: p.b, result: ["a", "b"].includes(p.result) ? p.result : null, heroA: text(p.heroA), heroB: text(p.heroB), map: text(p.map), hp: p.hp === "" || p.hp == null ? "" : Number(p.hp) || 0, loserHp: p.loserHp === "" || p.loserHp == null ? "" : Number(p.loserHp) || 0 };
 }
+const hpValue = (v) => (v === "" || v == null ? "" : Math.max(0, Math.floor(Number(v)) || 0));
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+/** A game played outside any tournament: two names, who won, and the usual details. */
+function cleanMatch(m) {
+  if (typeof m?.id !== "string" || typeof m.a !== "string" || typeof m.b !== "string") return null;
+  const a = m.a.trim(), b = m.b.trim();
+  if (!a || !b || a.toLowerCase() === b.toLowerCase() || !["a", "b"].includes(m.result)) return null;
+  return { id: m.id, date: DATE_ONLY.test(m.date) ? m.date : "", a, b, result: m.result, heroA: text(m.heroA), heroB: text(m.heroB), map: text(m.map), hp: hpValue(m.hp), loserHp: hpValue(m.loserHp) };
+}
+/** Points of a game outside tournaments (the overall table adds them to the tournament points). */
+const cleanMatchPoints = (p) => ({ win: Number.isFinite(p?.win) ? p.win : DEFAULT_POINTS.win, loss: Number.isFinite(p?.loss) ? p.loss : DEFAULT_POINTS.loss });
 function cleanTournament(t) {
   if (typeof t?.id !== "string" || !Array.isArray(t.players)) return null;
   const players = t.players.filter((p) => typeof p?.id === "string" && typeof p.name === "string");
@@ -32,7 +43,7 @@ function cleanTournament(t) {
 export function cleanData(raw) {
   const groups = (Array.isArray(raw?.groups) ? raw.groups : [])
     .filter((g) => typeof g?.id === "string" && typeof g.name === "string")
-    .map((g) => ({ id: g.id, name: g.name, usePoints: g.usePoints !== false, columns: Array.isArray(g.columns) ? GROUP_COLUMN_KEYS.filter((k) => g.columns.includes(k)) : DEFAULT_GROUP_COLUMNS, tiebreakers: cleanGroupTiebreakers(g.tiebreakers), tournaments: (Array.isArray(g.tournaments) ? g.tournaments : []).map(cleanTournament).filter(Boolean) }));
+    .map((g) => ({ id: g.id, name: g.name, matchPoints: cleanMatchPoints(g.matchPoints), matches: (Array.isArray(g.matches) ? g.matches : []).map(cleanMatch).filter(Boolean), usePoints: g.usePoints !== false, columns: Array.isArray(g.columns) ? GROUP_COLUMN_KEYS.filter((k) => g.columns.includes(k)) : DEFAULT_GROUP_COLUMNS, tiebreakers: cleanGroupTiebreakers(g.tiebreakers), tournaments: (Array.isArray(g.tournaments) ? g.tournaments : []).map(cleanTournament).filter(Boolean) }));
   return { version: 1, groups };
 }
 export function loadData() {
@@ -56,7 +67,7 @@ export function importJson(data, source) {
 // ── changes (each returns new data) ──
 
 const mapGroup = (data, groupId, fn) => ({ ...data, groups: data.groups.map((g) => (g.id === groupId ? fn(g) : g)) });
-export const addGroup = (data, name) => ({ ...data, groups: [...data.groups, { id: newId(), name: name.trim(), usePoints: true, columns: [...DEFAULT_GROUP_COLUMNS], tiebreakers: [...DEFAULT_TIEBREAKERS], tournaments: [] }] });
+export const addGroup = (data, name) => ({ ...data, groups: [...data.groups, { id: newId(), name: name.trim(), matchPoints: cleanMatchPoints(), matches: [], usePoints: true, columns: [...DEFAULT_GROUP_COLUMNS], tiebreakers: [...DEFAULT_TIEBREAKERS], tournaments: [] }] });
 export const renameGroup = (data, groupId, name) => mapGroup(data, groupId, (g) => ({ ...g, name: name.trim() || g.name }));
 export const deleteGroup = (data, groupId) => ({ ...data, groups: data.groups.filter((g) => g.id !== groupId) });
 export const updateTournament = (data, groupId, tournamentId, fn) =>
@@ -131,6 +142,17 @@ export function knownPlayers(data, groupId) {
       }
     }
   }
+  for (const g of data.groups) {
+    for (const m of g.matches ?? []) {
+      for (const name of [m.a, m.b]) {
+        const key = name.trim().toLowerCase();
+        const p = people.get(key) ?? { name, games: 0, tournaments: 0, inGroup: false };
+        p.games += 1;
+        if (g.id === groupId) p.inGroup = true;
+        people.set(key, p);
+      }
+    }
+  }
   return [...people.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
 
@@ -158,6 +180,26 @@ const GROUP_COLUMN_KEYS = Object.keys(GROUP_COLUMNS);
 export const groupColumns = (group) => group.columns ?? DEFAULT_GROUP_COLUMNS;
 export const setGroupColumns = (data, groupId, list) => mapGroup(data, groupId, (g) => ({ ...g, columns: list }));
 export const groupTiebreakers = (group) => group.tiebreakers ?? DEFAULT_TIEBREAKERS;
+/** Games outside tournaments. `match` is { date, a, b, result, heroA, heroB, map, hp, loserHp }; throws an Error for the user. */
+export function addMatch(data, groupId, match) {
+  const clean = cleanMatch({ ...match, id: newId() });
+  if (!clean) throw new Error(checkMatch(match));
+  return mapGroup(data, groupId, (g) => ({ ...g, matches: [...g.matches, clean] }));
+}
+export function updateMatch(data, groupId, matchId, match) {
+  const clean = cleanMatch({ ...match, id: matchId });
+  if (!clean) throw new Error(checkMatch(match));
+  return mapGroup(data, groupId, (g) => ({ ...g, matches: g.matches.map((m) => (m.id === matchId ? clean : m)) }));
+}
+export const deleteMatch = (data, groupId, matchId) => mapGroup(data, groupId, (g) => ({ ...g, matches: g.matches.filter((m) => m.id !== matchId) }));
+export const setMatchPoints = (data, groupId, points) => mapGroup(data, groupId, (g) => ({ ...g, matchPoints: cleanMatchPoints(points) }));
+/** Why a game cannot be saved, in words. */
+export function checkMatch(m) {
+  const a = (m?.a ?? "").trim(), b = (m?.b ?? "").trim();
+  if (!a || !b) return "Enter both players.";
+  if (a.toLowerCase() === b.toLowerCase()) return "The two players must be different.";
+  return "Pick who won.";
+}
 export const setGroupUsePoints = (data, groupId, on) => mapGroup(data, groupId, (g) => ({ ...g, usePoints: on }));
 export const setGroupTiebreakers = (data, groupId, list) => mapGroup(data, groupId, (g) => ({ ...g, tiebreakers: list }));
 
@@ -190,6 +232,12 @@ export function groupStandings(group) {
       for (const g of stats.get(row.id).games) p.games.push({ opp: nameKey(stats.get(g.opp).name), score: g.score });
     }
   }
+  const pts = cleanMatchPoints(group.matchPoints);
+  for (const m of group.matches ?? []) {
+    const winner = person(m.result === "a" ? m.a : m.b), loser = person(m.result === "a" ? m.b : m.a);
+    winner.points += pts.win; winner.wins += 1; winner.hp += Number(m.hp) || 0; winner.games.push({ opp: loser.id, score: 1 });
+    loser.points += pts.loss; loser.losses += 1; loser.games.push({ opp: winner.id, score: 0 });
+  }
   const rows = rankPlayers(people, groupTiebreakers(group), Object.keys(TIEBREAKERS), group.usePoints !== false).map((r) => ({ ...r, games: r.wins + r.losses, values: { ...r.values, winPct: r.wins + r.losses ? r.wins / (r.wins + r.losses) : 0 } }));
   return { rows };
 }
@@ -208,6 +256,15 @@ export function matchesCsv(t, { heroName = (x) => x, mapName = (x) => x } = {}) 
     const winner = isBye(p) ? nameOf(p.a) : p.result === "a" ? nameOf(p.a) : p.result === "b" ? nameOf(p.b) : "";
     rows.push([roundLabel, i + 1, nameOf(p.a), heroName(p.heroA), nameOf(p.b), heroName(p.heroB), isBye(p) ? "Bye" : p.result ?? "", winner, mapName(p.map), p.hp, p.loserHp ?? ""]);
   }));
+  return csv(rows);
+}
+
+/** The games outside tournaments of a group, one row each, oldest first. */
+export function friendlyMatchesCsv(group, { heroName = (x) => x, mapName = (x) => x } = {}) {
+  const rows = [["Date", "Player A", "Hero A", "Player B", "Hero B", "Winner", "Loser", "Map", "Winner HP left", "Loser HP left"]];
+  for (const m of group.matches ?? []) {
+    rows.push([m.date, m.a, heroName(m.heroA), m.b, heroName(m.heroB), m.result === "a" ? m.a : m.b, m.result === "a" ? m.b : m.a, mapName(m.map), m.hp, m.loserHp]);
+  }
   return csv(rows);
 }
 
