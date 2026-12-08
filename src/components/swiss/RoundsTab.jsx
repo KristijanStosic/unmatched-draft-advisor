@@ -33,16 +33,16 @@ function Board({ board, number, players, bye: byePoints, edit, onChange, onPlace
             <span className="text-zinc-500">—</span>
           </>
         ) : (
-          <div role="group" aria-label={`Winner of board ${number}`} className="grid gap-2 sm:col-span-3 sm:grid-cols-[1fr_auto_1fr]">
-            {["a", "b"].map((side) => (
+          <div role="group" aria-label={`Winner of board ${number}`} className="grid max-w-md grid-cols-[1fr_auto_1fr] items-center gap-3 sm:col-span-3">
+            {["a", "b"].map((side) => [
+              side === "b" && <span key="vs" className="text-center text-xs uppercase text-zinc-500">vs</span>,
               <Btn key={side} type="button" aria-pressed={board.result === side} title={board.result === side ? "Click again to clear the result" : `${nameOf(board[side])} won`}
-                className={`h-10 min-w-0 justify-center px-3 text-sm font-semibold ${board.result === side ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30" : ""} ${side === "b" ? "order-3" : "order-1"}`}
+                className={`min-w-0 justify-center px-2 font-semibold ${board.result === side ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30" : ""}`}
                 onClick={() => onChange({ result: board.result === side ? null : side })}>
                 {board.result === side && <span aria-hidden="true">✓</span>}
                 <span className="truncate">{nameOf(board[side])}</span>
-              </Btn>
-            ))}
-            <span className="text-center text-sm text-zinc-500 order-2">vs</span>
+              </Btn>,
+            ])}
           </div>
         )}
       </div>
