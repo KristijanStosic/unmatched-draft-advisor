@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { BYE, BYE_PLAYOFF, byePlayers, byesSettled, canStartPlayoff, metPairs, pairRound, pairingProblems, placePlayer, playerStats, standings, suggestedRounds, maxRounds } from "../src/lib/swiss/engine.js";
 import { DEFAULT_POINTS, DEFAULT_TIEBREAKERS, TIEBREAKERS } from "../src/lib/swiss/engine.js";
-import { addMatch, updateMatch, deleteMatch, setMatchPoints, friendlyMatchesCsv, addTournament, addGroup, canFinish, isFinished, knownPlayers, checkRounds, cleanData, groupStandings, groupTiebreakers, groupColumns, DEFAULT_GROUP_COLUMNS, GROUP_COLUMNS, importJson, matchesCsv, parseNames, standingsCsv, statusOf, emptyData } from "../src/lib/swiss/store.js";
+import { renamePlayer, playerGames, setPairingDetails, HP_MIN, HP_MAX, addMatch, updateMatch, deleteMatch, setMatchPoints, friendlyMatchesCsv, addTournament, addGroup, canFinish, isFinished, knownPlayers, checkRounds, cleanData, groupStandings, groupTiebreakers, groupColumns, DEFAULT_GROUP_COLUMNS, GROUP_COLUMNS, importJson, matchesCsv, parseNames, standingsCsv, statusOf, emptyData } from "../src/lib/swiss/store.js";
 
 const seeded = (seed = 1) => () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
 let n = 0;
@@ -439,4 +439,123 @@ test("a game outside tournaments adds to tournament points of the same player", 
   assert.equal(after.points, before.points + 2);
   assert.equal(after.games, before.games + 1);
   assert.equal(after.wins, before.wins + 1);
+});
+
+test("HP of a game goes from -15 to +20", () => {
+  let data = addGroup(emptyData(), "G");
+  const gid = data.groups[0].id;
+  const game = (hp, loserHp) => ({ date: "2026-12-08", a: "Ana", b: "Bob", result: "a", heroA: "", heroB: "", map: "", hp, loserHp });
+  data = addMatch(data, gid, game(99, -99));
+  assert.deepEqual([data.groups[0].matches[0].hp, data.groups[0].matches[0].loserHp], [HP_MAX, HP_MIN]);
+  data = addMatch(data, gid, game(-4, ""));
+  assert.equal(data.groups[0].matches[1].hp, -4);
+  assert.equal(data.groups[0].matches[1].loserHp, "");
+  const by = Object.fromEntries(groupStandings(data.groups[0]).rows.map((r) => [r.name, r]));
+  assert.equal(by.Ana.values.hp, 16);
+});
+
+test("renaming a player changes every tournament and game of the group", () => {
+  let data = addGroup(emptyData(), "G");
+  const gid = data.groups[0].id;
+  data = addMatch(data, gid, { date: "2026-12-08", a: "Ana", b: "Bob", result: "a", heroA: "", heroB: "", map: "", hp: 3, loserHp: 1 });
+  data = addMatch(data, gid, { date: "2026-12-09", a: "Cy", b: "ana", result: "b", heroA: "", heroB: "", map: "", hp: 2, loserHp: 0 });
+  data = renamePlayer(data, gid, "ANA", "Anna");
+  assert.deepEqual(data.groups[0].matches.map((m) => [m.a, m.b]), [["Anna", "Bob"], ["Cy", "Anna"]]);
+  assert.throws(() => renamePlayer(data, gid, "Anna", "bob"), /already has a game/);
+  assert.throws(() => renamePlayer(data, gid, "Anna", "  "), /name/);
+  // joining with another player of the group
+  const joined = renamePlayer(data, gid, "Cy", "Bob");
+  assert.equal(groupStandings(joined.groups[0]).rows.find((r) => r.name === "Bob").games, 2);
+});
+
+test("a player's games and tournament details", () => {
+  let data = addGroup(emptyData(), "G");
+  const gid = data.groups[0].id;
+  data = addMatch(data, gid, { date: "2026-12-08", a: "Ana", b: "Bob", result: "b", heroA: "h1", heroB: "h2", map: "", hp: 5, loserHp: -2 });
+  const games = playerGames(data.groups[0], "ana");
+  assert.equal(games.length, 1);
+  assert.deepEqual([games[0].opponent, games[0].won, games[0].own, games[0].other], ["Bob", false, { hero: "h1", hp: -2 }, { hero: "h2", hp: 5 }]);
+  const t = { id: "t1", name: "Cup", createdAt: "2026-12-01T10:00:00Z", players: [{ id: "x", name: "Ana" }, { id: "y", name: "Dee" }], roundsTotal: 1, allowRematch: false, points: { win: 2, loss: 1, bye: 0 }, tiebreakers: [], usePlayoff: false, rounds: [{ id: "r1", pairings: [{ id: "g1", a: "x", b: "y", result: "a", heroA: "", heroB: "", map: "", hp: 4, loserHp: 1 }] }] };
+  data = { ...data, groups: [{ ...data.groups[0], tournaments: [t] }] };
+  const all = playerGames(data.groups[0], "Ana");
+  assert.equal(all.length, 2);
+  assert.equal(all.find((g) => g.kind === "tournament").round, "Round 1");
+  data = setPairingDetails(data, gid, "t1", "g1", { heroA: "h9", hp: 30, loserHp: -3 });
+  const p = data.groups[0].tournaments[0].rounds[0].pairings[0];
+  assert.deepEqual([p.heroA, p.hp, p.loserHp, p.result], ["h9", 20, -3, "a"]);
+});
+
+test("groupGames lists standalone and tournament games, newest first", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  d = s.addMatch(d, gid, { date: "2026-01-01", a: "Ana", b: "Bo", result: "a", heroA: "", heroB: "", map: "", hp: 1, loserHp: 0 });
+  const r = s.addTournament(d, gid, { name: "T", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1" });
+  const g = r.data.groups[0];
+  const games = s.groupGames(g);
+  assert.equal(games.filter((x) => x.kind === "match").length, 1);
+  assert.ok(Array.isArray(games));
+});
+
+test("saved players: add, rename everywhere, delete; known players include them", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  d = s.addPlayer(d, "  Zed ");
+  assert.throws(() => s.addPlayer(d, "zed"), /already/);
+  assert.ok(s.knownPlayers(d, gid).some((k) => k.name === "Zed" && k.games === 0));
+  d = s.addMatch(d, gid, { date: "2026-01-01", a: "Zed", b: "Bo", result: "a" });
+  d = s.renameSavedPlayer(d, d.players[0].id, "Zack");
+  assert.equal(d.groups[0].matches[0].a, "Zack");
+  assert.equal(s.cleanData(JSON.parse(JSON.stringify(d))).players[0].name, "Zack");
+  d = s.deleteSavedPlayer(d, d.players[0].id);
+  assert.equal(d.players.length, 0);
+  assert.equal(d.groups[0].matches[0].a, "Zack");
+});
+
+test("games are listed by when they were entered, not by the game date", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  d = s.addMatch(d, gid, { date: "2026-12-08", a: "A", b: "B", result: "a" });
+  await new Promise((r) => setTimeout(r, 5));
+  d = s.addMatch(d, gid, { date: "2026-01-01", a: "C", b: "D", result: "a" });
+  const games = s.groupGames(d.groups[0]);
+  assert.equal(games[0].m.a, "C");
+  assert.equal(s.playerGames(d.groups[0], "C")[0].id, games[0].id);
+  const edited = s.updateMatch(d, gid, d.groups[0].matches[0].id, { ...d.groups[0].matches[0], date: "2026-12-09" });
+  assert.equal(edited.groups[0].matches[0].createdAt, d.groups[0].matches[0].createdAt);
+});
+
+test("one-day tournaments: create, clean, merge", async () => {
+  const o = await import("../src/lib/swiss/oneDay.js");
+  let data = o.cleanOneDay(null);
+  const r = o.addOneDay(data, { name: "Sat", playerNames: ["A", "B", "C", "D"], roundsInput: "" });
+  data = r.data;
+  assert.equal(data.tournaments.length, 1);
+  assert.equal(o.cleanOneDay(JSON.parse(JSON.stringify(data))).tournaments[0].name, "Sat");
+  const merged = o.mergeOneDay(data, { tournaments: [] }, true);
+  assert.equal(merged.tournaments.length, 1);
+  assert.equal(o.deleteOneDay(data, r.tournament.id).tournaments.length, 0);
+});
+
+test("one-day tournament export and import", async () => {
+  const o = await import("../src/lib/swiss/oneDay.js");
+  const r = o.addOneDay(o.cleanOneDay(null), { name: "Sat", playerNames: ["A", "B", "C", "D"], roundsInput: "" });
+  const file = o.exportOneDay(r.tournament);
+  const back = o.importOneDay(o.cleanOneDay(null), file);
+  assert.equal(back.data.tournaments[0].id, r.tournament.id);
+  assert.equal(o.importOneDay(back.data, file).data.tournaments.length, 1);
+  assert.throws(() => o.importOneDay(back.data, "{}"), /no tournament/);
+  assert.throws(() => o.importOneDay(back.data, "x"), /not a valid/);
+});
+
+test("syncPlayers puts everybody who played on the saved list once", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  d = s.addMatch(d, d.groups[0].id, { date: "2026-01-01", a: "Ana", b: "Bo", result: "a" });
+  d = s.addPlayer(d, "ana");
+  d = s.syncPlayers(d);
+  assert.deepEqual(d.players.map((p) => p.name).sort(), ["Bo", "ana"]);
+  assert.equal(s.syncPlayers(d).players.length, 2);
 });

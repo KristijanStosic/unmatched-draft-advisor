@@ -1,38 +1,38 @@
 ﻿Game System,Hero A,Hero A Slug,Hero A Parent Slug,Hero B,Hero B Slug,Hero B Parent Slug,Games,Hero A Wins,Hero A Win Rate %
-Unmatched,Abe Sapien,abe-sapien,,Achilles,achilles,,17,10,58.82
-Unmatched,Abe Sapien,abe-sapien,,Alice,alice,,10,8,80
+Unmatched,Abe Sapien,abe-sapien,,Achilles,achilles,,21,14,66.67
+Unmatched,Abe Sapien,abe-sapien,,Alice,alice,,11,9,81.82
 Unmatched,Abe Sapien,abe-sapien,,Ancient Leshen,ancient-leshen,,7,6,85.71
 Unmatched,Abe Sapien,abe-sapien,,Annie Christmas,annie-christmas,,3,2,66.67
 Unmatched,Abe Sapien,abe-sapien,,Beowulf,beowulf,,4,2,50
-Unmatched,Abe Sapien,abe-sapien,,Bigfoot,bigfoot,,15,7,46.67
+Unmatched,Abe Sapien,abe-sapien,,Bigfoot,bigfoot,,20,9,45
 Unmatched,Abe Sapien,abe-sapien,,Black Panther,black-panther,,2,1,50
 Unmatched,Abe Sapien,abe-sapien,,Buffy Xander,buffy-xander,buffy,1,0,0
 Unmatched,Abe Sapien,abe-sapien,,Bullseye,bullseye,,1,1,100
 Unmatched,Abe Sapien,abe-sapien,,Chupacabra,chupacabra,,2,2,100
 Unmatched,Abe Sapien,abe-sapien,,Cloak & Dagger,cloak-dagger,,1,0,0
 Unmatched,Abe Sapien,abe-sapien,,Doctor Strange,doctor-strange,,41,28,68.29
-Unmatched,Abe Sapien,abe-sapien,,Donatello,donatello,,2,2,100
-Unmatched,Abe Sapien,abe-sapien,,Dr. Jill Trent,dr-jill-trent,,11,6,54.55
+Unmatched,Abe Sapien,abe-sapien,,Donatello,donatello,,3,3,100
+Unmatched,Abe Sapien,abe-sapien,,Dr. Jill Trent,dr-jill-trent,,15,7,46.67
 Unmatched,Abe Sapien,abe-sapien,,Dracula,dracula,,3,1,33.33
 Unmatched,Abe Sapien,abe-sapien,,Eredin,eredin,,3,1,33.33
 Unmatched,Abe Sapien,abe-sapien,,Geralt of Rivia,geralt-of-rivia,,11,8,72.73
 Unmatched,Abe Sapien,abe-sapien,,Ghost Rider,ghost-rider,,8,5,62.5
 Unmatched,Abe Sapien,abe-sapien,,Golden Bat,golden-bat,,39,21,53.85
-Unmatched,Abe Sapien,abe-sapien,,Hellboy,hellboy,,67,28,41.79
+Unmatched,Abe Sapien,abe-sapien,,Hellboy,hellboy,,68,29,42.65
 Unmatched,Abe Sapien,abe-sapien,,Houdini,houdini,,45,25,55.56
 Unmatched,Abe Sapien,abe-sapien,,InGen,ingen,,3,2,66.67
 Unmatched,Abe Sapien,abe-sapien,,Invisible Man,invisible-man,,1,1,100
 Unmatched,Abe Sapien,abe-sapien,,King Arthur,king-arthur,,1,0,0
 Unmatched,Abe Sapien,abe-sapien,,Leonardo,leonardo,,1,1,100
 Unmatched,Abe Sapien,abe-sapien,,Little Red Riding Hood,little-red-riding-hood,,3,0,0
-Unmatched,Abe Sapien,abe-sapien,,Liz Sherman,liz-sherman,,84,62,73.81
+Unmatched,Abe Sapien,abe-sapien,,Liz Sherman,liz-sherman,,87,64,73.56
 Unmatched,Abe Sapien,abe-sapien,,Loki,loki,,1,0,0
-Unmatched,Abe Sapien,abe-sapien,,Luke Cage,luke-cage,,2,1,50
+Unmatched,Abe Sapien,abe-sapien,,Luke Cage,luke-cage,,3,2,66.67
 Unmatched,Abe Sapien,abe-sapien,,Medusa,medusa,,26,13,50
 Unmatched,Abe Sapien,abe-sapien,,Michelangelo,michelangelo,,2,2,100
 Unmatched,Abe Sapien,abe-sapien,,Moon Knight,moon-knight,,3,3,100
-Unmatched,Abe Sapien,abe-sapien,,Muhammad Ali,muhammad-ali,,4,3,75
-Unmatched,Abe Sapien,abe-sapien,,Nikola Tesla,nikola-tesla,,24,12,50
+Unmatched,Abe Sapien,abe-sapien,,Muhammad Ali,muhammad-ali,,6,4,66.67
+Unmatched,Abe Sapien,abe-sapien,,Nikola Tesla,nikola-tesla,,28,14,50
 Unmatched,Abe Sapien,abe-sapien,,Pandora,pandora,,6,2,33.33
 Unmatched,Abe Sapien,abe-sapien,,Philippa,philippa,,2,2,100
 Unmatched,Abe Sapien,abe-sapien,,Rosie the Riveter,rosie-the-riveter,,1,1,100
@@ -45,13 +45,13 @@ Unmatched,Abe Sapien,abe-sapien,,Titania,titania,,1,0,0
 Unmatched,Abe Sapien,abe-sapien,,Tomoe Gozen,tomoe-gozen,,16,14,87.5
 Unmatched,Abe Sapien,abe-sapien,,Wyatt Earp,wyatt-earp,,12,8,66.67
 Unmatched,Abe Sapien,abe-sapien,,Yennefer,yennefer,yennefer-triss,12,8,66.67
-Unmatched,Abe Sapien,abe-sapien,,Yennenga,yennenga,,6,0,0
-Unmatched,Achilles,achilles,,Alice,alice,,105,74,70.48
+Unmatched,Abe Sapien,abe-sapien,,Yennenga,yennenga,,10,0,0
+Unmatched,Achilles,achilles,,Alice,alice,,106,75,70.75
 Unmatched,Achilles,achilles,,Ancient Leshen,ancient-leshen,,53,27,50.94
 Unmatched,Achilles,achilles,,Angel,angel,,3,3,100
 Unmatched,Achilles,achilles,,Annie Christmas,annie-christmas,,81,46,56.79
 Unmatched,Achilles,achilles,,Beowulf,beowulf,,59,36,61.02
-Unmatched,Achilles,achilles,,Bigfoot,bigfoot,,225,108,48
+Unmatched,Achilles,achilles,,Bigfoot,bigfoot,,227,108,47.58
 Unmatched,Achilles,achilles,,Black Panther,black-panther,,65,37,56.92
 Unmatched,Achilles,achilles,,Bloody Mary,bloody-mary,,33,24,72.73
 Unmatched,Achilles,achilles,,Bruce Lee,bruce-lee,,75,50,66.67
@@ -63,7 +63,7 @@ Unmatched,Achilles,achilles,,Cloak & Dagger,cloak-dagger,,18,10,55.56
 Unmatched,Achilles,achilles,,Daredevil,daredevil,,127,90,70.87
 Unmatched,Achilles,achilles,,Deadpool,deadpool,,1,0,0
 Unmatched,Achilles,achilles,,Donatello,donatello,,48,25,52.08
-Unmatched,Achilles,achilles,,Dr. Jill Trent,dr-jill-trent,,126,63,50
+Unmatched,Achilles,achilles,,Dr. Jill Trent,dr-jill-trent,,130,65,50
 Unmatched,Achilles,achilles,,Dr. Sattler,dr-sattler,,53,28,52.83
 Unmatched,Achilles,achilles,,Dracula,dracula,,138,66,47.83
 Unmatched,Achilles,achilles,,Elektra,elektra,,38,6,15.79
@@ -73,7 +73,7 @@ Unmatched,Achilles,achilles,,Geralt of Rivia,geralt-of-rivia,,76,55,72.37
 Unmatched,Achilles,achilles,,Ghost Rider,ghost-rider,,30,24,80
 Unmatched,Achilles,achilles,,Golden Bat,golden-bat,,111,56,50.45
 Unmatched,Achilles,achilles,,Hamlet,hamlet,,13,7,53.85
-Unmatched,Achilles,achilles,,Hellboy,hellboy,,15,5,33.33
+Unmatched,Achilles,achilles,,Hellboy,hellboy,,18,5,27.78
 Unmatched,Achilles,achilles,,Houdini,houdini,,170,92,54.12
 Unmatched,Achilles,achilles,,InGen,ingen,,87,13,14.94
 Unmatched,Achilles,achilles,,Invisible Man,invisible-man,,53,28,52.83
@@ -83,7 +83,7 @@ Unmatched,Achilles,achilles,,King Arthur,king-arthur,,18,11,61.11
 Unmatched,Achilles,achilles,,Krang,krang,,14,6,42.86
 Unmatched,Achilles,achilles,,Leonardo,leonardo,,20,9,45
 Unmatched,Achilles,achilles,,Little Red Riding Hood,little-red-riding-hood,,106,65,61.32
-Unmatched,Achilles,achilles,,Liz Sherman,liz-sherman,,12,6,50
+Unmatched,Achilles,achilles,,Liz Sherman,liz-sherman,,13,7,53.85
 Unmatched,Achilles,achilles,,Loki,loki,,31,24,77.42
 Unmatched,Achilles,achilles,,Luke Cage,luke-cage,,199,117,58.79
 Unmatched,Achilles,achilles,,Medusa,medusa,,101,18,17.82
@@ -110,7 +110,7 @@ Unmatched,Achilles,achilles,,Willow,willow,,3,2,66.67
 Unmatched,Achilles,achilles,,Winter Soldier,winter-soldier,,29,22,75.86
 Unmatched,Achilles,achilles,,Wyatt Earp,wyatt-earp,,22,17,77.27
 Unmatched,Achilles,achilles,,Yennefer,yennefer,yennefer-triss,107,52,48.6
-Unmatched,Achilles,achilles,,Yennenga,yennenga,,335,144,42.99
+Unmatched,Achilles,achilles,,Yennenga,yennenga,,339,146,43.07
 Unmatched,Alice,alice,,Bloody Mary,bloody-mary,,22,15,68.18
 Unmatched,Alice,alice,,Buffy Giles,buffy-giles,buffy,3,2,66.67
 Unmatched,Alice,alice,,Cloak & Dagger,cloak-dagger,,32,21,65.63
@@ -170,7 +170,7 @@ Unmatched,Annie Christmas,annie-christmas,,Alice,alice,,109,68,62.39
 Unmatched,Annie Christmas,annie-christmas,,Ancient Leshen,ancient-leshen,,25,12,48
 Unmatched,Annie Christmas,annie-christmas,,Bloody Mary,bloody-mary,,22,13,59.09
 Unmatched,Annie Christmas,annie-christmas,,Buffy Giles,buffy-giles,buffy,3,2,66.67
-Unmatched,Annie Christmas,annie-christmas,,Chupacabra,chupacabra,,16,10,62.5
+Unmatched,Annie Christmas,annie-christmas,,Chupacabra,chupacabra,,17,10,58.82
 Unmatched,Annie Christmas,annie-christmas,,Cloak & Dagger,cloak-dagger,,15,9,60
 Unmatched,Annie Christmas,annie-christmas,,Dr. Sattler,dr-sattler,,11,7,63.64
 Unmatched,Annie Christmas,annie-christmas,,George Washington,george-washington,,8,2,25
@@ -188,11 +188,11 @@ Unmatched,Annie Christmas,annie-christmas,,Sun Wukong,sun-wukong,,12,1,8.33
 Unmatched,Annie Christmas,annie-christmas,,Willow,willow,,1,0,0
 Unmatched,Annie Christmas,annie-christmas,,Wyatt Earp,wyatt-earp,,24,14,58.33
 Unmatched,Baba Yaga,baba-yaga,,Abe Sapien,abe-sapien,,77,24,31.17
-Unmatched,Baba Yaga,baba-yaga,,Achilles,achilles,,9,4,44.44
+Unmatched,Baba Yaga,baba-yaga,,Achilles,achilles,,10,4,40
 Unmatched,Baba Yaga,baba-yaga,,Alice,alice,,13,7,53.85
 Unmatched,Baba Yaga,baba-yaga,,Ancient Leshen,ancient-leshen,,6,3,50
 Unmatched,Baba Yaga,baba-yaga,,Beowulf,beowulf,,2,0,0
-Unmatched,Baba Yaga,baba-yaga,,Bigfoot,bigfoot,,1,1,100
+Unmatched,Baba Yaga,baba-yaga,,Bigfoot,bigfoot,,2,1,50
 Unmatched,Baba Yaga,baba-yaga,,Black Panther,black-panther,,2,0,0
 Unmatched,Baba Yaga,baba-yaga,,Bruce Lee,bruce-lee,,4,1,25
 Unmatched,Baba Yaga,baba-yaga,,Chupacabra,chupacabra,,2,0,0
@@ -201,7 +201,7 @@ Unmatched,Baba Yaga,baba-yaga,,Doctor Strange,doctor-strange,,24,11,45.83
 Unmatched,Baba Yaga,baba-yaga,,Donatello,donatello,,1,0,0
 Unmatched,Baba Yaga,baba-yaga,,Dr. Jill Trent,dr-jill-trent,,10,6,60
 Unmatched,Baba Yaga,baba-yaga,,Dr. Sattler,dr-sattler,,2,1,50
-Unmatched,Baba Yaga,baba-yaga,,Dracula,dracula,,5,3,60
+Unmatched,Baba Yaga,baba-yaga,,Dracula,dracula,,6,3,50
 Unmatched,Baba Yaga,baba-yaga,,Eredin,eredin,,1,1,100
 Unmatched,Baba Yaga,baba-yaga,,Geralt of Rivia,geralt-of-rivia,,22,12,54.55
 Unmatched,Baba Yaga,baba-yaga,,Ghost Rider,ghost-rider,,1,1,100
@@ -216,11 +216,11 @@ Unmatched,Baba Yaga,baba-yaga,,Liz Sherman,liz-sherman,,75,47,62.67
 Unmatched,Baba Yaga,baba-yaga,,Loki,loki,,2,2,100
 Unmatched,Baba Yaga,baba-yaga,,Luke Cage,luke-cage,,2,1,50
 Unmatched,Baba Yaga,baba-yaga,,Medusa,medusa,,22,10,45.45
-Unmatched,Baba Yaga,baba-yaga,,Michelangelo,michelangelo,,1,0,0
+Unmatched,Baba Yaga,baba-yaga,,Michelangelo,michelangelo,,2,1,50
 Unmatched,Baba Yaga,baba-yaga,,Moon Knight,moon-knight,,3,0,0
 Unmatched,Baba Yaga,baba-yaga,,Ms. Marvel,ms-marvel,,2,1,50
 Unmatched,Baba Yaga,baba-yaga,,Muhammad Ali,muhammad-ali,,2,1,50
-Unmatched,Baba Yaga,baba-yaga,,Nikola Tesla,nikola-tesla,,14,6,42.86
+Unmatched,Baba Yaga,baba-yaga,,Nikola Tesla,nikola-tesla,,15,6,40
 Unmatched,Baba Yaga,baba-yaga,,Philippa,philippa,,2,1,50
 Unmatched,Baba Yaga,baba-yaga,,Raptors,raptors,,3,2,66.67
 Unmatched,Baba Yaga,baba-yaga,,Shakespeare,shakespeare,,3,3,100
@@ -229,13 +229,13 @@ Unmatched,Baba Yaga,baba-yaga,,Sherlock Holmes,sherlock-holmes,,20,9,45
 Unmatched,Baba Yaga,baba-yaga,,Shredder,shredder,,4,3,75
 Unmatched,Baba Yaga,baba-yaga,,Spider-Man,spider-man,,1,1,100
 Unmatched,Baba Yaga,baba-yaga,,Sun Wukong,sun-wukong,,9,5,55.56
-Unmatched,Baba Yaga,baba-yaga,,The Genie,the-genie,,13,8,61.54
+Unmatched,Baba Yaga,baba-yaga,,The Genie,the-genie,,14,9,64.29
 Unmatched,Baba Yaga,baba-yaga,,Titania,titania,,1,1,100
 Unmatched,Baba Yaga,baba-yaga,,Tomoe Gozen,tomoe-gozen,,21,9,42.86
 Unmatched,Baba Yaga,baba-yaga,,Winter Soldier,winter-soldier,,1,1,100
 Unmatched,Baba Yaga,baba-yaga,,Wyatt Earp,wyatt-earp,,14,8,57.14
 Unmatched,Baba Yaga,baba-yaga,,Yennefer,yennefer,yennefer-triss,12,5,41.67
-Unmatched,Baba Yaga,baba-yaga,,Yennenga,yennenga,,5,0,0
+Unmatched,Baba Yaga,baba-yaga,,Yennenga,yennenga,,6,0,0
 Unmatched,Beowulf,beowulf,,Alice,alice,,115,56,48.7
 Unmatched,Beowulf,beowulf,,Ancient Leshen,ancient-leshen,,6,1,16.67
 Unmatched,Beowulf,beowulf,,Annie Christmas,annie-christmas,,44,18,40.91
@@ -266,7 +266,7 @@ Unmatched,Bigfoot,bigfoot,,Ancient Leshen,ancient-leshen,,48,19,39.58
 Unmatched,Bigfoot,bigfoot,,Angel,angel,,13,6,46.15
 Unmatched,Bigfoot,bigfoot,,Annie Christmas,annie-christmas,,96,47,48.96
 Unmatched,Bigfoot,bigfoot,,Beowulf,beowulf,,36,22,61.11
-Unmatched,Bigfoot,bigfoot,,Black Panther,black-panther,,47,28,59.57
+Unmatched,Bigfoot,bigfoot,,Black Panther,black-panther,,48,28,58.33
 Unmatched,Bigfoot,bigfoot,,Bloody Mary,bloody-mary,,103,58,56.31
 Unmatched,Bigfoot,bigfoot,,Bruce Lee,bruce-lee,,34,27,79.41
 Unmatched,Bigfoot,bigfoot,,Buffy Giles,buffy-giles,buffy,3,2,66.67
@@ -285,7 +285,7 @@ Unmatched,Bigfoot,bigfoot,,George Washington,george-washington,,4,3,75
 Unmatched,Bigfoot,bigfoot,,Ghost Rider,ghost-rider,,26,15,57.69
 Unmatched,Bigfoot,bigfoot,,Golden Bat,golden-bat,,340,157,46.18
 Unmatched,Bigfoot,bigfoot,,Hamlet,hamlet,,3,2,66.67
-Unmatched,Bigfoot,bigfoot,,Hellboy,hellboy,,6,2,33.33
+Unmatched,Bigfoot,bigfoot,,Hellboy,hellboy,,8,2,25
 Unmatched,Bigfoot,bigfoot,,Houdini,houdini,,133,90,67.67
 Unmatched,Bigfoot,bigfoot,,InGen,ingen,,92,35,38.04
 Unmatched,Bigfoot,bigfoot,,Invisible Man,invisible-man,,22,15,68.18
@@ -293,10 +293,10 @@ Unmatched,Bigfoot,bigfoot,,Jekyll & Hyde,jekyll-hyde,,17,14,82.35
 Unmatched,Bigfoot,bigfoot,,King Arthur,king-arthur,,19,16,84.21
 Unmatched,Bigfoot,bigfoot,,Krang,krang,,4,4,100
 Unmatched,Bigfoot,bigfoot,,Leonardo,leonardo,,6,4,66.67
-Unmatched,Bigfoot,bigfoot,,Liz Sherman,liz-sherman,,11,11,100
+Unmatched,Bigfoot,bigfoot,,Liz Sherman,liz-sherman,,14,13,92.86
 Unmatched,Bigfoot,bigfoot,,Loki,loki,,35,12,34.29
 Unmatched,Bigfoot,bigfoot,,Medusa,medusa,,200,67,33.5
-Unmatched,Bigfoot,bigfoot,,Michelangelo,michelangelo,,6,6,100
+Unmatched,Bigfoot,bigfoot,,Michelangelo,michelangelo,,7,7,100
 Unmatched,Bigfoot,bigfoot,,Moon Knight,moon-knight,,180,98,54.44
 Unmatched,Bigfoot,bigfoot,,Ms. Marvel,ms-marvel,,7,6,85.71
 Unmatched,Bigfoot,bigfoot,,Nikola Tesla,nikola-tesla,,120,79,65.83
@@ -314,7 +314,7 @@ Unmatched,Bigfoot,bigfoot,,Titania,titania,,10,8,80
 Unmatched,Bigfoot,bigfoot,,Tomoe Gozen,tomoe-gozen,,86,58,67.44
 Unmatched,Bigfoot,bigfoot,,Willow,willow,,4,3,75
 Unmatched,Bigfoot,bigfoot,,Wyatt Earp,wyatt-earp,,11,10,90.91
-Unmatched,Bigfoot,bigfoot,,Yennenga,yennenga,,253,99,39.13
+Unmatched,Bigfoot,bigfoot,,Yennenga,yennenga,,255,101,39.61
 Unmatched,Black Panther,black-panther,,Alice,alice,,95,46,48.42
 Unmatched,Black Panther,black-panther,,Ancient Leshen,ancient-leshen,,6,4,66.67
 Unmatched,Black Panther,black-panther,,Annie Christmas,annie-christmas,,82,50,60.98
@@ -342,7 +342,7 @@ Unmatched,Black Panther,black-panther,,Robin Hood,robin-hood,,36,25,69.44
 Unmatched,Black Panther,black-panther,,Rosie the Riveter,rosie-the-riveter,,8,6,75
 Unmatched,Black Panther,black-panther,,Sherlock Holmes,sherlock-holmes,,28,5,17.86
 Unmatched,Black Panther,black-panther,,Sun Wukong,sun-wukong,,50,22,44
-Unmatched,Black Panther,black-panther,,Tomoe Gozen,tomoe-gozen,,33,15,45.45
+Unmatched,Black Panther,black-panther,,Tomoe Gozen,tomoe-gozen,,34,15,44.12
 Unmatched,Black Panther,black-panther,,Wyatt Earp,wyatt-earp,,3,1,33.33
 Unmatched,Black Panther,black-panther,,Yennenga,yennenga,,57,32,56.14
 Unmatched,Black Widow,black-widow,,Achilles,achilles,,97,40,41.24
@@ -407,14 +407,14 @@ Unmatched,Black Widow,black-widow,,Winter Soldier,winter-soldier,,128,68,53.13
 Unmatched,Black Widow,black-widow,,Wyatt Earp,wyatt-earp,,44,17,38.64
 Unmatched,Black Widow,black-widow,,Yennefer,yennefer,yennefer-triss,4,1,25
 Unmatched,Black Widow,black-widow,,Yennenga,yennenga,,94,45,47.87
-Unmatched,Blackbeard,blackbeard,,Abe Sapien,abe-sapien,,9,4,44.44
-Unmatched,Blackbeard,blackbeard,,Achilles,achilles,,54,34,62.96
+Unmatched,Blackbeard,blackbeard,,Abe Sapien,abe-sapien,,10,4,40
+Unmatched,Blackbeard,blackbeard,,Achilles,achilles,,55,35,63.64
 Unmatched,Blackbeard,blackbeard,,Alice,alice,,15,8,53.33
 Unmatched,Blackbeard,blackbeard,,Ancient Leshen,ancient-leshen,,17,10,58.82
 Unmatched,Blackbeard,blackbeard,,Annie Christmas,annie-christmas,,11,9,81.82
-Unmatched,Blackbeard,blackbeard,,Baba Yaga,baba-yaga,,2,1,50
+Unmatched,Blackbeard,blackbeard,,Baba Yaga,baba-yaga,,3,1,33.33
 Unmatched,Blackbeard,blackbeard,,Beowulf,beowulf,,1,1,100
-Unmatched,Blackbeard,blackbeard,,Bigfoot,bigfoot,,43,31,72.09
+Unmatched,Blackbeard,blackbeard,,Bigfoot,bigfoot,,47,33,70.21
 Unmatched,Blackbeard,blackbeard,,Black Panther,black-panther,,2,1,50
 Unmatched,Blackbeard,blackbeard,,Black Widow,black-widow,,45,26,57.78
 Unmatched,Blackbeard,blackbeard,,Bloody Mary,bloody-mary,,8,8,100
@@ -423,11 +423,11 @@ Unmatched,Blackbeard,blackbeard,,Buffy Xander,buffy-xander,buffy,4,3,75
 Unmatched,Blackbeard,blackbeard,,Bullseye,bullseye,,43,15,34.88
 Unmatched,Blackbeard,blackbeard,,Chupacabra,chupacabra,,68,38,55.88
 Unmatched,Blackbeard,blackbeard,,Cloak & Dagger,cloak-dagger,,4,2,50
-Unmatched,Blackbeard,blackbeard,,Daredevil,daredevil,,62,38,61.29
+Unmatched,Blackbeard,blackbeard,,Daredevil,daredevil,,63,38,60.32
 Unmatched,Blackbeard,blackbeard,,Deadpool,deadpool,,1,1,100
 Unmatched,Blackbeard,blackbeard,,Doctor Strange,doctor-strange,,76,40,52.63
 Unmatched,Blackbeard,blackbeard,,Donatello,donatello,,29,20,68.97
-Unmatched,Blackbeard,blackbeard,,Dr. Jill Trent,dr-jill-trent,,38,21,55.26
+Unmatched,Blackbeard,blackbeard,,Dr. Jill Trent,dr-jill-trent,,41,23,56.1
 Unmatched,Blackbeard,blackbeard,,Dr. Sattler,dr-sattler,,1,1,100
 Unmatched,Blackbeard,blackbeard,,Dracula,dracula,,13,11,84.62
 Unmatched,Blackbeard,blackbeard,,Elektra,elektra,,14,4,28.57
@@ -437,7 +437,7 @@ Unmatched,Blackbeard,blackbeard,,Geralt of Rivia,geralt-of-rivia,,33,23,69.7
 Unmatched,Blackbeard,blackbeard,,Ghost Rider,ghost-rider,,14,10,71.43
 Unmatched,Blackbeard,blackbeard,,Golden Bat,golden-bat,,69,33,47.83
 Unmatched,Blackbeard,blackbeard,,Hamlet,hamlet,,4,3,75
-Unmatched,Blackbeard,blackbeard,,Hellboy,hellboy,,4,3,75
+Unmatched,Blackbeard,blackbeard,,Hellboy,hellboy,,5,3,60
 Unmatched,Blackbeard,blackbeard,,Houdini,houdini,,29,13,44.83
 Unmatched,Blackbeard,blackbeard,,InGen,ingen,,5,5,100
 Unmatched,Blackbeard,blackbeard,,Invisible Man,invisible-man,,9,9,100
@@ -447,7 +447,7 @@ Unmatched,Blackbeard,blackbeard,,King Arthur,king-arthur,,13,11,84.62
 Unmatched,Blackbeard,blackbeard,,Krang,krang,,27,17,62.96
 Unmatched,Blackbeard,blackbeard,,Leonardo,leonardo,,19,14,73.68
 Unmatched,Blackbeard,blackbeard,,Little Red Riding Hood,little-red-riding-hood,,66,48,72.73
-Unmatched,Blackbeard,blackbeard,,Liz Sherman,liz-sherman,,11,9,81.82
+Unmatched,Blackbeard,blackbeard,,Liz Sherman,liz-sherman,,14,9,64.29
 Unmatched,Blackbeard,blackbeard,,Loki,loki,,87,51,58.62
 Unmatched,Blackbeard,blackbeard,,Luke Cage,luke-cage,,38,12,31.58
 Unmatched,Blackbeard,blackbeard,,Medusa,medusa,,63,41,65.08
@@ -455,7 +455,7 @@ Unmatched,Blackbeard,blackbeard,,Michelangelo,michelangelo,,29,12,41.38
 Unmatched,Blackbeard,blackbeard,,Moon Knight,moon-knight,,15,12,80
 Unmatched,Blackbeard,blackbeard,,Ms. Marvel,ms-marvel,,1,0,0
 Unmatched,Blackbeard,blackbeard,,Muhammad Ali,muhammad-ali,,14,10,71.43
-Unmatched,Blackbeard,blackbeard,,Nikola Tesla,nikola-tesla,,57,25,43.86
+Unmatched,Blackbeard,blackbeard,,Nikola Tesla,nikola-tesla,,58,25,43.1
 Unmatched,Blackbeard,blackbeard,,Pandora,pandora,,97,62,63.92
 Unmatched,Blackbeard,blackbeard,,Philippa,philippa,,15,5,33.33
 Unmatched,Blackbeard,blackbeard,,Raptors,raptors,,12,6,50
@@ -468,22 +468,22 @@ Unmatched,Blackbeard,blackbeard,,Shredder,shredder,,24,13,54.17
 Unmatched,Blackbeard,blackbeard,,Spider-Man,spider-man,,2,0,0
 Unmatched,Blackbeard,blackbeard,,Sun Wukong,sun-wukong,,73,32,43.84
 Unmatched,Blackbeard,blackbeard,,T. Rex,t-rex,,2,0,0
-Unmatched,Blackbeard,blackbeard,,The Genie,the-genie,,64,29,45.31
+Unmatched,Blackbeard,blackbeard,,The Genie,the-genie,,66,30,45.45
 Unmatched,Blackbeard,blackbeard,,Titania,titania,,11,8,72.73
 Unmatched,Blackbeard,blackbeard,,Tomoe Gozen,tomoe-gozen,,63,32,50.79
 Unmatched,Blackbeard,blackbeard,,Triss,triss,yennefer-triss,2,2,100
 Unmatched,Blackbeard,blackbeard,,Willow,willow,,1,1,100
-Unmatched,Blackbeard,blackbeard,,Winter Soldier,winter-soldier,,30,19,63.33
+Unmatched,Blackbeard,blackbeard,,Winter Soldier,winter-soldier,,31,19,61.29
 Unmatched,Blackbeard,blackbeard,,Wyatt Earp,wyatt-earp,,69,39,56.52
 Unmatched,Blackbeard,blackbeard,,Yennefer,yennefer,yennefer-triss,70,29,41.43
-Unmatched,Blackbeard,blackbeard,,Yennenga,yennenga,,66,39,59.09
+Unmatched,Blackbeard,blackbeard,,Yennenga,yennenga,,68,41,60.29
 Unmatched,Bloody Mary,bloody-mary,,King Arthur,king-arthur,,38,26,68.42
 Unmatched,Bruce Lee,bruce-lee,,Alice,alice,,116,50,43.1
 Unmatched,Bruce Lee,bruce-lee,,Ancient Leshen,ancient-leshen,,20,14,70
 Unmatched,Bruce Lee,bruce-lee,,Angel,angel,,4,4,100
 Unmatched,Bruce Lee,bruce-lee,,Annie Christmas,annie-christmas,,30,11,36.67
 Unmatched,Bruce Lee,bruce-lee,,Beowulf,beowulf,,38,21,55.26
-Unmatched,Bruce Lee,bruce-lee,,Black Panther,black-panther,,60,23,38.33
+Unmatched,Bruce Lee,bruce-lee,,Black Panther,black-panther,,61,23,37.7
 Unmatched,Bruce Lee,bruce-lee,,Bloody Mary,bloody-mary,,66,51,77.27
 Unmatched,Bruce Lee,bruce-lee,,Buffy Giles,buffy-giles,buffy,21,16,76.19
 Unmatched,Bruce Lee,bruce-lee,,Bullseye,bullseye,,68,42,61.76
@@ -611,17 +611,17 @@ Unmatched,Chupacabra,chupacabra,,Bloody Mary,bloody-mary,,41,26,63.41
 Unmatched,Chupacabra,chupacabra,,Cloak & Dagger,cloak-dagger,,6,0,0
 Unmatched,Chupacabra,chupacabra,,Dr. Sattler,dr-sattler,,6,2,33.33
 Unmatched,Chupacabra,chupacabra,,George Washington,george-washington,,4,1,25
-Unmatched,Chupacabra,chupacabra,,Ghost Rider,ghost-rider,,5,4,80
+Unmatched,Chupacabra,chupacabra,,Ghost Rider,ghost-rider,,6,5,83.33
 Unmatched,Chupacabra,chupacabra,,Invisible Man,invisible-man,,9,3,33.33
 Unmatched,Chupacabra,chupacabra,,King Arthur,king-arthur,,17,12,70.59
 Unmatched,Chupacabra,chupacabra,,Krang,krang,,21,7,33.33
 Unmatched,Chupacabra,chupacabra,,Loki,loki,,86,36,41.86
-Unmatched,Chupacabra,chupacabra,,Medusa,medusa,,21,7,33.33
+Unmatched,Chupacabra,chupacabra,,Medusa,medusa,,22,7,31.82
 Unmatched,Chupacabra,chupacabra,,Michelangelo,michelangelo,,30,20,66.67
 Unmatched,Chupacabra,chupacabra,,Ms. Marvel,ms-marvel,,2,1,50
 Unmatched,Chupacabra,chupacabra,,Rosie the Riveter,rosie-the-riveter,,5,1,20
 Unmatched,Chupacabra,chupacabra,,Wyatt Earp,wyatt-earp,,11,5,45.45
-Unmatched,Ciri,ciri,,Abe Sapien,abe-sapien,,25,16,64
+Unmatched,Ciri,ciri,,Abe Sapien,abe-sapien,,26,16,61.54
 Unmatched,Ciri,ciri,,Achilles,achilles,,84,47,55.95
 Unmatched,Ciri,ciri,,Alice,alice,,18,10,55.56
 Unmatched,Ciri,ciri,,Ancient Leshen,ancient-leshen,,61,29,47.54
@@ -632,7 +632,7 @@ Unmatched,Ciri,ciri,,Beowulf,beowulf,,1,0,0
 Unmatched,Ciri,ciri,,Bigfoot,bigfoot,,69,36,52.17
 Unmatched,Ciri,ciri,,Black Panther,black-panther,,8,4,50
 Unmatched,Ciri,ciri,,Black Widow,black-widow,,2,2,100
-Unmatched,Ciri,ciri,,Blackbeard,blackbeard,,25,10,40
+Unmatched,Ciri,ciri,,Blackbeard,blackbeard,,26,11,42.31
 Unmatched,Ciri,ciri,,Bloody Mary,bloody-mary,,1,1,100
 Unmatched,Ciri,ciri,,Bruce Lee,bruce-lee,,29,14,48.28
 Unmatched,Ciri,ciri,,Buffy Xander,buffy-xander,buffy,2,2,100
@@ -641,7 +641,7 @@ Unmatched,Ciri,ciri,,Chupacabra,chupacabra,,20,14,70
 Unmatched,Ciri,ciri,,Cloak & Dagger,cloak-dagger,,46,18,39.13
 Unmatched,Ciri,ciri,,Daredevil,daredevil,,53,39,73.58
 Unmatched,Ciri,ciri,,Doctor Strange,doctor-strange,,39,13,33.33
-Unmatched,Ciri,ciri,,Donatello,donatello,,9,5,55.56
+Unmatched,Ciri,ciri,,Donatello,donatello,,10,5,50
 Unmatched,Ciri,ciri,,Dr. Jill Trent,dr-jill-trent,,53,22,41.51
 Unmatched,Ciri,ciri,,Dr. Sattler,dr-sattler,,1,1,100
 Unmatched,Ciri,ciri,,Dracula,dracula,,18,14,77.78
@@ -669,7 +669,7 @@ Unmatched,Ciri,ciri,,Medusa,medusa,,59,25,42.37
 Unmatched,Ciri,ciri,,Michelangelo,michelangelo,,9,8,88.89
 Unmatched,Ciri,ciri,,Moon Knight,moon-knight,,21,13,61.9
 Unmatched,Ciri,ciri,,Ms. Marvel,ms-marvel,,1,0,0
-Unmatched,Ciri,ciri,,Muhammad Ali,muhammad-ali,,14,5,35.71
+Unmatched,Ciri,ciri,,Muhammad Ali,muhammad-ali,,15,5,33.33
 Unmatched,Ciri,ciri,,Nikola Tesla,nikola-tesla,,77,44,57.14
 Unmatched,Ciri,ciri,,Pandora,pandora,,10,6,60
 Unmatched,Ciri,ciri,,Philippa,philippa,,69,52,75.36
@@ -686,13 +686,13 @@ Unmatched,Ciri,ciri,,Sun Wukong,sun-wukong,,44,16,36.36
 Unmatched,Ciri,ciri,,T. Rex,t-rex,,19,8,42.11
 Unmatched,Ciri,ciri,,The Genie,the-genie,,38,24,63.16
 Unmatched,Ciri,ciri,,Titania,titania,,6,5,83.33
-Unmatched,Ciri,ciri,,Tomoe Gozen,tomoe-gozen,,73,30,41.1
+Unmatched,Ciri,ciri,,Tomoe Gozen,tomoe-gozen,,75,30,40
 Unmatched,Ciri,ciri,,Triss,triss,yennefer-triss,14,6,42.86
 Unmatched,Ciri,ciri,,Willow,willow,,1,1,100
 Unmatched,Ciri,ciri,,Winter Soldier,winter-soldier,,5,3,60
 Unmatched,Ciri,ciri,,Wyatt Earp,wyatt-earp,,24,13,54.17
 Unmatched,Ciri,ciri,,Yennefer,yennefer,yennefer-triss,125,53,42.4
-Unmatched,Ciri,ciri,,Yennenga,yennenga,,48,30,62.5
+Unmatched,Ciri,ciri,,Yennenga,yennenga,,49,30,61.22
 Unmatched,Cloak & Dagger,cloak-dagger,,Bloody Mary,bloody-mary,,5,2,40
 Unmatched,Cloak & Dagger,cloak-dagger,,Buffy Giles,buffy-giles,buffy,3,2,66.67
 Unmatched,Cloak & Dagger,cloak-dagger,,Dr. Sattler,dr-sattler,,14,8,57.14
@@ -837,9 +837,9 @@ Unmatched,Doctor Strange,doctor-strange,,Yennenga,yennenga,,84,37,44.05
 Unmatched,Donatello,donatello,,Alice,alice,,37,20,54.05
 Unmatched,Donatello,donatello,,Ancient Leshen,ancient-leshen,,14,9,64.29
 Unmatched,Donatello,donatello,,Angel,angel,,1,1,100
-Unmatched,Donatello,donatello,,Annie Christmas,annie-christmas,,29,22,75.86
+Unmatched,Donatello,donatello,,Annie Christmas,annie-christmas,,30,22,73.33
 Unmatched,Donatello,donatello,,Beowulf,beowulf,,3,2,66.67
-Unmatched,Donatello,donatello,,Black Panther,black-panther,,17,6,35.29
+Unmatched,Donatello,donatello,,Black Panther,black-panther,,18,7,38.89
 Unmatched,Donatello,donatello,,Bloody Mary,bloody-mary,,2,2,100
 Unmatched,Donatello,donatello,,Bruce Lee,bruce-lee,,17,16,94.12
 Unmatched,Donatello,donatello,,Buffy Giles,buffy-giles,buffy,1,1,100
@@ -884,9 +884,9 @@ Unmatched,Donatello,donatello,,Yennenga,yennenga,,19,3,15.79
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Alice,alice,,42,28,66.67
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Ancient Leshen,ancient-leshen,,62,31,50
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Angel,angel,,1,1,100
-Unmatched,Dr. Jill Trent,dr-jill-trent,,Annie Christmas,annie-christmas,,98,70,71.43
+Unmatched,Dr. Jill Trent,dr-jill-trent,,Annie Christmas,annie-christmas,,99,71,71.72
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Beowulf,beowulf,,11,9,81.82
-Unmatched,Dr. Jill Trent,dr-jill-trent,,Bigfoot,bigfoot,,173,106,61.27
+Unmatched,Dr. Jill Trent,dr-jill-trent,,Bigfoot,bigfoot,,174,106,60.92
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Black Panther,black-panther,,104,60,57.69
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Bloody Mary,bloody-mary,,11,9,81.82
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Bruce Lee,bruce-lee,,34,20,58.82
@@ -907,7 +907,7 @@ Unmatched,Dr. Jill Trent,dr-jill-trent,,Geralt of Rivia,geralt-of-rivia,,25,19,7
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Ghost Rider,ghost-rider,,24,9,37.5
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Golden Bat,golden-bat,,129,45,34.88
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Hamlet,hamlet,,11,8,72.73
-Unmatched,Dr. Jill Trent,dr-jill-trent,,Hellboy,hellboy,,10,4,40
+Unmatched,Dr. Jill Trent,dr-jill-trent,,Hellboy,hellboy,,14,4,28.57
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Houdini,houdini,,217,108,49.77
 Unmatched,Dr. Jill Trent,dr-jill-trent,,InGen,ingen,,34,24,70.59
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Jekyll & Hyde,jekyll-hyde,,2,2,100
@@ -915,14 +915,14 @@ Unmatched,Dr. Jill Trent,dr-jill-trent,,John Henry,john-henry,,9,3,33.33
 Unmatched,Dr. Jill Trent,dr-jill-trent,,King Arthur,king-arthur,,3,3,100
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Krang,krang,,9,8,88.89
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Leonardo,leonardo,,8,5,62.5
-Unmatched,Dr. Jill Trent,dr-jill-trent,,Liz Sherman,liz-sherman,,21,13,61.9
+Unmatched,Dr. Jill Trent,dr-jill-trent,,Liz Sherman,liz-sherman,,23,14,60.87
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Loki,loki,,51,29,56.86
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Luke Cage,luke-cage,,139,57,41.01
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Medusa,medusa,,150,74,49.33
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Michelangelo,michelangelo,,5,4,80
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Moon Knight,moon-knight,,103,74,71.84
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Ms. Marvel,ms-marvel,,11,5,45.45
-Unmatched,Dr. Jill Trent,dr-jill-trent,,Nikola Tesla,nikola-tesla,,214,86,40.19
+Unmatched,Dr. Jill Trent,dr-jill-trent,,Nikola Tesla,nikola-tesla,,216,87,40.28
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Pandora,pandora,,20,14,70
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Robin Hood,robin-hood,,29,24,82.76
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Shakespeare,shakespeare,,76,35,46.05
@@ -935,8 +935,8 @@ Unmatched,Dr. Jill Trent,dr-jill-trent,,The Genie,the-genie,,34,26,76.47
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Titania,titania,,36,18,50
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Tomoe Gozen,tomoe-gozen,,112,52,46.43
 Unmatched,Dr. Jill Trent,dr-jill-trent,,Willow,willow,,1,1,100
-Unmatched,Dr. Jill Trent,dr-jill-trent,,Wyatt Earp,wyatt-earp,,22,13,59.09
-Unmatched,Dr. Jill Trent,dr-jill-trent,,Yennenga,yennenga,,113,55,48.67
+Unmatched,Dr. Jill Trent,dr-jill-trent,,Wyatt Earp,wyatt-earp,,23,13,56.52
+Unmatched,Dr. Jill Trent,dr-jill-trent,,Yennenga,yennenga,,119,59,49.58
 Unmatched,Dr. Sattler,dr-sattler,,Bloody Mary,bloody-mary,,14,13,92.86
 Unmatched,Dr. Sattler,dr-sattler,,King Arthur,king-arthur,,2,2,100
 Unmatched,Dracula,dracula,,Alice,alice,,55,35,63.64
@@ -955,8 +955,8 @@ Unmatched,Dracula,dracula,,Hellboy,hellboy,,1,0,0
 Unmatched,Dracula,dracula,,InGen,ingen,,85,40,47.06
 Unmatched,Dracula,dracula,,Invisible Man,invisible-man,,83,51,61.45
 Unmatched,Dracula,dracula,,King Arthur,king-arthur,,17,13,76.47
-Unmatched,Dracula,dracula,,Krang,krang,,12,3,25
-Unmatched,Dracula,dracula,,Liz Sherman,liz-sherman,,2,1,50
+Unmatched,Dracula,dracula,,Krang,krang,,14,3,21.43
+Unmatched,Dracula,dracula,,Liz Sherman,liz-sherman,,3,2,66.67
 Unmatched,Dracula,dracula,,Loki,loki,,11,5,45.45
 Unmatched,Dracula,dracula,,Medusa,medusa,,59,25,42.37
 Unmatched,Dracula,dracula,,Michelangelo,michelangelo,,9,9,100
@@ -1005,7 +1005,7 @@ Unmatched,Elektra,elektra,,Tomoe Gozen,tomoe-gozen,,4,4,100
 Unmatched,Elektra,elektra,,Wyatt Earp,wyatt-earp,,8,4,50
 Unmatched,Elektra,elektra,,Yennenga,yennenga,,38,32,84.21
 Unmatched,Eredin,eredin,,Alice,alice,,17,14,82.35
-Unmatched,Eredin,eredin,,Ancient Leshen,ancient-leshen,,47,22,46.81
+Unmatched,Eredin,eredin,,Ancient Leshen,ancient-leshen,,48,22,45.83
 Unmatched,Eredin,eredin,,Annie Christmas,annie-christmas,,10,8,80
 Unmatched,Eredin,eredin,,Bloody Mary,bloody-mary,,10,8,80
 Unmatched,Eredin,eredin,,Chupacabra,chupacabra,,13,8,61.54
@@ -1029,8 +1029,8 @@ Unmatched,George Washington,george-washington,,Bloody Mary,bloody-mary,,2,1,50
 Unmatched,George Washington,george-washington,,Dr. Sattler,dr-sattler,,5,2,40
 Unmatched,George Washington,george-washington,,Medusa,medusa,,9,1,11.11
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Alice,alice,,61,26,42.62
-Unmatched,Geralt of Rivia,geralt-of-rivia,,Ancient Leshen,ancient-leshen,,78,45,57.69
-Unmatched,Geralt of Rivia,geralt-of-rivia,,Annie Christmas,annie-christmas,,115,56,48.7
+Unmatched,Geralt of Rivia,geralt-of-rivia,,Ancient Leshen,ancient-leshen,,79,45,56.96
+Unmatched,Geralt of Rivia,geralt-of-rivia,,Annie Christmas,annie-christmas,,116,56,48.28
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Beowulf,beowulf,,31,18,58.06
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Bigfoot,bigfoot,,55,23,41.82
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Black Panther,black-panther,,17,10,58.82
@@ -1074,8 +1074,8 @@ Unmatched,Geralt of Rivia,geralt-of-rivia,,She-Hulk,she-hulk,,11,5,45.45
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Sherlock Holmes,sherlock-holmes,,2,0,0
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Spider-Man,spider-man,,10,9,90
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Sun Wukong,sun-wukong,,11,2,18.18
-Unmatched,Geralt of Rivia,geralt-of-rivia,,T. Rex,t-rex,,50,31,62
-Unmatched,Geralt of Rivia,geralt-of-rivia,,The Genie,the-genie,,48,27,56.25
+Unmatched,Geralt of Rivia,geralt-of-rivia,,T. Rex,t-rex,,51,31,60.78
+Unmatched,Geralt of Rivia,geralt-of-rivia,,The Genie,the-genie,,49,28,57.14
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Titania,titania,,43,23,53.49
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Tomoe Gozen,tomoe-gozen,,87,49,56.32
 Unmatched,Geralt of Rivia,geralt-of-rivia,,Wyatt Earp,wyatt-earp,,41,25,60.98
@@ -1120,7 +1120,7 @@ Unmatched,Golden Bat,golden-bat,,Robin Hood,robin-hood,,20,13,65
 Unmatched,Golden Bat,golden-bat,,Rosie the Riveter,rosie-the-riveter,,27,11,40.74
 Unmatched,Golden Bat,golden-bat,,Sherlock Holmes,sherlock-holmes,,64,26,40.63
 Unmatched,Golden Bat,golden-bat,,Sun Wukong,sun-wukong,,134,37,27.61
-Unmatched,Golden Bat,golden-bat,,The Genie,the-genie,,36,29,80.56
+Unmatched,Golden Bat,golden-bat,,The Genie,the-genie,,37,29,78.38
 Unmatched,Golden Bat,golden-bat,,Titania,titania,,9,6,66.67
 Unmatched,Golden Bat,golden-bat,,Tomoe Gozen,tomoe-gozen,,97,34,35.05
 Unmatched,Golden Bat,golden-bat,,Wyatt Earp,wyatt-earp,,78,57,73.08
@@ -1146,7 +1146,7 @@ Unmatched,Hamlet,hamlet,,King Arthur,king-arthur,,4,0,0
 Unmatched,Hamlet,hamlet,,Krang,krang,,1,0,0
 Unmatched,Hamlet,hamlet,,Loki,loki,,22,12,54.55
 Unmatched,Hamlet,hamlet,,Medusa,medusa,,3,1,33.33
-Unmatched,Hamlet,hamlet,,Michelangelo,michelangelo,,6,2,33.33
+Unmatched,Hamlet,hamlet,,Michelangelo,michelangelo,,8,3,37.5
 Unmatched,Hamlet,hamlet,,Moon Knight,moon-knight,,25,8,32
 Unmatched,Hamlet,hamlet,,Ms. Marvel,ms-marvel,,20,8,40
 Unmatched,Hamlet,hamlet,,Robin Hood,robin-hood,,15,6,40
@@ -1164,9 +1164,10 @@ Unmatched,Hellboy,hellboy,,Buffy Giles,buffy-giles,buffy,1,0,0
 Unmatched,Hellboy,hellboy,,Chupacabra,chupacabra,,1,1,100
 Unmatched,Hellboy,hellboy,,Eredin,eredin,,2,1,50
 Unmatched,Hellboy,hellboy,,George Washington,george-washington,,1,1,100
-Unmatched,Hellboy,hellboy,,Liz Sherman,liz-sherman,,50,46,92
+Unmatched,Hellboy,hellboy,,Liz Sherman,liz-sherman,,51,46,90.2
 Unmatched,Hellboy,hellboy,,Medusa,medusa,,34,16,47.06
 Unmatched,Hellboy,hellboy,,Michelangelo,michelangelo,,3,3,100
+Unmatched,Hellboy,hellboy,,Rosie the Riveter,rosie-the-riveter,,1,1,100
 Unmatched,Hellboy,hellboy,,Sherlock Holmes,sherlock-holmes,,25,18,72
 Unmatched,Hellboy,hellboy,,Sun Wukong,sun-wukong,,14,6,42.86
 Unmatched,Hellboy,hellboy,,Wyatt Earp,wyatt-earp,,9,8,88.89
@@ -1189,7 +1190,7 @@ Unmatched,Houdini,houdini,,Elektra,elektra,,21,8,38.1
 Unmatched,Houdini,houdini,,Eredin,eredin,,97,43,44.33
 Unmatched,Houdini,houdini,,George Washington,george-washington,,8,5,62.5
 Unmatched,Houdini,houdini,,Ghost Rider,ghost-rider,,24,20,83.33
-Unmatched,Houdini,houdini,,Golden Bat,golden-bat,,168,120,71.43
+Unmatched,Houdini,houdini,,Golden Bat,golden-bat,,169,121,71.6
 Unmatched,Houdini,houdini,,Hamlet,hamlet,,7,7,100
 Unmatched,Houdini,houdini,,Hellboy,hellboy,,40,17,42.5
 Unmatched,Houdini,houdini,,InGen,ingen,,44,35,79.55
@@ -1213,7 +1214,7 @@ Unmatched,Houdini,houdini,,The Genie,the-genie,,137,69,50.36
 Unmatched,Houdini,houdini,,Titania,titania,,15,9,60
 Unmatched,Houdini,houdini,,Tomoe Gozen,tomoe-gozen,,55,36,65.45
 Unmatched,Houdini,houdini,,Willow,willow,,2,2,100
-Unmatched,Houdini,houdini,,Wyatt Earp,wyatt-earp,,30,13,43.33
+Unmatched,Houdini,houdini,,Wyatt Earp,wyatt-earp,,31,14,45.16
 Unmatched,Houdini,houdini,,Yennenga,yennenga,,257,121,47.08
 Unmatched,InGen,ingen,,Alice,alice,,44,33,75
 Unmatched,InGen,ingen,,Ancient Leshen,ancient-leshen,,29,8,27.59
@@ -1223,7 +1224,7 @@ Unmatched,InGen,ingen,,Bloody Mary,bloody-mary,,18,13,72.22
 Unmatched,InGen,ingen,,Buffy Giles,buffy-giles,buffy,5,2,40
 Unmatched,InGen,ingen,,Chupacabra,chupacabra,,20,16,80
 Unmatched,InGen,ingen,,Dr. Sattler,dr-sattler,,19,11,57.89
-Unmatched,InGen,ingen,,Eredin,eredin,,18,12,66.67
+Unmatched,InGen,ingen,,Eredin,eredin,,19,12,63.16
 Unmatched,InGen,ingen,,George Washington,george-washington,,10,6,60
 Unmatched,InGen,ingen,,Ghost Rider,ghost-rider,,33,24,72.73
 Unmatched,InGen,ingen,,Hellboy,hellboy,,1,1,100
@@ -1240,8 +1241,8 @@ Unmatched,InGen,ingen,,Rosie the Riveter,rosie-the-riveter,,8,7,87.5
 Unmatched,InGen,ingen,,Sherlock Holmes,sherlock-holmes,,31,8,25.81
 Unmatched,InGen,ingen,,Sun Wukong,sun-wukong,,55,12,21.82
 Unmatched,InGen,ingen,,Willow,willow,,2,1,50
-Unmatched,InGen,ingen,,Wyatt Earp,wyatt-earp,,22,6,27.27
-Unmatched,InGen,ingen,,Yennenga,yennenga,,32,3,9.38
+Unmatched,InGen,ingen,,Wyatt Earp,wyatt-earp,,23,7,30.43
+Unmatched,InGen,ingen,,Yennenga,yennenga,,33,3,9.09
 Unmatched,Invisible Man,invisible-man,,Alice,alice,,30,18,60
 Unmatched,Invisible Man,invisible-man,,Bloody Mary,bloody-mary,,56,24,42.86
 Unmatched,Invisible Man,invisible-man,,Buffy Giles,buffy-giles,buffy,24,12,50
@@ -1254,7 +1255,7 @@ Unmatched,Invisible Man,invisible-man,,Krang,krang,,1,1,100
 Unmatched,Invisible Man,invisible-man,,Loki,loki,,6,1,16.67
 Unmatched,Invisible Man,invisible-man,,Medusa,medusa,,19,2,10.53
 Unmatched,Invisible Man,invisible-man,,Michelangelo,michelangelo,,1,0,0
-Unmatched,Invisible Man,invisible-man,,Ms. Marvel,ms-marvel,,15,1,6.67
+Unmatched,Invisible Man,invisible-man,,Ms. Marvel,ms-marvel,,16,1,6.25
 Unmatched,Invisible Man,invisible-man,,Rosie the Riveter,rosie-the-riveter,,2,0,0
 Unmatched,Invisible Man,invisible-man,,Willow,willow,,7,6,85.71
 Unmatched,Jekyll & Hyde,jekyll-hyde,,Alice,alice,,32,16,50
@@ -1273,7 +1274,7 @@ Unmatched,Jekyll & Hyde,jekyll-hyde,,Dr. Sattler,dr-sattler,,6,3,50
 Unmatched,Jekyll & Hyde,jekyll-hyde,,Dracula,dracula,,43,11,25.58
 Unmatched,Jekyll & Hyde,jekyll-hyde,,Elektra,elektra,,1,0,0
 Unmatched,Jekyll & Hyde,jekyll-hyde,,George Washington,george-washington,,1,0,0
-Unmatched,Jekyll & Hyde,jekyll-hyde,,Ghost Rider,ghost-rider,,59,32,54.24
+Unmatched,Jekyll & Hyde,jekyll-hyde,,Ghost Rider,ghost-rider,,61,33,54.1
 Unmatched,Jekyll & Hyde,jekyll-hyde,,Golden Bat,golden-bat,,16,2,12.5
 Unmatched,Jekyll & Hyde,jekyll-hyde,,Hamlet,hamlet,,5,3,60
 Unmatched,Jekyll & Hyde,jekyll-hyde,,Hellboy,hellboy,,1,0,0
@@ -1304,7 +1305,7 @@ Unmatched,John Henry,john-henry,,Ancient Leshen,ancient-leshen,,12,10,83.33
 Unmatched,John Henry,john-henry,,Annie Christmas,annie-christmas,,34,12,35.29
 Unmatched,John Henry,john-henry,,Beowulf,beowulf,,1,1,100
 Unmatched,John Henry,john-henry,,Bigfoot,bigfoot,,14,5,35.71
-Unmatched,John Henry,john-henry,,Black Panther,black-panther,,13,5,38.46
+Unmatched,John Henry,john-henry,,Black Panther,black-panther,,14,6,42.86
 Unmatched,John Henry,john-henry,,Bloody Mary,bloody-mary,,4,4,100
 Unmatched,John Henry,john-henry,,Bruce Lee,bruce-lee,,9,5,55.56
 Unmatched,John Henry,john-henry,,Buffy Xander,buffy-xander,buffy,1,1,100
@@ -1323,7 +1324,7 @@ Unmatched,John Henry,john-henry,,Geralt of Rivia,geralt-of-rivia,,21,14,66.67
 Unmatched,John Henry,john-henry,,Golden Bat,golden-bat,,40,22,55
 Unmatched,John Henry,john-henry,,Hellboy,hellboy,,3,2,66.67
 Unmatched,John Henry,john-henry,,Houdini,houdini,,12,2,16.67
-Unmatched,John Henry,john-henry,,InGen,ingen,,20,12,60
+Unmatched,John Henry,john-henry,,InGen,ingen,,21,12,57.14
 Unmatched,John Henry,john-henry,,Invisible Man,invisible-man,,8,4,50
 Unmatched,John Henry,john-henry,,Jekyll & Hyde,jekyll-hyde,,4,4,100
 Unmatched,John Henry,john-henry,,King Arthur,king-arthur,,1,0,0
@@ -1372,7 +1373,7 @@ Unmatched,Leonardo,leonardo,,Krang,krang,,37,7,18.92
 Unmatched,Leonardo,leonardo,,Liz Sherman,liz-sherman,,2,1,50
 Unmatched,Leonardo,leonardo,,Loki,loki,,32,17,53.13
 Unmatched,Leonardo,leonardo,,Medusa,medusa,,3,0,0
-Unmatched,Leonardo,leonardo,,Michelangelo,michelangelo,,37,15,40.54
+Unmatched,Leonardo,leonardo,,Michelangelo,michelangelo,,38,16,42.11
 Unmatched,Leonardo,leonardo,,Moon Knight,moon-knight,,16,10,62.5
 Unmatched,Leonardo,leonardo,,Ms. Marvel,ms-marvel,,1,1,100
 Unmatched,Leonardo,leonardo,,Robin Hood,robin-hood,,16,8,50
@@ -1400,7 +1401,7 @@ Unmatched,Little Red Riding Hood,little-red-riding-hood,,Cloak & Dagger,cloak-da
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Daredevil,daredevil,,130,67,51.54
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Donatello,donatello,,49,29,59.18
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Dr. Jill Trent,dr-jill-trent,,111,70,63.06
-Unmatched,Little Red Riding Hood,little-red-riding-hood,,Dr. Sattler,dr-sattler,,33,8,24.24
+Unmatched,Little Red Riding Hood,little-red-riding-hood,,Dr. Sattler,dr-sattler,,34,9,26.47
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Dracula,dracula,,123,53,43.09
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Elektra,elektra,,49,27,55.1
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Eredin,eredin,,26,9,34.62
@@ -1417,7 +1418,7 @@ Unmatched,Little Red Riding Hood,little-red-riding-hood,,Jekyll & Hyde,jekyll-hy
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,John Henry,john-henry,,36,13,36.11
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,King Arthur,king-arthur,,26,15,57.69
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Krang,krang,,6,3,50
-Unmatched,Little Red Riding Hood,little-red-riding-hood,,Leonardo,leonardo,,48,24,50
+Unmatched,Little Red Riding Hood,little-red-riding-hood,,Leonardo,leonardo,,49,24,48.98
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Liz Sherman,liz-sherman,,3,1,33.33
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Loki,loki,,24,6,25
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Luke Cage,luke-cage,,245,136,55.51
@@ -1439,7 +1440,7 @@ Unmatched,Little Red Riding Hood,little-red-riding-hood,,Sun Wukong,sun-wukong,,
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,T. Rex,t-rex,,54,18,33.33
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,The Genie,the-genie,,103,61,59.22
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Titania,titania,,73,44,60.27
-Unmatched,Little Red Riding Hood,little-red-riding-hood,,Tomoe Gozen,tomoe-gozen,,133,82,61.65
+Unmatched,Little Red Riding Hood,little-red-riding-hood,,Tomoe Gozen,tomoe-gozen,,134,82,61.19
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Willow,willow,,3,3,100
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Winter Soldier,winter-soldier,,68,50,73.53
 Unmatched,Little Red Riding Hood,little-red-riding-hood,,Wyatt Earp,wyatt-earp,,108,74,68.52
@@ -1473,7 +1474,7 @@ Unmatched,Loki,loki,,Willow,willow,,4,4,100
 Unmatched,Luke Cage,luke-cage,,Alice,alice,,91,47,51.65
 Unmatched,Luke Cage,luke-cage,,Ancient Leshen,ancient-leshen,,51,28,54.9
 Unmatched,Luke Cage,luke-cage,,Angel,angel,,38,22,57.89
-Unmatched,Luke Cage,luke-cage,,Annie Christmas,annie-christmas,,101,41,40.59
+Unmatched,Luke Cage,luke-cage,,Annie Christmas,annie-christmas,,102,42,41.18
 Unmatched,Luke Cage,luke-cage,,Beowulf,beowulf,,66,37,56.06
 Unmatched,Luke Cage,luke-cage,,Bigfoot,bigfoot,,110,29,26.36
 Unmatched,Luke Cage,luke-cage,,Black Panther,black-panther,,71,46,64.79
@@ -1496,7 +1497,7 @@ Unmatched,Luke Cage,luke-cage,,Geralt of Rivia,geralt-of-rivia,,72,35,48.61
 Unmatched,Luke Cage,luke-cage,,Ghost Rider,ghost-rider,,90,53,58.89
 Unmatched,Luke Cage,luke-cage,,Golden Bat,golden-bat,,203,129,63.55
 Unmatched,Luke Cage,luke-cage,,Hamlet,hamlet,,5,4,80
-Unmatched,Luke Cage,luke-cage,,Hellboy,hellboy,,1,0,0
+Unmatched,Luke Cage,luke-cage,,Hellboy,hellboy,,2,0,0
 Unmatched,Luke Cage,luke-cage,,Houdini,houdini,,196,70,35.71
 Unmatched,Luke Cage,luke-cage,,InGen,ingen,,84,60,71.43
 Unmatched,Luke Cage,luke-cage,,Invisible Man,invisible-man,,59,25,42.37
@@ -1524,7 +1525,7 @@ Unmatched,Luke Cage,luke-cage,,The Genie,the-genie,,40,36,90
 Unmatched,Luke Cage,luke-cage,,Titania,titania,,32,21,65.63
 Unmatched,Luke Cage,luke-cage,,Tomoe Gozen,tomoe-gozen,,74,52,70.27
 Unmatched,Luke Cage,luke-cage,,Willow,willow,,5,5,100
-Unmatched,Luke Cage,luke-cage,,Wyatt Earp,wyatt-earp,,47,28,59.57
+Unmatched,Luke Cage,luke-cage,,Wyatt Earp,wyatt-earp,,48,29,60.42
 Unmatched,Luke Cage,luke-cage,,Yennenga,yennenga,,168,95,56.55
 Unmatched,Medusa,medusa,,Bloody Mary,bloody-mary,,10,8,80
 Unmatched,Medusa,medusa,,Buffy Giles,buffy-giles,buffy,2,2,100
@@ -1554,7 +1555,7 @@ Unmatched,Moon Knight,moon-knight,,George Washington,george-washington,,24,13,54
 Unmatched,Moon Knight,moon-knight,,Ghost Rider,ghost-rider,,38,31,81.58
 Unmatched,Moon Knight,moon-knight,,Hellboy,hellboy,,2,0,0
 Unmatched,Moon Knight,moon-knight,,Invisible Man,invisible-man,,3,1,33.33
-Unmatched,Moon Knight,moon-knight,,King Arthur,king-arthur,,12,10,83.33
+Unmatched,Moon Knight,moon-knight,,King Arthur,king-arthur,,13,11,84.62
 Unmatched,Moon Knight,moon-knight,,Krang,krang,,5,3,60
 Unmatched,Moon Knight,moon-knight,,Loki,loki,,44,28,63.64
 Unmatched,Moon Knight,moon-knight,,Medusa,medusa,,41,6,14.63
@@ -1589,12 +1590,13 @@ Unmatched,Muhammad Ali,muhammad-ali,,Beowulf,beowulf,,1,0,0
 Unmatched,Muhammad Ali,muhammad-ali,,Bigfoot,bigfoot,,5,1,20
 Unmatched,Muhammad Ali,muhammad-ali,,Black Panther,black-panther,,10,6,60
 Unmatched,Muhammad Ali,muhammad-ali,,Black Widow,black-widow,,15,10,66.67
+Unmatched,Muhammad Ali,muhammad-ali,,Bloody Mary,bloody-mary,,1,1,100
 Unmatched,Muhammad Ali,muhammad-ali,,Bruce Lee,bruce-lee,,95,32,33.68
 Unmatched,Muhammad Ali,muhammad-ali,,Buffy Giles,buffy-giles,buffy,9,6,66.67
 Unmatched,Muhammad Ali,muhammad-ali,,Buffy Xander,buffy-xander,buffy,12,9,75
 Unmatched,Muhammad Ali,muhammad-ali,,Bullseye,bullseye,,8,3,37.5
 Unmatched,Muhammad Ali,muhammad-ali,,Chupacabra,chupacabra,,19,8,42.11
-Unmatched,Muhammad Ali,muhammad-ali,,Cloak & Dagger,cloak-dagger,,4,3,75
+Unmatched,Muhammad Ali,muhammad-ali,,Cloak & Dagger,cloak-dagger,,5,4,80
 Unmatched,Muhammad Ali,muhammad-ali,,Daredevil,daredevil,,16,7,43.75
 Unmatched,Muhammad Ali,muhammad-ali,,Donatello,donatello,,43,16,37.21
 Unmatched,Muhammad Ali,muhammad-ali,,Dr. Jill Trent,dr-jill-trent,,7,3,42.86
@@ -1618,12 +1620,12 @@ Unmatched,Muhammad Ali,muhammad-ali,,Liz Sherman,liz-sherman,,2,2,100
 Unmatched,Muhammad Ali,muhammad-ali,,Loki,loki,,12,11,91.67
 Unmatched,Muhammad Ali,muhammad-ali,,Luke Cage,luke-cage,,16,7,43.75
 Unmatched,Muhammad Ali,muhammad-ali,,Medusa,medusa,,9,6,66.67
-Unmatched,Muhammad Ali,muhammad-ali,,Michelangelo,michelangelo,,27,15,55.56
+Unmatched,Muhammad Ali,muhammad-ali,,Michelangelo,michelangelo,,28,15,53.57
 Unmatched,Muhammad Ali,muhammad-ali,,Moon Knight,moon-knight,,20,10,50
 Unmatched,Muhammad Ali,muhammad-ali,,Ms. Marvel,ms-marvel,,3,2,66.67
 Unmatched,Muhammad Ali,muhammad-ali,,Nikola Tesla,nikola-tesla,,43,23,53.49
 Unmatched,Muhammad Ali,muhammad-ali,,Pandora,pandora,,7,6,85.71
-Unmatched,Muhammad Ali,muhammad-ali,,Philippa,philippa,,23,14,60.87
+Unmatched,Muhammad Ali,muhammad-ali,,Philippa,philippa,,25,15,60
 Unmatched,Muhammad Ali,muhammad-ali,,Robin Hood,robin-hood,,21,13,61.9
 Unmatched,Muhammad Ali,muhammad-ali,,Rosie the Riveter,rosie-the-riveter,,12,8,66.67
 Unmatched,Muhammad Ali,muhammad-ali,,Shakespeare,shakespeare,,2,2,100
@@ -1638,12 +1640,12 @@ Unmatched,Muhammad Ali,muhammad-ali,,Tomoe Gozen,tomoe-gozen,,28,4,14.29
 Unmatched,Muhammad Ali,muhammad-ali,,Winter Soldier,winter-soldier,,3,3,100
 Unmatched,Muhammad Ali,muhammad-ali,,Wyatt Earp,wyatt-earp,,83,50,60.24
 Unmatched,Muhammad Ali,muhammad-ali,,Yennefer,yennefer,yennefer-triss,12,2,16.67
-Unmatched,Muhammad Ali,muhammad-ali,,Yennenga,yennenga,,11,3,27.27
+Unmatched,Muhammad Ali,muhammad-ali,,Yennenga,yennenga,,12,3,25
 Unmatched,Nikola Tesla,nikola-tesla,,Alice,alice,,35,16,45.71
 Unmatched,Nikola Tesla,nikola-tesla,,Ancient Leshen,ancient-leshen,,34,23,67.65
 Unmatched,Nikola Tesla,nikola-tesla,,Angel,angel,,4,2,50
 Unmatched,Nikola Tesla,nikola-tesla,,Annie Christmas,annie-christmas,,79,40,50.63
-Unmatched,Nikola Tesla,nikola-tesla,,Beowulf,beowulf,,7,4,57.14
+Unmatched,Nikola Tesla,nikola-tesla,,Beowulf,beowulf,,8,4,50
 Unmatched,Nikola Tesla,nikola-tesla,,Black Panther,black-panther,,60,41,68.33
 Unmatched,Nikola Tesla,nikola-tesla,,Bloody Mary,bloody-mary,,9,6,66.67
 Unmatched,Nikola Tesla,nikola-tesla,,Bruce Lee,bruce-lee,,55,20,36.36
@@ -1652,7 +1654,7 @@ Unmatched,Nikola Tesla,nikola-tesla,,Bullseye,bullseye,,80,55,68.75
 Unmatched,Nikola Tesla,nikola-tesla,,Chupacabra,chupacabra,,26,16,61.54
 Unmatched,Nikola Tesla,nikola-tesla,,Cloak & Dagger,cloak-dagger,,21,13,61.9
 Unmatched,Nikola Tesla,nikola-tesla,,Daredevil,daredevil,,61,46,75.41
-Unmatched,Nikola Tesla,nikola-tesla,,Donatello,donatello,,52,22,42.31
+Unmatched,Nikola Tesla,nikola-tesla,,Donatello,donatello,,53,22,41.51
 Unmatched,Nikola Tesla,nikola-tesla,,Dr. Sattler,dr-sattler,,12,11,91.67
 Unmatched,Nikola Tesla,nikola-tesla,,Dracula,dracula,,25,20,80
 Unmatched,Nikola Tesla,nikola-tesla,,Elektra,elektra,,29,14,48.28
@@ -1661,7 +1663,7 @@ Unmatched,Nikola Tesla,nikola-tesla,,George Washington,george-washington,,10,9,9
 Unmatched,Nikola Tesla,nikola-tesla,,Ghost Rider,ghost-rider,,24,17,70.83
 Unmatched,Nikola Tesla,nikola-tesla,,Golden Bat,golden-bat,,261,124,47.51
 Unmatched,Nikola Tesla,nikola-tesla,,Hamlet,hamlet,,3,1,33.33
-Unmatched,Nikola Tesla,nikola-tesla,,Hellboy,hellboy,,8,2,25
+Unmatched,Nikola Tesla,nikola-tesla,,Hellboy,hellboy,,9,2,22.22
 Unmatched,Nikola Tesla,nikola-tesla,,Houdini,houdini,,132,36,27.27
 Unmatched,Nikola Tesla,nikola-tesla,,InGen,ingen,,40,36,90
 Unmatched,Nikola Tesla,nikola-tesla,,Invisible Man,invisible-man,,3,3,100
@@ -1679,16 +1681,16 @@ Unmatched,Nikola Tesla,nikola-tesla,,Pandora,pandora,,22,13,59.09
 Unmatched,Nikola Tesla,nikola-tesla,,Robin Hood,robin-hood,,47,36,76.6
 Unmatched,Nikola Tesla,nikola-tesla,,Rosie the Riveter,rosie-the-riveter,,19,3,15.79
 Unmatched,Nikola Tesla,nikola-tesla,,Shakespeare,shakespeare,,19,13,68.42
-Unmatched,Nikola Tesla,nikola-tesla,,She-Hulk,she-hulk,,118,51,43.22
+Unmatched,Nikola Tesla,nikola-tesla,,She-Hulk,she-hulk,,119,51,42.86
 Unmatched,Nikola Tesla,nikola-tesla,,Sherlock Holmes,sherlock-holmes,,10,4,40
 Unmatched,Nikola Tesla,nikola-tesla,,Spider-Man,spider-man,,3,1,33.33
 Unmatched,Nikola Tesla,nikola-tesla,,Sun Wukong,sun-wukong,,152,94,61.84
-Unmatched,Nikola Tesla,nikola-tesla,,The Genie,the-genie,,67,45,67.16
+Unmatched,Nikola Tesla,nikola-tesla,,The Genie,the-genie,,68,46,67.65
 Unmatched,Nikola Tesla,nikola-tesla,,Titania,titania,,45,24,53.33
 Unmatched,Nikola Tesla,nikola-tesla,,Tomoe Gozen,tomoe-gozen,,235,106,45.11
 Unmatched,Nikola Tesla,nikola-tesla,,Willow,willow,,1,1,100
-Unmatched,Nikola Tesla,nikola-tesla,,Wyatt Earp,wyatt-earp,,76,45,59.21
-Unmatched,Nikola Tesla,nikola-tesla,,Yennenga,yennenga,,172,103,59.88
+Unmatched,Nikola Tesla,nikola-tesla,,Wyatt Earp,wyatt-earp,,77,46,59.74
+Unmatched,Nikola Tesla,nikola-tesla,,Yennenga,yennenga,,176,105,59.66
 Unmatched,Oda Nobunaga,oda-nobunaga,,Achilles,achilles,,23,5,21.74
 Unmatched,Oda Nobunaga,oda-nobunaga,,Alice,alice,,8,5,62.5
 Unmatched,Oda Nobunaga,oda-nobunaga,,Ancient Leshen,ancient-leshen,,2,1,50
@@ -1789,7 +1791,7 @@ Unmatched,Pandora,pandora,,Ms. Marvel,ms-marvel,,13,6,46.15
 Unmatched,Pandora,pandora,,Robin Hood,robin-hood,,13,6,46.15
 Unmatched,Pandora,pandora,,Rosie the Riveter,rosie-the-riveter,,16,7,43.75
 Unmatched,Pandora,pandora,,Sherlock Holmes,sherlock-holmes,,1,0,0
-Unmatched,Pandora,pandora,,Sun Wukong,sun-wukong,,51,25,49.02
+Unmatched,Pandora,pandora,,Sun Wukong,sun-wukong,,52,25,48.08
 Unmatched,Pandora,pandora,,The Genie,the-genie,,46,15,32.61
 Unmatched,Pandora,pandora,,Titania,titania,,11,5,45.45
 Unmatched,Pandora,pandora,,Tomoe Gozen,tomoe-gozen,,34,14,41.18
@@ -1810,7 +1812,7 @@ Unmatched,Philippa,philippa,,Buffy Xander,buffy-xander,buffy,10,6,60
 Unmatched,Philippa,philippa,,Bullseye,bullseye,,11,7,63.64
 Unmatched,Philippa,philippa,,Chupacabra,chupacabra,,27,19,70.37
 Unmatched,Philippa,philippa,,Cloak & Dagger,cloak-dagger,,4,3,75
-Unmatched,Philippa,philippa,,Daredevil,daredevil,,42,22,52.38
+Unmatched,Philippa,philippa,,Daredevil,daredevil,,45,25,55.56
 Unmatched,Philippa,philippa,,Deadpool,deadpool,,2,1,50
 Unmatched,Philippa,philippa,,Donatello,donatello,,5,3,60
 Unmatched,Philippa,philippa,,Dr. Jill Trent,dr-jill-trent,,9,1,11.11
@@ -1853,25 +1855,25 @@ Unmatched,Philippa,philippa,,Tomoe Gozen,tomoe-gozen,,51,26,50.98
 Unmatched,Philippa,philippa,,Willow,willow,,2,2,100
 Unmatched,Philippa,philippa,,Wyatt Earp,wyatt-earp,,64,21,32.81
 Unmatched,Philippa,philippa,,Yennenga,yennenga,,45,16,35.56
-Unmatched,Raphael,raphael,,Abe Sapien,abe-sapien,,6,4,66.67
-Unmatched,Raphael,raphael,,Achilles,achilles,,27,9,33.33
+Unmatched,Raphael,raphael,,Abe Sapien,abe-sapien,,9,5,55.56
+Unmatched,Raphael,raphael,,Achilles,achilles,,28,10,35.71
 Unmatched,Raphael,raphael,,Alice,alice,,20,11,55
-Unmatched,Raphael,raphael,,Ancient Leshen,ancient-leshen,,10,7,70
+Unmatched,Raphael,raphael,,Ancient Leshen,ancient-leshen,,11,8,72.73
 Unmatched,Raphael,raphael,,Angel,angel,,1,1,100
 Unmatched,Raphael,raphael,,Annie Christmas,annie-christmas,,30,16,53.33
-Unmatched,Raphael,raphael,,Baba Yaga,baba-yaga,,3,2,66.67
+Unmatched,Raphael,raphael,,Baba Yaga,baba-yaga,,4,3,75
 Unmatched,Raphael,raphael,,Beowulf,beowulf,,2,2,100
 Unmatched,Raphael,raphael,,Bigfoot,bigfoot,,41,22,53.66
 Unmatched,Raphael,raphael,,Black Panther,black-panther,,5,3,60
 Unmatched,Raphael,raphael,,Black Widow,black-widow,,25,13,52
-Unmatched,Raphael,raphael,,Blackbeard,blackbeard,,66,32,48.48
+Unmatched,Raphael,raphael,,Blackbeard,blackbeard,,72,37,51.39
 Unmatched,Raphael,raphael,,Bruce Lee,bruce-lee,,11,4,36.36
 Unmatched,Raphael,raphael,,Bullseye,bullseye,,5,3,60
 Unmatched,Raphael,raphael,,Chupacabra,chupacabra,,38,22,57.89
 Unmatched,Raphael,raphael,,Daredevil,daredevil,,54,33,61.11
 Unmatched,Raphael,raphael,,Doctor Strange,doctor-strange,,54,29,53.7
 Unmatched,Raphael,raphael,,Donatello,donatello,,73,59,80.82
-Unmatched,Raphael,raphael,,Dr. Jill Trent,dr-jill-trent,,35,19,54.29
+Unmatched,Raphael,raphael,,Dr. Jill Trent,dr-jill-trent,,39,22,56.41
 Unmatched,Raphael,raphael,,Dr. Sattler,dr-sattler,,3,2,66.67
 Unmatched,Raphael,raphael,,Dracula,dracula,,22,16,72.73
 Unmatched,Raphael,raphael,,Elektra,elektra,,3,2,66.67
@@ -1881,7 +1883,7 @@ Unmatched,Raphael,raphael,,Geralt of Rivia,geralt-of-rivia,,35,21,60
 Unmatched,Raphael,raphael,,Ghost Rider,ghost-rider,,1,1,100
 Unmatched,Raphael,raphael,,Golden Bat,golden-bat,,45,34,75.56
 Unmatched,Raphael,raphael,,Hamlet,hamlet,,1,0,0
-Unmatched,Raphael,raphael,,Hellboy,hellboy,,6,1,16.67
+Unmatched,Raphael,raphael,,Hellboy,hellboy,,7,1,14.29
 Unmatched,Raphael,raphael,,Houdini,houdini,,36,9,25
 Unmatched,Raphael,raphael,,InGen,ingen,,16,6,37.5
 Unmatched,Raphael,raphael,,Invisible Man,invisible-man,,10,6,60
@@ -1890,7 +1892,7 @@ Unmatched,Raphael,raphael,,John Henry,john-henry,,30,19,63.33
 Unmatched,Raphael,raphael,,Krang,krang,,62,45,72.58
 Unmatched,Raphael,raphael,,Leonardo,leonardo,,48,37,77.08
 Unmatched,Raphael,raphael,,Little Red Riding Hood,little-red-riding-hood,,28,22,78.57
-Unmatched,Raphael,raphael,,Liz Sherman,liz-sherman,,13,9,69.23
+Unmatched,Raphael,raphael,,Liz Sherman,liz-sherman,,17,13,76.47
 Unmatched,Raphael,raphael,,Loki,loki,,20,17,85
 Unmatched,Raphael,raphael,,Luke Cage,luke-cage,,20,10,50
 Unmatched,Raphael,raphael,,Medusa,medusa,,87,40,45.98
@@ -1898,7 +1900,7 @@ Unmatched,Raphael,raphael,,Michelangelo,michelangelo,,59,34,57.63
 Unmatched,Raphael,raphael,,Moon Knight,moon-knight,,25,15,60
 Unmatched,Raphael,raphael,,Ms. Marvel,ms-marvel,,1,0,0
 Unmatched,Raphael,raphael,,Muhammad Ali,muhammad-ali,,51,39,76.47
-Unmatched,Raphael,raphael,,Nikola Tesla,nikola-tesla,,67,51,76.12
+Unmatched,Raphael,raphael,,Nikola Tesla,nikola-tesla,,71,55,77.46
 Unmatched,Raphael,raphael,,Pandora,pandora,,11,8,72.73
 Unmatched,Raphael,raphael,,Philippa,philippa,,3,0,0
 Unmatched,Raphael,raphael,,Raptors,raptors,,8,6,75
@@ -1918,7 +1920,7 @@ Unmatched,Raphael,raphael,,Triss,triss,yennefer-triss,5,4,80
 Unmatched,Raphael,raphael,,Winter Soldier,winter-soldier,,2,1,50
 Unmatched,Raphael,raphael,,Wyatt Earp,wyatt-earp,,66,39,59.09
 Unmatched,Raphael,raphael,,Yennefer,yennefer,yennefer-triss,73,39,53.42
-Unmatched,Raphael,raphael,,Yennenga,yennenga,,29,14,48.28
+Unmatched,Raphael,raphael,,Yennenga,yennenga,,34,18,52.94
 Unmatched,Raptors,raptors,,Abe Sapien,abe-sapien,,3,0,0
 Unmatched,Raptors,raptors,,Achilles,achilles,,46,17,36.96
 Unmatched,Raptors,raptors,,Alice,alice,,61,42,68.85
@@ -2020,7 +2022,7 @@ Unmatched,Robin Hood,robin-hood,,Yennenga,yennenga,,103,23,22.33
 Unmatched,Rosie the Riveter,rosie-the-riveter,,Alice,alice,,8,3,37.5
 Unmatched,Rosie the Riveter,rosie-the-riveter,,Dr. Sattler,dr-sattler,,4,2,50
 Unmatched,Rosie the Riveter,rosie-the-riveter,,George Washington,george-washington,,28,21,75
-Unmatched,Rosie the Riveter,rosie-the-riveter,,Ghost Rider,ghost-rider,,1,1,100
+Unmatched,Rosie the Riveter,rosie-the-riveter,,Ghost Rider,ghost-rider,,3,1,33.33
 Unmatched,Rosie the Riveter,rosie-the-riveter,,King Arthur,king-arthur,,1,1,100
 Unmatched,Rosie the Riveter,rosie-the-riveter,,Medusa,medusa,,6,2,33.33
 Unmatched,Shakespeare,shakespeare,,Alice,alice,,48,27,56.25
@@ -2122,7 +2124,7 @@ Unmatched,Sherlock Holmes,sherlock-holmes,,Dr. Sattler,dr-sattler,,11,7,63.64
 Unmatched,Sherlock Holmes,sherlock-holmes,,Ghost Rider,ghost-rider,,19,17,89.47
 Unmatched,Sherlock Holmes,sherlock-holmes,,Invisible Man,invisible-man,,10,10,100
 Unmatched,Sherlock Holmes,sherlock-holmes,,King Arthur,king-arthur,,7,7,100
-Unmatched,Sherlock Holmes,sherlock-holmes,,Krang,krang,,3,3,100
+Unmatched,Sherlock Holmes,sherlock-holmes,,Krang,krang,,4,4,100
 Unmatched,Sherlock Holmes,sherlock-holmes,,Loki,loki,,1,0,0
 Unmatched,Sherlock Holmes,sherlock-holmes,,Medusa,medusa,,107,53,49.53
 Unmatched,Sherlock Holmes,sherlock-holmes,,Michelangelo,michelangelo,,6,2,33.33
@@ -2144,9 +2146,9 @@ Unmatched,Shredder,shredder,,Buffy Giles,buffy-giles,buffy,1,1,100
 Unmatched,Shredder,shredder,,Bullseye,bullseye,,6,4,66.67
 Unmatched,Shredder,shredder,,Chupacabra,chupacabra,,26,18,69.23
 Unmatched,Shredder,shredder,,Cloak & Dagger,cloak-dagger,,2,0,0
-Unmatched,Shredder,shredder,,Daredevil,daredevil,,67,44,65.67
+Unmatched,Shredder,shredder,,Daredevil,daredevil,,68,44,64.71
 Unmatched,Shredder,shredder,,Donatello,donatello,,60,30,50
-Unmatched,Shredder,shredder,,Dr. Jill Trent,dr-jill-trent,,55,36,65.45
+Unmatched,Shredder,shredder,,Dr. Jill Trent,dr-jill-trent,,56,37,66.07
 Unmatched,Shredder,shredder,,Dr. Sattler,dr-sattler,,14,9,64.29
 Unmatched,Shredder,shredder,,Dracula,dracula,,7,3,42.86
 Unmatched,Shredder,shredder,,Elektra,elektra,,1,1,100
@@ -2189,17 +2191,17 @@ Unmatched,Shredder,shredder,,Wyatt Earp,wyatt-earp,,12,3,25
 Unmatched,Shredder,shredder,,Yennefer,yennefer,yennefer-triss,24,11,45.83
 Unmatched,Shredder,shredder,,Yennenga,yennenga,,21,10,47.62
 Unmatched,Sinbad,sinbad,,Abe Sapien,abe-sapien,,3,1,33.33
-Unmatched,Sinbad,sinbad,,Achilles,achilles,,134,49,36.57
-Unmatched,Sinbad,sinbad,,Alice,alice,,95,39,41.05
+Unmatched,Sinbad,sinbad,,Achilles,achilles,,135,49,36.3
+Unmatched,Sinbad,sinbad,,Alice,alice,,96,39,40.63
 Unmatched,Sinbad,sinbad,,Ancient Leshen,ancient-leshen,,38,20,52.63
 Unmatched,Sinbad,sinbad,,Angel,angel,,4,3,75
 Unmatched,Sinbad,sinbad,,Annie Christmas,annie-christmas,,56,25,44.64
-Unmatched,Sinbad,sinbad,,Baba Yaga,baba-yaga,,6,3,50
+Unmatched,Sinbad,sinbad,,Baba Yaga,baba-yaga,,7,4,57.14
 Unmatched,Sinbad,sinbad,,Beowulf,beowulf,,24,19,79.17
-Unmatched,Sinbad,sinbad,,Bigfoot,bigfoot,,83,19,22.89
+Unmatched,Sinbad,sinbad,,Bigfoot,bigfoot,,85,19,22.35
 Unmatched,Sinbad,sinbad,,Black Panther,black-panther,,35,22,62.86
 Unmatched,Sinbad,sinbad,,Black Widow,black-widow,,32,22,68.75
-Unmatched,Sinbad,sinbad,,Blackbeard,blackbeard,,53,27,50.94
+Unmatched,Sinbad,sinbad,,Blackbeard,blackbeard,,55,28,50.91
 Unmatched,Sinbad,sinbad,,Bloody Mary,bloody-mary,,25,18,72
 Unmatched,Sinbad,sinbad,,Bruce Lee,bruce-lee,,65,28,43.08
 Unmatched,Sinbad,sinbad,,Buffy Giles,buffy-giles,buffy,7,6,85.71
@@ -2211,7 +2213,7 @@ Unmatched,Sinbad,sinbad,,Cloak & Dagger,cloak-dagger,,14,7,50
 Unmatched,Sinbad,sinbad,,Daredevil,daredevil,,94,66,70.21
 Unmatched,Sinbad,sinbad,,Doctor Strange,doctor-strange,,11,1,9.09
 Unmatched,Sinbad,sinbad,,Donatello,donatello,,17,5,29.41
-Unmatched,Sinbad,sinbad,,Dr. Jill Trent,dr-jill-trent,,159,80,50.31
+Unmatched,Sinbad,sinbad,,Dr. Jill Trent,dr-jill-trent,,161,82,50.93
 Unmatched,Sinbad,sinbad,,Dr. Sattler,dr-sattler,,51,26,50.98
 Unmatched,Sinbad,sinbad,,Dracula,dracula,,64,14,21.88
 Unmatched,Sinbad,sinbad,,Elektra,elektra,,17,4,23.53
@@ -2221,8 +2223,8 @@ Unmatched,Sinbad,sinbad,,Geralt of Rivia,geralt-of-rivia,,19,14,73.68
 Unmatched,Sinbad,sinbad,,Ghost Rider,ghost-rider,,32,17,53.13
 Unmatched,Sinbad,sinbad,,Golden Bat,golden-bat,,80,43,53.75
 Unmatched,Sinbad,sinbad,,Hamlet,hamlet,,35,23,65.71
-Unmatched,Sinbad,sinbad,,Hellboy,hellboy,,4,0,0
-Unmatched,Sinbad,sinbad,,Houdini,houdini,,72,29,40.28
+Unmatched,Sinbad,sinbad,,Hellboy,hellboy,,5,0,0
+Unmatched,Sinbad,sinbad,,Houdini,houdini,,73,30,41.1
 Unmatched,Sinbad,sinbad,,InGen,ingen,,50,13,26
 Unmatched,Sinbad,sinbad,,Invisible Man,invisible-man,,24,22,91.67
 Unmatched,Sinbad,sinbad,,Jekyll & Hyde,jekyll-hyde,,19,10,52.63
@@ -2230,8 +2232,8 @@ Unmatched,Sinbad,sinbad,,John Henry,john-henry,,2,2,100
 Unmatched,Sinbad,sinbad,,King Arthur,king-arthur,,31,16,51.61
 Unmatched,Sinbad,sinbad,,Krang,krang,,8,7,87.5
 Unmatched,Sinbad,sinbad,,Leonardo,leonardo,,9,5,55.56
-Unmatched,Sinbad,sinbad,,Little Red Riding Hood,little-red-riding-hood,,98,75,76.53
-Unmatched,Sinbad,sinbad,,Liz Sherman,liz-sherman,,4,2,50
+Unmatched,Sinbad,sinbad,,Little Red Riding Hood,little-red-riding-hood,,99,76,76.77
+Unmatched,Sinbad,sinbad,,Liz Sherman,liz-sherman,,6,2,33.33
 Unmatched,Sinbad,sinbad,,Loki,loki,,52,23,44.23
 Unmatched,Sinbad,sinbad,,Luke Cage,luke-cage,,54,18,33.33
 Unmatched,Sinbad,sinbad,,Medusa,medusa,,78,23,29.49
@@ -2239,10 +2241,10 @@ Unmatched,Sinbad,sinbad,,Michelangelo,michelangelo,,1,1,100
 Unmatched,Sinbad,sinbad,,Moon Knight,moon-knight,,122,49,40.16
 Unmatched,Sinbad,sinbad,,Ms. Marvel,ms-marvel,,17,11,64.71
 Unmatched,Sinbad,sinbad,,Muhammad Ali,muhammad-ali,,9,7,77.78
-Unmatched,Sinbad,sinbad,,Nikola Tesla,nikola-tesla,,84,47,55.95
+Unmatched,Sinbad,sinbad,,Nikola Tesla,nikola-tesla,,85,47,55.29
 Unmatched,Sinbad,sinbad,,Pandora,pandora,,37,12,32.43
 Unmatched,Sinbad,sinbad,,Philippa,philippa,,8,5,62.5
-Unmatched,Sinbad,sinbad,,Raphael,raphael,,21,12,57.14
+Unmatched,Sinbad,sinbad,,Raphael,raphael,,26,15,57.69
 Unmatched,Sinbad,sinbad,,Raptors,raptors,,47,33,70.21
 Unmatched,Sinbad,sinbad,,Robin Hood,robin-hood,,89,50,56.18
 Unmatched,Sinbad,sinbad,,Rosie the Riveter,rosie-the-riveter,,3,3,100
@@ -2263,7 +2265,7 @@ Unmatched,Sinbad,sinbad,,Willow,willow,,6,6,100
 Unmatched,Sinbad,sinbad,,Winter Soldier,winter-soldier,,23,10,43.48
 Unmatched,Sinbad,sinbad,,Wyatt Earp,wyatt-earp,,11,8,72.73
 Unmatched,Sinbad,sinbad,,Yennefer,yennefer,yennefer-triss,61,45,73.77
-Unmatched,Sinbad,sinbad,,Yennenga,yennenga,,153,140,91.5
+Unmatched,Sinbad,sinbad,,Yennenga,yennenga,,155,142,91.61
 Unmatched,Spider-Man,spider-man,,Alice,alice,,4,3,75
 Unmatched,Spider-Man,spider-man,,Ancient Leshen,ancient-leshen,,7,2,28.57
 Unmatched,Spider-Man,spider-man,,Angel,angel,,3,3,100
@@ -2287,7 +2289,7 @@ Unmatched,Spider-Man,spider-man,,Hamlet,hamlet,,19,13,68.42
 Unmatched,Spider-Man,spider-man,,Houdini,houdini,,8,3,37.5
 Unmatched,Spider-Man,spider-man,,InGen,ingen,,1,0,0
 Unmatched,Spider-Man,spider-man,,Invisible Man,invisible-man,,24,7,29.17
-Unmatched,Spider-Man,spider-man,,Jekyll & Hyde,jekyll-hyde,,24,18,75
+Unmatched,Spider-Man,spider-man,,Jekyll & Hyde,jekyll-hyde,,25,19,76
 Unmatched,Spider-Man,spider-man,,King Arthur,king-arthur,,16,9,56.25
 Unmatched,Spider-Man,spider-man,,Leonardo,leonardo,,3,1,33.33
 Unmatched,Spider-Man,spider-man,,Loki,loki,,9,4,44.44
@@ -2422,10 +2424,10 @@ Unmatched,Sun Wukong,sun-wukong,,Ms. Marvel,ms-marvel,,2,2,100
 Unmatched,Sun Wukong,sun-wukong,,Rosie the Riveter,rosie-the-riveter,,8,2,25
 Unmatched,Sun Wukong,sun-wukong,,Willow,willow,,2,2,100
 Unmatched,Sun Wukong,sun-wukong,,Wyatt Earp,wyatt-earp,,85,40,47.06
-Unmatched,T. Rex,t-rex,,Alice,alice,,118,51,43.22
+Unmatched,T. Rex,t-rex,,Alice,alice,,119,52,43.7
 Unmatched,T. Rex,t-rex,,Ancient Leshen,ancient-leshen,,21,20,95.24
 Unmatched,T. Rex,t-rex,,Angel,angel,,1,1,100
-Unmatched,T. Rex,t-rex,,Annie Christmas,annie-christmas,,30,12,40
+Unmatched,T. Rex,t-rex,,Annie Christmas,annie-christmas,,31,12,38.71
 Unmatched,T. Rex,t-rex,,Beowulf,beowulf,,21,15,71.43
 Unmatched,T. Rex,t-rex,,Black Panther,black-panther,,82,33,40.24
 Unmatched,T. Rex,t-rex,,Bloody Mary,bloody-mary,,7,7,100
@@ -2446,7 +2448,7 @@ Unmatched,T. Rex,t-rex,,George Washington,george-washington,,4,3,75
 Unmatched,T. Rex,t-rex,,Ghost Rider,ghost-rider,,26,25,96.15
 Unmatched,T. Rex,t-rex,,Golden Bat,golden-bat,,41,24,58.54
 Unmatched,T. Rex,t-rex,,Hamlet,hamlet,,3,2,66.67
-Unmatched,T. Rex,t-rex,,Houdini,houdini,,78,41,52.56
+Unmatched,T. Rex,t-rex,,Houdini,houdini,,79,42,53.16
 Unmatched,T. Rex,t-rex,,InGen,ingen,,82,48,58.54
 Unmatched,T. Rex,t-rex,,Invisible Man,invisible-man,,10,7,70
 Unmatched,T. Rex,t-rex,,Jekyll & Hyde,jekyll-hyde,,3,3,100
@@ -2478,7 +2480,7 @@ Unmatched,The Genie,the-genie,,Alice,alice,,93,34,36.56
 Unmatched,The Genie,the-genie,,Ancient Leshen,ancient-leshen,,41,22,53.66
 Unmatched,The Genie,the-genie,,Annie Christmas,annie-christmas,,49,26,53.06
 Unmatched,The Genie,the-genie,,Beowulf,beowulf,,31,10,32.26
-Unmatched,The Genie,the-genie,,Black Panther,black-panther,,58,23,39.66
+Unmatched,The Genie,the-genie,,Black Panther,black-panther,,59,24,40.68
 Unmatched,The Genie,the-genie,,Bloody Mary,bloody-mary,,65,31,47.69
 Unmatched,The Genie,the-genie,,Buffy Giles,buffy-giles,buffy,3,1,33.33
 Unmatched,The Genie,the-genie,,Chupacabra,chupacabra,,54,40,74.07
@@ -2493,7 +2495,7 @@ Unmatched,The Genie,the-genie,,InGen,ingen,,61,30,49.18
 Unmatched,The Genie,the-genie,,Invisible Man,invisible-man,,13,9,69.23
 Unmatched,The Genie,the-genie,,King Arthur,king-arthur,,9,7,77.78
 Unmatched,The Genie,the-genie,,Krang,krang,,20,8,40
-Unmatched,The Genie,the-genie,,Liz Sherman,liz-sherman,,13,6,46.15
+Unmatched,The Genie,the-genie,,Liz Sherman,liz-sherman,,14,7,50
 Unmatched,The Genie,the-genie,,Loki,loki,,51,33,64.71
 Unmatched,The Genie,the-genie,,Medusa,medusa,,33,9,27.27
 Unmatched,The Genie,the-genie,,Michelangelo,michelangelo,,25,19,76
@@ -2504,7 +2506,7 @@ Unmatched,The Genie,the-genie,,Rosie the Riveter,rosie-the-riveter,,19,10,52.63
 Unmatched,The Genie,the-genie,,Sherlock Holmes,sherlock-holmes,,33,14,42.42
 Unmatched,The Genie,the-genie,,Sun Wukong,sun-wukong,,49,19,38.78
 Unmatched,The Genie,the-genie,,Titania,titania,,65,25,38.46
-Unmatched,The Genie,the-genie,,Tomoe Gozen,tomoe-gozen,,252,133,52.78
+Unmatched,The Genie,the-genie,,Tomoe Gozen,tomoe-gozen,,253,133,52.57
 Unmatched,The Genie,the-genie,,Wyatt Earp,wyatt-earp,,47,28,59.57
 Unmatched,The Genie,the-genie,,Yennenga,yennenga,,121,38,31.4
 Unmatched,The Wayward Sisters,the-wayward-sisters,,Abe Sapien,abe-sapien,,8,1,12.5
@@ -2596,7 +2598,7 @@ Unmatched,Titania,titania,,Dr. Sattler,dr-sattler,,11,4,36.36
 Unmatched,Titania,titania,,Dracula,dracula,,33,14,42.42
 Unmatched,Titania,titania,,Eredin,eredin,,53,21,39.62
 Unmatched,Titania,titania,,George Washington,george-washington,,9,6,66.67
-Unmatched,Titania,titania,,Ghost Rider,ghost-rider,,9,6,66.67
+Unmatched,Titania,titania,,Ghost Rider,ghost-rider,,10,7,70
 Unmatched,Titania,titania,,Hellboy,hellboy,,1,1,100
 Unmatched,Titania,titania,,InGen,ingen,,49,25,51.02
 Unmatched,Titania,titania,,Invisible Man,invisible-man,,3,3,100
@@ -2627,7 +2629,7 @@ Unmatched,Tomoe Gozen,tomoe-gozen,,Dr. Sattler,dr-sattler,,42,26,61.9
 Unmatched,Tomoe Gozen,tomoe-gozen,,Eredin,eredin,,62,18,29.03
 Unmatched,Tomoe Gozen,tomoe-gozen,,George Washington,george-washington,,14,8,57.14
 Unmatched,Tomoe Gozen,tomoe-gozen,,Ghost Rider,ghost-rider,,17,14,82.35
-Unmatched,Tomoe Gozen,tomoe-gozen,,Hellboy,hellboy,,9,2,22.22
+Unmatched,Tomoe Gozen,tomoe-gozen,,Hellboy,hellboy,,10,2,20
 Unmatched,Tomoe Gozen,tomoe-gozen,,InGen,ingen,,51,29,56.86
 Unmatched,Tomoe Gozen,tomoe-gozen,,Invisible Man,invisible-man,,1,1,100
 Unmatched,Tomoe Gozen,tomoe-gozen,,King Arthur,king-arthur,,7,7,100
@@ -2740,7 +2742,7 @@ Unmatched,Winter Soldier,winter-soldier,,Loki,loki,,2,1,50
 Unmatched,Winter Soldier,winter-soldier,,Luke Cage,luke-cage,,42,7,16.67
 Unmatched,Winter Soldier,winter-soldier,,Medusa,medusa,,96,53,55.21
 Unmatched,Winter Soldier,winter-soldier,,Michelangelo,michelangelo,,2,0,0
-Unmatched,Winter Soldier,winter-soldier,,Moon Knight,moon-knight,,57,12,21.05
+Unmatched,Winter Soldier,winter-soldier,,Moon Knight,moon-knight,,58,12,20.69
 Unmatched,Winter Soldier,winter-soldier,,Ms. Marvel,ms-marvel,,10,5,50
 Unmatched,Winter Soldier,winter-soldier,,Nikola Tesla,nikola-tesla,,95,24,25.26
 Unmatched,Winter Soldier,winter-soldier,,Pandora,pandora,,4,3,75
@@ -2754,7 +2756,7 @@ Unmatched,Winter Soldier,winter-soldier,,Spider-Man,spider-man,,15,6,40
 Unmatched,Winter Soldier,winter-soldier,,Spike,spike,,1,0,0
 Unmatched,Winter Soldier,winter-soldier,,Sun Wukong,sun-wukong,,72,41,56.94
 Unmatched,Winter Soldier,winter-soldier,,T. Rex,t-rex,,41,4,9.76
-Unmatched,Winter Soldier,winter-soldier,,The Genie,the-genie,,83,36,43.37
+Unmatched,Winter Soldier,winter-soldier,,The Genie,the-genie,,84,36,42.86
 Unmatched,Winter Soldier,winter-soldier,,Titania,titania,,30,12,40
 Unmatched,Winter Soldier,winter-soldier,,Tomoe Gozen,tomoe-gozen,,78,17,21.79
 Unmatched,Winter Soldier,winter-soldier,,Wyatt Earp,wyatt-earp,,21,9,42.86
@@ -2764,7 +2766,7 @@ Unmatched,Wyatt Earp,wyatt-earp,,Bloody Mary,bloody-mary,,6,1,16.67
 Unmatched,Wyatt Earp,wyatt-earp,,Buffy Giles,buffy-giles,buffy,14,10,71.43
 Unmatched,Wyatt Earp,wyatt-earp,,Dr. Sattler,dr-sattler,,5,1,20
 Unmatched,Wyatt Earp,wyatt-earp,,George Washington,george-washington,,49,32,65.31
-Unmatched,Wyatt Earp,wyatt-earp,,Ghost Rider,ghost-rider,,9,6,66.67
+Unmatched,Wyatt Earp,wyatt-earp,,Ghost Rider,ghost-rider,,10,7,70
 Unmatched,Wyatt Earp,wyatt-earp,,Invisible Man,invisible-man,,11,9,81.82
 Unmatched,Wyatt Earp,wyatt-earp,,King Arthur,king-arthur,,5,3,60
 Unmatched,Wyatt Earp,wyatt-earp,,Krang,krang,,1,1,100
@@ -2772,7 +2774,7 @@ Unmatched,Wyatt Earp,wyatt-earp,,Loki,loki,,39,20,51.28
 Unmatched,Wyatt Earp,wyatt-earp,,Medusa,medusa,,40,18,45
 Unmatched,Wyatt Earp,wyatt-earp,,Michelangelo,michelangelo,,7,1,14.29
 Unmatched,Wyatt Earp,wyatt-earp,,Ms. Marvel,ms-marvel,,14,9,64.29
-Unmatched,Wyatt Earp,wyatt-earp,,Rosie the Riveter,rosie-the-riveter,,82,39,47.56
+Unmatched,Wyatt Earp,wyatt-earp,,Rosie the Riveter,rosie-the-riveter,,84,40,47.62
 Unmatched,Yennefer,yennefer,yennefer-triss,Alice,alice,,6,5,83.33
 Unmatched,Yennefer,yennefer,yennefer-triss,Ancient Leshen,ancient-leshen,,63,37,58.73
 Unmatched,Yennefer,yennefer,yennefer-triss,Angel,angel,,1,1,100
@@ -2821,7 +2823,7 @@ Unmatched,Yennefer,yennefer,yennefer-triss,Robin Hood,robin-hood,,6,2,33.33
 Unmatched,Yennefer,yennefer,yennefer-triss,Rosie the Riveter,rosie-the-riveter,,14,4,28.57
 Unmatched,Yennefer,yennefer,yennefer-triss,Shakespeare,shakespeare,,2,0,0
 Unmatched,Yennefer,yennefer,yennefer-triss,She-Hulk,she-hulk,,46,24,52.17
-Unmatched,Yennefer,yennefer,yennefer-triss,Sherlock Holmes,sherlock-holmes,,30,11,36.67
+Unmatched,Yennefer,yennefer,yennefer-triss,Sherlock Holmes,sherlock-holmes,,31,11,35.48
 Unmatched,Yennefer,yennefer,yennefer-triss,Spider-Man,spider-man,,2,2,100
 Unmatched,Yennefer,yennefer,yennefer-triss,Sun Wukong,sun-wukong,,66,32,48.48
 Unmatched,Yennefer,yennefer,yennefer-triss,T. Rex,t-rex,,9,3,33.33
@@ -2846,7 +2848,7 @@ Unmatched,Yennenga,yennenga,,Ghost Rider,ghost-rider,,29,19,65.52
 Unmatched,Yennenga,yennenga,,Invisible Man,invisible-man,,14,14,100
 Unmatched,Yennenga,yennenga,,King Arthur,king-arthur,,21,12,57.14
 Unmatched,Yennenga,yennenga,,Krang,krang,,10,6,60
-Unmatched,Yennenga,yennenga,,Liz Sherman,liz-sherman,,6,3,50
+Unmatched,Yennenga,yennenga,,Liz Sherman,liz-sherman,,10,6,60
 Unmatched,Yennenga,yennenga,,Loki,loki,,36,27,75
 Unmatched,Yennenga,yennenga,,Medusa,medusa,,322,188,58.39
 Unmatched,Yennenga,yennenga,,Michelangelo,michelangelo,,4,3,75

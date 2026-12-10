@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export const SELECT = "w-full min-w-0 rounded-md border border-zinc-700 bg-zinc-950 px-2 py-1.5 text-sm text-zinc-100";
-
 export const Panel = ({ children, className = "" }) => (
   <section className={`rounded-xl border border-zinc-800 bg-zinc-900 p-4 sm:p-5 ${className}`}>{children}</section>
 );
@@ -67,15 +65,3 @@ export function ConfirmButton({ label, confirmLabel = "Click again to confirm", 
     </Btn>
   );
 }
-
-export function download(filename, content, type = "text/csv;charset=utf-8") {
-  const url = URL.createObjectURL(new Blob([type.startsWith("text/csv") ? `﻿${content}` : content], { type }));
-  const link = Object.assign(document.createElement("a"), { href: url, download: filename });
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-export const fileName = (text) => text.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "").toLowerCase() || "tournament";
-export const fmt = (n) => (Number.isInteger(n) ? String(n) : n.toFixed(1));

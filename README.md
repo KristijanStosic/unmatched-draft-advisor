@@ -216,3 +216,28 @@ U grupi postoji tab **Matches** za partije između dva igrača koje nisu deo nij
 - Poeni za te partije se podešavaju u „Points for these games“ (podrazumevano pobeda 2, poraz 1); turniri zadržavaju poene svog turnira.
 - Partija se računa kao i svaka druga: W-L, Played, Win %, Wins, HP, a i Buchholz, OMW%, Sonneborn-Berger i H2H uzimaju u obzir te protivnike. Igrači se spajaju po imenu sa turnirima.
 - Swiss turniri su ostali isti; ovo je potpuno nezavisno od njih i čuva se u istoj grupi (JSON backup i Firebase to prenose).
+
+### Swiss: Matches tab (mečevi van turnira)
+- **Unos meča:** igrač 1 / igrač 2 su select sa pretragom (poznati igrači grupe); ako ime ne postoji, ponudi se „Add new player“. Pobednik se bira klikom na ime. **HP** pobednika i gubitnika su selecti od **−15 do +20** (isto i u rundama turnira).
+- **Prikaz meča:** mali avatari heroja, pobednik zeleno sa **žutim trofejom** pored HP-a.
+- **Klik na igrača** u tabeli (Overall standings, i u Matches tabu) otvara dialog sa svim njegovim mečevima (van turnira i iz turnira): za mečeve van turnira Edit i Delete, za turnirske partije izmena heroja, mape i HP-a (rezultat i parovi se menjaju u samom turniru). U dialogu je i **Rename**: ime se menja u svim turnirima i mečevima grupe; spajanje sa postojećim imenom je dozvoljeno osim ako bi igrač igrao sam protiv sebe ili dvaput u istom turniru.
+- Kod: `src/components/swiss/PlayerDialog.jsx`, `MatchForm.jsx`, `matchParts.jsx`; funkcije `renamePlayer`, `playerGames`, `setPairingDetails` u `src/lib/swiss/store.js`.
+
+## Hero Tiers: polja za unos
+*Players*, *Heroes per player* i *Tiers* su slobodna polja za cele brojeve: možeš ih potpuno obrisati i upisati novu vrednost (dok je polje prazno, važi poslednja ispravna vrednost, a kad napustiš polje vraća se na nju). Broj heroja u ekipi je Players × Heroes per player (podrazumevano 2).
+
+## Swiss: Matches tab i One-day tournament
+- Matches tab prikazuje sve partije grupe: samostalne i one iz turnira grupe (turnirske imaju oznaku "Turnir · Runda n" i mogu da se menjaju preko "Edit details").
+- Na početnoj strani Swiss-a postoji "One-day tournament": turnir izvan grupa koji se ne čuva nigde (ni u browseru ni online).
+
+## Igrači, redosled partija i One-day turniri
+- Matches i dijalog igrača: partije su sortirane po vremenu unosa (najnovije prvo), ne po datumu partije. Starije partije bez vremena unosa koriste datum partije.
+- Početna strana Swiss-a ima panel **Players**: igrači se dodaju, menjaju (ime se menja svuda) i brišu sa liste bez ijednog turnira. Čuvaju se u istom dokumentu kao grupe (`swiss/main`) i nude se u formama za partije i turnire.
+- **One-day tournaments** se čuvaju u browseru i, kad je online storage uključen, u zasebnoj Firestore kolekciji `swissOneDay` (dokument `main`). Lista na početnoj strani omogućava ponovno otvaranje, uključujući Final standings. Pravila u Firebase konzoli treba dopuniti:
+  ```
+  match /swissOneDay/{doc} { allow read: if true; allow write: if request.auth != null; }
+  ```
+  (isti uslov za upis kao za `swiss/{doc}`).
+- One-day turnir se može zasebno izvesti (Export this tournament) i uvesti (Import one-day tournament) kao JSON fajl.
+- /tools/swiss/ ima tri sekcije (tabovi): Groups, Players, One-day tournaments. Players prikazuje i broj partija i dugme da se svi koji su igrali dodaju na listu.
+- Ne-komponentni exporti (npr. pillColor, usePopover, useQueryState, download, useAppData) su prebačeni u zasebne .js fajlove zbog pravila react-refresh/only-export-components.

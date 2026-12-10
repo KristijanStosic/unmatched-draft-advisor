@@ -1,8 +1,9 @@
+import { HpSelect } from "./matchParts";
 import { useMemo, useState } from "react";
-import { Input } from "@/components/ui/input";
-import { BYE, byePlayers, canStartPlayoff, isBye, isPlayoff, pairRound, pointsOf, pairingProblems, placePlayer, playoffRound, regularRounds, roundComplete, roundPlayers, totalRounds } from "@/lib/swiss/engine";
-import { Btn, ConfirmButton, Message, SELECT } from "./ui";
+import { BYE, byePlayers, canStartPlayoff, isBye, isPlayoff, pairRound, pointsOf, pairingProblems, placePlayer, regularRounds, roundComplete, roundPlayers, totalRounds } from "@/lib/swiss/engine";
+import { Btn, ConfirmButton, Message } from "./ui";
 
+import { SELECT } from "@/components/swiss/uiHelpers";
 function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChange, onPlace, heroOptions, mapOptions, nameOf, heroName, mapName }) {
   const [open, setOpen] = useState(false);
   const bye = isBye(board);
@@ -61,8 +62,7 @@ function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChan
                 <select className={SELECT} value={board.map} onChange={(e) => onChange({ map: e.target.value })}>{mapOptions}</select></label>
               {[["hp", "Winner's HP left"], ["loserHp", "Loser's HP left"]].map(([key, text]) => (
                 <label key={key} className="grid gap-1 text-xs text-zinc-400">{text}
-                  <Input type="number" min={0} disabled={!winnerHp} value={board[key] ?? ""} placeholder={winnerHp ? "HP" : "Pick a winner first"}
-                    onChange={(e) => onChange({ [key]: e.target.value === "" ? "" : Math.max(0, Math.floor(Number(e.target.value)) || 0) })} className="border-zinc-700 bg-zinc-950" /></label>
+                  <HpSelect label={text} disabled={!winnerHp} value={board[key] ?? ""} onChange={(v) => onChange({ [key]: v })} /></label>
               ))}
             </div>
           )}

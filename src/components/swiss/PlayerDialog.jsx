@@ -1,0 +1,95 @@
+import { useMemo, useState } from "react";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { playerGames } from "@/lib/swiss/store";
+import MatchForm from "./MatchForm";
+import { HpSelect, MapTag, Side, Versus } from "./matchParts";
+import { Btn, ConfirmButton, Message } from "./ui";
+
+import { SELECT } from "@/components/swiss/uiHelpers";
+import { fmtDate } from "@/components/swiss/format";
+/* Heroes, map and HP of one tournament game, seen from the player of the dialog. */
+function PairingEditor({ g, name, heroOptions, mapOptions, onSave, onCancel }) {
+  const [d, setD] = useState({ own: g.own.hero, other: g.other.hero, map: g.map, ownHp: g.own.hp, otherHp: g.other.hp });
+  const set = (patch) => setD((c) => ({ ...c, ...patch }));
+  const save = () => {
+    const a = g.isA ? { hero: d.own, hp: d.ownHp } : { hero: d.other, hp: d.otherHp }, b = g.isA ? { hero: d.other, hp: d.otherHp } : { hero: d.own, hp: d.ownHp };
+    onSave({ heroA: a.hero, heroB: b.hero, map: d.map, hp: g.won ? d.ownHp : d.otherHp, loserHp: g.won ? d.otherHp : d.ownHp });
+  };
+  return (
+    <div className="space-y-3">
+      <p className="text-xs text-zinc-400">The result and the pairing are changed in the tournament itself (Rounds tab). Here you can change the heroes, the map and the HP.</p>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <label className="grid gap-1 text-xs text-zinc-400">Hero of {name}<select className={SELECT} value={d.own} onChange={(e) => set({ own: e.target.value })}>{heroOptions}</select></label>
+        <label className="grid gap-1 text-xs text-zinc-400">Hero of {g.opponent}<select className={SELECT} value={d.other} onChange={(e) => set({ other: e.target.value })}>{heroOptions}</select></label>
+        <label className="grid gap-1 text-xs text-zinc-400">Map<select className={SELECT} value={d.map} onChange={(e) => set({ map: e.target.value })}>{mapOptions}</select></label>
+        <label className="grid gap-1 text-xs text-zinc-400">HP left, {name}<HpSelect label={`HP left, ${name}`} value={d.ownHp} onChange={(v) => set({ ownHp: v })} /></label>
+        <label className="grid gap-1 text-xs text-zinc-400">HP left, {g.opponent}<HpSelect label={`HP left, ${g.opponent}`} value={d.otherHp} onChange={(v) => set({ otherHp: v })} /></label>
+      </div>
+      <div className="flex gap-2"><Btn type="button" primary onClick={save}>Save changes</Btn><Btn type="button" variant="ghost" onClick={onCancel}>Cancel</Btn></div>
+    </div>
+  );
+}
+
+/* All the games of one player against everybody: games outside tournaments (edit, delete) and tournament games (edit details). Also renames the player. */
+export default function PlayerDialog({ group, name, known, heroes, maps, onClose, onRename, onUpdateMatch, onDeleteMatch, onUpdatePairing }) {
+  const [editing, setEditing] = useState(null);
+  const [renaming, setRenaming] = useState(null);
+  const [error, setError] = useState("");
+  const games = useMemo(() => (name ? playerGames(group, name) : []), [group, name]);
+  const hero = (slug) => heroes.find((h) => h.slug === slug);
+  const heroOptions = useMemo(() => [<option key="" value="">— hero —</option>, ...heroes.map((h) => <option key={h.slug} value={h.slug}>{h.parent ? `↳ ${h.name}` : h.name}</option>)], [heroes]);
+  const mapOptions = useMemo(() => [<option key="" value="">— map —</option>, ...maps.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)], [maps]);
+  const wins = games.filter((g) => g.won).length;
+  const guard = (fn) => { try { fn(); setError(""); } catch (e) { setError(e.message); } };
+  const close = () => { setEditing(null); setRenaming(null); setError(""); onClose(); };
+  return (
+    <Dialog open={Boolean(name)} onOpenChange={(open) => { if (!open) close(); }}>
+      <DialogContent className="max-h-[92vh] w-[calc(100vw-1.5rem)] max-w-6xl overflow-y-auto border border-zinc-800 bg-zinc-900 text-base text-zinc-100 sm:max-w-6xl">
+        <DialogHeader>
+          {renaming === null ? (
+            <div className="flex flex-wrap items-center gap-2 pr-8">
+              <DialogTitle className="text-2xl font-bold">{name}</DialogTitle>
+              <Btn type="button" onClick={() => { setRenaming(name); setError(""); }}>Rename</Btn>
+            </div>
+          ) : (
+            <form className="flex flex-wrap items-center gap-2 pr-8" onSubmit={(e) => { e.preventDefault(); guard(() => { onRename(name, renaming); setRenaming(null); }); }}>
+              <DialogTitle className="sr-only">Rename {name}</DialogTitle>
+              <Input autoFocus aria-label="Player name" value={renaming} onChange={(e) => setRenaming(e.target.value)} className="w-56 border-zinc-700 bg-zinc-950" />
+              <Btn type="submit" primary>Save name</Btn>
+              <Btn type="button" variant="ghost" onClick={() => { setRenaming(null); setError(""); }}>Cancel</Btn>
+            </form>
+          )}
+          <DialogDescription className="text-base text-zinc-400">{games.length ? `${games.length} games: ${wins} won, ${games.length - wins} lost.` : "No games yet."} The name changes in every tournament and game of this group.</DialogDescription>
+          <Message>{error}</Message>
+        </DialogHeader>
+        <ul className="space-y-2">
+          {games.map((g) => {
+            const key = `${g.kind}-${g.id}`;
+            return (
+              <li key={key} className={`rounded-lg border px-4 py-3 ${editing === key ? "border-amber-400/40" : "border-zinc-800"} bg-zinc-950/60`}>
+                {editing === key && g.kind === "match" ? (
+                  <MatchForm initial={g.match} known={known} heroes={heroes} heroOptions={heroOptions} mapOptions={mapOptions} submitLabel="Save changes" onCancel={() => setEditing(null)}
+                    onSubmit={(next) => { onUpdateMatch(g.id, next); setEditing(null); }} />
+                ) : editing === key ? (
+                  <PairingEditor g={g} name={name} hero={hero} heroOptions={heroOptions} mapOptions={mapOptions} onCancel={() => setEditing(null)} onSave={(d) => { onUpdatePairing(g.tournamentId, g.id, d); setEditing(null); }} />
+                ) : (
+                  <div className="grid items-center gap-x-4 gap-y-2 text-base lg:grid-cols-[2rem_minmax(0,1fr)_7.5rem_12.5rem_auto]">
+                    <span className={`inline-flex size-7 shrink-0 items-center justify-center rounded text-sm font-bold ${g.won ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/15 text-rose-300"}`} title={g.won ? "Won" : "Lost"}>{g.won ? "W" : "L"}</span>
+                    <Versus left={<Side name={name} hero={hero(g.own.hero)} hp={g.own.hp} winner={g.won} />} right={<Side name={g.opponent} hero={hero(g.other.hero)} hp={g.other.hp} winner={!g.won} />} />
+                    <span className="text-sm text-zinc-400">{g.kind === "match" ? fmtDate(g.date) : <>{g.tournament}<span className="block text-xs">{g.round}</span></>}</span>
+                    <span className="text-sm text-zinc-300">{g.map && <MapTag map={maps.find((x) => x.id === g.map)} id={g.map} />}</span>
+                    <span className="flex gap-2 lg:justify-end">
+                      <Btn type="button" onClick={() => setEditing(key)}>Edit</Btn>
+                      {g.kind === "match" && <ConfirmButton label="Delete" confirmLabel="Click again to delete" onConfirm={() => onDeleteMatch(g.id)} />}
+                    </span>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </DialogContent>
+    </Dialog>
+  );
+}

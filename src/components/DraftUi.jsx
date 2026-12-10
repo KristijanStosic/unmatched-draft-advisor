@@ -14,17 +14,6 @@ const PHASE_META = {
   done: { label: "Final", Icon: Trophy },
 };
 
-// Which stages exist for a format, in order.
-// eslint-disable-next-line react-refresh/only-export-components
-export function stagesFor({ preBans, hasPostBans }) {
-  return [
-    ...(preBans > 0 ? ["pre"] : []),
-    "pick",
-    ...(hasPostBans ? ["cross", "self"] : []),
-    "done",
-  ];
-}
-
 export function PhaseStepper({ stages, phase }) {
   // Arsenal-style picking phases count as "pick".
   const current = ["arsenal", "barsenal"].includes(phase) ? "pick" : phase;

@@ -5,6 +5,7 @@ import defaultConfig from "./firebaseConfig.js";
 
 const SESSION_KEY = "unmatched-swiss-session";
 const DOC = "swiss/main";
+export const ONE_DAY_DOC = "swissOneDay/main"; // one-day tournaments live in their own collection
 
 export const cloudConfigured = (config = defaultConfig) => Boolean(config.apiKey && config.projectId);
 
@@ -23,7 +24,7 @@ function safeStorage() {
 
 export function createCloud({ config = defaultConfig, fetchFn = (...args) => fetch(...args), storage = safeStorage(), now = () => Date.now() } = {}) {
   const enabled = cloudConfigured(config);
-  const docUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(config.projectId)}/databases/(default)/documents/${DOC}`;
+  const docUrlOf = (doc) => `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(config.projectId)}/databases/(default)/documents/${doc}`;
   let idToken = null;
   let expiresAt = 0;
   const readSession = () => { try { return JSON.parse(storage?.getItem(SESSION_KEY)) ?? null; } catch { return null; } };
@@ -69,8 +70,8 @@ export function createCloud({ config = defaultConfig, fetchFn = (...args) => fet
   function signOut() { idToken = null; expiresAt = 0; session = null; writeSession(null); }
 
   /** The online data as { json, updatedAt }, or null when nothing was saved yet. */
-  async function load() {
-    const response = await fetchFn(`${docUrl}?key=${config.apiKey}`, { cache: "no-store" });
+  async function load(doc = DOC) {
+    const response = await fetchFn(`${docUrlOf(doc)}?key=${config.apiKey}`, { cache: "no-store" });
     if (response.status === 404) return null;
     if (!response.ok) throw await failure(response, "Could not load the online data");
     const fields = (await response.json()).fields ?? {};
@@ -79,10 +80,10 @@ export function createCloud({ config = defaultConfig, fetchFn = (...args) => fet
   }
 
   /** Replaces the online data (admin only). Returns the new updatedAt. */
-  async function save(json) {
+  async function save(json, doc = DOC) {
     const bearer = await token();
     const updatedAt = now();
-    const response = await fetchFn(`${docUrl}?updateMask.fieldPaths=data&updateMask.fieldPaths=updatedAt&key=${config.apiKey}`, {
+    const response = await fetchFn(`${docUrlOf(doc)}?updateMask.fieldPaths=data&updateMask.fieldPaths=updatedAt&key=${config.apiKey}`, {
       method: "PATCH", headers: { "Content-Type": "application/json", Authorization: `Bearer ${bearer}` },
       body: JSON.stringify({ fields: { data: { stringValue: json }, updatedAt: { integerValue: String(updatedAt) } } }),
     });

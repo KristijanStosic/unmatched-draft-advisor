@@ -2,9 +2,10 @@ import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Skull, Users } from "lucide-react";
 import { BASE, SIZE_LABEL, releasedOf, mapById, mapPath, matchupMaps, heroBySlug, setById, setNameOf, setPath, villainByMap } from "./data";
-import { BackButton, Chip, Img, NotFoundNote, PillTabs, SearchBox, Section, Select, Toolbar, useQueryState } from "./ui";
+import { BackButton, Chip, Img, NotFoundNote, PillTabs, SearchBox, Section, Select, Toolbar } from "./ui";
 import { HeroRow } from "./HeroesPage";
 
+import { useQueryState } from "@/components/game/uiHelpers";
 export function MapCard({ map }) {
   const v = villainByMap.get(map.id);
   return (

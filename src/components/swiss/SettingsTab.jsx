@@ -4,8 +4,9 @@ import { Input } from "@/components/ui/input";
 import { DEFAULT_POINTS, TIEBREAKERS, maxRounds, playoffRound, pointsOf, suggestedRounds } from "@/lib/swiss/engine";
 import { checkRounds, matchesCsv, standingsCsv } from "@/lib/swiss/store";
 import TiebreakerEditor from "./TiebreakerEditor";
-import { Btn, ConfirmButton, Field, Message, Panel, download, fileName } from "./ui";
+import { Btn, ConfirmButton, Field, Message, Panel } from "./ui";
 
+import { download, fileName } from "@/components/swiss/uiHelpers";
 export default function SettingsTab({ t, onChange, onDelete, heroName, mapName }) {
   const [name, setName] = useState(t.name);
   const [rounds, setRounds] = useState(t.roundsTotal ?? "");

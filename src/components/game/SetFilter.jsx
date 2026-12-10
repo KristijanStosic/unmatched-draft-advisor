@@ -2,8 +2,9 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Check, ChevronDown, ChevronRight } from "lucide-react";
 import { BASE, heroBySlug, heroData, heroPath, setNameOf, sets } from "./data";
-import { Img, panelCls, triggerCls, usePopover } from "./ui";
+import { Img } from "./ui";
 
+import { panelCls, triggerCls, usePopover } from "@/components/game/uiHelpers";
 /* Set filter for the heroes list: same look as the Random Matchups picker (expandable sets with their heroes). */
 export default function SetFilter({ value, onChange }) {
   const navigate = useNavigate();

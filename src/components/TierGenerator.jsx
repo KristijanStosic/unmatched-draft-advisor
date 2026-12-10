@@ -14,7 +14,24 @@ import ScorerPanel from "@/components/math/ScorerPanel";
 const MATH_PASSWORD = "Unmatched <3";
 const MATH_TABS = [["generator", "Generator"], ["scorer", "Draft Scorer"], ["scoring", "Scoring"], ["matchups", "Matchups"], ["distribution", "Distribution"]];
 const GRID = "grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] auto-rows-max content-start gap-2";
-const clampInt = (value, min, max) => Math.min(max, Math.max(min, Math.floor(Number(value)) || min));
+
+/* A whole-number field you can empty and retype (a type="number" field with min cannot be cleared comfortably).
+   While it is empty the last valid value stays in use; leaving the field puts that value back. */
+function NumberField({ label, value, onChange, min = 1, max }) {
+  const [text, setText] = useState(String(value));
+  const edit = (raw) => {
+    const digits = raw.replace(/\D+/g, "").slice(0, String(max).length);
+    setText(digits);
+    if (digits !== "" && Number(digits) >= min) onChange(Math.min(max, Number(digits)));
+  };
+  return (
+    <label className="space-y-1 text-sm">
+      <span className="block text-zinc-300">{label}</span>
+      <Input type="text" inputMode="numeric" pattern="[0-9]*" autoComplete="off" value={text} onChange={(e) => edit(e.target.value)}
+        onFocus={(e) => e.target.select()} onBlur={() => setText(String(value))} className="w-28 border-zinc-700 bg-zinc-900" />
+    </label>
+  );
+}
 
 /* A box of hero cards; clicking a card selects it, the arrows between the boxes move the selected ones. */
 const HeroBox = memo(function HeroBox({ title, letter, tone, heroes, selected, onToggle, onSelectAll, onClear }) {
@@ -29,7 +46,7 @@ const HeroBox = memo(function HeroBox({ title, letter, tone, heroes, selected, o
           <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={onClear} disabled={!heroes.some((h) => selected.has(h.slug))}>Clear</Button>
         </div>
       </header>
-      <div className={`${GRID} max-h-[28rem] min-h-40 overflow-y-auto p-3`}>
+      <div className={`${GRID} max-h-112 min-h-40 overflow-y-auto p-3`}>
         {heroes.map((hero) => (
           <HeroCard key={hero.slug} hero={hero} isSelected={selected.has(hero.slug)} onToggle={onToggle} />
         ))}
@@ -43,6 +60,7 @@ export default function TierGenerator({ heroes, index, isLoading }) {
   const [excluded, setExcluded] = useState(() => new Set());
   const [selected, setSelected] = useState(() => new Set());
   const [players, setPlayers] = useState(10);
+  const [perPlayer, setPerPlayer] = useState(2); // heroes each player gets
   const [tierCount, setTierCount] = useState(2);
   const [generator, setGenerator] = useState(GENERATORS[0].name);
   const [math, setMath] = useState(false); // math mode: scores, ranking and the math tabs
@@ -78,7 +96,7 @@ export default function TierGenerator({ heroes, index, isLoading }) {
   const clear = (list) => setSelected((old) => { const next = new Set(old); list.forEach((h) => next.delete(h.slug)); return next; });
   const selectedIn = (list) => list.filter((h) => selected.has(h.slug)).length;
 
-  const wanted = players * 2;
+  const wanted = players * perPlayer;
   const generate = () => {
     try {
       const drawn = generateRoster({ generator, count: wanted, pool: include.map((h) => h.slug), scorer });
@@ -178,16 +196,11 @@ export default function TierGenerator({ heroes, index, isLoading }) {
       </div>
 
       <div className="flex flex-wrap items-end gap-4 rounded-xl border border-zinc-800 bg-zinc-950/60 p-4">
-        <label className="space-y-1 text-sm">
-          <span className="block text-zinc-300">Players</span>
-          <Input type="number" min={1} max={60} value={players} onChange={(e) => setPlayers(clampInt(e.target.value, 1, 60))} className="w-28 border-zinc-700 bg-zinc-900" />
-        </label>
-        <label className="space-y-1 text-sm">
-          <span className="block text-zinc-300">Tiers</span>
-          <Input type="number" min={1} max={12} value={tierCount} onChange={(e) => setTierCount(clampInt(e.target.value, 1, 12))} className="w-28 border-zinc-700 bg-zinc-900" />
-        </label>
+        <NumberField label="Players" value={players} min={1} max={999} onChange={setPlayers} />
+        <NumberField label="Heroes per player" value={perPlayer} min={1} max={99} onChange={setPerPlayer} />
+        <NumberField label="Tiers" value={tierCount} min={1} max={99} onChange={setTierCount} />
         <p className="min-w-0 flex-1 text-sm text-zinc-400">
-          {wanted} heroes ({players} players × 2) from {include.length} included
+          {wanted} heroes ({players} players × {perPlayer}) from {include.length} included
           {include.length < wanted && <span className="font-semibold text-amber-400"> — only {include.length} available, so fewer will be drawn</span>}.
         </p>
         <Button type="button" className="cursor-pointer" onClick={generate} disabled={!include.length}>

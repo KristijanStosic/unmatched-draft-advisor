@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { TIEBREAKERS } from "@/lib/swiss/engine";
-import { GROUP_COLUMNS, groupColumns, groupStandings, groupTiebreakers, parseNames, statusOf } from "@/lib/swiss/store";
+import { GROUP_COLUMNS, groupColumns, groupGames, groupStandings, groupTiebreakers, parseNames, statusOf } from "@/lib/swiss/store";
 import MatchesTab from "./MatchesTab";
+import PlayerDialog from "./PlayerDialog";
 import OverallTable from "./OverallTable";
 import TiebreakerEditor from "./TiebreakerEditor";
 import { maxRounds, suggestedRounds } from "@/lib/swiss/engine";
 import { BackLink, Btn, ConfirmButton, Field, Message, Panel, Tabs } from "./ui";
 
-function NewTournament({ onCreate, known }) {
+export function NewTournament({ onCreate, known }) {
   const [name, setName] = useState("");
   const [players, setPlayers] = useState("");
   const [rounds, setRounds] = useState("");
@@ -79,9 +80,10 @@ function NewTournament({ onCreate, known }) {
   );
 }
 
-export default function GroupView({ group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onRename, onDelete }) {
+export default function GroupView({ group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onRenamePlayer, onUpdatePairing, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onRename, onDelete }) {
   const [tab, setTab] = useState("tournaments");
   const [renaming, setRenaming] = useState(null);
+  const [player, setPlayer] = useState(null);
   const total = useMemo(() => groupStandings(group), [group]);
   const shown = Object.keys(GROUP_COLUMNS).filter((k) => groupColumns(group).includes(k));
   const hasTies = total.rows.some((r) => r.tied);
@@ -105,7 +107,7 @@ export default function GroupView({ group, known, heroes, maps, onAddMatch, onUp
         <ConfirmButton label="Delete group" confirmLabel={`Click again: delete ${group.tournaments.length} tournaments`} onConfirm={onDelete} className="ml-auto" />
       </div>
       </div>
-      <Tabs label="Group" value={tab} onChange={setTab} tabs={[["tournaments", `Tournaments (${group.tournaments.length})`], ["matches", `Matches (${group.matches.length})`], ["total", "Overall standings"]]} />
+      <Tabs label="Group" value={tab} onChange={setTab} tabs={[["tournaments", `Tournaments (${group.tournaments.length})`], ["matches", `Matches (${groupGames(group).length})`], ["total", "Overall standings"]]} />
 
       {tab === "tournaments" && (
         <div className="space-y-4">
@@ -125,14 +127,14 @@ export default function GroupView({ group, known, heroes, maps, onAddMatch, onUp
       )}
 
       {tab === "matches" && (
-        <MatchesTab group={group} known={known} heroes={heroes} maps={maps} onAdd={onAddMatch} onUpdate={onUpdateMatch} onDelete={onDeleteMatch} onPoints={onMatchPoints}>
-          <OverallTable group={group} rows={total.rows} />
+        <MatchesTab group={group} known={known} heroes={heroes} maps={maps} onAdd={onAddMatch} onUpdate={onUpdateMatch} onDelete={onDeleteMatch} onUpdatePairing={onUpdatePairing} onPoints={onMatchPoints}>
+          <OverallTable group={group} rows={total.rows} onPlayer={setPlayer} />
         </MatchesTab>
       )}
 
       {tab === "total" && (
         <div className="space-y-3">
-          <OverallTable group={group} rows={total.rows} />
+          <OverallTable group={group} rows={total.rows} onPlayer={setPlayer} />
           <details open={hasTies || undefined} className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
             <summary className="cursor-pointer font-semibold">Columns and tie-breakers of this table{hasTies ? " (some players share a place)" : ""}</summary>
             <fieldset className="mt-3 space-y-2">
@@ -147,6 +149,8 @@ export default function GroupView({ group, known, heroes, maps, onAddMatch, onUp
           </details>
         </div>
       )}
+      <PlayerDialog group={group} name={player} known={known} heroes={heroes} maps={maps} onClose={() => setPlayer(null)}
+        onRename={(from, to) => { onRenamePlayer(from, to); setPlayer(to.trim()); }} onUpdateMatch={onUpdateMatch} onDeleteMatch={onDeleteMatch} onUpdatePairing={onUpdatePairing} />
     </div>
   );
 }

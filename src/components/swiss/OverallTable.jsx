@@ -1,6 +1,6 @@
 import { GROUP_COLUMNS, groupColumns } from "@/lib/swiss/store";
-import { fmt } from "./ui";
 
+import { fmt } from "@/components/swiss/uiHelpers";
 const PERCENT = new Set(["winPct", "omw"]);
 const cell = (key, r) => {
   if (key === "wl") return `${r.wins}-${r.losses}`;
@@ -11,7 +11,7 @@ const cell = (key, r) => {
 };
 
 /* The overall (final) standings of a group: `rows` come from groupStandings, the columns from the group's settings. */
-export default function OverallTable({ group, rows }) {
+export default function OverallTable({ group, rows, onPlayer }) {
   const shown = Object.keys(GROUP_COLUMNS).filter((k) => groupColumns(group).includes(k));
   if (!rows.length) return <p className="text-zinc-400">Standings appear once a tournament in this group has a round, or a game is recorded.</p>;
   return (
@@ -25,14 +25,14 @@ export default function OverallTable({ group, rows }) {
             {rows.map((r) => (
               <tr key={r.name} className={r.rank === 1 ? "bg-amber-400/10" : ""}>
                 <td className="px-2 py-2 tabular-nums text-zinc-300">{r.rank}{r.tied ? "=" : ""}</td>
-                <td className="px-2 py-2 font-semibold">{r.name}</td>
+                <td className="px-2 py-2 font-semibold">{onPlayer ? <button type="button" onClick={() => onPlayer(r.name)} title="Show all games of this player" className="cursor-pointer text-left underline decoration-zinc-600 decoration-dotted underline-offset-4 hover:text-amber-200 hover:decoration-amber-400">{r.name}</button> : r.name}</td>
                 {shown.map((k) => <td key={k} className={`px-2 py-2 tabular-nums ${k === "points" ? "font-bold text-amber-300" : "text-zinc-300"}`}>{cell(k, r)}</td>)}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className="text-sm text-zinc-500">Points and games add up over all tournaments that have started and all games recorded outside tournaments. Equal points are separated by the tie-breakers; a place with “=” is shared. Players are matched by name.</p>
+      <p className="text-sm text-zinc-500">Points and games add up over all tournaments that have started and all games recorded outside tournaments. Equal points are separated by the tie-breakers; a place with “=” is shared. Players are matched by name. Click a player to see all their games.</p>
     </div>
   );
 }

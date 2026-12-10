@@ -1,13 +1,7 @@
 import manifest from "@/data/sidekickImages.json";
 import { useMemo } from "react";
-import { findSidekickImages, sidekickLabel } from "@/lib/sidekicks";
+import { findSidekickImages } from "@/lib/sidekicks";
 import { BASE } from "./data";
-
-// eslint-disable-next-line react-refresh/only-export-components
-export function useSidekickLabel(name) {
-  const count = useMemo(() => findSidekickImages(name, manifest).length, [name]);
-  return sidekickLabel(name, count);
-}
 
 export default function SidekickAvatars({ name, size = "sm", max = 4, className = "" }) {
   const files = useMemo(() => findSidekickImages(name, manifest), [name]);

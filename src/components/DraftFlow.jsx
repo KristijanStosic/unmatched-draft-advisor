@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { RotateCcw, Undo2, Info, ArrowRight, Check } from "lucide-react";
 import DraftTournaments from "@/components/DraftTournaments";
-import { PhaseStepper, TurnBanner, BanAdvisor, stagesFor } from "@/components/DraftUi";
+import { PhaseStepper, TurnBanner, BanAdvisor } from "@/components/DraftUi";
 import { enrichOpponentBan, enrichSelfBan, previewMyBan } from "@/lib/banAdvisor";
 import { DRAFT_FORMATS, arsenalDraftState, draftFormat } from "@/lib/draftFormats";
 import {
@@ -22,6 +22,7 @@ import {
 
 import { analyzePool } from "@/lib/draftAnalysis";
 
+import { stagesFor } from "@/components/draftStages";
 const pct = (n) => (n == null ? "N/A" : `${n.toFixed(1)}%`);
 const other = (who) => (who === "me" ? "opponent" : "me");
 const label = (who) => (who === "me" ? "You" : "Opponent");

@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import KeepAlive, { PageFallback } from "@/components/layout/KeepAlive";
-import { useAppData } from "@/context/AppData";
+
 import { analyzePool } from "@/lib/draftAnalysis";
 import { pageFor } from "@/lib/navigation";
 import RosterPage from "@/pages/RosterPage";
@@ -12,6 +12,7 @@ import DraftPage from "@/pages/DraftPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import { TOOL_PAGES } from "@/pages/toolPages";
 
+import { useAppData } from "@/context/appDataContext";
 const GameRoutes = lazy(() => import("@/components/game/GameRoutes"));
 const StatisticsDialog = lazy(() => import("@/components/StatisticsDialog"));
 const MatchupExplorer = lazy(() => import("@/components/MatchupExplorer"));

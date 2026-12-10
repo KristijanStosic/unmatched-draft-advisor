@@ -2,10 +2,12 @@ import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Footprints, Heart } from "lucide-react";
 import { BASE, releasedOf, heroBg, heroBySlug, heroData, heroPath, heroTitle, setById, setNameOf, setPath } from "./data";
-import { AttackChip, BackButton, Chip, Img, NotFoundNote, SearchBox, Section, Select, Toolbar, useQueryState } from "./ui";
+import { AttackChip, BackButton, Chip, Img, NotFoundNote, SearchBox, Section, Select, Toolbar } from "./ui";
 import SetFilter from "./SetFilter";
-import SidekickAvatars, { useSidekickLabel } from "./Sidekicks";
+import SidekickAvatars from "./Sidekicks";
+import { useSidekickLabel } from "./useSidekickLabel";
 
+import { useQueryState } from "@/components/game/uiHelpers";
 export function HeroRow({ hero }) {
   const known = hero.hp != null;
   return (

@@ -12,9 +12,7 @@ const flag = (key, value) => { try { if (value === undefined) return localStorag
  * `changed()` must be called after every edit; `apply(data)` receives data taken from online.
  */
 export default function useCloudSync({ dataRef, apply }) {
-  const cloud = useRef(null);
-  if (!cloud.current) cloud.current = createCloud();
-  const c = cloud.current;
+  const [c] = useState(createCloud); // created once; a state value (not a ref) so it can be read while rendering
   const [signedIn, setSignedIn] = useState(c.signedIn());
   const [status, setStatus] = useState({ kind: c.enabled ? "loading" : "off", text: "" });
   const [conflict, setConflict] = useState(null); // online data waiting for a decision
@@ -46,7 +44,7 @@ export default function useCloudSync({ dataRef, apply }) {
     setStatus({ kind: "loading", text: "Loading online data…" });
     try {
       const remote = await c.load();
-      const local = dataRef.current.groups.length > 0;
+      const local = dataRef.current.groups.length > 0 || (dataRef.current.players ?? []).length > 0;
       if (!flag(SYNCED) && local) flag(DIRTY, true); // data from before online storage existed
       if (!remote) {
         if (c.signedIn() && local) await push();
@@ -60,8 +58,26 @@ export default function useCloudSync({ dataRef, apply }) {
     }
   }, [c, dataRef, push, take]);
 
-  useEffect(() => { reload(); }, [reload]);
+  /* Replaces everything in this browser with the online copy, without asking about unsaved changes. */
+  const pull = useCallback(async () => {
+    if (!c.enabled) return;
+    setStatus({ kind: "loading", text: "Loading online data…" });
+    try {
+      const remote = await c.load();
+      if (remote) take(remote); else setStatus({ kind: "error", text: "Nothing online yet; this browser's data is unchanged." });
+    } catch (e) { setStatus({ kind: "error", text: `${e.message} This browser's data is unchanged.` }); }
+  }, [c, take]);
+
+  // started after the effect body (a microtask), so no state is set synchronously inside the effect
+  useEffect(() => { Promise.resolve().then(reload); }, [reload]);
   useEffect(() => () => clearTimeout(timer.current), []);
+  // Changes made while offline stay in this browser; when the connection returns they are saved online.
+  useEffect(() => {
+    if (!c.enabled) return undefined;
+    const back = () => { if (flag(DIRTY) && c.signedIn()) push(); };
+    window.addEventListener("online", back);
+    return () => window.removeEventListener("online", back);
+  }, [c, push]);
 
   const changed = () => {
     if (!c.enabled) return;
@@ -74,7 +90,7 @@ export default function useCloudSync({ dataRef, apply }) {
   const signOut = () => { c.signOut(); setSignedIn(false); setConflict(null); setStatus({ kind: "saved", text: "Signed out." }); };
 
   return {
-    enabled: c.enabled, signedIn, email: c.email(), status, conflict, signIn, signOut, changed, reload,
+    client: c, enabled: c.enabled, signedIn, email: c.email(), status, conflict, signIn, signOut, changed, reload, pull, pushNow: push,
     useLocal: async () => { setConflict(null); await push(); },
     useOnline: () => take(conflict),
   };

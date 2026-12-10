@@ -136,7 +136,7 @@ export default function DistributionPanel({ pool, defaultCount, scorer, nameOf }
       {result && (
         <>
           <Card className="overflow-x-auto">
-            <table className="w-full min-w-[32rem] text-left text-sm">
+            <table className="w-full min-w-lg text-left text-sm">
               <thead className="text-zinc-400"><tr>{["Generator", "Rosters", "Never picked", "Least picked", "Most picked", "Std dev of pick rate"].map((h) => <th key={h} className="pr-4 pb-2 font-normal">{h}</th>)}</tr></thead>
               <tbody>{stats.map((s) => (
                 <tr key={s.g}><td className="pr-4"><span className="mr-2 inline-block size-2.5 rounded-sm" style={{ background: COLORS[GENERATORS.findIndex((g) => g.name === s.g)] }} />{s.g}</td>

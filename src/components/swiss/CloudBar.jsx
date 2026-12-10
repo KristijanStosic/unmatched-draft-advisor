@@ -1,4 +1,4 @@
-import { Btn } from "./ui";
+import { Btn, ConfirmButton } from "./ui";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 
@@ -24,6 +24,8 @@ export default function CloudBar({ cloud }) {
         <span className="font-semibold">Online storage</span>
         <span role="status" className={tone}>{cloud.status.text || (cloud.status.kind === "loading" ? "Loading…" : "")}</span>
         <Btn type="button" onClick={cloud.reload}>Refresh</Btn>
+        <ConfirmButton label="Load everything from online" confirmLabel="Click again: replaces this browser's data" tone="amber" title="Replaces all data in this browser with the copy saved online" onConfirm={cloud.pull} />
+        {cloud.signedIn && <Btn type="button" onClick={cloud.pushNow} title="Saves all data in this browser online now">Save everything online</Btn>}
         {cloud.signedIn && <><span className="text-zinc-400">Admin: {cloud.email}</span><Btn type="button" onClick={cloud.signOut}>Sign out</Btn></>}
       </div>
       {cloud.conflict && (
