@@ -46,3 +46,17 @@ export function importOneDay(data, source) {
   const ids = new Set(incoming.tournaments.map((t) => t.id));
   return { data: { ...data, tournaments: [...incoming.tournaments, ...data.tournaments.filter((t) => !ids.has(t.id))] }, imported: incoming.tournaments };
 }
+
+const key = (n) => String(n ?? "").trim().toLowerCase();
+/** Renames a player in every one-day tournament. Returns the same object when nobody had that name (a tournament that already has the new name is left alone). */
+export function renameInOneDay(data, oldName, newName) {
+  const to = String(newName ?? "").trim().replace(/\s+/g, " ");
+  let changed = false;
+  const tournaments = data.tournaments.map((t) => {
+    if (!t.players.some((p) => key(p.name) === key(oldName))) return t;
+    if (key(oldName) !== key(to) && t.players.some((p) => key(p.name) === key(to))) return t;
+    changed = true;
+    return { ...t, players: t.players.map((p) => (key(p.name) === key(oldName) ? { ...p, name: to } : p)) };
+  });
+  return changed ? { ...data, tournaments } : data;
+}

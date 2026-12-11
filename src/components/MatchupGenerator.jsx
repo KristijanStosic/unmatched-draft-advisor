@@ -1,3 +1,4 @@
+import HeroName from "@/components/HeroName";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronRight, Dices, Eye, Scale, Skull, Swords, TriangleAlert, Users } from "lucide-react";
@@ -19,7 +20,7 @@ const MODES = [
 ];
 
 /* Dropdown with every set (expandable) and its heroes as checkboxes. */
-function SetPicker({ sets, selected, onChange, names, label = "Sets & heroes", unit = "heroes" }) {
+function SetPicker({ sets, selected, onChange, names, imageOf, label = "Sets & heroes", unit = "heroes" }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(() => new Set());
   const root = useRef(null);
@@ -93,6 +94,7 @@ function SetPicker({ sets, selected, onChange, names, label = "Sets & heroes", u
                         <li key={slug}>
                           <label className="flex cursor-pointer items-center gap-2 rounded px-1.5 py-0.5 text-sm text-zinc-300 hover:bg-zinc-800">
                             <input type="checkbox" checked={selected.has(slug)} onChange={(e) => toggleHeroes([slug], e.target.checked)} className="size-4 accent-amber-400" />
+                            {imageOf && <img src={imageOf(slug)} alt="" loading="lazy" aria-hidden="true" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} className="h-6 w-6 shrink-0 rounded object-cover" />}
                             {names.get(slug) ?? slug}
                           </label>
                         </li>
@@ -252,8 +254,8 @@ function OneVsOne({ match, fair, bySlug }) {
       ) : data ? (
         <div className="mx-auto w-full max-w-2xl space-y-2">
           <div className="flex justify-between text-sm font-bold tabular-nums sm:text-base">
-            <span className="text-emerald-300">{a?.name} {pct(rateA)}</span>
-            <span className="text-rose-300">{pct(rateB)} {b?.name}</span>
+            <span className="flex items-center gap-2 text-emerald-300">{a && <HeroName slug={a.slug} name={a.name} fallback={a.image} size={24} />} {pct(rateA)}</span>
+            <span className="flex items-center gap-2 text-rose-300">{pct(rateB)} {b && <HeroName slug={b.slug} name={b.name} fallback={b.image} size={24} />}</span>
           </div>
           <div role="img" aria-label={`${a?.name} ${pct(rateA)}, ${b?.name} ${pct(rateB)}`} className="flex h-4 overflow-hidden rounded-full bg-zinc-800">
             <div className="h-full bg-linear-to-r from-emerald-500 to-emerald-400 transition-[width] duration-700 ease-out" style={{ width: `${rateA}%` }} />
@@ -351,6 +353,7 @@ export default function MatchupGenerator({ heroes, index, isLoading }) {
   const adventure = mode === "adventure";
   const groups = useMemo(() => mapGroups(setsData, matchupMaps), []);
   const mapNames = useMemo(() => new Map(matchupMaps.map((m) => [m.id, m.name])), []);
+  const mapFiles = useMemo(() => new Map(matchupMaps.map((m) => [m.id, m.file])), []);
   const allMapIds = useMemo(() => new Set(matchupMaps.map((m) => m.id)), []);
   const chosenMapIds = selectedMaps ?? allMapIds;
   const mapPool = useMemo(() => chosenMaps(matchupMaps, chosenMapIds), [chosenMapIds]);
@@ -419,8 +422,8 @@ export default function MatchupGenerator({ heroes, index, isLoading }) {
           </Button>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <SetPicker sets={sets} selected={chosen} onChange={setSelected} names={names} />
-          <SetPicker sets={groups} selected={chosenMapIds} onChange={setSelectedMaps} names={mapNames} label="Maps" unit="maps" />
+          <SetPicker sets={sets} selected={chosen} onChange={setSelected} names={names} imageOf={(slug) => `${BASE}avatars/${slug}.jpg`} />
+          <SetPicker sets={groups} selected={chosenMapIds} onChange={setSelectedMaps} names={mapNames} imageOf={(id) => `${BASE}maps/${mapFiles.get(id)}`} label="Maps" unit="maps" />
         </div>
         <p className="text-xs text-zinc-400">
           {pool.length} heroes in the pool · {usableMaps.length} map{usableMaps.length === 1 ? "" : "s"} {adventure ? "with a villain space" : `with ${spotsNeeded} start spaces`}

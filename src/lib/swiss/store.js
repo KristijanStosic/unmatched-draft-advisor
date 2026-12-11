@@ -2,7 +2,7 @@
 import { BYE_PLAYOFF, DEFAULT_POINTS, playerStats, DEFAULT_TIEBREAKERS, TIEBREAKERS, byesSettled, canStartPlayoff, isBye, isPlayoff, maxRounds, playoffRound, regularRounds, rankPlayers, roundComplete, standings, suggestedRounds, totalRounds } from "./engine.js";
 
 export const STORAGE_KEY = "unmatched-swiss-v1";
-export const emptyData = () => ({ version: 1, groups: [], players: [] });
+export const emptyData = () => ({ version: 1, groups: [], players: [], removedPlayers: [] });
 const newId = () => crypto.randomUUID();
 
 // ── saving ──
@@ -46,8 +46,10 @@ export function cleanData(raw) {
   const groups = (Array.isArray(raw?.groups) ? raw.groups : [])
     .filter((g) => typeof g?.id === "string" && typeof g.name === "string")
     .map((g) => ({ id: g.id, name: g.name, matchPoints: cleanMatchPoints(g.matchPoints), matches: (Array.isArray(g.matches) ? g.matches : []).map(cleanMatch).filter(Boolean), usePoints: g.usePoints !== false, columns: Array.isArray(g.columns) ? GROUP_COLUMN_KEYS.filter((k) => g.columns.includes(k)) : DEFAULT_GROUP_COLUMNS, tiebreakers: cleanGroupTiebreakers(g.tiebreakers), tournaments: (Array.isArray(g.tournaments) ? g.tournaments : []).map(cleanTournament).filter(Boolean) }));
-  return { version: 1, groups, players: cleanPlayers(raw?.players) };
+  return { version: 1, groups, players: cleanPlayers(raw?.players), removedPlayers: cleanRemoved(raw?.removedPlayers) };
 }
+/** Names taken off the list of players on purpose (lower case). Their games stay; they are not put back on the list by themselves. */
+const cleanRemoved = (list) => [...new Set((Array.isArray(list) ? list : []).filter((n) => typeof n === "string" && n.trim()).map((n) => n.trim().toLowerCase()))];
 /** The saved list of players (no game needed): [{ id, name }], no empty or repeated names. */
 function cleanPlayers(list) {
   const seen = new Set();
@@ -174,27 +176,54 @@ export function addPlayer(data, name) {
   const n = (name ?? "").trim().replace(/\s+/g, " ");
   if (!n) throw new Error("Enter a name.");
   if ((data.players ?? []).some((p) => p.name.toLowerCase() === n.toLowerCase())) throw new Error(`"${n}" is already in the list.`);
-  return { ...data, players: [...(data.players ?? []), { id: newId(), name: n }] };
+  return { ...data, players: [...(data.players ?? []), { id: newId(), name: n }], removedPlayers: (data.removedPlayers ?? []).filter((x) => x !== n.toLowerCase()) };
 }
 /** Puts everybody who played (and is not on the list yet) on the saved list. */
 export function syncPlayers(data) {
   const have = new Set((data.players ?? []).map((p) => p.name.trim().toLowerCase()));
-  const fresh = knownPlayers(data, null).filter((k) => !have.has(k.name.trim().toLowerCase()));
+  const removed = new Set(data.removedPlayers ?? []);
+  const fresh = knownPlayers(data, null).filter((k) => !have.has(k.name.trim().toLowerCase()) && !removed.has(k.name.trim().toLowerCase()));
   return { ...data, players: [...(data.players ?? []), ...fresh.map((k) => ({ id: newId(), name: k.name.trim() }))] };
 }
-/** Renames in the list and in every group (tournaments and games), so the name stays one player. Throws an Error for the user. */
+/** Puts these names on the saved list when they are not there yet, so a player typed anywhere shows up in Players too. */
+export function ensurePlayers(data, names) {
+  const have = new Set((data.players ?? []).map((p) => nameKey(p.name)));
+  const fresh = [];
+  for (const raw of names ?? []) {
+    const n = String(raw ?? "").trim().replace(/\s+/g, " ");
+    if (n && !have.has(nameKey(n)) && !fresh.some((x) => nameKey(x) === nameKey(n))) fresh.push(n);
+  }
+  const used = new Set([...(names ?? [])].map((n) => nameKey(String(n ?? ""))));
+  const removed = (data.removedPlayers ?? []).filter((x) => !used.has(x)); // somebody who plays again is back on the list
+  if (!fresh.length && removed.length === (data.removedPlayers ?? []).length) return data;
+  return { ...data, players: [...(data.players ?? []), ...fresh.map((name) => ({ id: newId(), name }))], removedPlayers: removed };
+}
+/**
+ * Renames one player everywhere in the data: every group (games and tournaments) and the saved list of players.
+ * A player is one person, so a name never differs between places. Throws an Error for the user.
+ */
+export function renameEverywhere(data, oldName, newName) {
+  const to = (newName ?? "").trim().replace(/\s+/g, " ");
+  if (!to) throw new Error("Enter a name.");
+  let next = data;
+  for (const g of data.groups) next = renamePlayer(next, g.id, oldName, to);
+  const list = next.players ?? [];
+  const mine = list.find((p) => nameKey(p.name) === nameKey(oldName));
+  const other = list.find((p) => nameKey(p.name) === nameKey(to) && p !== mine);
+  if (mine && other && nameKey(oldName) !== nameKey(to)) throw new Error(`"${to}" is already in the list of players.`);
+  return { ...next, players: list.map((p) => (p === mine ? { ...p, name: to } : p)) };
+}
+/** Renames a player of the saved list (and, through it, everywhere). */
 export function renameSavedPlayer(data, playerId, newName) {
   const p = (data.players ?? []).find((x) => x.id === playerId);
-  if (!p) return data;
-  const n = (newName ?? "").trim().replace(/\s+/g, " ");
-  if (!n) throw new Error("Enter a name.");
-  if ((data.players ?? []).some((x) => x.id !== playerId && x.name.toLowerCase() === n.toLowerCase())) throw new Error(`"${n}" is already in the list.`);
-  let next = data;
-  for (const g of data.groups) next = renamePlayer(next, g.id, p.name, n);
-  return { ...next, players: next.players.map((x) => (x.id === playerId ? { ...x, name: n } : x)) };
+  return p ? renameEverywhere(data, p.name, newName) : data;
 }
 /** Removes the name from the list only; games and tournaments that already use it stay as they are. */
-export const deleteSavedPlayer = (data, playerId) => ({ ...data, players: (data.players ?? []).filter((p) => p.id !== playerId) });
+export function deleteSavedPlayer(data, playerId) {
+  const p = (data.players ?? []).find((x) => x.id === playerId);
+  if (!p) return data;
+  return { ...data, players: data.players.filter((x) => x.id !== playerId), removedPlayers: [...new Set([...(data.removedPlayers ?? []), p.name.trim().toLowerCase()])] };
+}
 
 // ── group standings ──
 
@@ -211,6 +240,7 @@ export const GROUP_COLUMNS = {
   omw: { label: "OMW%", help: TIEBREAKERS.omw.help },
   buchholz: { label: TIEBREAKERS.buchholz.label, help: TIEBREAKERS.buchholz.help },
   buchholzCut1: { label: "Buchholz cut 1", help: TIEBREAKERS.buchholzCut1.help },
+  medianBuchholz: { label: "Median Buchholz", help: TIEBREAKERS.medianBuchholz.help },
   sonneborn: { label: "Sonneborn-Berger", help: TIEBREAKERS.sonneborn.help },
   headToHead: { label: "H2H", help: TIEBREAKERS.headToHead.help },
   hp: { label: "HP left", help: TIEBREAKERS.hp.help },

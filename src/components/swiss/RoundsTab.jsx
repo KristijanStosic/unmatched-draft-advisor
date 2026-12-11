@@ -1,3 +1,5 @@
+import { heroPickerOptions, mapPickerOptions } from "@/lib/pickerOptions";
+import ImagePicker from "@/components/ImagePicker";
 import { HpSelect } from "./matchParts";
 import { useMemo, useState } from "react";
 import { BYE, byePlayers, canStartPlayoff, isBye, isPlayoff, pairRound, pointsOf, pairingProblems, placePlayer, regularRounds, roundComplete, roundPlayers, totalRounds } from "@/lib/swiss/engine";
@@ -55,11 +57,11 @@ function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChan
           {open && (
             <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <label className="grid gap-1 text-xs text-zinc-400">Hero of {nameOf(board.a)}
-                <select className={SELECT} value={board.heroA} onChange={(e) => onChange({ heroA: e.target.value })}>{heroOptions}</select></label>
+                <ImagePicker options={heroOptions} value={board.heroA} onChange={(v) => onChange({ heroA: v })} wide={false} label="Hero" /></label>
               <label className="grid gap-1 text-xs text-zinc-400">Hero of {nameOf(board.b)}
-                <select className={SELECT} value={board.heroB} onChange={(e) => onChange({ heroB: e.target.value })}>{heroOptions}</select></label>
+                <ImagePicker options={heroOptions} value={board.heroB} onChange={(v) => onChange({ heroB: v })} wide={false} label="Hero" /></label>
               <label className="grid gap-1 text-xs text-zinc-400">Map
-                <select className={SELECT} value={board.map} onChange={(e) => onChange({ map: e.target.value })}>{mapOptions}</select></label>
+                <ImagePicker options={mapOptions} value={board.map} onChange={(v) => onChange({ map: v })} wide={true} label="Map" /></label>
               {[["hp", "Winner's HP left"], ["loserHp", "Loser's HP left"]].map(([key, text]) => (
                 <label key={key} className="grid gap-1 text-xs text-zinc-400">{text}
                   <HpSelect label={text} disabled={!winnerHp} value={board[key] ?? ""} onChange={(v) => onChange({ [key]: v })} /></label>
@@ -93,8 +95,8 @@ export default function RoundsTab({ t, onChange, heroes, maps }) {
   const nameOf = (id) => (id === BYE ? "Bye" : playerName.get(id) ?? "?");
   const heroName = (slug) => heroes.find((h) => h.slug === slug)?.name ?? slug;
   const mapName = (id) => maps.find((m) => m.id === id)?.name ?? id;
-  const heroOptions = useMemo(() => [<option key="" value="">— hero —</option>, ...heroes.map((h) => <option key={h.slug} value={h.slug}>{h.parent ? `↳ ${h.name}` : h.name}</option>)], [heroes]);
-  const mapOptions = useMemo(() => [<option key="" value="">— map —</option>, ...maps.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)], [maps]);
+  const heroOptions = useMemo(() => heroPickerOptions(heroes), [heroes]);
+  const mapOptions = useMemo(() => mapPickerOptions(maps), [maps]);
 
   const fail = (text) => setMessage({ kind: "error", text });
   const setRound = (pairings, extra = {}) => onChange((tour) => ({ ...tour, rounds: tour.rounds.map((r, i) => (i === index ? { ...r, pairings } : r)), ...extra }));

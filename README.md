@@ -244,3 +244,11 @@ U grupi postoji tab **Matches** za partije između dva igrača koje nisu deo nij
 - Swiss na telefonu: partije (Matches i dijalog igrača) se slažu u kartice, standings su kartice ispod 768px, tabela na većim ekranima.
 - Hero Tiers: Include i Exclude imaju izbor sortiranja (podrazumevano, ime A-Z / Z-A, set najstariji / najnoviji prvo).
 - Hero Tiers: lista Mandatory (levo od Include). Heroji iz nje su uvek u draftu, a ostala mesta generator popunjava iz Include liste. Radi za sve generatore i Distribution panel.
+- Swiss bez prijave (kad je online storage uključen): vide se samo grupe, overall standings grupe i dijalog igrača. Sva dugmad za izmenu, brisanje, dodavanje, export i import, kao i sekcije Players i One-day, vidljivi su samo adminu prijavljenom preko Firebase-a. Posetioci vide grupe, Matches (samo pregled) i Overall standings.
+- One-day turniri su javni: svi ih vide i koriste (kreiranje, izmene, export/import), podaci se čuvaju u browseru; admin ih dodatno čuva online (kolekcija swissOneDay), a posetioci online turnire samo čitaju.
+- Igrač je jedna osoba svuda: promena imena (iz dijaloga igrača ili iz taba Players) menja ime u svim grupama, na listi Players i u svim one-day turnirima. Svako novo ime upisano u partiju ili turnir automatski dolazi na listu Players.
+- Brisanje igrača iz Players uklanja samo ime sa liste; sve partije i turniri ostaju, a ime se ne vraća na listu samo od sebe (čuva se u removedPlayers, ulazi u export). Ako igrač ponovo igra novu partiju ili turnir, vraća se na listu.
+
+## Matchup Explorer: 3 vs 3 and image pickers
+- Matchup Explorer has a new "3 vs 3" mode (Hero A–F, all 9 cross matchups), same as 2 vs 2.
+- Every hero/map select now uses `ImagePicker` (`src/components/ImagePicker.jsx`) showing the hero avatar or a map thumbnail next to the name (Swiss forms, tournament boards, player dialog, Explorer). Generator set pickers show avatars/thumbnails too.

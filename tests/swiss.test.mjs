@@ -348,7 +348,7 @@ test("group columns are shown independently of the tie-breakers; Win % is displa
   const rows = groupStandings(g).rows;
   for (const r of rows) {
     assert.equal(r.values.winPct, r.games ? r.wins / r.games : 0);
-    for (const key of ["omw", "buchholz", "sonneborn", "buchholzCut1", "headToHead", "hp", "wins"]) assert.equal(typeof r.values[key], "number");
+    for (const key of ["omw", "buchholz", "sonneborn", "buchholzCut1", "medianBuchholz", "headToHead", "hp", "wins"]) assert.equal(typeof r.values[key], "number");
   }
   // the order does not depend on the columns, Win % never ranks, points always come first
   assert.ok(rows.every((r, i) => i === 0 || rows[i - 1].points >= r.points));
@@ -558,4 +558,48 @@ test("syncPlayers puts everybody who played on the saved list once", async () =>
   d = s.syncPlayers(d);
   assert.deepEqual(d.players.map((p) => p.name).sort(), ["Bo", "ana"]);
   assert.equal(s.syncPlayers(d).players.length, 2);
+});
+
+test("renaming a player changes every group, the saved list and one-day tournaments", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const o = await import("../src/lib/swiss/oneDay.js");
+  let d = s.addGroup(s.emptyData(), "G1");
+  d = s.addGroup(d, "G2");
+  d = s.addMatch(d, d.groups[0].id, { date: "2026-01-01", a: "Mare", b: "Bo", result: "a" });
+  d = s.addMatch(d, d.groups[1].id, { date: "2026-01-02", a: "Cy", b: "Mare", result: "b" });
+  d = s.addPlayer(d, "Mare");
+  d = s.renameEverywhere(d, "Mare", "Marko");
+  assert.equal(d.groups[0].matches[0].a, "Marko");
+  assert.equal(d.groups[1].matches[0].b, "Marko");
+  assert.equal(d.players[0].name, "Marko");
+  d = s.renameSavedPlayer(d, d.players[0].id, "Mare2");
+  assert.equal(d.groups[1].matches[0].b, "Mare2");
+  const r = o.addOneDay(o.cleanOneDay(null), { name: "T", playerNames: ["Mare2", "B", "C", "D"], roundsInput: "" });
+  const next = o.renameInOneDay(r.data, "Mare2", "Mare3");
+  assert.ok(next.tournaments[0].players.some((p) => p.name === "Mare3"));
+  assert.equal(o.renameInOneDay(r.data, "Nobody", "X"), r.data);
+});
+
+test("ensurePlayers adds only new names to the saved list", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addPlayer(s.emptyData(), "Ana");
+  d = s.ensurePlayers(d, ["ana", " Bo ", "Bo", "Cy"]);
+  assert.deepEqual(d.players.map((p) => p.name), ["Ana", "Bo", "Cy"]);
+  assert.equal(s.ensurePlayers(d, ["Bo"]), d);
+});
+
+test("removing a player from the list keeps all games and does not bring the name back by itself", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  d = s.addMatch(d, d.groups[0].id, { date: "2026-01-01", a: "Ana", b: "Bo", result: "a" });
+  d = s.syncPlayers(d);
+  assert.equal(d.players.length, 2);
+  d = s.deleteSavedPlayer(d, d.players.find((p) => p.name === "Ana").id);
+  assert.equal(d.groups[0].matches.length, 1);
+  assert.equal(d.groups[0].matches[0].a, "Ana");
+  assert.equal(s.syncPlayers(d).players.length, 1);
+  assert.equal(s.cleanData(JSON.parse(JSON.stringify(d))).removedPlayers[0], "ana");
+  d = s.ensurePlayers(d, ["Ana"]); // plays again
+  assert.equal(d.players.length, 2);
+  assert.equal(d.removedPlayers.length, 0);
 });

@@ -41,7 +41,7 @@ export function Side({ name, hero, hp, winner, size = 32 }) {
       <Avatar hero={hero} size={size} />
       <span className="min-w-0 leading-tight">
         <span className={`block break-words font-semibold sm:truncate ${winner ? "text-emerald-300" : "text-zinc-100"}`} title={name}>{name}</span>
-        {hero && <span className="block break-words text-sm text-zinc-400 sm:truncate" title={hero.name}>({hero.name})</span>}
+        {hero && <span className="block break-words text-sm text-zinc-400" title={hero.name}>({hero.name})</span>}
       </span>
       <span className={`inline-flex items-center gap-1 text-base font-semibold tabular-nums ${winner ? "text-amber-300" : "text-rose-300"}`} title={hasHp ? "HP left" : winner ? "Winner" : "Loser"}>
         {mark}{hasHp && signed(hp)}

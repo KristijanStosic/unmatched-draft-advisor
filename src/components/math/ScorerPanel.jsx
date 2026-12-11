@@ -1,3 +1,4 @@
+import HeroName from "@/components/HeroName";
 import { useMemo, useState } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -45,7 +46,7 @@ export default function ScorerPanel({ heroes, scorer, nameOf }) {
         <ul className="flex flex-wrap gap-2">
           {roster.map((slug) => (
             <li key={slug} className="flex items-center gap-1 rounded-full border border-zinc-700 bg-zinc-900 py-0.5 pr-1 pl-3 text-sm">
-              {nameOf(slug)}
+              <HeroName slug={slug} name={nameOf(slug)} size={20} />
               <button type="button" aria-label={`Remove ${nameOf(slug)}`} className="cursor-pointer rounded-full p-1 hover:bg-zinc-700" onClick={() => change(roster.filter((s) => s !== slug))}><X className="size-3" /></button>
             </li>
           ))}
@@ -73,7 +74,7 @@ export default function ScorerPanel({ heroes, scorer, nameOf }) {
             {split.map((tier) => (
               <Card key={tier.label}>
                 <h3 className="mb-2 font-bold text-amber-300">{tier.label} <span className="text-sm font-normal text-zinc-400">{tier.heroes.length} heroes</span></h3>
-                <ul className="space-y-0.5 text-sm">{tier.heroes.map(({ hero, points }) => <li key={hero} className="flex justify-between gap-2"><span className="truncate">{nameOf(hero)}</span><span className="tabular-nums text-zinc-400">{points.toFixed(2)}</span></li>)}</ul>
+                <ul className="space-y-0.5 text-sm">{tier.heroes.map(({ hero, points }) => <li key={hero} className="flex justify-between gap-2"><HeroName slug={hero} name={nameOf(hero)} size={20} /><span className="tabular-nums text-zinc-400">{points.toFixed(2)}</span></li>)}</ul>
               </Card>
             ))}
           </div>

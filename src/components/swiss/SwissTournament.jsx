@@ -3,14 +3,14 @@ import { Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import matchupMaps from "@/data/matchupMaps.json";
 import { groupVariants } from "@/lib/heroGroups";
-import { addPlayer, syncPlayers, deleteSavedPlayer, renameSavedPlayer, renamePlayer, setPairingDetails, addGroup, addMatch, deleteMatch, updateMatch, setMatchPoints, addTournament, deleteGroup, deleteTournament, exportJson, importJson, knownPlayers, loadData, renameGroup, saveData, setGroupColumns, setGroupUsePoints, setGroupTiebreakers, updateTournament } from "@/lib/swiss/store";
+import { addPlayer, syncPlayers, deleteSavedPlayer, ensurePlayers, renameEverywhere, setPairingDetails, addGroup, addMatch, deleteMatch, updateMatch, setMatchPoints, addTournament, deleteGroup, deleteTournament, exportJson, importJson, knownPlayers, loadData, renameGroup, saveData, setGroupColumns, setGroupUsePoints, setGroupTiebreakers, updateTournament } from "@/lib/swiss/store";
 import CloudBar from "./CloudBar";
 import GroupView, { NewTournament } from "./GroupView";
 import TournamentView from "./TournamentView";
 import PlayersPanel from "./PlayersPanel";
 import useCloudSync from "./useCloudSync";
 import useOneDay from "./useOneDay";
-import { addOneDay, deleteOneDay, exportOneDay, importOneDay, updateOneDay } from "@/lib/swiss/oneDay";
+import { addOneDay, deleteOneDay, exportOneDay, importOneDay, renameInOneDay, updateOneDay } from "@/lib/swiss/oneDay";
 
 import { Btn, Message, Panel, Tabs } from "./ui";
 
@@ -34,24 +34,25 @@ export default function SwissTournament({ allHeroes, heroes }) {
   const cloud = useCloudSync({ dataRef, apply: setData });
   const oneDay = useOneDay({ client: cloud.client, signedIn: cloud.signedIn });
   const [oneDayId, setOneDayId] = useState(null);
-  const oneDayTournament = oneDay.list.find((t) => t.id === oneDayId) ?? null;
+  const oneDayTournament = oneDay.list.find((t) => t.id === oneDayId) ?? null; // one-day tournaments are public: everybody can open and use them
   const allKnown = useMemo(() => knownPlayers(data, null), [data]);
   const playerStats = useMemo(() => new Map(allKnown.map((k) => [k.name.toLowerCase(), k])), [allKnown]);
-  const missingPlayers = useMemo(() => { const have = new Set((data.players ?? []).map((p) => p.name.toLowerCase())); return allKnown.filter((k) => !have.has(k.name.toLowerCase())).length; }, [allKnown, data.players]);
+  const missingPlayers = useMemo(() => syncPlayers(data).players.length - (data.players ?? []).length, [data]);
 
   const heroList = useMemo(() => groupVariants([...(allHeroes?.length ? allHeroes : heroes)].sort((a, b) => a.name.localeCompare(b.name))), [allHeroes, heroes]);
   const known = useMemo(() => knownPlayers(data, groupId), [data, groupId]);
-  const group = data.groups.find((g) => g.id === groupId) ?? null;
-  const tournament = group?.tournaments.find((t) => t.id === tournamentId) ?? null;
-
   const readOnly = cloud.enabled && !cloud.signedIn; // with online storage set up, only the signed-in admin edits
+  const canEdit = !readOnly; // everybody else only sees the groups, their overall standings and the games of a player
+  const group = data.groups.find((g) => g.id === groupId) ?? null;
+  const tournament = canEdit ? group?.tournaments.find((t) => t.id === tournamentId) ?? null : null;
   const change = (fn) => {
     if (readOnly) {
       const message = "Read only: sign in as admin (Online storage bar) to change data.";
       setNote({ kind: "error", text: message });
       throw new Error(message);
     }
-    const next = fn(dataRef.current);
+    const made = fn(dataRef.current);
+    const next = syncPlayers(made).players.length === (made.players ?? []).length ? made : syncPlayers(made); // anybody who plays shows up in Players too
     dataRef.current = next;
     setData(next);
     setSaveFailed(!saveData(next));
@@ -66,12 +67,13 @@ export default function SwissTournament({ allHeroes, heroes }) {
   };
   const createTournament = (input) => {
     const { data: next, tournament: created } = addTournament(dataRef.current, group.id, input);
-    change(() => next);
+    change(() => ensurePlayers(next, created.players.map((p) => p.name)));
     setTournamentId(created.id);
   };
   const createOneDay = (input) => {
     const { data: next, tournament } = addOneDay({ tournaments: oneDay.list }, input);
     oneDay.change(() => next);
+    if (canEdit) change((d) => ensurePlayers(d, tournament.players.map((p) => p.name)));
     setOneDayId(tournament.id);
   };
   const importOneDayFile = async (event) => {
@@ -86,6 +88,13 @@ export default function SwissTournament({ allHeroes, heroes }) {
     } catch (e) {
       setOneDayNote({ kind: "error", text: e.message });
     }
+  };
+  // One player, one name: a rename changes every group, the list of players and every one-day tournament.
+  const renameEverywhereNow = (from, to) => {
+    change((d) => renameEverywhere(d, from, to));
+    const current = { tournaments: oneDay.list };
+    const next = renameInOneDay(current, from, to);
+    if (next !== current) oneDay.change(() => next);
   };
   const removeGroup = () => {
     change((d) => deleteGroup(d, group.id));
@@ -113,14 +122,14 @@ export default function SwissTournament({ allHeroes, heroes }) {
     <div className="space-y-5">
       {saveFailed && <p role="alert" className="text-rose-300">Could not save in this browser. Use Export backup to keep your data.</p>}
       <CloudBar cloud={cloud} />
-      {readOnly && <p role="status" className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">View only. Sign in as admin above to add or change anything.</p>}
-      <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
+      {readOnly && <p role="status" className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">View only: groups, their overall standings and the games of each player. Sign in as admin above to see everything and to add or change data.</p>}
+      {canEdit && <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
         <span>{cloud.enabled ? "Also saved in this browser." : "Saved automatically in this browser."}</span>
         <Btn type="button" onClick={() => download("swiss-tournaments-backup.json", exportJson(data), "application/json")}>Export backup</Btn>
         <Btn type="button" onClick={() => fileInput.current?.click()}>Import backup</Btn>
         <input ref={fileInput} type="file" accept="application/json,.json" hidden onChange={importFile} />
         <Message kind={note.kind}>{note.text}</Message>
-      </div>
+      </div>}
 
       {oneDayTournament && (
         <div className="space-y-3">
@@ -137,16 +146,16 @@ export default function SwissTournament({ allHeroes, heroes }) {
 
       {!oneDayTournament && !group && (
         <div className="space-y-4">
-          <Tabs label="Swiss sections" value={section} onChange={setSection} tabs={[["groups", `Groups (${data.groups.length})`], ["players", `Players (${(data.players ?? []).length})`], ["oneday", `One-day tournaments (${oneDay.list.length})`]]} />
-          {section === "groups" && (
+          <Tabs label="Swiss sections" value={canEdit ? section : (section === "oneday" ? "oneday" : "groups")} onChange={setSection} tabs={[["groups", `Groups (${data.groups.length})`], ...(canEdit ? [["players", `Players (${(data.players ?? []).length})`]] : []), ["oneday", `One-day tournaments (${oneDay.list.length})`]]} />
+          {(canEdit ? section === "groups" : section !== "oneday") && (
             <div className="space-y-4">
-          <Panel>
+          {canEdit && <Panel>
             <form onSubmit={createGroup} className="flex flex-wrap items-end gap-3">
               <label className="grid gap-1.5 text-sm text-zinc-300">New group
                 <Input value={newGroup} placeholder="e.g. Winter league" onChange={(e) => setNewGroup(e.target.value)} className="w-64 border-zinc-700 bg-zinc-950" /></label>
               <Btn type="submit" disabled={!newGroup.trim()}><Plus className="size-4" aria-hidden="true" /> Create group</Btn>
             </form>
-          </Panel>
+          </Panel>}
           {!data.groups.length && <p className="text-zinc-400">No groups yet. A group holds several tournaments and adds their standings together.</p>}
           <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
             {data.groups.map((g) => (
@@ -160,16 +169,16 @@ export default function SwissTournament({ allHeroes, heroes }) {
           </ul>
             </div>
           )}
-          {section === "players" && (
+          {canEdit && section === "players" && (
             <div className="space-y-4">
-          <PlayersPanel players={data.players ?? []} stats={playerStats} missing={missingPlayers} onSync={() => change((d) => syncPlayers(d))} onAdd={(n) => change((d) => addPlayer(d, n))} onRename={(id, n) => change((d) => renameSavedPlayer(d, id, n))} onDelete={(id) => change((d) => deleteSavedPlayer(d, id))} />
+          <PlayersPanel players={data.players ?? []} stats={playerStats} missing={missingPlayers} onSync={() => change((d) => syncPlayers(d))} onAdd={(n) => change((d) => addPlayer(d, n))} onRename={(id, n) => renameEverywhereNow((data.players ?? []).find((p) => p.id === id)?.name ?? "", n)} onDelete={(id) => change((d) => deleteSavedPlayer(d, id))} />
             </div>
           )}
           {section === "oneday" && (
             <div className="space-y-4">
           <Panel className="space-y-3">
             <h3 className="font-semibold">One-day tournaments ({oneDay.list.length})</h3>
-            <p className="text-sm text-zinc-400">Tournaments that stand on their own, outside any group. They work like the others and are saved in this browser and, when online storage is on, in their own online collection.</p>
+            <p className="text-sm text-zinc-400">Tournaments that stand on their own, outside any group. Everybody can create and use them, they are not part of any group or overall standings. Your changes are saved in this browser, so you can leave a tournament and come back. The admin also saves them online.</p>
             {oneDay.status.text && <Message kind={oneDay.status.kind === "error" ? "error" : "ok"}>{oneDay.status.text}</Message>}
             {oneDay.list.length > 0 && (
               <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
@@ -196,7 +205,7 @@ export default function SwissTournament({ allHeroes, heroes }) {
       )}
 
       {!oneDayTournament && group && !tournament && (
-        <GroupView group={group} known={known} heroes={heroList} maps={MAPS} onAddMatch={(m) => change((d) => addMatch(d, group.id, m))} onUpdateMatch={(id, m) => change((d) => updateMatch(d, group.id, id, m))} onDeleteMatch={(id) => change((d) => deleteMatch(d, group.id, id))} onRenamePlayer={(from, to) => change((d) => renamePlayer(d, group.id, from, to))} onUpdatePairing={(tid, pid, det) => change((d) => setPairingDetails(d, group.id, tid, pid, det))} onMatchPoints={(p) => change((d) => setMatchPoints(d, group.id, p))} onUsePoints={(on) => change((d) => setGroupUsePoints(d, group.id, on))} onColumns={(list) => change((d) => setGroupColumns(d, group.id, list))} onTiebreakers={(list) => change((d) => setGroupTiebreakers(d, group.id, list))} onBack={() => setGroupId(null)} onOpen={setTournamentId} onCreate={createTournament}
+        <GroupView canEdit={canEdit} group={group} known={known} heroes={heroList} maps={MAPS} onAddMatch={(m) => change((d) => ensurePlayers(addMatch(d, group.id, m), [m.a, m.b]))} onUpdateMatch={(id, m) => change((d) => updateMatch(d, group.id, id, m))} onDeleteMatch={(id) => change((d) => deleteMatch(d, group.id, id))} onRenamePlayer={renameEverywhereNow} onUpdatePairing={(tid, pid, det) => change((d) => setPairingDetails(d, group.id, tid, pid, det))} onMatchPoints={(p) => change((d) => setMatchPoints(d, group.id, p))} onUsePoints={(on) => change((d) => setGroupUsePoints(d, group.id, on))} onColumns={(list) => change((d) => setGroupColumns(d, group.id, list))} onTiebreakers={(list) => change((d) => setGroupTiebreakers(d, group.id, list))} onBack={() => setGroupId(null)} onOpen={setTournamentId} onCreate={createTournament}
           onRename={(name) => change((d) => renameGroup(d, group.id, name))} onDelete={removeGroup} />
       )}
 

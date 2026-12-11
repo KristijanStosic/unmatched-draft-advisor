@@ -80,8 +80,9 @@ export function NewTournament({ onCreate, known }) {
   );
 }
 
-export default function GroupView({ group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onRenamePlayer, onUpdatePairing, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onRename, onDelete }) {
-  const [tab, setTab] = useState("tournaments");
+export default function GroupView({ canEdit = true, group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onRenamePlayer, onUpdatePairing, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onRename, onDelete }) {
+  const [chosenTab, setTab] = useState("tournaments");
+  const tab = canEdit || chosenTab !== "tournaments" ? chosenTab : "total"; // viewers get the games and the overall standings only
   const [renaming, setRenaming] = useState(null);
   const [player, setPlayer] = useState(null);
   const total = useMemo(() => groupStandings(group), [group]);
@@ -95,7 +96,7 @@ export default function GroupView({ group, known, heroes, maps, onAddMatch, onUp
         {renaming === null ? (
           <>
             <h2 className="text-xl font-bold">{group.name}</h2>
-            <Btn type="button" onClick={() => setRenaming(group.name)}>Rename</Btn>
+            {canEdit && <Btn type="button" onClick={() => setRenaming(group.name)}>Rename</Btn>}
           </>
         ) : (
           <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (renaming.trim()) onRename(renaming.trim()); setRenaming(null); }}>
@@ -104,10 +105,10 @@ export default function GroupView({ group, known, heroes, maps, onAddMatch, onUp
             <Btn type="button" variant="ghost" onClick={() => setRenaming(null)}>Cancel</Btn>
           </form>
         )}
-        <ConfirmButton label="Delete group" confirmLabel={`Click again: delete ${group.tournaments.length} tournaments`} onConfirm={onDelete} className="ml-auto" />
+        {canEdit && <ConfirmButton label="Delete group" confirmLabel={`Click again: delete ${group.tournaments.length} tournaments`} onConfirm={onDelete} className="ml-auto" />}
       </div>
       </div>
-      <Tabs label="Group" value={tab} onChange={setTab} tabs={[["tournaments", `Tournaments (${group.tournaments.length})`], ["matches", `Matches (${groupGames(group).length})`], ["total", "Overall standings"]]} />
+      <Tabs label="Group" value={tab} onChange={setTab} tabs={[...(canEdit ? [["tournaments", `Tournaments (${group.tournaments.length})`]] : []), ["matches", `Matches (${groupGames(group).length})`], ["total", "Overall standings"]]} />
 
       {tab === "tournaments" && (
         <div className="space-y-4">
@@ -127,7 +128,7 @@ export default function GroupView({ group, known, heroes, maps, onAddMatch, onUp
       )}
 
       {tab === "matches" && (
-        <MatchesTab group={group} known={known} heroes={heroes} maps={maps} onAdd={onAddMatch} onUpdate={onUpdateMatch} onDelete={onDeleteMatch} onUpdatePairing={onUpdatePairing} onPoints={onMatchPoints}>
+        <MatchesTab canEdit={canEdit} group={group} known={known} heroes={heroes} maps={maps} onAdd={onAddMatch} onUpdate={onUpdateMatch} onDelete={onDeleteMatch} onUpdatePairing={onUpdatePairing} onPoints={onMatchPoints}>
           <OverallTable group={group} rows={total.rows} onPlayer={setPlayer} />
         </MatchesTab>
       )}
@@ -135,10 +136,10 @@ export default function GroupView({ group, known, heroes, maps, onAddMatch, onUp
       {tab === "total" && (
         <div className="space-y-3">
           <OverallTable group={group} rows={total.rows} onPlayer={setPlayer} />
-          <details open={hasTies || undefined} className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
+          {canEdit && <details open={hasTies || undefined} className="rounded-xl border border-zinc-800 bg-zinc-900 p-4">
             <summary className="cursor-pointer font-semibold">Columns and tie-breakers of this table{hasTies ? " (some players share a place)" : ""}</summary>
             <fieldset className="mt-3 space-y-2">
-              <legend className="text-sm text-zinc-400">Columns shown. This only changes what you see; the order of the table comes from Points and the tie-breakers below, even when their columns are hidden.</legend>
+              <legend className="text-sm text-zinc-400">Columns shown. This only changes what you see; the order of the table comes from Points and the checked tie-breakers below; a checked tie-breaker's column is always shown.</legend>
               <div className="flex flex-wrap gap-x-4 gap-y-1">
                 {Object.keys(GROUP_COLUMNS).map((k) => (
                   <label key={k} title={GROUP_COLUMNS[k].help} className="flex cursor-pointer items-center gap-2 text-sm"><input type="checkbox" className="size-4 accent-amber-400" checked={shown.includes(k)} onChange={() => onColumns(Object.keys(GROUP_COLUMNS).filter((c) => (c === k ? !shown.includes(k) : shown.includes(c))))} />{GROUP_COLUMNS[k].label}</label>
@@ -146,10 +147,10 @@ export default function GroupView({ group, known, heroes, maps, onAddMatch, onUp
               </div>
             </fieldset>
             <div className="mt-4"><TiebreakerEditor catalog={TIEBREAKERS} value={groupTiebreakers(group)} onChange={onTiebreakers} pointsOn={group.usePoints !== false} onPointsChange={onUsePoints} intro="The same tie-breakers as in a tournament, counted over all tournaments of the group. Players with equal total points are ordered by the checked ones, from the top down." /></div>
-          </details>
+          </details>}
         </div>
       )}
-      <PlayerDialog group={group} name={player} known={known} heroes={heroes} maps={maps} onClose={() => setPlayer(null)}
+      <PlayerDialog canEdit={canEdit} group={group} name={player} known={known} heroes={heroes} maps={maps} onClose={() => setPlayer(null)}
         onRename={(from, to) => { onRenamePlayer(from, to); setPlayer(to.trim()); }} onUpdateMatch={onUpdateMatch} onDeleteMatch={onDeleteMatch} onUpdatePairing={onUpdatePairing} />
     </div>
   );

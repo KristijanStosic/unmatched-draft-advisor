@@ -53,7 +53,7 @@ export default function useOneDay({ client, signedIn }) {
     apply(next);
     if (!client.enabled) return;
     flag(DIRTY, true);
-    if (!signedIn) { setStatus({ kind: "error", text: "Not saved online. Sign in to save." }); return; }
+    if (!signedIn) { setStatus({ kind: "saved", text: "Your changes are saved in this browser only." }); return; }
     clearTimeout(timer.current);
     timer.current = setTimeout(push, 700);
   };

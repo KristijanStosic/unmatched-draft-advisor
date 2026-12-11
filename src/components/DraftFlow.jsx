@@ -1,3 +1,4 @@
+import HeroName from "@/components/HeroName";
 import MatchupRating from '@/components/MatchupRating';
 import { matchupRating } from "@/lib/matchupRating";
 import { useEffect, useMemo, useState } from "react";
@@ -351,7 +352,7 @@ export default function DraftFlow({
                   {heroes.filter((h) => available.includes(h.slug) && h.name.toLowerCase().includes(search.toLowerCase())).map((h) => (
                     <Button key={h.slug} variant="outline" aria-pressed={manualBans.includes(h.slug)}
                       onClick={() => setManualBans((old) => old.includes(h.slug) ? old.filter((s) => s !== h.slug) : [...old, h.slug])}>
-                      {manualBans.includes(h.slug) ? "Banned: " : ""}{h.name}
+                      {manualBans.includes(h.slug) ? "Banned: " : ""}<HeroName slug={h.slug} name={h.name} fallback={h.image} size={20} />
                     </Button>
                   ))}
                 </div>
@@ -444,7 +445,7 @@ export default function DraftFlow({
           <details className="rounded border border-zinc-800 p-3">
             <summary className="cursor-pointer">Active draft statistics ({pool.length} heroes)</summary>
             <div className="mt-2 grid gap-1 sm:grid-cols-2 lg:grid-cols-3">
-              {rosterStats.map((h) => <p key={h.slug} className="text-sm">{h.name}: {pct(h.winRate)} · {h.games} games</p>)}
+              {rosterStats.map((h) => <p key={h.slug} className="flex items-center gap-1 text-sm"><HeroName slug={h.slug} name={h.name} fallback={h.image} size={20} />: {pct(h.winRate)} · {h.games} games</p>)}
             </div>
           </details>
           <div className="grid gap-3 sm:grid-cols-2">

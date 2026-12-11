@@ -1,4 +1,4 @@
-import { GROUP_COLUMNS, groupColumns } from "@/lib/swiss/store";
+import { GROUP_COLUMNS, groupColumns, groupTiebreakers } from "@/lib/swiss/store";
 
 import { fmt } from "@/components/swiss/uiHelpers";
 const PERCENT = new Set(["winPct", "omw"]);
@@ -12,7 +12,7 @@ const cell = (key, r) => {
 
 /* The overall (final) standings of a group: `rows` come from groupStandings, the columns from the group's settings. */
 export default function OverallTable({ group, rows, onPlayer }) {
-  const shown = Object.keys(GROUP_COLUMNS).filter((k) => groupColumns(group).includes(k));
+  const shown = Object.keys(GROUP_COLUMNS).filter((k) => groupColumns(group).includes(k) || groupTiebreakers(group).includes(k)); // a tie-breaker that ranks is always shown, so the order can be read from the table
   if (!rows.length) return <p className="text-zinc-400">Standings appear once a tournament in this group has a round, or a game is recorded.</p>;
   return (
     <div className="space-y-2">

@@ -1,8 +1,8 @@
+import ImagePicker from "@/components/ImagePicker";
 import { useState } from "react";
 import { Btn } from "./ui";
 import { HpSelect } from "./matchParts";
 
-import { SELECT } from "@/components/swiss/uiHelpers";
 /* Heroes, map and HP of one tournament game (the result and the pairing are changed in the tournament itself). m: { a, b, result, heroA, heroB, map, hp, loserHp }. */
 export default function PairingEditor({ m, heroOptions, mapOptions, onSave, onCancel }) {
   const [d, setD] = useState({ heroA: m.heroA ?? "", heroB: m.heroB ?? "", map: m.map ?? "", hp: m.hp ?? "", loserHp: m.loserHp ?? "" });
@@ -12,9 +12,9 @@ export default function PairingEditor({ m, heroOptions, mapOptions, onSave, onCa
     <div className="space-y-3">
       <p className="text-sm text-zinc-400">The result and the pairing are changed in the tournament itself (Rounds tab). Here you can change the heroes, the map and the HP.</p>
       <div className="grid gap-3 sm:grid-cols-3">
-        <label className="grid gap-1 text-sm text-zinc-400">Hero of {m.a}<select className={SELECT} value={d.heroA} onChange={(e) => set({ heroA: e.target.value })}>{heroOptions}</select></label>
-        <label className="grid gap-1 text-sm text-zinc-400">Hero of {m.b}<select className={SELECT} value={d.heroB} onChange={(e) => set({ heroB: e.target.value })}>{heroOptions}</select></label>
-        <label className="grid gap-1 text-sm text-zinc-400">Map<select className={SELECT} value={d.map} onChange={(e) => set({ map: e.target.value })}>{mapOptions}</select></label>
+        <label className="grid gap-1 text-sm text-zinc-400">Hero of {m.a}<ImagePicker options={heroOptions} value={d.heroA} onChange={(v) => set({ heroA: v })} wide={false} label="Hero" /></label>
+        <label className="grid gap-1 text-sm text-zinc-400">Hero of {m.b}<ImagePicker options={heroOptions} value={d.heroB} onChange={(v) => set({ heroB: v })} wide={false} label="Hero" /></label>
+        <label className="grid gap-1 text-sm text-zinc-400">Map<ImagePicker options={mapOptions} value={d.map} onChange={(v) => set({ map: v })} wide={true} label="Map" /></label>
         <label className="grid gap-1 text-sm text-zinc-400">HP left, {winner} (winner)<HpSelect label={`HP left, ${winner}`} value={d.hp} onChange={(v) => set({ hp: v })} /></label>
         <label className="grid gap-1 text-sm text-zinc-400">HP left, {loser}<HpSelect label={`HP left, ${loser}`} value={d.loserHp} onChange={(v) => set({ loserHp: v })} /></label>
       </div>

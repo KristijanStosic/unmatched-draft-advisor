@@ -1,3 +1,4 @@
+import HeroName from "@/components/HeroName";
 import { useState } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -61,7 +62,7 @@ export default function MatchupsPanel({ heroes, custom, setCustom, loadedWr, nam
       <ul className="space-y-1">
         {custom.map((m) => (
           <li key={`${m.a}|${m.b}`} className="flex flex-wrap items-center gap-x-3 rounded-lg border border-zinc-800 bg-zinc-950/60 px-3 py-2 text-sm">
-            <span className="font-semibold">{nameOf(m.a)} vs {nameOf(m.b)}</span>
+            <span className="flex flex-wrap items-center gap-x-2 font-semibold"><HeroName slug={m.a} name={nameOf(m.a)} /><span className="font-normal text-zinc-500">vs</span><HeroName slug={m.b} name={nameOf(m.b)} /></span>
             <span>{describe(m)}</span>
             <span className="text-zinc-500">(loaded: {describe(loadedWr(m.a, m.b))})</span>
             <Button type="button" size="icon" variant="ghost" className="ml-auto cursor-pointer" aria-label="Remove matchup" onClick={() => setCustom(custom.filter((x) => x !== m))}><X className="size-4" /></Button>

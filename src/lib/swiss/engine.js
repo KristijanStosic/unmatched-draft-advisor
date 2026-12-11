@@ -13,6 +13,7 @@ export const TIEBREAKERS = {
   buchholz: { label: "Buchholz", help: "Sum of the points of everyone you played." },
   sonneborn: { label: "Sonneborn-Berger", help: "Sum of the points of the opponents you beat." },
   buchholzCut1: { label: "Buchholz cut 1", help: "Buchholz without your weakest opponent." },
+  medianBuchholz: { label: "Median Buchholz", help: "Buchholz without your best and your weakest opponent (with fewer than three opponents nothing is dropped)." },
   hp: { label: "HP left", help: "Total HP you finished with in your wins." },
   headToHead: { label: "Head-to-head", help: "Points in the games between the tied players." },
   wins: { label: "Wins", help: "Number of games won (a bye is not a win)." },
@@ -119,6 +120,10 @@ function tiebreakValue(key, s, stats, group) {
       const opp = s.games.map((g) => stats.get(g.opp).points).sort((a, b) => a - b);
       return opp.slice(opp.length > 1 ? 1 : 0).reduce((sum, v) => sum + v, 0);
     }
+    case "medianBuchholz": {
+      const opp = s.games.map((g) => stats.get(g.opp).points).sort((a, b) => a - b);
+      return (opp.length > 2 ? opp.slice(1, -1) : opp).reduce((sum, v) => sum + v, 0);
+    }
     case "hp": return s.hp;
     case "wins": return s.wins;
     default: return 0;
@@ -126,17 +131,18 @@ function tiebreakValue(key, s, stats, group) {
 }
 
 // Splits `group` (tied so far) by each tie-breaker in turn; returns the groups that stay tied, best first.
-function breakTies(group, criteria, stats) {
+function breakTies(group, criteria, stats, shown) {
   if (group.length < 2 || !criteria.length) return [group];
   const [key, ...rest] = criteria;
   const valued = group.map((s) => ({ s, v: tiebreakValue(key, s, stats, group) })).sort((x, y) => y.v - x.v);
+  if (key === "headToHead") valued.forEach(({ s, v }) => shown.set(s.id, v)); // remember the value that was actually compared, among the players tied at that step
   const parts = [];
   for (const item of valued) {
     const last = parts.at(-1);
     if (last && Math.abs(last.v - item.v) < 1e-9) last.items.push(item.s);
     else parts.push({ v: item.v, items: [item.s] });
   }
-  return parts.flatMap((part) => breakTies(part.items, rest, stats));
+  return parts.flatMap((part) => breakTies(part.items, rest, stats, shown));
 }
 
 /**
@@ -162,12 +168,13 @@ export function rankPlayers(stats, criteria, extra = [], usePoints = true) {
     else groups.push([s]);
   }
   const rows = [];
-  for (const tied of groups.flatMap((g) => breakTies(g, criteria, stats))) {
+  const h2h = new Map();
+  for (const tied of groups.flatMap((g) => breakTies(g, criteria, stats, h2h))) {
     const rank = rows.length + 1;
     [...tied].sort((a, b) => a.name.localeCompare(b.name)).forEach((s) => {
       rows.push({
         ...s, rank, tied: tied.length > 1,
-        values: Object.fromEntries(keys.map((key) => [key, tiebreakValue(key, s, stats, tied)])),
+        values: Object.fromEntries(keys.map((key) => [key, key === "headToHead" && h2h.has(s.id) ? h2h.get(s.id) : tiebreakValue(key, s, stats, tied)])),
       });
     });
   }

@@ -1,3 +1,4 @@
+import HeroName from "@/components/HeroName";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { GENERATORS, createContext, tallyRosters } from "@/lib/draftGenerators";
@@ -156,7 +157,7 @@ export default function DistributionPanel({ pool, mandatory = [], defaultCount, 
           <ul className="space-y-2">
             {rows.map((h) => (
               <li key={h} className="grid grid-cols-[8rem_1fr] items-center gap-3 text-sm sm:grid-cols-[12rem_1fr]">
-                <span className="truncate">{nameOf(h)}</span>
+                <HeroName slug={h} name={nameOf(h)} size={20} />
                 <div className="space-y-0.5">
                   {result.generators.map((g) => {
                     const v = diff ? result.rate[g][h] - result.uniform : result.rate[g][h];

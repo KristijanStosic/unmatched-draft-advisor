@@ -1,3 +1,4 @@
+import HeroName from "@/components/HeroName";
 import { useState } from "react";
 import { groupVariants, heroLabel } from "@/lib/heroGroups";
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
@@ -92,7 +93,7 @@ export default function StatisticsDialog({
               {rows.map((h, i) => (
                 <tr key={h.slug} className="border-t border-zinc-800 hover:bg-zinc-900">
                   <td className="p-2 text-zinc-500">{i + 1}</td>
-                  <td className={`p-2 font-medium ${h.parent ? "pl-6 text-zinc-300" : ""}`}>{heroLabel(h)}</td>
+                  <td className={`p-2 font-medium ${h.parent ? "pl-6 text-zinc-300" : ""}`}><HeroName slug={h.slug} name={heroLabel(h)} fallback={h.image} /></td>
                   <td
                     className={`p-2 text-right font-semibold ${h.winRate >= 55 ? "text-emerald-400" : ""}`}
                   >

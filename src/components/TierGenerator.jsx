@@ -58,17 +58,16 @@ const HeroBox = memo(function HeroBox({ title, letter, tone, heroes, selected, o
   }, [heroes, sortId]);
   return (
     <section aria-label={`${title} heroes`} className="flex min-w-0 flex-1 flex-col rounded-xl border border-zinc-800 bg-zinc-950/60">
-      <header className="flex flex-wrap items-center gap-2 border-b border-zinc-800 p-3">
-        <span className={`grid size-7 place-items-center rounded-md text-sm font-black ${tone}`} aria-hidden="true">{letter}</span>
-        <h2 className="font-bold">{title}</h2>
-        <span className="text-sm text-zinc-400">{heroes.length} heroes</span>
-        <label className="flex items-center gap-1.5 text-sm text-zinc-400">
-          <span className="sr-only sm:not-sr-only">Sort</span>
+      <header className="space-y-2 border-b border-zinc-800 p-3">
+        <div className="flex items-center gap-2">
+          <span className={`grid size-7 place-items-center rounded-md text-sm font-black ${tone}`} aria-hidden="true">{letter}</span>
+          <h2 className="font-bold">{title}</h2>
+          <span className="text-sm text-zinc-400">{heroes.length} heroes</span>
+        </div>
+        <div className="flex flex-wrap items-center gap-1">
           <select value={sortId} onChange={(e) => setSortId(e.target.value)} aria-label={`Sort ${title} heroes`} className="h-8 cursor-pointer rounded-md border border-zinc-700 bg-zinc-900 px-2 text-sm text-zinc-100">
             {SORTS.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
           </select>
-        </label>
-        <div className="ml-auto flex gap-1">
           <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={onSelectAll} disabled={!heroes.length}>Select all</Button>
           <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={onClear} disabled={!heroes.some((h) => selected.has(h.slug))}>Clear</Button>
         </div>

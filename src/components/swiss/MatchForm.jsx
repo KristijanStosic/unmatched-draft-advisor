@@ -1,9 +1,9 @@
+import ImagePicker from "@/components/ImagePicker";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Btn, Field, Message } from "./ui";
 import { Avatar, HpSelect, PlayerCombobox } from "./matchParts";
 
-import { SELECT } from "@/components/swiss/uiHelpers";
 import { blankMatch } from "@/components/swiss/blankMatch";
 /* Form for one game between two players: who played (search the known players or type a new name), who won,
    heroes, map and the HP both finished with (−15 … +20). */
@@ -41,11 +41,11 @@ export default function MatchForm({ initial, known, heroes, heroOptions, mapOpti
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <label className="grid gap-1 text-xs text-zinc-400">Hero of {m.a.trim() || "player 1"}
-          <select className={SELECT} value={m.heroA} onChange={(e) => set({ heroA: e.target.value })}>{heroOptions}</select></label>
+          <ImagePicker options={heroOptions} value={m.heroA} onChange={(v) => set({ heroA: v })} wide={false} label="Hero" /></label>
         <label className="grid gap-1 text-xs text-zinc-400">Hero of {m.b.trim() || "player 2"}
-          <select className={SELECT} value={m.heroB} onChange={(e) => set({ heroB: e.target.value })}>{heroOptions}</select></label>
+          <ImagePicker options={heroOptions} value={m.heroB} onChange={(v) => set({ heroB: v })} wide={false} label="Hero" /></label>
         <label className="grid gap-1 text-xs text-zinc-400">Map
-          <select className={SELECT} value={m.map} onChange={(e) => set({ map: e.target.value })}>{mapOptions}</select></label>
+          <ImagePicker options={mapOptions} value={m.map} onChange={(v) => set({ map: v })} wide={true} label="Map" /></label>
         {[["hp", "Winner's HP left"], ["loserHp", "Loser's HP left"]].map(([key, text]) => (
           <label key={key} className="grid gap-1 text-xs text-zinc-400">{text}
             <HpSelect label={text} disabled={!m.result} value={m[key]} onChange={(v) => set({ [key]: v })} /></label>

@@ -9,9 +9,14 @@ import {
 import { Button } from "@/components/ui/button";
 import { matchup } from "@/lib/draftStrategy";
 import { groupVariants, heroLabel } from "@/lib/heroGroups";
+import HeroName from "@/components/HeroName";
+import ImagePicker from "@/components/ImagePicker";
+import { heroImage } from "@/lib/pickerOptions";
 import { closeMatchups, heroPoolMatchups, teamMatchups } from "@/lib/matchupExplorer";
 
 const pct = (n) => (n == null ? "N/A" : `${n.toFixed(1)}%`);
+const heroOpts = (list, placeholder) => [{ value: "", label: placeholder }, ...list.map((h) => ({ value: h.slug, label: heroLabel(h), image: heroImage(h), fallback: h.image }))];
+const LETTERS = "ABCDEF";
 const selectClass =
   "w-full rounded border border-zinc-700 bg-zinc-950 p-2 text-sm";
 
@@ -36,13 +41,15 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
   const [mode, setMode] = useState("pair");
   const [first, setFirst] = useState("");
   const [second, setSecond] = useState("");
-  const [team, setTeam] = useState(["", "", "", ""]);
-  const setSlot = (i, v) => setTeam((t) => t.map((x, j) => (j === i ? v : x)));
+  const size = mode === "team3" ? 3 : 2; // heroes per side in the team modes
+  const [teams, setTeams] = useState({ 2: ["", "", "", ""], 3: ["", "", "", "", "", ""] });
+  const team = teams[size];
+  const setSlot = (i, v) => setTeams((all) => ({ ...all, [size]: all[size].map((x, j) => (j === i ? v : x)) }));
   const teamRows = useMemo(
-    () => teamMatchups(index, [team[0], team[1]], [team[2], team[3]]),
-    [index, team],
+    () => teamMatchups(index, team.slice(0, size), team.slice(size)),
+    [index, team, size],
   );
-  const teamFull = team.every(Boolean) && new Set(team).size === 4;
+  const teamFull = team.every(Boolean) && new Set(team).size === size * 2;
   const heroOf = (slug) => heroes.find((h) => h.slug === slug);
   const [filterHero, setFilterHero] = useState("");
   const [minimum, setMinimum] = useState(1);
@@ -72,6 +79,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
           {[
             ["pair", "Hero vs Hero"],
             ["team", "2 vs 2"],
+            ["team3", "3 vs 3"],
             ["pool", "Hero vs Available Pool"],
             ["close", "Close matchups · 45–55%"],
           ].map(([value, title]) => (
@@ -94,20 +102,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
               ].map(([title, value, setValue, exclude]) => (
                 <label key={title} className="space-y-1 text-sm">
                   <span>{title}</span>
-                  <select
-                    className={selectClass}
-                    value={value}
-                    onChange={(e) => setValue(e.target.value)}
-                  >
-                    <option value="">Choose a hero</option>
-                    {sorted
-                      .filter((h) => h.slug !== exclude)
-                      .map((h) => (
-                        <option key={h.slug} value={h.slug}>
-                          {heroLabel(h)}
-                        </option>
-                      ))}
-                  </select>
+                  <ImagePicker label={title} options={heroOpts(sorted.filter((h) => h.slug !== exclude), "Choose a hero")} value={value} onChange={setValue} />
                 </label>
               ))}
             </div>
@@ -144,31 +139,34 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
               </p>
             )}
           </div>
-        ) : mode === "team" ? (
+        ) : (mode === "team" || mode === "team3") ? (
           <div className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-2">
-              {["Hero A", "Hero B", "Hero C", "Hero D"].map((title, i) => (
-                <label key={title} className="space-y-1 text-sm">
-                  <span>{title}</span>
-                  <select className={selectClass} value={team[i]} onChange={(e) => setSlot(i, e.target.value)}>
-                    <option value="">Choose a hero</option>
-                    {sorted.filter((h) => !team.some((t, j) => j !== i && t === h.slug)).map((h) => (
-                      <option key={h.slug} value={h.slug}>{heroLabel(h)}</option>
-                    ))}
-                  </select>
-                </label>
+              {[team.slice(0, size), team.slice(size)].map((side, col) => (
+                <div key={col} className="space-y-3">
+                  {side.map((slot, k) => {
+                    const i = col * size + k;
+                    const title = `Hero ${LETTERS[i]}`;
+                    return (
+                      <label key={title} className="block space-y-1 text-sm">
+                        <span>{title}</span>
+                        <ImagePicker label={title} options={heroOpts(sorted.filter((h) => !team.some((t, j) => j !== i && t === h.slug)), "Choose a hero")} value={slot} onChange={(v) => setSlot(i, v)} />
+                      </label>
+                    );
+                  })}
+                </div>
               ))}
             </div>
             <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-lg border border-amber-900/50 bg-zinc-950 p-3">
-              {[[0, 1], [2, 3]].map((side, k) => (
+              {[Array.from({ length: size }, (_, i) => i), Array.from({ length: size }, (_, i) => size + i)].map((side, k) => (
                 <div key={k} className={`flex justify-center gap-2 ${k === 1 ? "order-3" : ""}`}>
                   {side.map((i) => {
                     const h = heroOf(team[i]);
                     return (
-                      <div key={i} className="w-24 text-center">
+                      <div key={i} className={`${size === 3 ? "w-20" : "w-24"} text-center`}>
                         {h ? <img src={h.image} alt={h.name} className="mx-auto h-28 rounded object-contain" />
-                          : <div className="mx-auto flex h-28 w-20 items-center justify-center rounded border border-dashed border-zinc-700 text-xs text-zinc-500">{"ABCD"[i]}</div>}
-                        <p className="mt-1 text-xs font-semibold">{h ? h.name : `Hero ${"ABCD"[i]}`}</p>
+                          : <div className="mx-auto flex h-28 w-20 items-center justify-center rounded border border-dashed border-zinc-700 text-xs text-zinc-500">{LETTERS[i]}</div>}
+                        <p className="mt-1 text-xs font-semibold">{h ? h.name : `Hero ${LETTERS[i]}`}</p>
                       </div>
                     );
                   })}
@@ -190,7 +188,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                   <tbody>
                     {teamRows.map((r) => (
                       <tr key={`${r.a}|${r.b}`} className="border-b border-zinc-800">
-                        <td className="p-2">{heroOf(r.a).name} vs {heroOf(r.b).name}</td>
+                        <td className="p-2"><div className="flex flex-wrap items-center gap-x-2 gap-y-1"><HeroName slug={r.a} name={heroOf(r.a).name} fallback={heroOf(r.a).image} /><span className="text-zinc-500">vs</span><HeroName slug={r.b} name={heroOf(r.b).name} fallback={heroOf(r.b).image} /></div></td>
                         <td className="p-2 text-right">
                           <div className="flex flex-wrap items-center justify-end gap-1.5">
                             <span className="text-amber-300">{pct(r.rate)}</span>
@@ -205,20 +203,14 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                 </table>
               </div>
             ) : null}
-            {!teamFull && <p className="text-sm text-zinc-400">Choose four different heroes: A and B on the left, C and D on the right. Matchups appear as soon as a pair is chosen.</p>}
+            {!teamFull && <p className="text-sm text-zinc-400">{`Choose ${size * 2} different heroes: ${LETTERS.slice(0, size).split("").join(", ")} on the left, ${LETTERS.slice(size, size * 2).split("").join(", ")} on the right.`} Matchups appear as soon as a pair is chosen.</p>}
           </div>
         ) : mode === "pool" ? (
           <section className="space-y-4" aria-label="Hero vs Available Pool">
             <h2 className="text-lg font-semibold">Hero vs Available Pool</h2>
             <label className="block space-y-1 text-sm">
               <span>Selected hero</span>
-              <select className={selectClass} value={selectedHero ? poolHero : ""}
-                onChange={(event) => setPoolHero(event.target.value)}>
-                <option value="">Choose a hero</option>
-                {poolHeroes.map((hero) => (
-                  <option key={hero.slug} value={hero.slug}>{heroLabel(hero)}</option>
-                ))}
-              </select>
+              <ImagePicker label="Selected hero" options={heroOpts(poolHeroes, "Choose a hero")} value={selectedHero ? poolHero : ""} onChange={setPoolHero} />
             </label>
             <p className="text-sm text-zinc-400">
               Opponents come from Available Heroes in your roster, excluding draft bans and the selected hero.
@@ -231,7 +223,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                     <thead>
                       <tr className="border-b border-zinc-700 text-left">
                         <th scope="col" className="p-2">Opponent</th>
-                        <th scope="col" className="p-2 text-right">{selectedHero.name} WR</th>
+                        <th scope="col" className="p-2 text-right"><span className="inline-flex items-center gap-2"><HeroName slug={selectedHero.slug} name={selectedHero.name} fallback={selectedHero.image} />WR</span></th>
                         <th scope="col" className="p-2 text-right">Opponent WR</th>
                         <th scope="col" className="p-2 text-right">Games</th>
                       </tr>
@@ -239,7 +231,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                     <tbody>
                       {poolRows.map((row) => (
                         <tr key={row.opponent.slug} className="border-b border-zinc-800">
-                          <td className="p-2">{row.opponent.name}</td>
+                          <td className="p-2"><HeroName slug={row.opponent.slug} name={row.opponent.name} fallback={row.opponent.image} /></td>
                           <td className="p-2 text-right">
                             <div className="flex flex-wrap items-center justify-end gap-1.5">
                               <span className="text-amber-300">{pct(row.rate)}</span>
@@ -268,18 +260,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
             <div className="grid gap-3 sm:grid-cols-3">
               <label className="space-y-1 text-sm">
                 <span>Hero</span>
-                <select
-                  className={selectClass}
-                  value={filterHero}
-                  onChange={(e) => setFilterHero(e.target.value)}
-                >
-                  <option value="">All heroes</option>
-                  {sorted.map((h) => (
-                    <option key={h.slug} value={h.slug}>
-                      {heroLabel(h)}
-                    </option>
-                  ))}
-                </select>
+                <ImagePicker label="Hero" options={heroOpts(sorted, "All heroes")} value={filterHero} onChange={setFilterHero} />
               </label>
               <label className="space-y-1 text-sm">
                 <span>Search matchup</span>
@@ -329,11 +310,11 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                       key={`${r.a.slug}|${r.b.slug}`}
                       className="border-b border-zinc-800"
                     >
-                      <td className="p-2">{r.a.name}</td>
+                      <td className="p-2"><HeroName slug={r.a.slug} name={r.a.name} fallback={r.a.image} /></td>
                       <td className="p-2 text-right text-amber-300">
                         {pct(r.rate)}
                       </td>
-                      <td className="p-2">{r.b.name}</td>
+                      <td className="p-2"><HeroName slug={r.b.slug} name={r.b.name} fallback={r.b.image} /></td>
                       <td className="p-2 text-right text-amber-300">
                         {pct(r.oppositeRate)}
                       </td>
