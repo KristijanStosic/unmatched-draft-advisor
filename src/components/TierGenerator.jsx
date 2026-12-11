@@ -10,9 +10,25 @@ import MatchupsPanel from "@/components/math/MatchupsPanel";
 import Ranking from "@/components/math/Ranking";
 import ScoringPanel from "@/components/math/ScoringPanel";
 import ScorerPanel from "@/components/math/ScorerPanel";
+import setsData from "@/data/sets.json";
 
 const MATH_PASSWORD = "Unmatched <3";
 const MATH_TABS = [["generator", "Generator"], ["scorer", "Draft Scorer"], ["scoring", "Scoring"], ["matchups", "Matchups"], ["distribution", "Distribution"]];
+// slug -> set (release date and name), to sort heroes by set; a hero in no set goes last
+const SET_OF = new Map(setsData.flatMap((set) => set.heroes.map((slug) => [slug, { released: set.released ?? "", name: set.name }])));
+const byName = (a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+const bySet = (dir) => (a, b) => {
+  const x = SET_OF.get(a.slug), y = SET_OF.get(b.slug);
+  if (!x || !y) return x ? -1 : y ? 1 : byName(a, b);
+  return dir * (x.released.localeCompare(y.released) || x.name.localeCompare(y.name)) || byName(a, b);
+};
+const SORTS = [
+  { id: "default", label: "Default order", sort: null },
+  { id: "name-asc", label: "Name A → Z", sort: byName },
+  { id: "name-desc", label: "Name Z → A", sort: (a, b) => byName(b, a) },
+  { id: "set-asc", label: "Set (oldest first)", sort: bySet(1) },
+  { id: "set-desc", label: "Set (newest first)", sort: bySet(-1) },
+];
 const GRID = "grid grid-cols-[repeat(auto-fill,minmax(4.75rem,1fr))] auto-rows-max content-start gap-2";
 
 /* A whole-number field you can empty and retype (a type="number" field with min cannot be cleared comfortably).
@@ -34,20 +50,32 @@ function NumberField({ label, value, onChange, min = 1, max }) {
 }
 
 /* A box of hero cards; clicking a card selects it, the arrows between the boxes move the selected ones. */
-const HeroBox = memo(function HeroBox({ title, letter, tone, heroes, selected, onToggle, onSelectAll, onClear }) {
+const HeroBox = memo(function HeroBox({ title, letter, tone, heroes, selected, onToggle, onSelectAll, onClear, hint }) {
+  const [sortId, setSortId] = useState("default");
+  const shown = useMemo(() => {
+    const sort = SORTS.find((x) => x.id === sortId)?.sort;
+    return sort ? [...heroes].sort(sort) : heroes;
+  }, [heroes, sortId]);
   return (
     <section aria-label={`${title} heroes`} className="flex min-w-0 flex-1 flex-col rounded-xl border border-zinc-800 bg-zinc-950/60">
       <header className="flex flex-wrap items-center gap-2 border-b border-zinc-800 p-3">
         <span className={`grid size-7 place-items-center rounded-md text-sm font-black ${tone}`} aria-hidden="true">{letter}</span>
         <h2 className="font-bold">{title}</h2>
         <span className="text-sm text-zinc-400">{heroes.length} heroes</span>
+        <label className="flex items-center gap-1.5 text-sm text-zinc-400">
+          <span className="sr-only sm:not-sr-only">Sort</span>
+          <select value={sortId} onChange={(e) => setSortId(e.target.value)} aria-label={`Sort ${title} heroes`} className="h-8 cursor-pointer rounded-md border border-zinc-700 bg-zinc-900 px-2 text-sm text-zinc-100">
+            {SORTS.map((x) => <option key={x.id} value={x.id}>{x.label}</option>)}
+          </select>
+        </label>
         <div className="ml-auto flex gap-1">
           <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={onSelectAll} disabled={!heroes.length}>Select all</Button>
           <Button type="button" size="sm" variant="ghost" className="cursor-pointer" onClick={onClear} disabled={!heroes.some((h) => selected.has(h.slug))}>Clear</Button>
         </div>
       </header>
+      {hint && <p className="border-b border-zinc-800 px-3 py-1.5 text-xs text-zinc-500">{hint}</p>}
       <div className={`${GRID} max-h-112 min-h-40 overflow-y-auto p-3`}>
-        {heroes.map((hero) => (
+        {shown.map((hero) => (
           <HeroCard key={hero.slug} hero={hero} isSelected={selected.has(hero.slug)} onToggle={onToggle} />
         ))}
         {!heroes.length && <p className="col-span-full p-4 text-center text-sm text-zinc-500">No heroes here.</p>}
@@ -56,8 +84,23 @@ const HeroBox = memo(function HeroBox({ title, letter, tone, heroes, selected, o
   );
 });
 
+/* The two arrow buttons between neighbouring boxes: "right" moves the selected heroes of the box on the left, "left" those of the box on the right. */
+function Arrows({ rightLabel, leftLabel, onRight, onLeft, rightOff, leftOff }) {
+  return (
+    <div className="flex shrink-0 items-center justify-center gap-3 lg:flex-col">
+      <Button type="button" variant="outline" size="icon" className="cursor-pointer" aria-label={rightLabel} title={rightLabel} onClick={onRight} disabled={rightOff}>
+        <ArrowRight className="size-5 max-lg:rotate-90" aria-hidden="true" />
+      </Button>
+      <Button type="button" variant="outline" size="icon" className="cursor-pointer" aria-label={leftLabel} title={leftLabel} onClick={onLeft} disabled={leftOff}>
+        <ArrowLeft className="size-5 max-lg:rotate-90" aria-hidden="true" />
+      </Button>
+    </div>
+  );
+}
+
 export default function TierGenerator({ heroes, index, isLoading }) {
   const [excluded, setExcluded] = useState(() => new Set());
+  const [mandatory, setMandatory] = useState(() => new Set()); // always drawn; everything else comes from Include
   const [selected, setSelected] = useState(() => new Set());
   const [players, setPlayers] = useState(10);
   const [perPlayer, setPerPlayer] = useState(2); // heroes each player gets
@@ -80,16 +123,19 @@ export default function TierGenerator({ heroes, index, isLoading }) {
   const bySlug = useMemo(() => new Map(heroes.map((h) => [h.slug, h])), [heroes]);
   const current = GENERATORS.find((g) => g.name === generator);
 
-  const include = useMemo(() => heroes.filter((h) => !excluded.has(h.slug)), [heroes, excluded]);
+  const include = useMemo(() => heroes.filter((h) => !excluded.has(h.slug) && !mandatory.has(h.slug)), [heroes, excluded, mandatory]);
   const exclude = useMemo(() => heroes.filter((h) => excluded.has(h.slug)), [heroes, excluded]);
+  const must = useMemo(() => heroes.filter((h) => mandatory.has(h.slug)), [heroes, mandatory]);
+  const poolSlugs = useMemo(() => [...must, ...include].map((h) => h.slug), [must, include]); // what the generators may draw from
 
   const toggle = (slug) => setSelected((old) => { const next = new Set(old); next.has(slug) ? next.delete(slug) : next.add(slug); return next; });
-  // The arrows move the selected heroes of the box they leave: right = to Exclude, left = back to Include.
-  const move = (toExclude) => {
-    const source = toExclude ? include : exclude;
+  // The arrows move the selected heroes of the box they leave into the box they point to.
+  const relocate = (source, target) => {
     const moving = source.filter((h) => selected.has(h.slug)).map((h) => h.slug);
     if (!moving.length) return;
-    setExcluded((old) => { const next = new Set(old); moving.forEach((slug) => (toExclude ? next.add(slug) : next.delete(slug))); return next; });
+    const put = (old, on) => { const next = new Set(old); moving.forEach((slug) => (on ? next.add(slug) : next.delete(slug))); return next; };
+    setExcluded((old) => put(old, target === "exclude"));
+    setMandatory((old) => put(old, target === "mandatory"));
     setSelected((old) => { const next = new Set(old); moving.forEach((slug) => next.delete(slug)); return next; });
   };
   const selectAll = (list) => setSelected((old) => new Set([...old, ...list.map((h) => h.slug)]));
@@ -99,7 +145,7 @@ export default function TierGenerator({ heroes, index, isLoading }) {
   const wanted = players * perPlayer;
   const generate = () => {
     try {
-      const drawn = generateRoster({ generator, count: wanted, pool: include.map((h) => h.slug), scorer });
+      const drawn = generateRoster({ generator, count: wanted, pool: poolSlugs, mandatory: must.map((h) => h.slug), scorer });
       setResult({ ...drawn, generator });
       setError("");
     } catch (e) {
@@ -164,7 +210,7 @@ export default function TierGenerator({ heroes, index, isLoading }) {
         {mathTab === "scorer" && <ScorerPanel heroes={heroes} scorer={scorer} nameOf={nameOf} />}
         {mathTab === "scoring" && <ScoringPanel settings={settings} setSettings={setSettings} />}
         {mathTab === "matchups" && <MatchupsPanel heroes={heroes} custom={custom} setCustom={setCustom} loadedWr={loadedWr} nameOf={nameOf} />}
-        {mathTab === "distribution" && <DistributionPanel pool={include.map((h) => h.slug)} defaultCount={wanted} scorer={scorer} nameOf={nameOf} />}
+        {mathTab === "distribution" && <DistributionPanel pool={poolSlugs} mandatory={must.map((h) => h.slug)} defaultCount={wanted} scorer={scorer} nameOf={nameOf} />}
       </div>
     );
   }
@@ -172,15 +218,13 @@ export default function TierGenerator({ heroes, index, isLoading }) {
     <div className="space-y-6">
       {gate}
       <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
+        <HeroBox title="Mandatory" letter="M" tone="bg-amber-400 text-zinc-950" heroes={must} selected={selected} onToggle={toggle} onSelectAll={() => selectAll(must)} onClear={() => clear(must)}
+          hint="Always in the draft. The rest is drawn from Include." />
+        <Arrows label="Mandatory and Include" rightLabel="Move selected heroes from Mandatory to Include" leftLabel="Move selected heroes from Include to Mandatory"
+          onRight={() => relocate(must, "include")} onLeft={() => relocate(include, "mandatory")} rightOff={!selectedIn(must)} leftOff={!selectedIn(include)} rightIcon="right" />
         <HeroBox title="Include" letter="I" tone="bg-emerald-500 text-zinc-950" heroes={include} selected={selected} onToggle={toggle} onSelectAll={() => selectAll(include)} onClear={() => clear(include)} />
-        <div className="flex shrink-0 items-center justify-center gap-3 lg:flex-col">
-          <Button type="button" variant="outline" size="icon" className="cursor-pointer" aria-label="Move selected heroes to Exclude" title="Move selected to Exclude" onClick={() => move(true)} disabled={!selectedIn(include)}>
-            <ArrowRight className="size-5 max-lg:rotate-90" aria-hidden="true" />
-          </Button>
-          <Button type="button" variant="outline" size="icon" className="cursor-pointer" aria-label="Move selected heroes to Include" title="Move selected to Include" onClick={() => move(false)} disabled={!selectedIn(exclude)}>
-            <ArrowLeft className="size-5 max-lg:rotate-90" aria-hidden="true" />
-          </Button>
-        </div>
+        <Arrows label="Include and Exclude" rightLabel="Move selected heroes to Exclude" leftLabel="Move selected heroes to Include"
+          onRight={() => relocate(include, "exclude")} onLeft={() => relocate(exclude, "include")} rightOff={!selectedIn(include)} leftOff={!selectedIn(exclude)} />
         <HeroBox title="Exclude" letter="E" tone="bg-rose-500 text-zinc-950" heroes={exclude} selected={selected} onToggle={toggle} onSelectAll={() => selectAll(exclude)} onClear={() => clear(exclude)} />
       </div>
 
@@ -200,10 +244,11 @@ export default function TierGenerator({ heroes, index, isLoading }) {
         <NumberField label="Heroes per player" value={perPlayer} min={1} max={99} onChange={setPerPlayer} />
         <NumberField label="Tiers" value={tierCount} min={1} max={99} onChange={setTierCount} />
         <p className="min-w-0 flex-1 text-sm text-zinc-400">
-          {wanted} heroes ({players} players × {perPlayer}) from {include.length} included
-          {include.length < wanted && <span className="font-semibold text-amber-400"> — only {include.length} available, so fewer will be drawn</span>}.
+          {wanted} heroes ({players} players × {perPlayer}) from {include.length} included{must.length > 0 && <> plus {must.length} mandatory</>}
+          {poolSlugs.length < wanted && <span className="font-semibold text-amber-400"> — only {poolSlugs.length} available</span>}
+          {must.length > wanted && <span className="font-semibold text-amber-400"> — too many mandatory heroes for {wanted} places</span>}.
         </p>
-        <Button type="button" className="cursor-pointer" onClick={generate} disabled={!include.length}>
+        <Button type="button" className="cursor-pointer" onClick={generate} disabled={!poolSlugs.length}>
           <Shuffle className="size-4" aria-hidden="true" /> Generate
         </Button>
       </div>

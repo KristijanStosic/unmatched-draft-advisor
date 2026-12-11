@@ -16,7 +16,25 @@ export default function OverallTable({ group, rows, onPlayer }) {
   if (!rows.length) return <p className="text-zinc-400">Standings appear once a tournament in this group has a round, or a game is recorded.</p>;
   return (
     <div className="space-y-2">
-      <div className="overflow-x-auto rounded-xl border border-zinc-800">
+      <ol className="space-y-2 md:hidden">
+        {rows.map((r) => (
+          <li key={r.name} className={`rounded-xl border border-zinc-800 p-3 ${r.rank === 1 ? "bg-amber-400/10" : "bg-zinc-900"}`}>
+            <div className="flex items-center gap-3">
+              <span className="w-8 text-lg font-bold tabular-nums text-zinc-300">{r.rank}{r.tied ? "=" : ""}</span>
+              <span className="min-w-0 flex-1 text-base font-semibold">
+                {onPlayer ? <button type="button" onClick={() => onPlayer(r.name)} className="cursor-pointer break-words text-left underline decoration-zinc-600 underline-offset-4">{r.name}</button> : r.name}
+              </span>
+              {shown.includes("points") && <span className="text-xl font-bold tabular-nums text-amber-300">{cell("points", r)}<span className="ml-1 text-xs font-normal text-zinc-500">pts</span></span>}
+            </div>
+            <dl className="mt-2 grid grid-cols-3 gap-x-3 gap-y-1.5 text-sm">
+              {shown.filter((k) => k !== "points").map((k) => (
+                <div key={k} title={GROUP_COLUMNS[k].help}><dt className="text-xs text-zinc-500">{GROUP_COLUMNS[k].label}</dt><dd className="tabular-nums text-zinc-200">{cell(k, r)}</dd></div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ol>
+      <div className="hidden overflow-x-auto rounded-xl border border-zinc-800 md:block">
         <table className="w-full min-w-[20rem] text-sm">
           <thead className="border-b border-zinc-800 bg-zinc-900/80 text-zinc-400">
             <tr>{[["#", ""], ["Player", ""], ...shown.map((k) => [GROUP_COLUMNS[k].label, GROUP_COLUMNS[k].help])].map(([h, help]) => <th key={h} title={help} className="px-2 py-2 text-left font-medium">{h}</th>)}</tr>

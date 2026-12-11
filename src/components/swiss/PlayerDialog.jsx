@@ -45,7 +45,7 @@ export default function PlayerDialog({ group, name, known, heroes, maps, onClose
   const close = () => { setEditing(null); setRenaming(null); setError(""); onClose(); };
   return (
     <Dialog open={Boolean(name)} onOpenChange={(open) => { if (!open) close(); }}>
-      <DialogContent className="max-h-[92vh] w-[calc(100vw-1.5rem)] max-w-6xl overflow-y-auto border border-zinc-800 bg-zinc-900 text-base text-zinc-100 sm:max-w-6xl">
+      <DialogContent className="max-h-[94dvh] w-[calc(100vw-1rem)] max-w-6xl overflow-y-auto border border-zinc-800 bg-zinc-900 text-base text-zinc-100 sm:max-w-6xl">
         <DialogHeader>
           {renaming === null ? (
             <div className="flex flex-wrap items-center gap-2 pr-8">
@@ -67,19 +67,19 @@ export default function PlayerDialog({ group, name, known, heroes, maps, onClose
           {games.map((g) => {
             const key = `${g.kind}-${g.id}`;
             return (
-              <li key={key} className={`rounded-lg border px-4 py-3 ${editing === key ? "border-amber-400/40" : "border-zinc-800"} bg-zinc-950/60`}>
+              <li key={key} className={`rounded-lg border px-3 py-3 sm:px-4 ${editing === key ? "border-amber-400/40" : "border-zinc-800"} bg-zinc-950/60`}>
                 {editing === key && g.kind === "match" ? (
                   <MatchForm initial={g.match} known={known} heroes={heroes} heroOptions={heroOptions} mapOptions={mapOptions} submitLabel="Save changes" onCancel={() => setEditing(null)}
                     onSubmit={(next) => { onUpdateMatch(g.id, next); setEditing(null); }} />
                 ) : editing === key ? (
                   <PairingEditor g={g} name={name} hero={hero} heroOptions={heroOptions} mapOptions={mapOptions} onCancel={() => setEditing(null)} onSave={(d) => { onUpdatePairing(g.tournamentId, g.id, d); setEditing(null); }} />
                 ) : (
-                  <div className="grid items-center gap-x-4 gap-y-2 text-base lg:grid-cols-[2rem_minmax(0,1fr)_7.5rem_12.5rem_auto]">
+                  <div className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 text-base lg:grid-cols-[2rem_minmax(0,1fr)_7.5rem_12.5rem_auto] lg:gap-x-4">
                     <span className={`inline-flex size-7 shrink-0 items-center justify-center rounded text-sm font-bold ${g.won ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/15 text-rose-300"}`} title={g.won ? "Won" : "Lost"}>{g.won ? "W" : "L"}</span>
-                    <Versus left={<Side name={name} hero={hero(g.own.hero)} hp={g.own.hp} winner={g.won} />} right={<Side name={g.opponent} hero={hero(g.other.hero)} hp={g.other.hp} winner={!g.won} />} />
-                    <span className="text-sm text-zinc-400">{g.kind === "match" ? fmtDate(g.date) : <>{g.tournament}<span className="block text-xs">{g.round}</span></>}</span>
-                    <span className="text-sm text-zinc-300">{g.map && <MapTag map={maps.find((x) => x.id === g.map)} id={g.map} />}</span>
-                    <span className="flex gap-2 lg:justify-end">
+                    <span className="col-span-3 row-start-2 lg:col-span-1 lg:col-start-2 lg:row-start-auto"><Versus left={<Side name={name} hero={hero(g.own.hero)} hp={g.own.hp} winner={g.won} />} right={<Side name={g.opponent} hero={hero(g.other.hero)} hp={g.other.hp} winner={!g.won} />} /></span>
+                    <span className="col-start-2 row-start-1 text-sm text-zinc-400 lg:col-start-auto lg:row-start-auto">{g.kind === "match" ? fmtDate(g.date) : <>{g.tournament}<span className="block text-xs">{g.round}</span></>}</span>
+                    <span className="col-span-3 row-start-3 border-t border-zinc-800 pt-2 text-sm text-zinc-300 lg:col-span-1 lg:row-start-auto lg:border-0 lg:pt-0">{g.map && <MapTag map={maps.find((x) => x.id === g.map)} id={g.map} />}</span>
+                    <span className="col-start-3 row-start-1 flex gap-2 lg:col-start-auto lg:row-start-auto lg:justify-end">
                       <Btn type="button" onClick={() => setEditing(key)}>Edit</Btn>
                       {g.kind === "match" && <ConfirmButton label="Delete" confirmLabel="Click again to delete" onConfirm={() => onDeleteMatch(g.id)} />}
                     </span>

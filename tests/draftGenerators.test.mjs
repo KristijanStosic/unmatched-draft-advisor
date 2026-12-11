@@ -85,3 +85,16 @@ test("tallyRosters counts every picked hero", () => {
   tallyRosters(GENERATORS[5], createContext(scorer, heroes, 4, seeded(5)), 50, counts);
   assert.equal(Object.values(counts).reduce((a, b) => a + b), 200);
 });
+
+test("mandatory heroes are always in the roster, the rest comes from the pool", () => {
+  const pool = ["h1", "h2", "h3", "h4", "h5", "h6", "h7", "h8"];
+  for (const g of GENERATORS) {
+    for (let i = 0; i < 20; i++) {
+      const { scored } = generateRoster({ generator: g.name, count: 4, pool: pool.slice(2), mandatory: ["h1", "h2"], scorer });
+      const slugs = scored.map((s) => s.hero);
+      assert.ok(slugs.includes("h1") && slugs.includes("h2"), g.name);
+      assert.equal(new Set(slugs).size, 4);
+    }
+  }
+  assert.throws(() => generateRoster({ generator: "Pure random", count: 2, pool, mandatory: ["h1", "h2", "h3"], scorer }), /Too many mandatory/);
+});

@@ -10,14 +10,14 @@ import { download, fileName } from "@/components/swiss/uiHelpers";
 import { fmtDate } from "@/components/swiss/format";
 function MatchRow({ g, hero, mapOf, onEdit, onDelete }) {
   return (
-    <li className="grid items-center gap-x-4 gap-y-2 rounded-xl border border-zinc-800 bg-zinc-900 px-4 py-3 lg:grid-cols-[7rem_minmax(0,1fr)_12.5rem_auto]">
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-3 sm:px-4 lg:grid-cols-[7rem_minmax(0,1fr)_12.5rem_auto]">
       <span className="text-base tabular-nums text-zinc-400">
         {fmtDate(g.date)}
         {g.kind === "tournament" && <span className="mt-0.5 block text-xs text-amber-300/80">{g.label}</span>}
       </span>
-      <GameLine m={g.m} hero={hero} />
-      <span className="text-sm text-zinc-300">{g.m.map && <MapTag map={mapOf(g.m.map)} id={g.m.map} />}</span>
-      <span className="flex gap-2 lg:justify-end">
+      <span className="col-span-2 lg:col-span-1"><GameLine m={g.m} hero={hero} /></span>
+      <span className="col-span-2 border-t border-zinc-800 pt-2 text-sm text-zinc-300 lg:col-span-1 lg:border-0 lg:pt-0">{g.m.map && <MapTag map={mapOf(g.m.map)} id={g.m.map} />}</span>
+      <span className="col-start-2 row-start-1 flex gap-2 lg:col-start-auto lg:row-start-auto lg:justify-end">
         <Btn type="button" onClick={onEdit}>{g.kind === "match" ? "Edit" : "Edit details"}</Btn>
         {g.kind === "match" && <ConfirmButton label="Delete" confirmLabel="Click again to delete" onConfirm={onDelete} />}
       </span>

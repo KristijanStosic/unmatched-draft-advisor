@@ -14,8 +14,10 @@ export function sample(pool, slots, random = Math.random) {
 }
 
 /** Everything a generator needs: the pool, how many heroes to draw and fast matchup points between them. */
-export function createContext(scorer, pool, slots, random = Math.random) {
+export function createContext(scorer, pool, slots, random = Math.random, mandatory = []) {
   const heroes = [...pool];
+  const fixed = mandatory.filter((hero) => heroes.includes(hero)); // always in the roster
+  const rest = heroes.filter((hero) => !fixed.includes(hero));
   const position = new Map(heroes.map((hero, i) => [hero, i]));
   const matrices = new Map(); // scoring -> points matrix
   const cache = new Map(); // anything a generator wants to compute once per context
@@ -30,7 +32,7 @@ export function createContext(scorer, pool, slots, random = Math.random) {
     scorer,
     slots,
     cache,
-    randomRoster: () => sample(heroes, slots, random),
+    randomRoster: () => [...fixed, ...sample(rest, slots - fixed.length, random)],
     /** Each hero's total points against the rest of the roster. */
     scores(roster, scoring = "tiers") {
       if (!matrices.has(scoring)) matrices.set(scoring, pairMatrix((wr, games) => scorer.matchupPoints(wr, games, scoring)));
@@ -150,12 +152,15 @@ export const GENERATORS = [
  * Draws `count` heroes from `pool` with the named generator. Returns { scored (best first), spread, scoring }.
  * Throws an Error with a message for the user when the input is not usable.
  */
-export function generateRoster({ generator, count, pool, scorer, random = Math.random }) {
+export function generateRoster({ generator, count, pool, scorer, random = Math.random, mandatory = [] }) {
   const gen = GENERATORS.find((g) => g.name === generator);
   if (!gen) throw new Error("Unknown generator.");
   if (!Number.isInteger(count) || count < 2) throw new Error("Need at least 2 heroes.");
-  if (pool.length < count) throw new Error(`Not enough heroes in the include list (need ${count}, have ${pool.length}).`);
-  const roster = gen.pick(createContext(scorer, pool, count, random));
+  const must = [...new Set(mandatory)];
+  if (must.length > count) throw new Error(`Too many mandatory heroes: ${must.length} for ${count} places. Move some back to Include.`);
+  const all = [...new Set([...must, ...pool])]; // the mandatory heroes are always drawn, the rest comes from the include list
+  if (all.length < count) throw new Error(`Not enough heroes in the include and mandatory lists (need ${count}, have ${all.length}).`);
+  const roster = gen.pick(createContext(scorer, all, count, random, must));
   if (!roster) throw new Error("Could not generate a roster. Try adjusting your settings.");
   const scored = scorer.scoreRoster(roster, gen.scoring);
   const points = scored.map((s) => s.points);

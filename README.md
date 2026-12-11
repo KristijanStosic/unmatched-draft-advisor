@@ -241,3 +241,6 @@ U grupi postoji tab **Matches** za partije između dva igrača koje nisu deo nij
 - One-day turnir se može zasebno izvesti (Export this tournament) i uvesti (Import one-day tournament) kao JSON fajl.
 - /tools/swiss/ ima tri sekcije (tabovi): Groups, Players, One-day tournaments. Players prikazuje i broj partija i dugme da se svi koji su igrali dodaju na listu.
 - Ne-komponentni exporti (npr. pillColor, usePopover, useQueryState, download, useAppData) su prebačeni u zasebne .js fajlove zbog pravila react-refresh/only-export-components.
+- Swiss na telefonu: partije (Matches i dijalog igrača) se slažu u kartice, standings su kartice ispod 768px, tabela na većim ekranima.
+- Hero Tiers: Include i Exclude imaju izbor sortiranja (podrazumevano, ime A-Z / Z-A, set najstariji / najnoviji prvo).
+- Hero Tiers: lista Mandatory (levo od Include). Heroji iz nje su uvek u draftu, a ostala mesta generator popunjava iz Include liste. Radi za sve generatore i Distribution panel.

@@ -40,8 +40,8 @@ export function Side({ name, hero, hp, winner, size = 32 }) {
     <span className="grid min-w-0 grid-cols-[2rem_minmax(0,1fr)_4.75rem] items-center gap-x-2 text-base">
       <Avatar hero={hero} size={size} />
       <span className="min-w-0 leading-tight">
-        <span className={`block truncate font-semibold ${winner ? "text-emerald-300" : "text-zinc-100"}`} title={name}>{name}</span>
-        {hero && <span className="block truncate text-sm text-zinc-400" title={hero.name}>({hero.name})</span>}
+        <span className={`block break-words font-semibold sm:truncate ${winner ? "text-emerald-300" : "text-zinc-100"}`} title={name}>{name}</span>
+        {hero && <span className="block break-words text-sm text-zinc-400 sm:truncate" title={hero.name}>({hero.name})</span>}
       </span>
       <span className={`inline-flex items-center gap-1 text-base font-semibold tabular-nums ${winner ? "text-amber-300" : "text-rose-300"}`} title={hasHp ? "HP left" : winner ? "Winner" : "Loser"}>
         {mark}{hasHp && signed(hp)}
@@ -53,9 +53,9 @@ export function Side({ name, hero, hp, winner, size = 32 }) {
 /* Two sides next to each other in fixed columns, with a short word between them. */
 export function Versus({ left, right, word = "vs" }) {
   return (
-    <span className="grid w-full min-w-0 grid-cols-[minmax(0,1fr)_2.75rem_minmax(0,1fr)] items-center gap-x-2">
+    <span className="grid w-full min-w-0 grid-cols-1 items-center gap-x-2 gap-y-2 sm:grid-cols-[minmax(0,1fr)_2.75rem_minmax(0,1fr)]">
       {left}
-      <span className="text-center text-sm text-zinc-500">{word}</span>
+      <span className="hidden text-center text-sm text-zinc-500 sm:block">{word}</span>
       {right}
     </span>
   );

@@ -17,7 +17,7 @@ const Choice = ({ label, options, current, onPick }) => (
 
 
 /* Math mode: run generators many times and chart how often each hero is picked. */
-export default function DistributionPanel({ pool, defaultCount, scorer, nameOf }) {
+export default function DistributionPanel({ pool, mandatory = [], defaultCount, scorer, nameOf }) {
   const [picked, setPicked] = useState(() => new Set(GENERATORS.map((g) => g.name)));
   const [count, setCount] = useState(defaultCount);
   const [runs, setRuns] = useState(1000);
@@ -35,8 +35,9 @@ export default function DistributionPanel({ pool, defaultCount, scorer, nameOf }
   const run = () => {
     setError("");
     if (!names.length) return setError("Select at least one generator.");
-    if (pool.length < count) return setError(`Not enough heroes in the include list (need ${count}, have ${pool.length}).`);
-    const ctx = createContext(scorer, pool, count);
+    if (mandatory.length > count) return setError(`Too many mandatory heroes: ${mandatory.length} for ${count} places.`);
+    if (pool.length < count) return setError(`Not enough heroes in the include and mandatory lists (need ${count}, have ${pool.length}).`);
+    const ctx = createContext(scorer, pool, count, Math.random, mandatory);
     const counts = Object.fromEntries(names.map((n) => [n, Object.fromEntries(pool.map((h) => [h, 0]))]));
     const done = Object.fromEntries(names.map((n) => [n, 0]));
     const started = performance.now();
