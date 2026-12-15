@@ -30,7 +30,7 @@ export function Avatar({ hero, size = 24 }) {
 }
 
 /* One side of a game: avatar, name (and hero), HP left. The winner is green with a yellow trophy next to the HP, the loser has a red skull. */
-export function Side({ name, hero, hp, winner, size = 32 }) {
+export function Side({ name, hero, hp, winner, pos, size = 32 }) {
   const hasHp = hp !== "" && hp != null;
   const mark = winner
     ? <Trophy className="size-5 shrink-0 fill-amber-400 text-amber-400" aria-label="Winner" />
@@ -40,7 +40,7 @@ export function Side({ name, hero, hp, winner, size = 32 }) {
     <span className="grid min-w-0 grid-cols-[2rem_minmax(0,1fr)_4.75rem] items-center gap-x-2 text-base">
       <Avatar hero={hero} size={size} />
       <span className="min-w-0 leading-tight">
-        <span className={`block break-words font-semibold sm:truncate ${winner ? "text-emerald-300" : "text-zinc-100"}`} title={name}>{name}</span>
+        <span className="flex min-w-0 items-center gap-1.5"><span className={`min-w-0 break-words font-semibold sm:truncate ${winner ? "text-emerald-300" : "text-zinc-100"}`} title={name}>{name}</span>{pos ? <span className="shrink-0 rounded bg-sky-500/15 px-1.5 text-xs font-semibold text-sky-300" title={`Position ${pos}`}>P{pos}</span> : null}</span>
         {hero && <span className="block break-words text-sm text-zinc-400" title={hero.name}>({hero.name})</span>}
       </span>
       <span className={`inline-flex items-center gap-1 text-base font-semibold tabular-nums ${winner ? "text-amber-300" : "text-rose-300"}`} title={hasHp ? "HP left" : winner ? "Winner" : "Loser"}>
@@ -105,9 +105,10 @@ export function PlayerCombobox({ label, value, onChange, known, exclude = "" }) 
 /* One game on a single line: winner (with the trophy), "beat", loser. `m` is a game outside tournaments. */
 export function GameLine({ m, hero }) {
   const aWon = m.result === "a";
-  const win = aWon ? { name: m.a, hero: m.heroA, hp: m.hp } : { name: m.b, hero: m.heroB, hp: m.hp };
-  const lose = aWon ? { name: m.b, hero: m.heroB, hp: m.loserHp } : { name: m.a, hero: m.heroA, hp: m.loserHp };
-  return <Versus word="beat" left={<Side name={win.name} hero={hero(win.hero)} hp={win.hp} winner />} right={<Side name={lose.name} hero={hero(lose.hero)} hp={lose.hp} />} />;
+  const posA = m.posA === 1 || m.posA === 2 ? m.posA : "", posB = posA ? 3 - posA : "";
+  const win = aWon ? { name: m.a, hero: m.heroA, hp: m.hp, pos: posA } : { name: m.b, hero: m.heroB, hp: m.hp, pos: posB };
+  const lose = aWon ? { name: m.b, hero: m.heroB, hp: m.loserHp, pos: posB } : { name: m.a, hero: m.heroA, hp: m.loserHp, pos: posA };
+  return <Versus word="beat" left={<Side name={win.name} hero={hero(win.hero)} hp={win.hp} pos={win.pos} winner />} right={<Side name={lose.name} hero={hero(lose.hero)} hp={lose.hp} pos={lose.pos} />} />;
 }
 
 /* Small map picture with the map name. `map` is an entry of matchupMaps ({id, name, file}); falls back to the id text. */
@@ -118,6 +119,19 @@ export function MapTag({ map, id, className = "" }) {
     <span className={`flex items-center gap-2.5 ${className}`}>
       {map?.file && <img src={`${import.meta.env.BASE_URL}maps/${map.file}`} alt="" loading="lazy" className="h-8 w-12 shrink-0 rounded border border-zinc-600 object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
       <span className="min-w-0">{name}</span>
+    </span>
+  );
+}
+
+/* Who plays first or second: P1 / P2 buttons (click the chosen one again to clear). `value` is 1, 2 or "". */
+export function PositionPicker({ value, onChange, label = "Position", disabled = false }) {
+  return (
+    <span role="group" aria-label={label} className="inline-flex gap-1">
+      {[1, 2].map((n) => (
+        <button key={n} type="button" disabled={disabled} aria-pressed={value === n} title={value === n ? "Click again to clear" : `Position ${n}`}
+          onClick={() => onChange(value === n ? "" : n)}
+          className={`h-9 min-w-11 rounded-md border px-2 text-sm font-semibold ${value === n ? "border-sky-400/70 bg-sky-500/20 text-sky-200" : "border-zinc-700 bg-zinc-950 text-zinc-300 hover:border-sky-400/50"}`}>P{n}</button>
+      ))}
     </span>
   );
 }

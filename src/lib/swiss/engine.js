@@ -214,7 +214,7 @@ const shuffle = (list, random) => {
   return copy;
 };
 
-const newPairing = (a, b, id) => ({ id, a, b, result: b === BYE ? "a" : null, heroA: "", heroB: "", map: "", hp: "", loserHp: "" });
+const newPairing = (a, b, id) => ({ id, a, b, result: b === BYE ? "a" : null, heroA: "", heroB: "", posA: "", map: "", hp: "", loserHp: "" });
 
 /**
  * Pairings for the next round, or for round `roundIndex` again. Round 1 is random; later rounds pair players with
@@ -285,9 +285,9 @@ export function placePlayer(pairings, index, side, playerId) {
   }
   next[index][side] = playerId;
   for (const p of changed) {
-    if (p.b === BYE) Object.assign(p, { result: "a", heroA: "", heroB: "", map: "", hp: "", loserHp: "" });
-    else if (p.a === BYE) Object.assign(p, { a: p.b, b: BYE, result: "a", heroA: "", heroB: "", map: "", hp: "", loserHp: "" });
-    else Object.assign(p, { result: null, heroA: "", heroB: "", map: "", hp: "", loserHp: "" });
+    if (p.b === BYE) Object.assign(p, { result: "a", heroA: "", heroB: "", posA: "", map: "", hp: "", loserHp: "" });
+    else if (p.a === BYE) Object.assign(p, { a: p.b, b: BYE, result: "a", heroA: "", heroB: "", posA: "", map: "", hp: "", loserHp: "" });
+    else Object.assign(p, { result: null, heroA: "", heroB: "", posA: "", map: "", hp: "", loserHp: "" });
   }
   return next;
 }

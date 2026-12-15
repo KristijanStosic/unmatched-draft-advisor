@@ -21,7 +21,7 @@ export default function useCloudSync({ dataRef, apply }) {
   const push = useCallback(async () => {
     setStatus({ kind: "saving", text: "Saving online…" });
     try {
-      await c.save(JSON.stringify(dataRef.current));
+      await c.saveAll(dataRef.current);
       flag(DIRTY, false); flag(SYNCED, true);
       setStatus({ kind: "saved", text: "Saved online." });
     } catch (e) {
@@ -43,7 +43,7 @@ export default function useCloudSync({ dataRef, apply }) {
     if (!c.enabled) return;
     setStatus({ kind: "loading", text: "Loading online data…" });
     try {
-      const remote = await c.load();
+      const remote = await c.loadAll();
       const local = dataRef.current.groups.length > 0 || (dataRef.current.players ?? []).length > 0;
       if (!flag(SYNCED) && local) flag(DIRTY, true); // data from before online storage existed
       if (!remote) {
@@ -63,7 +63,7 @@ export default function useCloudSync({ dataRef, apply }) {
     if (!c.enabled) return;
     setStatus({ kind: "loading", text: "Loading online data…" });
     try {
-      const remote = await c.load();
+      const remote = await c.loadAll();
       if (remote) take(remote); else setStatus({ kind: "error", text: "Nothing online yet; this browser's data is unchanged." });
     } catch (e) { setStatus({ kind: "error", text: `${e.message} This browser's data is unchanged.` }); }
   }, [c, take]);

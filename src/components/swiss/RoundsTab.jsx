@@ -1,6 +1,7 @@
 import { heroPickerOptions, mapPickerOptions } from "@/lib/pickerOptions";
 import ImagePicker from "@/components/ImagePicker";
-import { HpSelect } from "./matchParts";
+import { HpSelect, PositionPicker } from "./matchParts";
+import { otherPos, posValue } from "@/lib/swiss/store";
 import { useMemo, useState } from "react";
 import { BYE, byePlayers, canStartPlayoff, isBye, isPlayoff, pairRound, pointsOf, pairingProblems, placePlayer, regularRounds, roundComplete, roundPlayers, totalRounds } from "@/lib/swiss/engine";
 import { Btn, ConfirmButton, Message } from "./ui";
@@ -56,10 +57,12 @@ function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChan
           </button>
           {open && (
             <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-              <label className="grid gap-1 text-xs text-zinc-400">Hero of {nameOf(board.a)}
-                <ImagePicker options={heroOptions} value={board.heroA} onChange={(v) => onChange({ heroA: v })} wide={false} label="Hero" /></label>
-              <label className="grid gap-1 text-xs text-zinc-400">Hero of {nameOf(board.b)}
-                <ImagePicker options={heroOptions} value={board.heroB} onChange={(v) => onChange({ heroB: v })} wide={false} label="Hero" /></label>
+              <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {nameOf(board.a)}</span>
+                <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={board.heroA} onChange={(v) => onChange({ heroA: v })} wide={false} label="Hero" />
+                  <PositionPicker label={`Position of ${nameOf(board.a)}`} value={posValue(board.posA)} onChange={(v) => onChange({ posA: v })} /></div></div>
+              <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {nameOf(board.b)}</span>
+                <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={board.heroB} onChange={(v) => onChange({ heroB: v })} wide={false} label="Hero" />
+                  <PositionPicker label={`Position of ${nameOf(board.b)}`} value={otherPos(posValue(board.posA))} onChange={(v) => onChange({ posA: otherPos(v) })} /></div></div>
               <label className="grid gap-1 text-xs text-zinc-400">Map
                 <ImagePicker options={mapOptions} value={board.map} onChange={(v) => onChange({ map: v })} wide={true} label="Map" /></label>
               {[["hp", "Winner's HP left"], ["loserHp", "Loser's HP left"]].map(([key, text]) => (

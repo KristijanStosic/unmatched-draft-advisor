@@ -1,4 +1,5 @@
 import defaultConfig from "./firebaseConfig.js";
+import { COLLECTIONS, joinData, splitData } from "./splitStore.js";
 
 /* Online storage in Firebase, used through its REST API (no SDK). The data is one Firestore document, swiss/main:
    everyone can read it, only the signed-in admin (e-mail + password) can write it. */
@@ -92,5 +93,73 @@ export function createCloud({ config = defaultConfig, fetchFn = (...args) => fet
     return updatedAt;
   }
 
-  return { enabled, email: () => session?.email ?? null, signedIn: () => Boolean(session), signIn, signOut, load, save };
+  const basePath = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(config.projectId)}/databases/(default)/documents`;
+  /** Every document of a collection as [{ id, json }]. */
+  async function listDocs(collection) {
+    const out = [];
+    let pageToken = "";
+    do {
+      const response = await fetchFn(`${basePath}/${collection}?pageSize=300&key=${config.apiKey}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`, { cache: "no-store" });
+      if (response.status === 404) return out;
+      if (!response.ok) throw await failure(response, "Could not load the online data");
+      const body = await response.json();
+      for (const d of body.documents ?? []) {
+        const data = d.fields?.data?.stringValue;
+        if (typeof data === "string") out.push({ id: String(d.name).split("/").pop(), json: data });
+      }
+      pageToken = body.nextPageToken ?? "";
+    } while (pageToken);
+    return out;
+  }
+  async function deleteDoc(path) {
+    const bearer = await token();
+    const response = await fetchFn(`${basePath}/${path}?key=${config.apiKey}`, { method: "DELETE", headers: { Authorization: `Bearer ${bearer}` } });
+    if (response.status === 401 || response.status === 403) throw new Error("This account is not allowed to save online.");
+    if (!response.ok && response.status !== 404) throw await failure(response, "Could not save online");
+  }
+
+  let known = null; // path -> json of what is online as far as this page knows (null until loaded or saved once)
+
+  /** All data from the collections as { json, updatedAt } (json = the combined data), or null when the collections are empty and the old single document is empty too. */
+  async function loadAll() {
+    const [groups, tournaments, players, meta] = await Promise.all(["groups", "tournaments", "players", "meta"].map((k) => listDocs(COLLECTIONS[k])));
+    if (!groups.length && !tournaments.length && !players.length) {
+      known = new Map();
+      return load(); // data saved before the split: still one document
+    }
+    known = new Map([
+      ...groups.map((d) => [`${COLLECTIONS.groups}/${d.id}`, d.json]), ...tournaments.map((d) => [`${COLLECTIONS.tournaments}/${d.id}`, d.json]),
+      ...players.map((d) => [`${COLLECTIONS.players}/${d.id}`, d.json]), ...meta.map((d) => [`${COLLECTIONS.meta}/${d.id}`, d.json]),
+    ]);
+    return { json: JSON.stringify(joinData({ groups, tournaments, players, meta })), updatedAt: now() };
+  }
+
+  /** Saves the combined data into the collections (admin only): only documents that changed are written, documents that are gone are deleted. */
+  async function saveAll(data) {
+    if (!known) {
+      known = new Map();
+      for (const k of ["groups", "tournaments", "players", "meta"]) for (const d of await listDocs(COLLECTIONS[k])) known.set(`${COLLECTIONS[k]}/${d.id}`, d.json);
+    }
+    const docs = splitData(data), next = new Map(docs.map((d) => [d.path, d.json]));
+    const writes = docs.filter((d) => known.get(d.path) !== d.json);
+    const removes = [...known.keys()].filter((path) => !next.has(path));
+    const bearer = await token();
+    const updatedAt = now();
+    for (let i = 0; i < writes.length; i += 8) {
+      await Promise.all(writes.slice(i, i + 8).map(async (d) => {
+        const mask = ["data", "updatedAt", ...(d.groupId ? ["groupId"] : [])].map((f) => `updateMask.fieldPaths=${f}`).join("&");
+        const response = await fetchFn(`${basePath}/${d.path}?${mask}&key=${config.apiKey}`, {
+          method: "PATCH", headers: { "Content-Type": "application/json", Authorization: `Bearer ${bearer}` },
+          body: JSON.stringify({ fields: { data: { stringValue: d.json }, updatedAt: { integerValue: String(updatedAt) }, ...(d.groupId ? { groupId: { stringValue: d.groupId } } : {}) } }),
+        });
+        if (response.status === 401 || response.status === 403) throw new Error("This account is not allowed to save online.");
+        if (!response.ok) throw await failure(response, "Could not save online");
+      }));
+    }
+    for (const path of removes) await deleteDoc(path);
+    known = next;
+    return updatedAt;
+  }
+
+  return { loadAll, saveAll, enabled, email: () => session?.email ?? null, signedIn: () => Boolean(session), signIn, signOut, load, save };
 }

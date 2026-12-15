@@ -2,7 +2,8 @@ import ImagePicker from "@/components/ImagePicker";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Btn, Field, Message } from "./ui";
-import { Avatar, HpSelect, PlayerCombobox } from "./matchParts";
+import { Avatar, HpSelect, PlayerCombobox, PositionPicker } from "./matchParts";
+import { otherPos, posValue } from "@/lib/swiss/store";
 
 import { blankMatch } from "@/components/swiss/blankMatch";
 /* Form for one game between two players: who played (search the known players or type a new name), who won,
@@ -40,10 +41,12 @@ export default function MatchForm({ initial, known, heroes, heroOptions, mapOpti
         </div>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        <label className="grid gap-1 text-xs text-zinc-400">Hero of {m.a.trim() || "player 1"}
-          <ImagePicker options={heroOptions} value={m.heroA} onChange={(v) => set({ heroA: v })} wide={false} label="Hero" /></label>
-        <label className="grid gap-1 text-xs text-zinc-400">Hero of {m.b.trim() || "player 2"}
-          <ImagePicker options={heroOptions} value={m.heroB} onChange={(v) => set({ heroB: v })} wide={false} label="Hero" /></label>
+        <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {m.a.trim() || "player 1"}</span>
+          <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={m.heroA} onChange={(v) => set({ heroA: v })} wide={false} label="Hero" />
+            <PositionPicker label="Position of player 1" value={posValue(m.posA)} onChange={(v) => set({ posA: v })} /></div></div>
+        <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {m.b.trim() || "player 2"}</span>
+          <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={m.heroB} onChange={(v) => set({ heroB: v })} wide={false} label="Hero" />
+            <PositionPicker label="Position of player 2" value={otherPos(posValue(m.posA))} onChange={(v) => set({ posA: otherPos(v) })} /></div></div>
         <label className="grid gap-1 text-xs text-zinc-400">Map
           <ImagePicker options={mapOptions} value={m.map} onChange={(v) => set({ map: v })} wide={true} label="Map" /></label>
         {[["hp", "Winner's HP left"], ["loserHp", "Loser's HP left"]].map(([key, text]) => (

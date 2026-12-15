@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
-import { Btn, ConfirmButton, Message, Panel } from "./ui";
+import { Btn, ConfirmButton, FileButton, Message, Panel } from "./ui";
 
 /* The saved list of players: add a name before any game exists, rename it (everywhere) or remove it from the list. */
-export default function PlayersPanel({ players, stats = new Map(), missing = 0, onSync, onAdd, onRename, onDelete }) {
+export default function PlayersPanel({ players, stats = new Map(), missing = 0, onSync, onAdd, onRename, onDelete, onExport, onImport }) {
   const [name, setName] = useState("");
   const [editing, setEditing] = useState(null); // { id, value }
   const [error, setError] = useState("");
@@ -26,6 +26,12 @@ export default function PlayersPanel({ players, stats = new Map(), missing = 0, 
           {missing} {missing === 1 ? "player who played" : "players who played"} before {missing === 1 ? "is" : "are"} not on this list yet.
           <Btn type="button" onClick={() => guard(onSync)}>Add them to the list</Btn>
         </p>
+      )}
+      {(onExport || onImport) && (
+        <div className="flex flex-wrap items-center gap-2">
+          {onExport && <Btn type="button" disabled={!players.length} onClick={onExport}>Export players (JSON)</Btn>}
+          {onImport && <FileButton label="Import players (JSON)" title="Adds the players from a players file that are not on the list yet" onText={(text) => guard(() => onImport(text))} />}
+        </div>
       )}
       <Message>{error}</Message>
       {!players.length && <p className="text-sm text-zinc-500">No saved players yet.</p>}

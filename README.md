@@ -252,3 +252,29 @@ U grupi postoji tab **Matches** za partije između dva igrača koje nisu deo nij
 ## Matchup Explorer: 3 vs 3 and image pickers
 - Matchup Explorer has a new "3 vs 3" mode (Hero A–F, all 9 cross matchups), same as 2 vs 2.
 - Every hero/map select now uses `ImagePicker` (`src/components/ImagePicker.jsx`) showing the hero avatar or a map thumbnail next to the name (Swiss forms, tournament boards, player dialog, Explorer). Generator set pickers show avatars/thumbnails too.
+
+## Position (P1 / P2) in games
+Every game (outside tournaments and in tournaments) can store which player played position 1 or 2 (`posA`, the position of the first player; the other player always has the other one). Entry: P1/P2 buttons next to each hero (picking one sets the opponent's automatically; click again to clear). Shown as a small P1/P2 badge next to the player name in Matches and in the player dialog; included in both CSV exports.
+
+## Export / import of one tournament
+Players & settings → Export has "Export tournament (JSON)" (all data of that tournament) and "Import tournament (JSON)". The Tournaments tab of a group has "Import tournament (JSON)" too, so a deleted tournament can be restored: it is added back to its group (the group is created again if it was deleted), and a tournament with the same id is replaced. The general backup export/import is unchanged.
+
+## Online storage: separate linked collections
+The admin's data is saved in Firestore in separate collections (the app still works on one combined object; `src/lib/swiss/splitStore.js` splits and joins it):
+- `swissGroups/{groupId}` – the group (games outside tournaments, settings) and `tournamentIds`, the order of its tournaments
+- `swissTournaments/{id}` – one tournament, with `groupId` pointing to its group
+- `swissPlayers/{id}` – one saved player
+- `swissMeta/main` – names removed from the players list on purpose
+- `swissOneDay/main` – one-day tournaments (unchanged)
+Only documents that changed are written; removed ones are deleted. If the collections are empty, the old single document `swiss/main` is still read (and the next admin save fills the collections; the old document is left as it is).
+Firestore rules (read for everyone, write for the signed-in admin):
+```
+match /swissGroups/{doc} { allow read: if true; allow write: if request.auth != null; }
+match /swissTournaments/{doc} { allow read: if true; allow write: if request.auth != null; }
+match /swissPlayers/{doc} { allow read: if true; allow write: if request.auth != null; }
+match /swissMeta/{doc} { allow read: if true; allow write: if request.auth != null; }
+```
+The overall standings are always computed from the group's tournaments, so importing or deleting a tournament updates them at once.
+
+## Export / import of players
+Players tab: "Export players (JSON)" saves the saved-players list; "Import players (JSON)" adds the names that are not on the list yet (the full backup contains the players too).

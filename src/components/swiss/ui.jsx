@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -63,5 +63,20 @@ export function ConfirmButton({ label, confirmLabel = "Click again to confirm", 
       className={`${tone === "amber" ? "" : DANGER} ${look} ${className}`}>
       {armed ? confirmLabel : label}
     </Btn>
+  );
+}
+
+/* A button that opens a file chooser and hands the text of the chosen file to onText(text). */
+export function FileButton({ label, accept = "application/json,.json", onText, title, ...rest }) {
+  const ref = useRef(null);
+  return (
+    <>
+      <Btn type="button" title={title} onClick={() => ref.current?.click()} {...rest}>{label}</Btn>
+      <input ref={ref} type="file" accept={accept} hidden onChange={async (event) => {
+        const file = event.target.files?.[0];
+        event.target.value = "";
+        if (file) onText(await file.text());
+      }} />
+    </>
   );
 }

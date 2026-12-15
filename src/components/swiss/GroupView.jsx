@@ -7,7 +7,7 @@ import PlayerDialog from "./PlayerDialog";
 import OverallTable from "./OverallTable";
 import TiebreakerEditor from "./TiebreakerEditor";
 import { maxRounds, suggestedRounds } from "@/lib/swiss/engine";
-import { BackLink, Btn, ConfirmButton, Field, Message, Panel, Tabs } from "./ui";
+import { BackLink, Btn, ConfirmButton, Field, FileButton, Message, Panel, Tabs } from "./ui";
 
 export function NewTournament({ onCreate, known }) {
   const [name, setName] = useState("");
@@ -80,7 +80,7 @@ export function NewTournament({ onCreate, known }) {
   );
 }
 
-export default function GroupView({ canEdit = true, group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onRenamePlayer, onUpdatePairing, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onRename, onDelete }) {
+export default function GroupView({ canEdit = true, group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onRenamePlayer, onUpdatePairing, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onImportTournament, onRename, onDelete }) {
   const [chosenTab, setTab] = useState("tournaments");
   const tab = canEdit || chosenTab !== "tournaments" ? chosenTab : "total"; // viewers get the games and the overall standings only
   const [renaming, setRenaming] = useState(null);
@@ -113,6 +113,7 @@ export default function GroupView({ canEdit = true, group, known, heroes, maps, 
       {tab === "tournaments" && (
         <div className="space-y-4">
           <NewTournament onCreate={onCreate} known={known} />
+          {onImportTournament && <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400"><FileButton label="Import tournament (JSON)" title="Restore a tournament from its exported file, e.g. one that was deleted" onText={onImportTournament} />Restores a tournament exported earlier, also a deleted one.</div>}
           {!group.tournaments.length && <p className="text-zinc-400">No tournaments in this group yet.</p>}
           <ul className="grid gap-3 md:grid-cols-2">
             {group.tournaments.map((t) => (

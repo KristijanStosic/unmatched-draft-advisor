@@ -2,12 +2,12 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { DEFAULT_POINTS, TIEBREAKERS, maxRounds, playoffRound, pointsOf, suggestedRounds } from "@/lib/swiss/engine";
-import { checkRounds, matchesCsv, standingsCsv } from "@/lib/swiss/store";
+import { checkRounds, exportTournamentJson, matchesCsv, standingsCsv } from "@/lib/swiss/store";
 import TiebreakerEditor from "./TiebreakerEditor";
-import { Btn, ConfirmButton, Field, Message, Panel } from "./ui";
+import { Btn, ConfirmButton, Field, FileButton, Message, Panel } from "./ui";
 
 import { download, fileName } from "@/components/swiss/uiHelpers";
-export default function SettingsTab({ t, onChange, onDelete, heroName, mapName }) {
+export default function SettingsTab({ group, onImportTournament, t, onChange, onDelete, heroName, mapName }) {
   const [name, setName] = useState(t.name);
   const [rounds, setRounds] = useState(t.roundsTotal ?? "");
   const [newPlayer, setNewPlayer] = useState("");
@@ -102,6 +102,8 @@ export default function SettingsTab({ t, onChange, onDelete, heroName, mapName }
         <h3 className="mr-2 font-semibold">Export</h3>
         <Btn type="button" onClick={() => download(`${fileName(t.name)}-matches.csv`, matchesCsv(t, { heroName, mapName }))}>Games CSV</Btn>
         <Btn type="button" onClick={() => download(`${fileName(t.name)}-standings.csv`, standingsCsv(t))}>Standings CSV</Btn>
+        {group?.id && <Btn type="button" title="All data of this tournament; it can be imported again" onClick={() => download(`${fileName(t.name)}-tournament.json`, exportTournamentJson(group, t), "application/json")}>Export tournament (JSON)</Btn>}
+        {group?.id && onImportTournament && <FileButton label="Import tournament (JSON)" title="Restores a tournament file; this tournament is replaced when it has the same id" onText={onImportTournament} />}
         <ConfirmButton label="Delete tournament" onConfirm={onDelete} className="ml-auto" />
       </Panel>
     </div>

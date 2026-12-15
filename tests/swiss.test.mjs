@@ -471,18 +471,20 @@ test("renaming a player changes every tournament and game of the group", () => {
 test("a player's games and tournament details", () => {
   let data = addGroup(emptyData(), "G");
   const gid = data.groups[0].id;
-  data = addMatch(data, gid, { date: "2026-12-08", a: "Ana", b: "Bob", result: "b", heroA: "h1", heroB: "h2", map: "", hp: 5, loserHp: -2 });
+  data = addMatch(data, gid, { date: "2026-12-08", a: "Ana", b: "Bob", result: "b", heroA: "h1", heroB: "h2", posA: 2, map: "", hp: 5, loserHp: -2 });
   const games = playerGames(data.groups[0], "ana");
   assert.equal(games.length, 1);
-  assert.deepEqual([games[0].opponent, games[0].won, games[0].own, games[0].other], ["Bob", false, { hero: "h1", hp: -2 }, { hero: "h2", hp: 5 }]);
+  assert.deepEqual([games[0].opponent, games[0].won, games[0].own, games[0].other], ["Bob", false, { hero: "h1", pos: 2, hp: -2 }, { hero: "h2", pos: 1, hp: 5 }]);
   const t = { id: "t1", name: "Cup", createdAt: "2026-12-01T10:00:00Z", players: [{ id: "x", name: "Ana" }, { id: "y", name: "Dee" }], roundsTotal: 1, allowRematch: false, points: { win: 2, loss: 1, bye: 0 }, tiebreakers: [], usePlayoff: false, rounds: [{ id: "r1", pairings: [{ id: "g1", a: "x", b: "y", result: "a", heroA: "", heroB: "", map: "", hp: 4, loserHp: 1 }] }] };
   data = { ...data, groups: [{ ...data.groups[0], tournaments: [t] }] };
   const all = playerGames(data.groups[0], "Ana");
   assert.equal(all.length, 2);
   assert.equal(all.find((g) => g.kind === "tournament").round, "Round 1");
-  data = setPairingDetails(data, gid, "t1", "g1", { heroA: "h9", hp: 30, loserHp: -3 });
+  data = setPairingDetails(data, gid, "t1", "g1", { heroA: "h9", posA: "1", hp: 30, loserHp: -3 });
   const p = data.groups[0].tournaments[0].rounds[0].pairings[0];
-  assert.deepEqual([p.heroA, p.hp, p.loserHp, p.result], ["h9", 20, -3, "a"]);
+  assert.deepEqual([p.heroA, p.hp, p.loserHp, p.result, p.posA], ["h9", 20, -3, "a", 1]);
+  const mine = playerGames(data.groups[0], "Dee").find((g) => g.kind === "tournament");
+  assert.deepEqual([mine.own.pos, mine.other.pos], [2, 1]); // Dee is player b: the other position than Ana
 });
 
 test("groupGames lists standalone and tournament games, newest first", async () => {
@@ -602,4 +604,102 @@ test("removing a player from the list keeps all games and does not bring the nam
   d = s.ensurePlayers(d, ["Ana"]); // plays again
   assert.equal(d.players.length, 2);
   assert.equal(d.removedPlayers.length, 0);
+});
+
+test("one tournament can be exported and imported again, also after it was deleted", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  const r = s.addTournament(d, gid, { name: "Winter", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1" });
+  d = r.data;
+  const file = s.exportTournamentJson(d.groups[0], r.tournament);
+  d = s.deleteTournament(d, gid, r.tournament.id);
+  assert.equal(d.groups[0].tournaments.length, 0);
+  d = s.importJson(d, file);
+  assert.equal(d.groups[0].tournaments.length, 1);
+  assert.equal(d.groups[0].tournaments[0].name, "Winter");
+  d = s.importJson(d, file); // same id: replaced, not doubled
+  assert.equal(d.groups[0].tournaments.length, 1);
+  const lost = s.importJson(s.emptyData(), file); // the group is gone too: created again
+  assert.equal(lost.groups[0].tournaments.length, 1);
+});
+
+test("online split: groups, tournaments and players live in separate documents and join back", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const { splitData, joinData, COLLECTIONS } = await import("../src/lib/swiss/splitStore.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  d = s.addTournament(d, gid, { name: "A", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1" }).data;
+  d = s.addTournament(d, gid, { name: "B", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1" }).data;
+  d = s.addPlayer(d, "Zed");
+  const docs = splitData(d);
+  const by = (c) => docs.filter((x) => x.path.startsWith(`${c}/`));
+  assert.equal(by(COLLECTIONS.groups).length, 1);
+  assert.equal(by(COLLECTIONS.tournaments).length, 2);
+  assert.ok(by(COLLECTIONS.players).length >= 1);
+  assert.equal(JSON.parse(by(COLLECTIONS.groups)[0].json).tournaments, undefined); // the group only points to its tournaments
+  assert.equal(JSON.parse(by(COLLECTIONS.tournaments)[0].json).groupId, gid);
+  const list = (c) => by(c).map((x) => ({ id: x.path.split("/")[1], json: x.json }));
+  const back = joinData({ groups: list(COLLECTIONS.groups), tournaments: list(COLLECTIONS.tournaments).reverse(), players: list(COLLECTIONS.players), meta: list(COLLECTIONS.meta) });
+  assert.deepEqual(s.cleanData(back), s.cleanData(d)); // same data, same tournament order
+});
+
+test("importing one tournament updates the overall standings of its group", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  const r = s.addTournament(d, gid, { name: "Winter", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1" });
+  const ids = r.tournament.players.map((p) => p.id);
+  const played = s.updateTournament(r.data, gid, r.tournament.id, (t) => ({ ...t, rounds: [{ id: "r1", pairings: [{ id: "p1", a: ids[0], b: ids[1], result: "a" }, { id: "p2", a: ids[2], b: ids[3], result: "b" }] }] }));
+  r.data = played;
+  const file = s.exportTournamentJson(played.groups[0], played.groups[0].tournaments[0]);
+  const empty = s.importJson(s.emptyData(), file);
+  const names = (g) => s.groupStandings(g).rows.map((x) => x.name).sort();
+  assert.equal(names(s.deleteTournament(empty, gid, r.tournament.id).groups[0]).length, 0);
+  assert.deepEqual(names(empty.groups[0]), names(r.data.groups[0]));
+  assert.ok(names(empty.groups[0]).length >= 4);
+});
+
+test("online split: saveAll writes only changed documents, deletes removed ones, loadAll joins them", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const { createCloud } = await import("../src/lib/swiss/cloud.js");
+  const db = new Map(), calls = [];
+  const fetchFn = async (url, opts = {}) => {
+    if (url.includes("signInWithPassword")) return { ok: true, status: 200, json: async () => ({ idToken: "t", expiresIn: "3600", refreshToken: "r", email: "a@b.c" }) };
+    const path = decodeURIComponent(url.split("/documents/")[1].split("?")[0]);
+    const method = opts.method ?? "GET";
+    calls.push(`${method} ${path}`);
+    if (method === "PATCH") { db.set(path, JSON.parse(opts.body).fields); return { ok: true, status: 200, json: async () => ({}) }; }
+    if (method === "DELETE") { db.delete(path); return { ok: true, status: 200, json: async () => ({}) }; }
+    if (!path.includes("/")) return { ok: true, status: 200, json: async () => ({ documents: [...db].filter(([k]) => k.startsWith(`${path}/`)).map(([k, fields]) => ({ name: `x/${k}`, fields })) }) };
+    return { ok: false, status: 404, json: async () => ({}) };
+  };
+  const store = new Map();
+  const cloud = createCloud({ config: { apiKey: "k", projectId: "p" }, fetchFn, storage: { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) } });
+  await cloud.signIn("a@b.c", "x");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  const r = s.addTournament(d, gid, { name: "A", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1" });
+  d = r.data;
+  await cloud.saveAll(d);
+  assert.ok([...db.keys()].some((k) => k.startsWith("swissTournaments/")));
+  const before = calls.filter((c) => c.startsWith("PATCH")).length;
+  await cloud.saveAll(d); // nothing changed: nothing written
+  assert.equal(calls.filter((c) => c.startsWith("PATCH")).length, before);
+  const loaded = await cloud.loadAll();
+  assert.equal(s.cleanData(JSON.parse(loaded.json)).groups[0].tournaments.length, 1);
+  d = s.deleteTournament(d, gid, r.tournament.id);
+  await cloud.saveAll(d);
+  assert.ok(![...db.keys()].some((k) => k.startsWith("swissTournaments/")));
+});
+
+test("the players list can be exported and imported again", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addPlayer(s.addPlayer(s.emptyData(), "Ana"), "Bo");
+  const file = s.exportPlayersJson(d);
+  const fresh = s.addPlayer(s.emptyData(), "ana"); // same name in other case is not doubled
+  const merged = s.importJson(fresh, file);
+  assert.deepEqual(merged.players.map((p) => p.name).sort(), ["Bo", "ana"]);
+  d = s.deleteSavedPlayer(d, d.players[0].id);
+  assert.throws(() => s.importJson(s.emptyData(), JSON.stringify({ kind: "swiss-players", players: [] })));
 });

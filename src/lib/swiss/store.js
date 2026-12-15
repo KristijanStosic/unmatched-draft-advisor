@@ -8,9 +8,12 @@ const newId = () => crypto.randomUUID();
 // ── saving ──
 
 const text = (v, fallback = "") => (typeof v === "string" ? v : fallback);
+/** Position (who plays first / second) of player `a`: 1, 2 or "" when unknown. Player `b` always has the other one. */
+export const posValue = (v) => (Number(v) === 1 ? 1 : Number(v) === 2 ? 2 : "");
+export const otherPos = (p) => (p === 1 || p === 2 ? 3 - p : "");
 function cleanPairing(p) {
   if (typeof p?.id !== "string" || typeof p.a !== "string" || typeof p.b !== "string") return null;
-  return { id: p.id, a: p.a, b: p.b, result: ["a", "b"].includes(p.result) ? p.result : null, heroA: text(p.heroA), heroB: text(p.heroB), map: text(p.map), hp: hpValue(p.hp), loserHp: hpValue(p.loserHp) };
+  return { id: p.id, a: p.a, b: p.b, result: ["a", "b"].includes(p.result) ? p.result : null, heroA: text(p.heroA), heroB: text(p.heroB), posA: posValue(p.posA), map: text(p.map), hp: hpValue(p.hp), loserHp: hpValue(p.loserHp) };
 }
 export const HP_MIN = -15, HP_MAX = 20;
 /** HP a player finished with: a whole number from HP_MIN to HP_MAX, or "" when not entered. */
@@ -21,7 +24,7 @@ function cleanMatch(m) {
   if (typeof m?.id !== "string" || typeof m.a !== "string" || typeof m.b !== "string") return null;
   const a = m.a.trim(), b = m.b.trim();
   if (!a || !b || a.toLowerCase() === b.toLowerCase() || !["a", "b"].includes(m.result)) return null;
-  return { id: m.id, date: DATE_ONLY.test(m.date) ? m.date : "", createdAt: Number.isFinite(m.createdAt) ? m.createdAt : 0, a, b, result: m.result, heroA: text(m.heroA), heroB: text(m.heroB), map: text(m.map), hp: hpValue(m.hp), loserHp: hpValue(m.loserHp) };
+  return { id: m.id, date: DATE_ONLY.test(m.date) ? m.date : "", createdAt: Number.isFinite(m.createdAt) ? m.createdAt : 0, a, b, result: m.result, heroA: text(m.heroA), heroB: text(m.heroB), posA: posValue(m.posA), map: text(m.map), hp: hpValue(m.hp), loserHp: hpValue(m.loserHp) };
 }
 /** Points of a game outside tournaments (the overall table adds them to the tournament points). */
 const cleanMatchPoints = (p) => ({ win: Number.isFinite(p?.win) ? p.win : DEFAULT_POINTS.win, loss: Number.isFinite(p?.loss) ? p.loss : DEFAULT_POINTS.loss });
@@ -64,15 +67,43 @@ export function saveData(data) {
 }
 /** Backup file contents. */
 export const exportJson = (data) => JSON.stringify(data, null, 2);
+/** File contents for one tournament of a group (can be imported again with the usual Import: it is added to the same group, or replaces the tournament with the same id). */
+export const exportTournamentJson = (group, t) => JSON.stringify({ version: 1, kind: "swiss-group-tournament", group: { id: group.id, name: group.name }, tournament: t }, null, 2);
 /** Merges a backup into the data: groups with the same id are replaced, new ones added. Throws an Error for the user. */
 export function importJson(data, source) {
   let raw;
   try { raw = JSON.parse(source); } catch { throw new Error("This is not a valid backup file."); }
+  if (raw?.kind === "swiss-group-tournament") return importTournament(data, raw);
+  if (raw?.kind === "swiss-players") return importPlayers(data, raw);
   const incoming = cleanData(raw);
   if (!incoming.groups.length && !incoming.players.length) throw new Error("The file has no groups or players.");
   const ids = new Set(incoming.groups.map((g) => g.id));
   const have = new Set((data.players ?? []).map((p) => p.name.toLowerCase()));
   return { ...data, groups: [...data.groups.filter((g) => !ids.has(g.id)), ...incoming.groups], players: [...(data.players ?? []), ...incoming.players.filter((p) => !have.has(p.name.toLowerCase()))] };
+}
+
+/** The saved players list as a file (can be imported again, also on another browser). */
+export const exportPlayersJson = (data) => JSON.stringify({ version: 1, kind: "swiss-players", players: (data.players ?? []).map(({ id, name }) => ({ id, name })), removedPlayers: data.removedPlayers ?? [] }, null, 2);
+
+/** Adds the players of a players file that are not on the list yet (names are compared without upper/lower case). Names that were removed on purpose come back when they are in the file. */
+function importPlayers(data, raw) {
+  const names = (Array.isArray(raw.players) ? raw.players : []).map((p) => (typeof p === "string" ? p : p?.name)).map((n) => (typeof n === "string" ? n.trim().replace(/\s+/g, " ") : "")).filter(Boolean);
+  if (!names.length) throw new Error("The file has no players.");
+  const have = new Set((data.players ?? []).map((p) => p.name.toLowerCase()));
+  const added = [];
+  for (const n of names) if (!have.has(n.toLowerCase())) { have.add(n.toLowerCase()); added.push({ id: newId(), name: n }); }
+  const back = new Set(names.map((n) => n.toLowerCase()));
+  return { ...data, players: [...(data.players ?? []), ...added], removedPlayers: (data.removedPlayers ?? []).filter((x) => !back.has(x)) };
+}
+
+/** Adds one exported tournament to its group (the group is created when it is missing); a tournament with the same id is replaced. */
+function importTournament(data, raw) {
+  const clean = cleanData({ groups: [{ ...raw.group, tournaments: [raw.tournament] }] });
+  const incoming = clean.groups[0], t = incoming?.tournaments[0];
+  if (!t) throw new Error("The file has no tournament.");
+  const have = data.groups.find((g) => g.id === incoming.id);
+  if (!have) return { ...data, groups: [...data.groups, incoming] };
+  return { ...data, groups: data.groups.map((g) => (g.id !== have.id ? g : { ...g, tournaments: [t, ...g.tournaments.filter((x) => x.id !== t.id)] })) };
 }
 
 // ── changes (each returns new data) ──
@@ -310,6 +341,7 @@ export function setPairingDetails(data, groupId, tournamentId, pairingId, detail
         if (p.id !== pairingId) return p;
         const next = { ...p };
         for (const k of ["heroA", "heroB", "map"]) if (pick(k) !== undefined) next[k] = text(details[k]);
+        if (pick("posA") !== undefined) next.posA = posValue(details.posA);
         for (const k of ["hp", "loserHp"]) if (pick(k) !== undefined) next[k] = hpValue(details[k]);
         return next;
       }),
@@ -332,7 +364,8 @@ export function playerGames(group, name) {
     const isA = nameKey(m.a) === me;
     if (!isA && nameKey(m.b) !== me) continue;
     const won = (m.result === "a") === isA;
-    const mine = isA ? { hero: m.heroA } : { hero: m.heroB }, theirs = isA ? { hero: m.heroB } : { hero: m.heroA };
+    const posA = posValue(m.posA);
+    const mine = isA ? { hero: m.heroA, pos: posA } : { hero: m.heroB, pos: otherPos(posA) }, theirs = isA ? { hero: m.heroB, pos: otherPos(posA) } : { hero: m.heroA, pos: posA };
     mine.hp = won ? m.hp : m.loserHp; theirs.hp = won ? m.loserHp : m.hp;
     out.push({ kind: "match", id: m.id, at: entryTime(m), date: m.date, opponent: isA ? m.b : m.a, won, own: mine, other: theirs, map: m.map, match: m });
   }
@@ -343,7 +376,8 @@ export function playerGames(group, name) {
       if (isBye(p) || (p.a !== mePlayer.id && p.b !== mePlayer.id) || !["a", "b"].includes(p.result)) return;
       const isA = p.a === mePlayer.id, won = (p.result === "a") === isA;
       const opp = t.players.find((x) => x.id === (isA ? p.b : p.a));
-      const mine = { hero: isA ? p.heroA : p.heroB, hp: won ? p.hp : p.loserHp }, theirs = { hero: isA ? p.heroB : p.heroA, hp: won ? p.loserHp : p.hp };
+      const posA = posValue(p.posA);
+      const mine = { hero: isA ? p.heroA : p.heroB, pos: isA ? posA : otherPos(posA), hp: won ? p.hp : p.loserHp }, theirs = { hero: isA ? p.heroB : p.heroA, pos: isA ? otherPos(posA) : posA, hp: won ? p.loserHp : p.hp };
       out.push({ kind: "tournament", id: p.id, at: Date.parse(t.createdAt) || 0, tournamentId: t.id, tournament: t.name, round: isPlayoff(r) ? "Bye playoff" : `Round ${ri + 1}`, date: (t.createdAt ?? "").slice(0, 10), order: ri, opponent: opp?.name ?? "?", won, isA, own: mine, other: theirs, map: p.map });
     }));
   }
@@ -361,7 +395,7 @@ export function groupGames(group) {
     t.rounds.forEach((r, ri) => r.pairings.forEach((p) => {
       if (isBye(p) || !["a", "b"].includes(p.result)) return;
       out.push({ key: `t-${p.id}`, kind: "tournament", at: Date.parse(t.createdAt) || 0, id: p.id, tournamentId: t.id, date: (t.createdAt ?? "").slice(0, 10), label: `${t.name} · ${isPlayoff(r) ? "Bye playoff" : `Round ${ri + 1}`}`, order: ri + 1,
-        m: { a: name(p.a), b: name(p.b), result: p.result, heroA: p.heroA, heroB: p.heroB, map: p.map, hp: p.hp, loserHp: p.loserHp } });
+        m: { a: name(p.a), b: name(p.b), result: p.result, heroA: p.heroA, heroB: p.heroB, posA: posValue(p.posA), map: p.map, hp: p.hp, loserHp: p.loserHp } });
     }));
   }
   return newestEntered(out);
@@ -417,20 +451,20 @@ const csv = (rows) => `${rows.map((r) => r.map(csvCell).join(",")).join("\r\n")}
 /** Every game of a tournament: round, board, players, heroes, result, map and the HP both players finished with. `labels` = { heroName, mapName }. */
 export function matchesCsv(t, { heroName = (x) => x, mapName = (x) => x } = {}) {
   const nameOf = (id) => (id === "bye" ? "BYE" : t.players.find((p) => p.id === id)?.name ?? "?");
-  const rows = [["Round", "Board", "Player A", "Hero A", "Player B", "Hero B", "Result", "Winner", "Map", "Winner HP left", "Loser HP left"]];
+  const rows = [["Round", "Board", "Player A", "Hero A", "Position A", "Player B", "Hero B", "Position B", "Result", "Winner", "Map", "Winner HP left", "Loser HP left"]];
   t.rounds.forEach((r, ri) => r.pairings.forEach((p, i) => {
     const roundLabel = isPlayoff(r) ? "Bye playoff" : ri + 1;
     const winner = isBye(p) ? nameOf(p.a) : p.result === "a" ? nameOf(p.a) : p.result === "b" ? nameOf(p.b) : "";
-    rows.push([roundLabel, i + 1, nameOf(p.a), heroName(p.heroA), nameOf(p.b), heroName(p.heroB), isBye(p) ? "Bye" : p.result ?? "", winner, mapName(p.map), p.hp, p.loserHp ?? ""]);
+    rows.push([roundLabel, i + 1, nameOf(p.a), heroName(p.heroA), posValue(p.posA), nameOf(p.b), heroName(p.heroB), otherPos(posValue(p.posA)), isBye(p) ? "Bye" : p.result ?? "", winner, mapName(p.map), p.hp, p.loserHp ?? ""]);
   }));
   return csv(rows);
 }
 
 /** The games outside tournaments of a group, one row each, oldest first. */
 export function friendlyMatchesCsv(group, { heroName = (x) => x, mapName = (x) => x } = {}) {
-  const rows = [["Date", "Player A", "Hero A", "Player B", "Hero B", "Winner", "Loser", "Map", "Winner HP left", "Loser HP left"]];
+  const rows = [["Date", "Player A", "Hero A", "Position A", "Player B", "Hero B", "Position B", "Winner", "Loser", "Map", "Winner HP left", "Loser HP left"]];
   for (const m of group.matches ?? []) {
-    rows.push([m.date, m.a, heroName(m.heroA), m.b, heroName(m.heroB), m.result === "a" ? m.a : m.b, m.result === "a" ? m.b : m.a, mapName(m.map), m.hp, m.loserHp]);
+    rows.push([m.date, m.a, heroName(m.heroA), posValue(m.posA), m.b, heroName(m.heroB), otherPos(posValue(m.posA)), m.result === "a" ? m.a : m.b, m.result === "a" ? m.b : m.a, mapName(m.map), m.hp, m.loserHp]);
   }
   return csv(rows);
 }

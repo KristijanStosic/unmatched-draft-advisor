@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { drawHeroIndex, loadHeroTiers, matchHeroNames, remainingHeroes, saveHeroTiers, wheelRotation } from "@/lib/randomHeroes";
 import "./RandomHeroGenerator.css";
 
+const REROLL_KEY = "unmatched-hero-reroll-v1";
 const WHEEL_MS = 5800;
 const SAVE_DELAY_MS = 180;
 const EMPTY_POOL = [];
@@ -54,6 +55,10 @@ function HeroPortrait({ hero, className = "" }) {
 
 export default function RandomHeroGenerator({ heroes, isLoading }) {
   const [tiers, setTiers] = useState(loadHeroTiers);
+  // Reroll allowed: a drawn hero stays on the wheel until it is accepted, so a reroll can pick it again.
+  const [rerollMode, setRerollMode] = useState(() => { try { return localStorage.getItem(REROLL_KEY) === "1"; } catch { return false; } });
+  const [candidate, setCandidate] = useState(null); // slug drawn but not accepted yet
+  const changeReroll = (on) => { setRerollMode(on); setCandidate(null); try { localStorage.setItem(REROLL_KEY, on ? "1" : "0"); } catch { /* ignore */ } };
   const [selectedId, setSelectedId] = useState("");
   const [newName, setNewName] = useState("");
   const [search, setSearch] = useState("");
@@ -90,8 +95,8 @@ export default function RandomHeroGenerator({ heroes, isLoading }) {
   const deferredPool = useDeferredValue(pool);
   const members = useMemo(() => new Set(tier?.members), [tier?.members]);
   const bySlug = useMemo(() => new Map(heroes.map((hero) => [hero.slug, hero])), [heroes]);
-  const history = draw?.active ? tier.history.slice(0, -1) : tier?.history ?? [];
-  const winner = bySlug.get(history.at(-1));
+  const history = draw?.active && !draw.keep ? tier.history.slice(0, -1) : tier?.history ?? [];
+  const winner = bySlug.get(candidate ?? history.at(-1));
   const wheelPool = draw?.pool ?? deferredPool;
   const busy = Boolean(draw?.active);
   const catalog = useMemo(() => {
@@ -161,13 +166,15 @@ export default function RandomHeroGenerator({ heroes, isLoading }) {
     if (drawing.current || !pool.length) return;
     const winnerIndex = drawHeroIndex(pool.length);
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    editTier({ history: [...tier.history, pool[winnerIndex].slug] });
+    if (rerollMode) setCandidate(pool[winnerIndex].slug);
+    else { setCandidate(null); editTier({ history: [...tier.history, pool[winnerIndex].slug] }); }
 
     drawing.current = !reducedMotion;
     if (mode === "wheel") {
       setDraw({
         id: crypto.randomUUID(),
         pool,
+        keep: rerollMode,
         rotation: wheelRotation(pool.length, winnerIndex),
         animate: !reducedMotion,
         active: !reducedMotion,
@@ -175,7 +182,7 @@ export default function RandomHeroGenerator({ heroes, isLoading }) {
       return;
     }
 
-    setDraw(reducedMotion ? null : { active: true });
+    setDraw(reducedMotion ? null : { active: true, keep: rerollMode });
     if (reducedMotion) return;
 
     let frame = 0;
@@ -210,6 +217,7 @@ export default function RandomHeroGenerator({ heroes, isLoading }) {
               Active tier
               <select className="max-w-full rounded-md border border-zinc-700 bg-zinc-950 px-3 py-1.5" value={tier.id} onChange={(event) => {
                 setSelectedId(event.target.value);
+                setCandidate(null);
                 setDraw(null);
               }}>
                 {tiers.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
@@ -238,13 +246,18 @@ export default function RandomHeroGenerator({ heroes, isLoading }) {
                     <Button className="hover:cursor-pointer" key={value} disabled={busy} aria-pressed={mode === value}
                       variant={mode === value ? "outline" : "default"} onClick={() => {
                         setMode(value);
+                        setCandidate(null);
                         setDraw(null);
                       }}>
                       {label}
                     </Button>
                   ))}
                 </div>
-                <p className="text-sm text-zinc-300">{busy ? pool.length + 1 : pool.length} / {members.size} remaining</p>
+                <label className="flex cursor-pointer items-center gap-2 text-sm text-zinc-300" title="A drawn hero stays on the wheel until you press Keep, so you can reroll.">
+                  <input type="checkbox" className="size-4" checked={rerollMode} disabled={busy} onChange={(e) => changeReroll(e.target.checked)} />
+                  Reroll allowed
+                </label>
+                <p className="text-sm text-zinc-300">{busy && !draw?.keep ? pool.length + 1 : pool.length} / {members.size} remaining</p>
               </div>
 
               <div className="order-1 grid items-center gap-5 sm:order-0 sm:grid-cols-2">
@@ -263,14 +276,23 @@ export default function RandomHeroGenerator({ heroes, isLoading }) {
                   disabled={busy || !pool.length}
                   onClick={startDraw}
                 >
-                  {busy ? "Drawing…" : mode === "wheel" ? "Spin Wheel" : "Draw Hero"}
+                  {busy ? "Drawing…" : candidate ? (mode === "wheel" ? "Reroll (spin again)" : "Reroll") : mode === "wheel" ? "Spin Wheel" : "Draw Hero"}
                 </Button>
+                {candidate && !busy && (
+                  <Button className="h-11 cursor-pointer bg-emerald-700 text-white hover:bg-emerald-600 sm:h-8" onClick={() => {
+                    editTier({ history: [...tier.history, candidate] });
+                    setCandidate(null);
+                  }}>
+                    Keep {bySlug.get(candidate)?.name ?? candidate} (remove from wheel)
+                  </Button>
+                )}
 
                 <Button
                   className="h-11 cursor-pointer bg-red-800 text-white hover:bg-red-600 sm:h-8"
-                  disabled={busy || !tier.history.length}
+                  disabled={busy || (!tier.history.length && !candidate)}
                   onClick={() => {
                     setDraw(null);
+                    setCandidate(null);
                     editTier({ history: [] });
                   }}
                 >
