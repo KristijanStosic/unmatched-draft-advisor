@@ -777,3 +777,12 @@ test("group export/import: adds only what is missing and never overwrites", asyn
   assert.throws(() => s.importIntoGroup(d, gid, JSON.stringify({ groups: [] })), /not a group file/);
   assert.throws(() => s.importIntoGroup(d, gid, "nope"), /not a valid/);
 });
+
+test("a tournament gets the date it was played, today when none is given", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const g = s.addGroup(s.emptyData(), "G");
+  const mk = (extra) => s.addTournament(g, g.groups[0].id, { name: "T", playerNames: ["Ana", "Bo"], roundsInput: "1", ...extra }).tournament;
+  assert.equal(mk({ date: "2026-10-03" }).createdAt.slice(0, 10), "2026-10-03");
+  assert.equal(new Date(mk({ date: "2026-10-03" }).createdAt).toLocaleDateString("sv-SE"), "2026-10-03");
+  assert.equal(mk({ date: "garbage" }).createdAt.slice(0, 10), new Date().toISOString().slice(0, 10));
+});

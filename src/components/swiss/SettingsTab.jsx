@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { DEFAULT_POINTS, TIEBREAKERS, maxRounds, playoffRound, pointsOf, suggestedRounds } from "@/lib/swiss/engine";
+import { DEFAULT_POINTS, TIEBREAKERS, maxRounds, playoffRound, pointsOf, regularRounds, suggestedRounds } from "@/lib/swiss/engine";
 import { checkRounds, exportTournamentJson, matchesCsv, standingsCsv } from "@/lib/swiss/store";
 import TiebreakerEditor from "./TiebreakerEditor";
 import { Btn, ConfirmButton, Field, FileButton, Message, Panel } from "./ui";
@@ -20,7 +20,8 @@ export default function SettingsTab({ group, onImportTournament, t, onChange, on
     if (!name.trim()) return say("Give the tournament a name.");
     const checked = checkRounds(rounds, t.players.length, t.allowRematch);
     if (checked.error) return say(checked.error);
-    if (checked.rounds && checked.rounds < t.rounds.length) return say(`${t.rounds.length} rounds are already created.`);
+    const played = regularRounds(t).length; // the bye playoff is not one of the numbered rounds
+    if (checked.rounds && checked.rounds < played) return say(`${played} rounds are already created.`);
     onChange((tour) => ({ ...tour, name: name.trim(), roundsTotal: checked.rounds }));
     say("Saved.", "ok");
   };

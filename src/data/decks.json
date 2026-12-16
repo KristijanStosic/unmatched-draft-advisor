@@ -1369,5 +1369,132 @@
         "id": "riches-beyond-compare"
       }
     ]
+  },
+  "dracula": {
+    "characters": [
+      {
+        "id": "dracula",
+        "name": "Dracula"
+      },
+      {
+        "id": "the-sisters",
+        "name": "The Sisters"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Bestform",
+        "file": "bestform.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 6,
+        "owner": "dracula",
+        "id": "bestform"
+      },
+      {
+        "name": "Thirst For Sustenance",
+        "file": "thirst-for-sustenance.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "the-sisters",
+        "id": "thirst-for-sustenance"
+      },
+      {
+        "name": "Feeding Frenzy",
+        "file": "feeding-frenzy.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 2,
+        "owner": "dracula",
+        "id": "feeding-frenzy"
+      },
+      {
+        "name": "Ambush",
+        "file": "ambush.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 2,
+        "owner": "any",
+        "id": "ambush"
+      },
+      {
+        "name": "Dash",
+        "file": "dash.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "dash"
+      },
+      {
+        "name": "Exploit",
+        "file": "exploit.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "exploit"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Do My Bidding",
+        "file": "do-my-bidding.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 3,
+        "owner": "dracula",
+        "id": "do-my-bidding"
+      },
+      {
+        "name": "Look Into My Eyes",
+        "file": "look-into-my-eyes.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 1,
+        "owner": "dracula",
+        "id": "look-into-my-eyes"
+      },
+      {
+        "name": "Baptism Of Blood",
+        "file": "baptism-of-blood.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "dracula",
+        "id": "baptism-of-blood"
+      },
+      {
+        "name": "Mistform",
+        "file": "mistform.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "dracula",
+        "id": "mistform"
+      },
+      {
+        "name": "Prey Upon",
+        "file": "prey-upon.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "dracula",
+        "id": "prey-upon"
+      },
+      {
+        "name": "Ravening Seduction",
+        "file": "ravening-seduction.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "owner": "the-sisters",
+        "id": "ravening-seduction"
+      }
+    ]
   }
 }

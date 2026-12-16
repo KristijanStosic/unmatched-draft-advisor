@@ -166,7 +166,7 @@ export function checkRounds(input, playerCount, allowRematch = false) {
   return { rounds: n };
 }
 
-export function addTournament(data, groupId, { name, playerNames, roundsInput, allowRematch = false, usePlayoff = true }) {
+export function addTournament(data, groupId, { name, playerNames, roundsInput, allowRematch = false, usePlayoff = true, date }) {
   const names = Array.isArray(playerNames) ? playerNames : parseNames(playerNames);
   if (!name.trim()) throw new Error("Give the tournament a name.");
   if (names.length < 2) throw new Error("Add at least 2 players (one name per line).");
@@ -174,7 +174,7 @@ export function addTournament(data, groupId, { name, playerNames, roundsInput, a
   if (checked.error) throw new Error(checked.error);
   const players = names.map((n) => ({ id: newId(), name: n }));
   const tournament = {
-    id: newId(), name: name.trim(), createdAt: new Date().toISOString(),
+    id: newId(), name: name.trim(), createdAt: DATE_ONLY.test(date ?? "") ? `${date}T12:00:00.000Z` : new Date().toISOString(), // the day the tournament was played (noon, so every time zone shows the same day)
     players, roundsTotal: checked.rounds, allowRematch: allowRematch === true, usePlayoff: usePlayoff !== false,
     points: { ...DEFAULT_POINTS }, tiebreakers: [...DEFAULT_TIEBREAKERS], rounds: [],
   };

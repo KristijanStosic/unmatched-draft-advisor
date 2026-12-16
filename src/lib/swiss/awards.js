@@ -69,7 +69,7 @@ export function bonusOverview(group) {
 /** The rows ordered by points with the bonus added (ties keep the order of the overall standings, equal totals share a rank). */
 export function withBonusRanking(rows) {
   const sorted = rows.map((r, i) => ({ r, i })).sort((a, b) => b.r.total - a.r.total || a.i - b.i).map(({ r }) => r);
-  return sorted.map((r) => {
+  return sorted.map((r, i) => {
     const first = sorted.findIndex((x) => x.total === r.total);
     return { ...r, rank: first + 1, tied: sorted.filter((x) => x.total === r.total).length > 1 };
   });

@@ -26,7 +26,7 @@ export function buildDeck(slug, raw) {
       title: card.name,
       type: card.type,
       copies: card.copies,
-      value: Number.isInteger(card.value) && card.value >= 0 ? card.value : null,
+      value: card.type !== "scheme" && Number.isInteger(card.value) && card.value >= 0 ? card.value : null, // schemes never have a value
       owner,
       image: `decks/${encodeURIComponent(folder)}/${encodeURIComponent(card.file)}`,
     };

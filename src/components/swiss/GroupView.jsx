@@ -14,6 +14,7 @@ import { download, fileName } from "./uiHelpers";
 
 export function NewTournament({ onCreate, known }) {
   const [name, setName] = useState("");
+  const [date, setDate] = useState(() => new Date().toLocaleDateString("sv-SE"));
   const [players, setPlayers] = useState("");
   const [rounds, setRounds] = useState("");
   const [error, setError] = useState("");
@@ -33,7 +34,7 @@ export function NewTournament({ onCreate, known }) {
   const submit = (event) => {
     event.preventDefault();
     try {
-      onCreate({ name, playerNames: players, roundsInput: rounds, allowRematch: played, usePlayoff: playoff });
+      onCreate({ name, playerNames: players, roundsInput: rounds, allowRematch: played, usePlayoff: playoff, date });
       setName(""); setPlayers(""); setRounds(""); setError(""); setPlayed(false);
     } catch (e) { setError(e.message); }
   };
@@ -42,6 +43,7 @@ export function NewTournament({ onCreate, known }) {
       <form onSubmit={submit} className="grid gap-3 md:grid-cols-[1fr_1.4fr_auto] md:items-start">
         <div className="space-y-3">
           <Field label="Tournament name"><Input value={name} onChange={(e) => setName(e.target.value)} className="border-zinc-700 bg-zinc-950" /></Field>
+          <Field label="Date played"><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="border-zinc-700 bg-zinc-950" /></Field>
           <Field label="Number of rounds" hint={hint}><Input type="number" min={1} value={rounds} placeholder="Automatic" onChange={(e) => setRounds(e.target.value)} className="border-zinc-700 bg-zinc-950" /></Field>
         </div>
         <Field label={`Players, one per line (${count})`}>

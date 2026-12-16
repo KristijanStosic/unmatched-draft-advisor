@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { byePlayers, byesSettled, pointsOf, standings } from "@/lib/swiss/engine";
 import { canFinish, statusOf } from "@/lib/swiss/store";
 import RoundsTab from "./RoundsTab";
@@ -6,9 +6,24 @@ import SettingsTab from "./SettingsTab";
 import StandingsTable from "./StandingsTable";
 import { BackLink, Btn, ConfirmButton, Tabs } from "./ui";
 
-export default function TournamentView({ group, t, onBack, onChange, onDelete, onImportTournament, heroes, maps }) {
+export default function TournamentView({ group, t: saved, onBack, onChange: onSave, onDelete, onImportTournament, heroes, maps }) {
   const [tab, setTab] = useState("rounds");
   const [upTo, setUpTo] = useState(null);
+  // Everything done inside the tournament (rounds, results, settings) is a draft until "Save tournament" is clicked.
+  // The draft is also kept in this browser, so a refresh does not lose it.
+  const draftKey = `unmatched-swiss-draft-${saved.id}`;
+  const [draft, setDraftState] = useState(() => { try { const r = JSON.parse(localStorage.getItem(draftKey)); return r?.id === saved.id ? r : null; } catch { return null; } });
+  const t = draft ?? saved;
+  const dirty = draft !== null;
+  const keepDraft = (next) => { setDraftState(next); try { if (next) localStorage.setItem(draftKey, JSON.stringify(next)); else localStorage.removeItem(draftKey); } catch { /* storage blocked: the draft lives in memory only */ } };
+  const onChange = (fn) => keepDraft(fn(t));
+  useEffect(() => {
+    if (!dirty) return undefined;
+    const warn = (e) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
+  const saveDraft = () => { const next = draft; onSave(() => next); keepDraft(null); };
   const shownRound = Math.min(upTo ?? t.rounds.length, t.rounds.length);
   const rows = useMemo(() => standings(t, shownRound), [t, shownRound]);
   const pendingByes = byePlayers(t).length > 0 && !byesSettled(t, shownRound);
@@ -30,6 +45,13 @@ export default function TournamentView({ group, t, onBack, onChange, onDelete, o
         )}
       </div>
       </div>
+      {dirty && (
+        <div role="status" className="flex flex-wrap items-center gap-2 rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
+          <span className="mr-auto">Not saved yet: results and changes in this tournament are only a draft (kept in this browser) until you save the tournament. They do not count in the group yet.</span>
+          <Btn type="button" primary onClick={saveDraft}>Save tournament</Btn>
+          <ConfirmButton label="Discard changes" confirmLabel="Click again: discard all unsaved changes" onConfirm={() => keepDraft(null)} />
+        </div>
+      )}
       <Tabs label="Tournament" value={tab} onChange={setTab} tabs={[["rounds", "Rounds"], ["standings", "Standings"], ["settings", "Players & settings"]]} />
       {tab === "rounds" && <RoundsTab t={t} onChange={onChange} heroes={heroes} maps={maps} />}
       {tab === "standings" && (

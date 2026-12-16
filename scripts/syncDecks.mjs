@@ -96,7 +96,9 @@ export function syncDecks({ folders, existing = {}, heroSlugs = [], heroes = {} 
       for (let n = 2; usedIds.has(id); n++) id = `${card.id || slugify(card.name)}-${n}`;
       usedIds.add(id);
       // A card always has a value to edit (schemes have none): 0 until you set it.
-      cards.push({ ...card, id, ...(card.value === undefined && card.type !== "scheme" ? { value: 0 } : {}) });
+      const { value, ...rest } = card;
+      // a scheme never has a value: the placeholder 0 is dropped when a card becomes a scheme
+      cards.push(card.type === "scheme" ? { ...rest, id } : { ...card, id, ...(value === undefined ? { value: 0 } : {}) });
     };
 
     // Existing cards first, in their current order, so hand-edited JSON stays stable.
