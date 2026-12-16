@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import matchupMaps from "@/data/matchupMaps.json";
 import { groupVariants } from "@/lib/heroGroups";
-import { addPlayer, syncPlayers, deleteSavedPlayer, ensurePlayers, renameEverywhere, setPairingDetails, addGroup, addMatch, deleteMatch, updateMatch, setMatchPoints, addTournament, deleteGroup, deleteTournament, exportJson, exportPlayersJson, importJson, knownPlayers, loadData, renameGroup, saveData, setGroupColumns, setGroupUsePoints, setGroupTiebreakers, updateTournament } from "@/lib/swiss/store";
+import { setSkipDates, addPlayer, syncPlayers, deleteSavedPlayer, ensurePlayers, renameEverywhere, setPairingDetails, addGroup, addMatch, deleteMatch, updateMatch, setMatchPoints, addTournament, deleteGroup, deleteTournament, exportPlayersJson, importIntoGroup, importJson, knownPlayers, loadData, renameGroup, saveData, setGroupColumns, setGroupUsePoints, setGroupTiebreakers, updateTournament } from "@/lib/swiss/store";
 import CloudBar from "./CloudBar";
 import GroupView, { NewTournament } from "./GroupView";
 import TournamentView from "./TournamentView";
@@ -27,7 +27,6 @@ export default function SwissTournament({ allHeroes, heroes }) {
   const [tournamentId, setTournamentId] = useState(null);
   const [newGroup, setNewGroup] = useState("");
   const [note, setNote] = useState({ kind: "ok", text: "" });
-  const fileInput = useRef(null);
   const oneDayFile = useRef(null);
   const [section, setSection] = useState("groups"); // groups | players | oneday
   const [oneDayNote, setOneDayNote] = useState({ kind: "ok", text: "" });
@@ -107,20 +106,9 @@ export default function SwissTournament({ allHeroes, heroes }) {
   };
   const importTournamentSource = (source) => {
     try {
-      change((d) => importJson(d, source));
-      setNote({ kind: "ok", text: "Tournament imported (one with the same id was replaced)." });
-    } catch (e) {
-      setNote({ kind: "error", text: e.message });
-    }
-  };
-  const importFile = async (event) => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) return;
-    try {
-      const source = await file.text();
-      change((d) => importJson(d, source));
-      setNote({ kind: "ok", text: "Backup imported (groups with the same id were replaced)." });
+      const r = importIntoGroup(data, group.id, source);
+      change(() => r.data);
+      setNote({ kind: "ok", text: r.addedMatches || r.addedTournaments ? `Imported: ${r.addedTournaments} tournament(s) and ${r.addedMatches} game(s) added. Nothing was overwritten.` : "Nothing new to import: everything in the file is already in this group." });
     } catch (e) {
       setNote({ kind: "error", text: e.message });
     }
@@ -128,14 +116,11 @@ export default function SwissTournament({ allHeroes, heroes }) {
 
   return (
     <div className="space-y-5">
-      {saveFailed && <p role="alert" className="text-rose-300">Could not save in this browser. Use Export backup to keep your data.</p>}
+      {saveFailed && <p role="alert" className="text-rose-300">Could not save in this browser. Use "Export group data" inside a group to keep your data.</p>}
       <CloudBar cloud={cloud} />
       {readOnly && <p role="status" className="rounded-lg border border-zinc-700 bg-zinc-900 px-3 py-2 text-sm text-zinc-300">View only: groups, their overall standings and the games of each player. Sign in as admin above to see everything and to add or change data.</p>}
       {canEdit && <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
         <span>{cloud.enabled ? "Also saved in this browser." : "Saved automatically in this browser."}</span>
-        <Btn type="button" onClick={() => download("swiss-tournaments-backup.json", exportJson(data), "application/json")}>Export backup</Btn>
-        <Btn type="button" onClick={() => fileInput.current?.click()}>Import backup</Btn>
-        <input ref={fileInput} type="file" accept="application/json,.json" hidden onChange={importFile} />
         <Message kind={note.kind}>{note.text}</Message>
       </div>}
 
@@ -213,7 +198,7 @@ export default function SwissTournament({ allHeroes, heroes }) {
       )}
 
       {!oneDayTournament && group && !tournament && (
-        <GroupView canEdit={canEdit} onImportTournament={importTournamentSource} group={group} known={known} heroes={heroList} maps={MAPS} onAddMatch={(m) => change((d) => ensurePlayers(addMatch(d, group.id, m), [m.a, m.b]))} onUpdateMatch={(id, m) => change((d) => updateMatch(d, group.id, id, m))} onDeleteMatch={(id) => change((d) => deleteMatch(d, group.id, id))} onRenamePlayer={renameEverywhereNow} onUpdatePairing={(tid, pid, det) => change((d) => setPairingDetails(d, group.id, tid, pid, det))} onMatchPoints={(p) => change((d) => setMatchPoints(d, group.id, p))} onUsePoints={(on) => change((d) => setGroupUsePoints(d, group.id, on))} onColumns={(list) => change((d) => setGroupColumns(d, group.id, list))} onTiebreakers={(list) => change((d) => setGroupTiebreakers(d, group.id, list))} onBack={() => setGroupId(null)} onOpen={setTournamentId} onCreate={createTournament}
+        <GroupView showAwards={canEdit} onSkipDates={(list) => change((d) => setSkipDates(d, group.id, list))} canEdit={canEdit} onImportTournament={importTournamentSource} group={group} known={known} heroes={heroList} maps={MAPS} onAddMatch={(m) => change((d) => ensurePlayers(addMatch(d, group.id, m), [m.a, m.b]))} onUpdateMatch={(id, m) => change((d) => updateMatch(d, group.id, id, m))} onDeleteMatch={(id) => change((d) => deleteMatch(d, group.id, id))} onRenamePlayer={renameEverywhereNow} onUpdatePairing={(tid, pid, det) => change((d) => setPairingDetails(d, group.id, tid, pid, det))} onMatchPoints={(p) => change((d) => setMatchPoints(d, group.id, p))} onUsePoints={(on) => change((d) => setGroupUsePoints(d, group.id, on))} onColumns={(list) => change((d) => setGroupColumns(d, group.id, list))} onTiebreakers={(list) => change((d) => setGroupTiebreakers(d, group.id, list))} onBack={() => setGroupId(null)} onOpen={setTournamentId} onCreate={createTournament}
           onRename={(name) => change((d) => renameGroup(d, group.id, name))} onDelete={removeGroup} />
       )}
 

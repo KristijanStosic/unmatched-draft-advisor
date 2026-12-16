@@ -48,7 +48,7 @@ export function cleanTournament(t) {
 export function cleanData(raw) {
   const groups = (Array.isArray(raw?.groups) ? raw.groups : [])
     .filter((g) => typeof g?.id === "string" && typeof g.name === "string")
-    .map((g) => ({ id: g.id, name: g.name, matchPoints: cleanMatchPoints(g.matchPoints), matches: (Array.isArray(g.matches) ? g.matches : []).map(cleanMatch).filter(Boolean), usePoints: g.usePoints !== false, columns: Array.isArray(g.columns) ? GROUP_COLUMN_KEYS.filter((k) => g.columns.includes(k)) : DEFAULT_GROUP_COLUMNS, tiebreakers: cleanGroupTiebreakers(g.tiebreakers), tournaments: (Array.isArray(g.tournaments) ? g.tournaments : []).map(cleanTournament).filter(Boolean) }));
+    .map((g) => ({ id: g.id, name: g.name, skipDates: (Array.isArray(g.skipDates) ? g.skipDates : []).filter((d) => DATE_ONLY.test(d)), matchPoints: cleanMatchPoints(g.matchPoints), matches: (Array.isArray(g.matches) ? g.matches : []).map(cleanMatch).filter(Boolean), usePoints: g.usePoints !== false, columns: Array.isArray(g.columns) ? GROUP_COLUMN_KEYS.filter((k) => g.columns.includes(k)) : DEFAULT_GROUP_COLUMNS, tiebreakers: cleanGroupTiebreakers(g.tiebreakers), tournaments: (Array.isArray(g.tournaments) ? g.tournaments : []).map(cleanTournament).filter(Boolean) }));
   return { version: 1, groups, players: cleanPlayers(raw?.players), removedPlayers: cleanRemoved(raw?.removedPlayers) };
 }
 /** Names taken off the list of players on purpose (lower case). Their games stay; they are not put back on the list by themselves. */
@@ -82,6 +82,36 @@ export function importJson(data, source) {
   return { ...data, groups: [...data.groups.filter((g) => !ids.has(g.id)), ...incoming.groups], players: [...(data.players ?? []), ...incoming.players.filter((p) => !have.has(p.name.toLowerCase()))] };
 }
 
+/** One whole group (its games, tournaments and settings) as a file, to be imported again into a group with "Import group data". */
+export const exportGroupJson = (group) => JSON.stringify({ version: 1, kind: "swiss-group", group }, null, 2);
+
+/**
+ * Imports a file into ONE group without overwriting anything: games and tournaments of a group file are added only when their id
+ * is not in the group yet (existing ones stay as they are), the group's settings are not touched. A tournament file is added the
+ * same way. Throws an Error for the user.
+ */
+export function importIntoGroup(data, groupId, source) {
+  let raw;
+  try { raw = JSON.parse(source); } catch { throw new Error("This is not a valid file."); }
+  if (!data.groups.some((g) => g.id === groupId)) throw new Error("The group was not found.");
+  let matches = [], tournaments = [], skipDates = [];
+  if (raw?.kind === "swiss-group") {
+    const incoming = cleanData({ groups: [raw.group] }).groups[0];
+    if (!incoming) throw new Error("The file has no group.");
+    ({ matches, tournaments, skipDates } = incoming);
+  } else if (raw?.kind === "swiss-group-tournament") {
+    const t = cleanData({ groups: [{ ...raw.group, tournaments: [raw.tournament] }] }).groups[0]?.tournaments[0];
+    if (!t) throw new Error("The file has no tournament.");
+    tournaments = [t];
+  } else throw new Error("This is not a group file (use Export group data in a group).");
+  const out = mapGroup(data, groupId, (g) => {
+    const haveM = new Set(g.matches.map((m) => m.id)), haveT = new Set(g.tournaments.map((x) => x.id));
+    return { ...g, matches: [...g.matches, ...matches.filter((m) => !haveM.has(m.id))], tournaments: [...g.tournaments, ...tournaments.filter((x) => !haveT.has(x.id))], skipDates: [...new Set([...(g.skipDates ?? []), ...skipDates])].sort() };
+  });
+  const [before, after] = [data, out].map((d) => d.groups.find((g) => g.id === groupId));
+  return { data: out, addedMatches: after.matches.length - before.matches.length, addedTournaments: after.tournaments.length - before.tournaments.length };
+}
+
 /** The saved players list as a file (can be imported again, also on another browser). */
 export const exportPlayersJson = (data) => JSON.stringify({ version: 1, kind: "swiss-players", players: (data.players ?? []).map(({ id, name }) => ({ id, name })), removedPlayers: data.removedPlayers ?? [] }, null, 2);
 
@@ -109,7 +139,7 @@ function importTournament(data, raw) {
 // ── changes (each returns new data) ──
 
 const mapGroup = (data, groupId, fn) => ({ ...data, groups: data.groups.map((g) => (g.id === groupId ? fn(g) : g)) });
-export const addGroup = (data, name) => ({ ...data, groups: [...data.groups, { id: newId(), name: name.trim(), matchPoints: cleanMatchPoints(), matches: [], usePoints: true, columns: [...DEFAULT_GROUP_COLUMNS], tiebreakers: [...DEFAULT_TIEBREAKERS], tournaments: [] }] });
+export const addGroup = (data, name) => ({ ...data, groups: [...data.groups, { id: newId(), name: name.trim(), matchPoints: cleanMatchPoints(), matches: [], usePoints: true, columns: [...DEFAULT_GROUP_COLUMNS], tiebreakers: [...DEFAULT_TIEBREAKERS], skipDates: [], tournaments: [] }] });
 export const renameGroup = (data, groupId, name) => mapGroup(data, groupId, (g) => ({ ...g, name: name.trim() || g.name }));
 export const deleteGroup = (data, groupId) => ({ ...data, groups: data.groups.filter((g) => g.id !== groupId) });
 export const updateTournament = (data, groupId, tournamentId, fn) =>
@@ -401,6 +431,8 @@ export function groupGames(group) {
   return newestEntered(out);
 }
 
+/** Dates of games outside tournaments that are NOT a tournament day (casual games): the Awards tab leaves them out. */
+export const setSkipDates = (data, groupId, list) => mapGroup(data, groupId, (g) => ({ ...g, skipDates: [...new Set(list)].filter((d) => DATE_ONLY.test(d)).sort() }));
 export const setGroupUsePoints = (data, groupId, on) => mapGroup(data, groupId, (g) => ({ ...g, usePoints: on }));
 export const setGroupTiebreakers = (data, groupId, list) => mapGroup(data, groupId, (g) => ({ ...g, tiebreakers: list }));
 

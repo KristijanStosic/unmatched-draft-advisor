@@ -430,7 +430,7 @@
         "file": "gear-tawny-owl.jpg",
         "type": "scheme",
         "copies": 2,
-        "owner": "any",
+        "owner": "geralt-of-rivia",
         "id": "gear-tawny-owl"
       }
     ]
@@ -561,6 +561,164 @@
         "copies": 2,
         "owner": "hellboy",
         "id": "pancakes"
+      }
+    ]
+  },
+  "king-arthur": {
+    "characters": [
+      {
+        "id": "king-arthur",
+        "name": "King Arthur"
+      },
+      {
+        "id": "merlin",
+        "name": "Merlin"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Excalibur",
+        "file": "excalibur.jpg",
+        "type": "attack",
+        "copies": 1,
+        "owner": "king-arthur",
+        "id": "excalibur",
+        "value": 0
+      },
+      {
+        "name": "The Aid Of Morgana",
+        "file": "the-aid-of-morgana.jpg",
+        "type": "attack",
+        "copies": 1,
+        "owner": "merlin",
+        "id": "the-aid-of-morgana",
+        "value": 0
+      },
+      {
+        "name": "Aid The Chosen One",
+        "file": "aid-the-chosen-one.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "aid-the-chosen-one",
+        "value": 0
+      },
+      {
+        "name": "Swift Strike",
+        "file": "swift-strike.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "swift-strike",
+        "value": 0
+      },
+      {
+        "name": "Noble Sacrifice",
+        "file": "noble-sacrifice.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "noble-sacrifice",
+        "value": 0
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "skirmish",
+        "value": 0
+      },
+      {
+        "name": "Momentous Shift",
+        "file": "momentous-shift.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "momentous-shift",
+        "value": 0
+      },
+      {
+        "name": "Divine Intervention",
+        "file": "divine-intervention.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "divine-intervention",
+        "value": 0
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "feint",
+        "value": 0
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "regroup",
+        "value": 0
+      },
+      {
+        "name": "The Holy Grail",
+        "file": "the-holy-grail.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "the-holy-grail",
+        "value": 0
+      },
+      {
+        "name": "Bewilderment",
+        "file": "bewilderment.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "bewilderment",
+        "value": 0
+      },
+      {
+        "name": "The Lady Of The Lake",
+        "file": "the-lady-of-the-lake.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "the-lady-of-the-lake",
+        "value": 0
+      },
+      {
+        "name": "Prophecy",
+        "file": "prophecy.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "prophecy",
+        "value": 0
+      },
+      {
+        "name": "Command The Storms",
+        "file": "command-the-storms.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "command-the-storms",
+        "value": 0
+      },
+      {
+        "name": "Restless Spirits",
+        "file": "restless-spirits.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "owner": "any",
+        "id": "restless-spirits",
+        "value": 0
       }
     ]
   },
@@ -712,7 +870,8 @@
         "type": "attack",
         "copies": 2,
         "owner": "the-genie",
-        "id": "imprisoned-wrath"
+        "id": "imprisoned-wrath",
+        "value": 0
       },
       {
         "name": "Your Wish Is My Command",
@@ -793,6 +952,421 @@
         "copies": 3,
         "owner": "the-genie",
         "id": "three-wishes"
+      }
+    ]
+  },
+  "medusa": {
+    "characters": [
+      {
+        "id": "medusa",
+        "name": "Medusa"
+      },
+      {
+        "id": "harpies",
+        "name": "Harpy"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Second Shot",
+        "file": "second-shot.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "medusa",
+        "id": "second-shot"
+      },
+      {
+        "name": "Gaze Of Stone",
+        "file": "gaze-of-stone.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 2,
+        "owner": "medusa",
+        "id": "gaze-of-stone"
+      },
+      {
+        "name": "The Hounds Of Mighty",
+        "file": "the-hounds-of-mighty.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "harpies",
+        "id": "the-hounds-of-mighty"
+      },
+      {
+        "name": "Snipe",
+        "file": "snipe.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "snipe"
+      },
+      {
+        "name": "Clutching Claws",
+        "file": "clutching-claws.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "harpies",
+        "id": "clutching-claws"
+      },
+      {
+        "name": "Dash",
+        "file": "dash.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "dash"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "Hiss And Slither",
+        "file": "hiss-and-slither.jpg",
+        "type": "defense",
+        "copies": 3,
+        "value": 4,
+        "owner": "medusa",
+        "id": "hiss-and-slither"
+      },
+      {
+        "name": "A Momentary Glance",
+        "file": "a-momentary-glance.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "medusa",
+        "id": "a-momentary-glance"
+      },
+      {
+        "name": "Winged Frenzy",
+        "file": "winged-frenzy.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "any",
+        "id": "winged-frenzy"
+      }
+    ]
+  },
+  "alice": {
+    "characters": [
+      {
+        "id": "alice",
+        "name": "Alice"
+      },
+      {
+        "id": "the-jabberwock",
+        "name": "The Jabberwock"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Jaws That Bite",
+        "file": "jaws-that-bite.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 4,
+        "owner": "the-jabberwock",
+        "id": "jaws-that-bite"
+      },
+      {
+        "name": "O Frabjous Day",
+        "file": "o-frabjous-day!.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 4,
+        "owner": "alice",
+        "id": "o-frabjous-day"
+      },
+      {
+        "name": "Claws That Catch",
+        "file": "claws-that-catch.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "the-jabberwock",
+        "id": "claws-that-catch"
+      },
+      {
+        "name": "The Other Side Of The Mushroom",
+        "file": "the-other-side-of-the-mushroom.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "alice",
+        "id": "the-other-side-of-the-mushroom"
+      },
+      {
+        "name": "Snicker Snack",
+        "file": "snicker-snack.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "alice",
+        "id": "snicker-snack"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "skirmish"
+      },
+      {
+        "name": "Mad As A Hatter",
+        "file": "mad-as-a-hatter.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "alice",
+        "id": "mad-as-a-hatter"
+      },
+      {
+        "name": "Momentous Shift",
+        "file": "momentous-shift.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "momentous-shift"
+      },
+      {
+        "name": "Manxome Foe",
+        "file": "manxome-foe.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "manxome-foe"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Im Late Im Late",
+        "file": "im-late-im-late.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "alice",
+        "id": "im-late-im-late"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "Looking Glass",
+        "file": "looking-glass.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 2,
+        "owner": "alice",
+        "id": "looking-glass"
+      },
+      {
+        "name": "Eat Me",
+        "file": "eat-me.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "alice",
+        "id": "eat-me"
+      },
+      {
+        "name": "Drink Me",
+        "file": "drink-me.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "alice",
+        "id": "drink-me"
+      }
+    ]
+  },
+  "sinbad": {
+    "characters": [
+      {
+        "id": "sinbad",
+        "name": "Sinbad"
+      },
+      {
+        "id": "the-porter",
+        "name": "The Porter"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Commanding Impact",
+        "file": "commanding-impact.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 5,
+        "owner": "any",
+        "id": "commanding-impact"
+      },
+      {
+        "name": "By Fortune And Fate",
+        "file": "by-fortune-and-fate.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "the-porter",
+        "id": "by-fortune-and-fate"
+      },
+      {
+        "name": "Voyage To The Cannibals With The Root Of Madness",
+        "file": "voyage-to-the-cannibals-with-the-root-of-madness.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 2,
+        "owner": "sinbad",
+        "id": "voyage-to-the-cannibals-with-the-root-of-madness"
+      },
+      {
+        "name": "Voyage To The Creature With Eyes Like Coals Of Fire",
+        "file": "voyage-to-the-creature-with-eyes-like-coals-of-fire.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 2,
+        "owner": "sinbad",
+        "id": "voyage-to-the-creature-with-eyes-like-coals-of-fire"
+      },
+      {
+        "name": "Voyage To The City Of The King Of Serendib",
+        "file": "voyage-to-the-city-of-the-king-of-serendib.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 2,
+        "owner": "sinbad",
+        "id": "voyage-to-the-city-of-the-king-of-serendib"
+      },
+      {
+        "name": "Voyage To The Valley Of The Giant Snakes",
+        "file": "voyage-to-the-valley-of-the-giant-snakes.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 2,
+        "owner": "sinbad",
+        "id": "voyage-to-the-valley-of-the-giant-snakes"
+      },
+      {
+        "name": "Voyage Home",
+        "file": "voyage-home.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 2,
+        "owner": "sinbad",
+        "id": "voyage-home"
+      },
+      {
+        "name": "Voyage To The City Of The Man Eating Apes",
+        "file": "voyage-to-the-city-of-the-man-eating-apes.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 2,
+        "owner": "sinbad",
+        "id": "voyage-to-the-city-of-the-man-eating-apes"
+      },
+      {
+        "name": "Voyage To The Island That Was A Whale",
+        "file": "voyage-to-the-island-that-was-a-whale.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 2,
+        "owner": "sinbad",
+        "id": "voyage-to-the-island-that-was-a-whale"
+      },
+      {
+        "name": "Exploit",
+        "file": "exploit.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "exploit"
+      },
+      {
+        "name": "Leap Away",
+        "file": "leap-away.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "leap-away"
+      },
+      {
+        "name": "Momentous Shift",
+        "file": "momentous-shift.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "momentous-shift"
+      },
+      {
+        "name": "Toil And Danger",
+        "file": "toil-and-danger.jpg",
+        "type": "versatile",
+        "copies": 4,
+        "value": 3,
+        "owner": "sinbad",
+        "id": "toil-and-danger"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "Riches Beyond Compare",
+        "file": "riches-beyond-compare.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "any",
+        "id": "riches-beyond-compare"
       }
     ]
   }

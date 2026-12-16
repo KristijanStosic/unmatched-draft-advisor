@@ -269,7 +269,7 @@ export default function DeckTracker({ heroes, isLoading }) {
             return (
               <button key={hero.slug} type="button" onClick={() => chooseHero(hero.slug)} className={`group relative cursor-pointer overflow-hidden rounded-lg border bg-zinc-900 text-left transition hover:border-amber-400 ${deckAvailable ? "border-amber-400/60" : "border-zinc-800 opacity-70"}`}>
                 <img src={hero.image} alt="" className="aspect-3/4 w-full object-cover" loading="lazy" />
-                {deckAvailable && <span className="absolute top-1 right-1 rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-black text-zinc-950">DECK</span>}
+                {/* {deckAvailable && <span className="absolute top-1 right-1 rounded-full bg-amber-400 px-1.5 py-0.5 text-[10px] font-black text-zinc-950">DECK</span>} */}
                 <span className="block truncate px-2 py-2 text-center text-xs font-semibold text-zinc-100">{hero.name}</span>
               </button>
             );

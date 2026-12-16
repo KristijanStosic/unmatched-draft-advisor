@@ -56,12 +56,12 @@ function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChan
             {open ? "Hide game details" : summary || "Add heroes, map and HP"}
           </button>
           {open && (
-            <div className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="mt-2 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {nameOf(board.a)}</span>
-                <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={board.heroA} onChange={(v) => onChange({ heroA: v })} wide={false} label="Hero" />
+                <div className="grid gap-2"><ImagePicker options={heroOptions} value={board.heroA} onChange={(v) => onChange({ heroA: v })} wide={false} label="Hero" />
                   <PositionPicker label={`Position of ${nameOf(board.a)}`} value={posValue(board.posA)} onChange={(v) => onChange({ posA: v })} /></div></div>
               <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {nameOf(board.b)}</span>
-                <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={board.heroB} onChange={(v) => onChange({ heroB: v })} wide={false} label="Hero" />
+                <div className="grid gap-2"><ImagePicker options={heroOptions} value={board.heroB} onChange={(v) => onChange({ heroB: v })} wide={false} label="Hero" />
                   <PositionPicker label={`Position of ${nameOf(board.b)}`} value={otherPos(posValue(board.posA))} onChange={(v) => onChange({ posA: otherPos(v) })} /></div></div>
               <label className="grid gap-1 text-xs text-zinc-400">Map
                 <ImagePicker options={mapOptions} value={board.map} onChange={(v) => onChange({ map: v })} wide={true} label="Map" /></label>

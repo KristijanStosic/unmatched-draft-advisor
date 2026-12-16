@@ -12,12 +12,12 @@ export default function PairingEditor({ m, heroOptions, mapOptions, onSave, onCa
   return (
     <div className="space-y-3">
       <p className="text-sm text-zinc-400">The result and the pairing are changed in the tournament itself (Rounds tab). Here you can change the heroes, the map and the HP.</p>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid items-start gap-3 sm:grid-cols-3">
         <div className="grid gap-1 text-sm text-zinc-400"><span>Hero and position of {m.a}</span>
-          <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={d.heroA} onChange={(v) => set({ heroA: v })} wide={false} label="Hero" />
+          <div className="grid gap-2"><ImagePicker options={heroOptions} value={d.heroA} onChange={(v) => set({ heroA: v })} wide={false} label="Hero" />
             <PositionPicker label={`Position of ${m.a}`} value={d.posA} onChange={(v) => set({ posA: v })} /></div></div>
         <div className="grid gap-1 text-sm text-zinc-400"><span>Hero and position of {m.b}</span>
-          <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={d.heroB} onChange={(v) => set({ heroB: v })} wide={false} label="Hero" />
+          <div className="grid gap-2"><ImagePicker options={heroOptions} value={d.heroB} onChange={(v) => set({ heroB: v })} wide={false} label="Hero" />
             <PositionPicker label={`Position of ${m.b}`} value={otherPos(d.posA)} onChange={(v) => set({ posA: otherPos(v) })} /></div></div>
         <label className="grid gap-1 text-sm text-zinc-400">Map<ImagePicker options={mapOptions} value={d.map} onChange={(v) => set({ map: v })} wide={true} label="Map" /></label>
         <label className="grid gap-1 text-sm text-zinc-400">HP left, {winner} (winner)<HpSelect label={`HP left, ${winner}`} value={d.hp} onChange={(v) => set({ hp: v })} /></label>

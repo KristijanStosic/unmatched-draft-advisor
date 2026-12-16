@@ -160,7 +160,7 @@ Grupe sadrže turnire. Za svaki turnir: ime, igrači (jedno ime po redu) i broj 
 - **Unos već odigranih turnira:** kod kreiranja štikliraj *Entering a tournament that was already played* (ili *Allow rematches* u podešavanjima): dozvoljava revanše i bilo koji broj rundi. Parove u svakoj rundi možeš ručno menjati (provera uzima u obzir i ostale runde).
 - **Tie-breakeri** (Players & settings, redosled i uključivanje): Buchholz, Sonneborn-Berger, Head-to-head, Wins (svaki se uključuje/isključuje i redosled se menja). HP se i dalje beleži po meču, ali nije tie-breaker.
 - **Standings:** po turniru (i posle svake runde) i ukupni za grupu (poeni, broj odigranih partija, W-L). Igrači se spajaju po imenu.
-- **Čuvanje:** automatski u pregledaču (localStorage). *Export backup* / *Import backup* prave i učitavaju JSON fajl (uvoz zamenjuje grupe sa istim id-jem); po turniru se izvoze *Games CSV* i *Standings CSV* (otvaraju se u Excelu).
+- **Čuvanje:** automatski u pregledaču (localStorage). *Export group data* / *Import group data* (u svakoj grupi) prave i učitavaju JSON samo te grupe; uvoz dodaje samo mečeve i turnire kojih još nema i nikad ništa ne prepisuje (opšti backup svih grupa je uklonjen); po turniru se izvoze *Games CSV* i *Standings CSV* (otvaraju se u Excelu).
 - Kod: src/lib/swiss/engine.js (pravila i uparivanje), store.js (podaci, čuvanje, CSV), src/components/swiss/, testovi tests/swiss.test.mjs.
 
 ### Swiss: završetak turnira i poznati igrači
@@ -278,3 +278,14 @@ The overall standings are always computed from the group's tournaments, so impor
 
 ## Export / import of players
 Players tab: "Export players (JSON)" saves the saved-players list; "Import players (JSON)" adds the names that are not on the list yet (the full backup contains the players too).
+
+## Decks: automatic value and characters
+`npm run decks` (also run before every build) adds every new card image to `src/data/decks.json` with `"value": 0` (schemes have no value) — set the real number there, or put it in the file name (`name--attack--2--v4.jpg`). Every hero in decks.json also has a `characters` list: the hero first (named from heroes.json) and, for a new deck, its sidekick as a starting point. Edit it to write who the heroes and sidekicks are; a card's `owner` is one of these ids (or `any`).
+Order in decks.json: heroes and cards keep the order they already have; a new hero is added at the end of the file and a new card at the end of its hero's `cards` (so the newest is always at the bottom).
+
+## Awards tab (admin only)
+In a group, the "Awards" tab (visible to signed-in admins only; everybody when there is no online storage) reads the group without changing it, so the overall standings stay as they are:
+- Points of every player, with a toggle for the no-show bonus: a player who missed at least one tournament of the group gets 1 extra point per 4 wins (all his wins in the group). Columns: Played, Missed, Bonus, Total.
+- Per player, how many tournaments ended 4-0, 3-1, 2-2, 1-3 and 0-4 (other results are counted in "Other"). Both tables follow the data live.
+Code: `src/lib/swiss/awards.js`, `src/components/swiss/AwardsTab.jsx`.
+Awards and games outside tournaments: all games of a group with the same date count as one tournament ("tournament day"): whoever played that day was there, and their wins-losses that day give the 4-0 / 3-1 / … result. The Awards tab lists these days and lets the admin untick a date that was not a tournament (`skipDates` of the group).

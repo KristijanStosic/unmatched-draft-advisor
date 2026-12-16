@@ -703,3 +703,77 @@ test("the players list can be exported and imported again", async () => {
   d = s.deleteSavedPlayer(d, d.players[0].id);
   assert.throws(() => s.importJson(s.emptyData(), JSON.stringify({ kind: "swiss-players", players: [] })));
 });
+
+test("awards: no-show bonus and tournament results, without touching the overall standings", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const { bonusOverview, withBonusRanking, recordOverview } = await import("../src/lib/swiss/awards.js");
+  const names = ["Ana", "Bo", "Cy", "Di"];
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  const t1 = s.addTournament(d, gid, { name: "T1", playerNames: names, roundsInput: "1" });
+  const t2 = s.addTournament(t1.data, gid, { name: "T2", playerNames: ["Ana", "Bo", "Cy"], roundsInput: "1" }); // Di misses T2
+  d = t2.data;
+  const win = (t, a, b, n) => Array.from({ length: n }, (_, i) => ({ id: `${t.id}-${a}-${b}-${i}`, a: t.players.find((p) => p.name === a).id, b: t.players.find((p) => p.name === b).id, result: "a" }));
+  // Di (missed T2) wins 4 games in T1; Ana (missed nothing) wins 4 too
+  d = s.updateTournament(d, gid, t1.tournament.id, (t) => ({ ...t, rounds: [{ id: "r1", pairings: win(t, "Di", "Bo", 4) }, { id: "r2", pairings: win(t, "Ana", "Cy", 4) }] }));
+  d = s.updateTournament(d, gid, t2.tournament.id, (t) => ({ ...t, rounds: [{ id: "r1", pairings: win(t, "Ana", "Bo", 1) }] }));
+  const group = d.groups[0];
+  const before = JSON.stringify(s.groupStandings(group));
+  const o = bonusOverview(group);
+  const by = Object.fromEntries(o.rows.map((r) => [r.name, r]));
+  assert.equal(by.Di.missed, 1);
+  assert.equal(by.Di.bonus, 1); // 4 wins, missed a tournament
+  assert.equal(by.Ana.missed, 0);
+  assert.equal(by.Ana.bonus, 0); // 5 wins but never missed
+  assert.equal(by.Di.total, by.Di.points + 1);
+  assert.equal(withBonusRanking(o.rows).find((r) => r.name === "Di").total, by.Di.total);
+  assert.equal(JSON.stringify(s.groupStandings(group)), before); // nothing in the overall standings changed
+  const rec = Object.fromEntries(recordOverview(group).map((r) => [r.name, r]));
+  assert.equal(rec.Di.counts["4-0"] + rec.Di.other, 1);
+  assert.ok(rec.Ana.tournaments === 2);
+});
+
+test("awards: games outside tournaments count as one tournament per date", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const { bonusOverview, recordOverview, gameDays } = await import("../src/lib/swiss/awards.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  const g = (date, a, b, hp = 5) => ({ date, a, b, result: "a", hp, loserHp: 0 });
+  // day 1: Ana beats Bo and Cy (2-0), Bo beats Cy; day 2: only Ana and Bo play; day 3 (casual): Cy plays
+  for (const m of [g("2026-01-10", "Ana", "Bo"), g("2026-01-10", "Ana", "Cy"), g("2026-01-10", "Bo", "Cy"), g("2026-01-17", "Ana", "Bo"), g("2026-01-17", "Ana", "Bo"), g("2026-01-24", "Cy", "Di")]) d = s.addMatch(d, gid, m);
+  let group = d.groups[0];
+  assert.deepEqual(gameDays(group).map((x) => x.date), ["2026-01-10", "2026-01-17", "2026-01-24"]);
+  let by = Object.fromEntries(bonusOverview(group).rows.map((r) => [r.name, r]));
+  assert.equal(by.Cy.missed, 1); // not there on 17 January
+  assert.equal(by.Ana.missed, 1); // not there on 24 January
+  d = s.setSkipDates(d, gid, ["2026-01-24"]); // that day was not a tournament
+  group = d.groups[0];
+  by = Object.fromEntries(bonusOverview(group).rows.map((r) => [r.name, r]));
+  assert.equal(by.Ana.missed, 0);
+  assert.equal(by.Cy.missed, 1);
+  const rec = Object.fromEntries(recordOverview(group).map((r) => [r.name, r]));
+  assert.equal(rec.Ana.counts["2-0"] ?? 0, 0); // only 4-game results have their own column
+  assert.equal(rec.Ana.other, 2);
+});
+
+test("group export/import: adds only what is missing and never overwrites", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  d = s.addTournament(d, gid, { name: "Winter", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1" }).data;
+  const file = s.exportGroupJson(d.groups[0]);
+  // the same group again: nothing is added, nothing is doubled
+  const same = s.importIntoGroup(d, gid, file);
+  assert.equal(same.addedTournaments, 0);
+  assert.equal(same.data.groups[0].tournaments.length, 1);
+  // a tournament deleted meanwhile comes back, a renamed one stays as it is
+  const gone = s.deleteTournament(d, gid, d.groups[0].tournaments[0].id);
+  assert.equal(s.importIntoGroup(gone, gid, file).addedTournaments, 1);
+  const renamed = s.updateTournament(d, gid, d.groups[0].tournaments[0].id, (t) => ({ ...t, name: "Changed" }));
+  assert.equal(s.importIntoGroup(renamed, gid, file).data.groups[0].tournaments[0].name, "Changed");
+  // other groups are untouched, wrong files are refused
+  const two = s.addGroup(d, "H");
+  assert.equal(s.importIntoGroup(two, gid, file).data.groups[1].tournaments.length, 0);
+  assert.throws(() => s.importIntoGroup(d, gid, JSON.stringify({ groups: [] })), /not a group file/);
+  assert.throws(() => s.importIntoGroup(d, gid, "nope"), /not a valid/);
+});

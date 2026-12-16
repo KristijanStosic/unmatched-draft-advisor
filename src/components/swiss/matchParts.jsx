@@ -126,7 +126,7 @@ export function MapTag({ map, id, className = "" }) {
 /* Who plays first or second: P1 / P2 buttons (click the chosen one again to clear). `value` is 1, 2 or "". */
 export function PositionPicker({ value, onChange, label = "Position", disabled = false }) {
   return (
-    <span role="group" aria-label={label} className="inline-flex gap-1">
+    <span role="group" aria-label={label} className="inline-flex w-fit shrink-0 gap-1">
       {[1, 2].map((n) => (
         <button key={n} type="button" disabled={disabled} aria-pressed={value === n} title={value === n ? "Click again to clear" : `Position ${n}`}
           onClick={() => onChange(value === n ? "" : n)}

@@ -33,7 +33,7 @@ test("every deck in decks.json is valid and points at real images", () => {
     assert.equal(deck.characters[0].id, slug, `${slug}: the hero should be the first character`);
     const anyAt = deck.characters.findIndex(({ id }) => id === ANY_OWNER);
     assert(anyAt === -1 || anyAt === deck.characters.length - 1, `${slug}: "any" must be last`);
-    for (const { id } of deck.characters) assert(deck.cards.some((card) => card.owner === id), `${slug}: ${id} has no cards`);
+    assert.equal(new Set(deck.characters.map(({ id }) => id)).size, deck.characters.length, `${slug}: duplicate character`); // a character may have no cards yet (the filter only offers the ones that do)
   }
 });
 
@@ -115,8 +115,9 @@ test("filename shortcut also reads the card value (v<number>)", () => {
   assert.equal(parseCardFileName("no-value.jpg").value, null);
   const { decks, log } = syncDecks({ folders: { x: ["a--attack--1--v0.jpg", "b--defense--1.jpg", "c--scheme--1.jpg"] } });
   assert.equal(decks.x.cards[0].value, 0);
-  assert.equal("value" in decks.x.cards[1], false);
-  assert(log.some((line) => line.includes("1 card(s) have no \"value\"")));
+  assert.equal(decks.x.cards[1].value, 0); // no value in the file name: starts at 0, to be edited in decks.json
+  assert.equal("value" in decks.x.cards[2], false); // schemes have no value
+  assert(log.some((line) => line.includes("value starts at 0")));
 });
 
 test("inside a type, cards sort by value high to low, whoever owns them", () => {
@@ -188,4 +189,29 @@ test("character filter: hero, then sidekick, then Any; empty ones are hidden", (
 
   // Only "any" cards: there is nothing to filter by name, the tracker hides the filter in that case.
   assert.deepEqual(ids(buildDecks({ y: { cards: [card("a", "any")] } }).y), ["any"]);
+});
+
+test("new cards get value 0 (not schemes) and every deck lists its hero as a character", () => {
+  const { decks } = syncDecks({
+    folders: { hellboy: ["a--attack--1.jpg", "b--scheme--1.jpg", "c--defense--2--v4.jpg"] },
+    existing: { hellboy: { characters: [{ id: "hellboy", name: "Hellboy" }], cards: [{ id: "old", name: "Old", file: "a--attack--1.jpg", type: "attack", copies: 1, owner: "any" }] } },
+    heroSlugs: ["hellboy"],
+  });
+  const byFile = Object.fromEntries(decks.hellboy.cards.map((c) => [c.file, c]));
+  assert.equal(byFile["a--attack--1.jpg"].value, 0); // an old card without a value gets one too
+  assert.equal(byFile["b--scheme--1.jpg"].value, undefined);
+  assert.equal(byFile["c--defense--2--v4.jpg"].value, 4); // the filename shortcut still wins
+  const fresh = syncDecks({ folders: { alice: ["x.jpg"] }, heroSlugs: ["alice"], heroes: { alice: { name: "Alice & The Jabberwock", sidekick: "The Jabberwock" } } });
+  assert.deepEqual(fresh.decks.alice.characters, [{ id: "alice", name: "Alice & The Jabberwock" }, { id: "the-jabberwock", name: "The Jabberwock" }]);
+  assert.equal(fresh.decks.alice.cards[0].value, 0);
+});
+
+test("decks.json keeps its order: new heroes and new cards go to the end", () => {
+  const existing = {
+    hellboy: { characters: [{ id: "hellboy", name: "Hellboy" }], cards: [{ id: "z", name: "Z", file: "z.jpg", type: "attack", copies: 1, owner: "any", value: 1 }] },
+    alice: { characters: [{ id: "alice", name: "Alice" }], cards: [] },
+  };
+  const { decks } = syncDecks({ folders: { alice: ["b.jpg"], "abe-sapien": ["x.jpg"], hellboy: ["a.jpg", "z.jpg"], baba: ["y.jpg"] }, existing, heroSlugs: ["hellboy", "alice", "abe-sapien", "baba"] });
+  assert.deepEqual(Object.keys(decks), ["hellboy", "alice", "abe-sapien", "baba"]); // the old ones first, as they were; new ones after
+  assert.deepEqual(decks.hellboy.cards.map((c) => c.file), ["z.jpg", "a.jpg"]); // the new card comes after the old one even though "a" sorts first
 });

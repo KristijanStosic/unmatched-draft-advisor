@@ -40,12 +40,12 @@ export default function MatchForm({ initial, known, heroes, heroOptions, mapOpti
           ])}
         </div>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {m.a.trim() || "player 1"}</span>
-          <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={m.heroA} onChange={(v) => set({ heroA: v })} wide={false} label="Hero" />
+          <div className="grid gap-2"><ImagePicker options={heroOptions} value={m.heroA} onChange={(v) => set({ heroA: v })} wide={false} label="Hero" />
             <PositionPicker label="Position of player 1" value={posValue(m.posA)} onChange={(v) => set({ posA: v })} /></div></div>
         <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {m.b.trim() || "player 2"}</span>
-          <div className="flex gap-2"><ImagePicker className="flex-1" options={heroOptions} value={m.heroB} onChange={(v) => set({ heroB: v })} wide={false} label="Hero" />
+          <div className="grid gap-2"><ImagePicker options={heroOptions} value={m.heroB} onChange={(v) => set({ heroB: v })} wide={false} label="Hero" />
             <PositionPicker label="Position of player 2" value={otherPos(posValue(m.posA))} onChange={(v) => set({ posA: otherPos(v) })} /></div></div>
         <label className="grid gap-1 text-xs text-zinc-400">Map
           <ImagePicker options={mapOptions} value={m.map} onChange={(v) => set({ map: v })} wide={true} label="Map" /></label>

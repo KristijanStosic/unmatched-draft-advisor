@@ -5,6 +5,8 @@
 //  * New images are added automatically with sensible defaults; existing entries,
 //    including your manual edits, are never overwritten.
 //  * Entries whose image no longer exists are removed.
+//  * Every new card gets "value": 0 (not schemes) for you to fill in, and every hero gets a "characters" list
+//    (the hero first, and for a new deck also its sidekick) where you write who the heroes and sidekicks are.
 //
 // Optional filename shortcut:  card-name--type--copies--v<value>--owner.jpg
 // e.g. rocket-punch--attack--2--v4--lobster-johnson.jpg  (every part after the name is optional;
@@ -50,14 +52,24 @@ export function parseCardFileName(file) {
  *   folders  – { folderName: [fileNames] } as found on disk
  *   existing – the current decks.json content
  *   heroSlugs – known hero slugs, used to repair folder names such as "hell-boy" -> "hellboy"
+ *   heroes   – { slug: { name, sidekick } } used to name the characters of a hero (optional)
  * Returns { decks, log } where log lists everything the user may want to review.
  */
-export function syncDecks({ folders, existing = {}, heroSlugs = [] }) {
+export function syncDecks({ folders, existing = {}, heroSlugs = [], heroes = {} }) {
   const log = [];
   const decks = {};
   const knownSlugs = new Map(heroSlugs.map((slug) => [normalize(slug), slug]));
 
-  for (const [folder, files] of Object.entries(folders).sort(([a], [b]) => a.localeCompare(b))) {
+  // Heroes already in decks.json keep their place; new heroes go to the end, so the newest is at the bottom of the file.
+  const placeOf = (folder) => {
+    const keys = Object.keys(existing);
+    const at = keys.indexOf(folder);
+    if (at >= 0) return at;
+    const repaired = knownSlugs.get(normalize(folder));
+    const viaSlug = repaired ? keys.indexOf(repaired) : -1;
+    return viaSlug >= 0 ? viaSlug : Infinity;
+  };
+  for (const [folder, files] of Object.entries(folders).sort(([a], [b]) => (placeOf(a) === placeOf(b) ? a.localeCompare(b) : placeOf(a) - placeOf(b)))) {
     let slug = folder;
     if (knownSlugs.size && !heroSlugs.includes(folder)) {
       const repaired = knownSlugs.get(normalize(folder));
@@ -83,7 +95,8 @@ export function syncDecks({ folders, existing = {}, heroSlugs = [] }) {
       let id = card.id || slugify(card.name);
       for (let n = 2; usedIds.has(id); n++) id = `${card.id || slugify(card.name)}-${n}`;
       usedIds.add(id);
-      cards.push({ ...card, id });
+      // A card always has a value to edit (schemes have none): 0 until you set it.
+      cards.push({ ...card, id, ...(card.value === undefined && card.type !== "scheme" ? { value: 0 } : {}) });
     };
 
     // Existing cards first, in their current order, so hand-edited JSON stays stable.
@@ -91,7 +104,7 @@ export function syncDecks({ folders, existing = {}, heroSlugs = [] }) {
       if (images.includes(card.file)) keep(card);
       else log.push(`${slug}: removed "${card.name}" because ${card.file} no longer exists.`);
     }
-    // Then newly added images.
+    // Then newly added images (always after the cards already in the file, so the newest card is last).
     for (const file of images.filter((f) => !byFile.has(f))) {
       const info = parseCardFileName(file);
       const card = {
@@ -100,7 +113,7 @@ export function syncDecks({ folders, existing = {}, heroSlugs = [] }) {
         type: info.type ?? "versatile",
         copies: info.copies ?? 1,
         // Card value (the big number top-left on the card). Cards are sorted by it, highest first.
-        ...(info.value !== null ? { value: info.value } : {}),
+        ...(info.value !== null ? { value: info.value } : (info.type ?? "versatile") !== "scheme" ? { value: 0 } : {}),
         owner: info.owner ?? ANY_OWNER,
       };
       const guessed = [
@@ -109,7 +122,7 @@ export function syncDecks({ folders, existing = {}, heroSlugs = [] }) {
         info.value === null && (info.type ?? "versatile") !== "scheme" && "value",
       ].filter(Boolean);
       log.push(
-        `${slug}: added "${card.name}"` + (guessed.length ? ` (default ${guessed.join(" and ")} used, check decks.json)` : ""),
+        `${slug}: added "${card.name}"` + (guessed.length ? ` (default ${guessed.join(" and ")} used, check decks.json; value starts at 0)` : ""),
       );
       keep(card);
     }
@@ -125,6 +138,11 @@ export function syncDecks({ folders, existing = {}, heroSlugs = [] }) {
 
     // Characters (owners): keep hand-written labels, add any owner found on cards.
     const characters = [...(previous.characters ?? [])];
+    // The hero is always listed (first); a brand new deck also gets the sidekick of the hero as a starting point to edit.
+    if (!characters.some(({ id }) => id === slug)) characters.unshift({ id: slug, name: heroes[slug]?.name ?? titleCase(slug) });
+    const sidekick = heroes[slug]?.sidekick;
+    if (!existing[slug] && !existing[folder] && sidekick && slugify(sidekick) && !characters.some(({ id }) => id === slugify(sidekick)))
+      characters.push({ id: slugify(sidekick), name: sidekick });
     for (const card of cards) {
       if (card.owner !== ANY_OWNER && !characters.some(({ id }) => id === card.owner)) {
         characters.push({ id: card.owner, name: titleCase(card.owner) });
@@ -167,6 +185,15 @@ async function exists(path) {
   }
 }
 
+async function readHeroes(path) {
+  try {
+    const list = JSON.parse(await readFile(path, "utf8"));
+    return Object.fromEntries(list.filter((hero) => hero?.slug).map((hero) => [hero.slug, { name: hero.name, sidekick: hero.sidekick?.name ?? null }]));
+  } catch {
+    return {};
+  }
+}
+
 async function readHeroSlugs(csvPath) {
   try {
     const text = await readFile(csvPath, "utf8");
@@ -192,6 +219,7 @@ export async function runDeckSync({ root, quiet = false } = {}) {
   const { decks, log } = syncDecks({
     folders: await readFolders(join(base, "public", "decks")),
     existing,
+    heroes: await readHeroes(join(base, "src", "data", "heroes.json")),
     heroSlugs: await readHeroSlugs(join(base, "public", "data", (await exists(join(base, "public", "data", "hero-variant-win-rates-unmatched.csv"))) ? "hero-variant-win-rates-unmatched.csv" : "hero-win-rates-unmatched.csv")),
   });
   const next = `${JSON.stringify(decks, null, 2)}\n`;
