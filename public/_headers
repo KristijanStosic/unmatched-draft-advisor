@@ -1,7 +1,32 @@
+# The CSV data is revalidated on every visit (a 304 answer is tiny), so a new file shows up at once without being downloaded again.
 /data/*
-  Cache-Control: no-store
-  Netlify-CDN-Cache-Control: no-store
+  Cache-Control: no-cache, max-age=0, must-revalidate
+  Netlify-CDN-Cache-Control: no-cache, max-age=0, must-revalidate
 /
   Cache-Control: no-cache, max-age=0, must-revalidate
 /index.html
   Cache-Control: no-cache, max-age=0, must-revalidate
+# Built files have a hash in their name, so they never change under the same name.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+# Pictures rarely change: the browser keeps them for a week and refreshes quietly in the background for another day.
+/avatars/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/avatars-sm/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/card-back-images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/card-back-thumbs/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/maps/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/maps-sm/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/decks/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/sets/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/sidekicks/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+/adventure/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400

@@ -12,15 +12,19 @@ import { Btn, ConfirmButton, Message } from "./ui";
 import { fmtDate } from "@/components/swiss/format";
 /* Heroes, map and HP of one tournament game, seen from the player of the dialog. */
 function PairingEditor({ g, name, heroOptions, mapOptions, onSave, onCancel }) {
-  const [d, setD] = useState({ own: g.own.hero, other: g.other.hero, map: g.map, ownHp: g.own.hp, otherHp: g.other.hp, ownPos: g.own.pos ?? "" });
+  const [d, setD] = useState({ own: g.own.hero, other: g.other.hero, map: g.map, ownHp: g.own.hp, otherHp: g.other.hp, ownPos: g.own.pos ?? "", won: g.won });
   const set = (patch) => setD((c) => ({ ...c, ...patch }));
   const save = () => {
     const a = g.isA ? { hero: d.own, hp: d.ownHp } : { hero: d.other, hp: d.otherHp }, b = g.isA ? { hero: d.other, hp: d.otherHp } : { hero: d.own, hp: d.ownHp };
-    onSave({ heroA: a.hero, heroB: b.hero, posA: g.isA ? d.ownPos : otherPos(d.ownPos), map: d.map, hp: g.won ? d.ownHp : d.otherHp, loserHp: g.won ? d.otherHp : d.ownHp });
+    onSave({ result: d.won === g.isA ? "a" : "b", heroA: a.hero, heroB: b.hero, posA: g.isA ? d.ownPos : otherPos(d.ownPos), map: d.map, hp: d.won ? d.ownHp : d.otherHp, loserHp: d.won ? d.otherHp : d.ownHp });
   };
   return (
     <div className="space-y-3">
-      <p className="text-xs text-zinc-400">The result and the pairing are changed in the tournament itself (Rounds tab). Here you can change the heroes, the map and the HP.</p>
+      <p className="text-xs text-zinc-400">Here you can change the winner, the heroes, the map and the HP. A changed winner is also changed in that tournament round, and the standings follow. The pairing itself is changed in the tournament (Rounds tab).</p>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400"><span>Winner</span>
+        {[[true, name], [false, g.opponent]].map(([own, who]) => (
+          <Btn key={who} type="button" selected={d.won === own} aria-pressed={d.won === own} onClick={() => set({ won: own })}>{d.won === own ? "✓ " : ""}{who}</Btn>
+        ))}</div>
       <div className="grid items-start gap-3 sm:grid-cols-3">
         <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {name}</span>
           <div className="grid gap-2"><ImagePicker options={heroOptions} value={d.own} onChange={(v) => set({ own: v })} wide={false} label="Hero" />
@@ -78,7 +82,7 @@ export default function PlayerDialog({ group, canEdit = true, name, known, heroe
                   <MatchForm initial={g.match} known={known} heroes={heroes} heroOptions={heroOptions} mapOptions={mapOptions} submitLabel="Save changes" onCancel={() => setEditing(null)}
                     onSubmit={(next) => { onUpdateMatch(g.id, next); setEditing(null); }} />
                 ) : editing === key ? (
-                  <PairingEditor g={g} name={name} hero={hero} heroOptions={heroOptions} mapOptions={mapOptions} onCancel={() => setEditing(null)} onSave={(d) => { onUpdatePairing(g.tournamentId, g.id, d); setEditing(null); }} />
+                  <PairingEditor g={g} name={name} hero={hero} heroOptions={heroOptions} mapOptions={mapOptions} onCancel={() => setEditing(null)} onSave={(d) => guard(() => { onUpdatePairing(g.tournamentId, g.id, d); setEditing(null); })} />
                 ) : (
                   <div className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 text-base lg:grid-cols-[2rem_minmax(0,1fr)_7.5rem_12.5rem_auto] lg:gap-x-4">
                     <span className={`inline-flex size-7 shrink-0 items-center justify-center rounded text-sm font-bold ${g.won ? "bg-emerald-500/20 text-emerald-300" : "bg-rose-500/15 text-rose-300"}`} title={g.won ? "Won" : "Lost"}>{g.won ? "W" : "L"}</span>

@@ -6,6 +6,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { matchup } from "@/lib/draftStrategy";
 import { groupVariants, heroLabel } from "@/lib/heroGroups";
@@ -54,6 +55,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
   const [filterHero, setFilterHero] = useState("");
   const [minimum, setMinimum] = useState(1);
   const [search, setSearch] = useState("");
+  const [gamesSort, setGamesSort] = useState(""); // "": closest to 50-50 first (default) | "desc" | "asc" by games played
   const sorted = useMemo(
     () => groupVariants([...heroes].sort((a, b) => a.name.localeCompare(b.name))),
     [heroes],
@@ -66,9 +68,13 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
     () => closeMatchups(sorted, index, filterHero, minimum),
     [sorted, index, filterHero, minimum],
   );
-  const shown = rows.filter((r) =>
+  const found = rows.filter((r) =>
     `${r.a.name} ${r.b.name}`.toLowerCase().includes(search.toLowerCase()),
   );
+  // Stable sort: equal games keep the "closest to 50-50" order.
+  const shown = gamesSort ? [...found].sort((x, y) => (gamesSort === "desc" ? y.games - x.games : x.games - y.games)) : found;
+  const nextSort = { "": "desc", desc: "asc", asc: "" }[gamesSort];
+  const SortIcon = gamesSort === "desc" ? ArrowDown : gamesSort === "asc" ? ArrowUp : ArrowUpDown;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[90vh] overflow-y-auto border-amber-900/50 bg-zinc-900 text-zinc-100 sm:max-w-4xl">
@@ -298,7 +304,16 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                     <th className="p-2 text-right">WR A</th>
                     <th className="p-2">Hero B</th>
                     <th className="p-2 text-right">WR B</th>
-                    <th className="p-2 text-right">Games</th>
+                    <th className="p-2 text-right" aria-sort={gamesSort === "desc" ? "descending" : gamesSort === "asc" ? "ascending" : "none"}>
+                      <button
+                        type="button"
+                        onClick={() => setGamesSort(nextSort)}
+                        title={gamesSort === "desc" ? "Most games first. Click for fewest first" : gamesSort === "asc" ? "Fewest games first. Click to go back to the default order" : "Click to sort by games, most first"}
+                        className={`inline-flex cursor-pointer items-center gap-1 rounded px-1 font-semibold hover:text-amber-300 ${gamesSort ? "text-amber-300" : ""}`}
+                      >
+                        Games <SortIcon className="size-3.5" aria-hidden="true" />
+                      </button>
+                    </th>
                     <th className="p-2">
                       <span className="sr-only">View pair</span>
                     </th>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { usePersistedState } from "@/lib/usePersistedState";
 import { byePlayers, byesSettled, pointsOf, standings } from "@/lib/swiss/engine";
 import { canFinish, statusOf } from "@/lib/swiss/store";
 import RoundsTab from "./RoundsTab";
@@ -7,7 +8,7 @@ import StandingsTable from "./StandingsTable";
 import { BackLink, Btn, ConfirmButton, Tabs } from "./ui";
 
 export default function TournamentView({ group, t: saved, onBack, onChange: onSave, onDelete, onImportTournament, heroes, maps }) {
-  const [tab, setTab] = useState("rounds");
+  const [tab, setTab] = usePersistedState("swiss-tournament-tab", "rounds");
   const [upTo, setUpTo] = useState(null);
   // Everything done inside the tournament (rounds, results, settings) is a draft until "Save tournament" is clicked.
   // The draft is also kept in this browser, so a refresh does not lose it.

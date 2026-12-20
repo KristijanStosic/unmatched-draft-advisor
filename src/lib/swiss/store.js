@@ -360,7 +360,7 @@ export function renamePlayer(data, groupId, oldName, newName) {
   }));
 }
 
-/** Changes the heroes, map and HP of one tournament game (the result and the pairing stay as they are). */
+/** Changes the heroes, map and HP of one tournament game, and, with details.result "a" or "b", who won a game that is already decided (the pairing stays as it is). */
 export function setPairingDetails(data, groupId, tournamentId, pairingId, details) {
   const pick = (k) => (k in details ? details[k] : undefined);
   return updateTournament(data, groupId, tournamentId, (t) => ({
@@ -373,6 +373,7 @@ export function setPairingDetails(data, groupId, tournamentId, pairingId, detail
         for (const k of ["heroA", "heroB", "map"]) if (pick(k) !== undefined) next[k] = text(details[k]);
         if (pick("posA") !== undefined) next.posA = posValue(details.posA);
         for (const k of ["hp", "loserHp"]) if (pick(k) !== undefined) next[k] = hpValue(details[k]);
+        if ((details.result === "a" || details.result === "b") && (p.result === "a" || p.result === "b")) next.result = details.result;
         return next;
       }),
     })),

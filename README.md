@@ -289,3 +289,9 @@ In a group, the "Awards" tab (visible to signed-in admins only; everybody when t
 - Per player, how many tournaments ended 4-0, 3-1, 2-2, 1-3 and 0-4 (other results are counted in "Other"). Both tables follow the data live.
 Code: `src/lib/swiss/awards.js`, `src/components/swiss/AwardsTab.jsx`.
 Awards and games outside tournaments: all games of a group with the same date count as one tournament ("tournament day"): whoever played that day was there, and their wins-losses that day give the 4-0 / 3-1 / … result. The Awards tab lists these days and lets the admin untick a date that was not a tournament (`skipDates` of the group).
+
+## Brzina učitavanja (male slike i keširanje)
+
+- Velike slike (karte heroja ~760 px, avatari 400 px, mape ~1300 px) se u listama i pickerima prikazuju kao sličice od 24–60 px. Zato `python scripts/make_thumbs.py` pravi male kopije (`card-back-thumbs`, `avatars-sm`, `maps-sm`) i fajl `src/data/thumbs.json` sa spiskom šta postoji. Aplikacija koristi malu kopiju kad postoji, a original kad ne postoji. **Pokreni skriptu kad dodaš novog heroja ili mapu** (treba Pillow: `pip install pillow`); pravi samo ono što fali.
+- `public/_headers`: fajlovi iz `/assets` se keširaju godinu dana (imaju hash u imenu), slike nedelju dana, a CSV podaci se proveravaju pri svakom učitavanju (kratak odgovor 304 ako se nisu promenili), pa novi CSV važi odmah.
+- Slike špilova se učitavaju tek kad se približe ekranu (`loading="lazy"`).

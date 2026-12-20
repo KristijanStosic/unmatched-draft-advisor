@@ -7,14 +7,14 @@ import { BYE, byePlayers, canStartPlayoff, isBye, isPlayoff, pairRound, pointsOf
 import { Btn, ConfirmButton, Message } from "./ui";
 
 import { SELECT } from "@/components/swiss/uiHelpers";
-function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChange, onPlace, heroOptions, mapOptions, nameOf, heroName, mapName }) {
+function Board({ locked, board, number, players, bye: byePoints, playoffOn, edit, onChange, onPlace, heroOptions, mapOptions, nameOf, heroName, mapName }) {
   const [open, setOpen] = useState(false);
   const bye = isBye(board);
   const byeValue = byePoints;
   const winnerHp = board.result === "a" || board.result === "b";
   const summary = [board.heroA && `${heroName(board.heroA)}${board.heroB ? ` vs ${heroName(board.heroB)}` : ""}`, board.map && mapName(board.map), winnerHp && (board.hp !== "" || board.loserHp !== "") && `HP left ${board.hp === "" ? "?" : board.hp}${board.loserHp === "" ? "" : ` / ${board.loserHp}`} (winner / loser)`].filter(Boolean).join(" · ");
   const seat = (side) => (
-    <select aria-label={`Board ${number} ${side === "a" ? "first" : "second"} player`} className={SELECT} value={board[side]} onChange={(e) => onPlace(side, e.target.value)}>
+    <select disabled={locked} aria-label={`Board ${number} ${side === "a" ? "first" : "second"} player`} className={SELECT} value={board[side]} onChange={(e) => onPlace(side, e.target.value)}>
       {side === "b" && <option value={BYE}>— Bye —</option>}
       {players.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
     </select>
@@ -40,7 +40,7 @@ function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChan
           <div role="group" aria-label={`Winner of board ${number}`} className="grid max-w-md grid-cols-[1fr_auto_1fr] items-center gap-3 sm:col-span-3">
             {["a", "b"].map((side) => [
               side === "b" && <span key="vs" className="text-center text-xs uppercase text-zinc-500">vs</span>,
-              <Btn key={side} type="button" aria-pressed={board.result === side} title={board.result === side ? "Click again to clear the result" : `${nameOf(board[side])} won`}
+              <Btn key={side} type="button" disabled={locked} aria-pressed={board.result === side} title={board.result === side ? "Click again to clear the result" : `${nameOf(board[side])} won`}
                 className={`min-w-0 justify-center px-2 font-semibold ${board.result === side ? "border-emerald-400/70 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30" : ""}`}
                 onClick={() => onChange({ result: board.result === side ? null : side })}>
                 {board.result === side && <span aria-hidden="true">✓</span>}
@@ -58,16 +58,16 @@ function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChan
           {open && (
             <div className="mt-2 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-5">
               <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {nameOf(board.a)}</span>
-                <div className="grid gap-2"><ImagePicker options={heroOptions} value={board.heroA} onChange={(v) => onChange({ heroA: v })} wide={false} label="Hero" />
-                  <PositionPicker label={`Position of ${nameOf(board.a)}`} value={posValue(board.posA)} onChange={(v) => onChange({ posA: v })} /></div></div>
+                <div className="grid gap-2"><ImagePicker disabled={locked} options={heroOptions} value={board.heroA} onChange={(v) => onChange({ heroA: v })} wide={false} label="Hero" />
+                  <PositionPicker disabled={locked} label={`Position of ${nameOf(board.a)}`} value={posValue(board.posA)} onChange={(v) => onChange({ posA: v })} /></div></div>
               <div className="grid gap-1 text-xs text-zinc-400"><span>Hero and position of {nameOf(board.b)}</span>
-                <div className="grid gap-2"><ImagePicker options={heroOptions} value={board.heroB} onChange={(v) => onChange({ heroB: v })} wide={false} label="Hero" />
-                  <PositionPicker label={`Position of ${nameOf(board.b)}`} value={otherPos(posValue(board.posA))} onChange={(v) => onChange({ posA: otherPos(v) })} /></div></div>
+                <div className="grid gap-2"><ImagePicker disabled={locked} options={heroOptions} value={board.heroB} onChange={(v) => onChange({ heroB: v })} wide={false} label="Hero" />
+                  <PositionPicker disabled={locked} label={`Position of ${nameOf(board.b)}`} value={otherPos(posValue(board.posA))} onChange={(v) => onChange({ posA: otherPos(v) })} /></div></div>
               <label className="grid gap-1 text-xs text-zinc-400">Map
-                <ImagePicker options={mapOptions} value={board.map} onChange={(v) => onChange({ map: v })} wide={true} label="Map" /></label>
+                <ImagePicker disabled={locked} options={mapOptions} value={board.map} onChange={(v) => onChange({ map: v })} wide={true} label="Map" /></label>
               {[["hp", "Winner's HP left"], ["loserHp", "Loser's HP left"]].map(([key, text]) => (
                 <label key={key} className="grid gap-1 text-xs text-zinc-400">{text}
-                  <HpSelect label={text} disabled={!winnerHp} value={board[key] ?? ""} onChange={(v) => onChange({ [key]: v })} /></label>
+                  <HpSelect label={text} disabled={locked || !winnerHp} value={board[key] ?? ""} onChange={(v) => onChange({ [key]: v })} /></label>
               ))}
             </div>
           )}
@@ -78,6 +78,7 @@ function Board({ board, number, players, bye: byePoints, playoffOn, edit, onChan
 }
 
 export default function RoundsTab({ t, onChange, heroes, maps }) {
+  const finishedNote = "The tournament is finished. Reopen it to change it.";
   const [selected, setSelected] = useState(null);
   const [edit, setEdit] = useState(false);
   const [message, setMessage] = useState({ kind: "error", text: "" });
@@ -161,9 +162,9 @@ export default function RoundsTab({ t, onChange, heroes, maps }) {
         <>
           <div className="flex flex-wrap items-center gap-2 border-t border-zinc-800 pt-4">
             <h3 className="mr-auto text-lg font-bold">{roundTitle(index)}</h3>
-            <Btn type="button" selected={edit} aria-pressed={edit} onClick={() => setEdit(!edit)}>{edit ? "Done editing pairings" : "Edit pairings"}</Btn>
-            <Btn type="button" disabled={hasResults} title={hasResults ? "Clear the results of this round first" : ""} onClick={repair}>Pair again</Btn>
-            <ConfirmButton label="Delete round" disabled={!last} title={last ? "" : "Only the last round can be deleted"} onConfirm={removeLast} />
+            <Btn type="button" selected={edit} aria-pressed={edit} disabled={t.finished} title={t.finished ? finishedNote : ""} onClick={() => setEdit(!edit)}>{edit ? "Done editing pairings" : "Edit pairings"}</Btn>
+            <Btn type="button" disabled={hasResults || t.finished} title={t.finished ? finishedNote : hasResults ? "Clear the results of this round first" : ""} onClick={repair}>Pair again</Btn>
+            <ConfirmButton label="Delete round" disabled={!last || t.finished} title={t.finished ? finishedNote : last ? "" : "Only the last round can be deleted"} onConfirm={removeLast} />
           </div>
           {edit && <p className="text-sm text-zinc-400">Pick a player in a seat: whoever sat there takes the picked player&apos;s old seat. Players who already met cannot be paired again. Changed boards lose their result.</p>}
           {playoff && <p className="text-sm text-zinc-400">The players who had a bye play each other, so everybody ends with the same number of games. Their bye rounds count as nothing: the result of this round replaces them, and the final table is calculated once it is played.</p>}
@@ -171,7 +172,7 @@ export default function RoundsTab({ t, onChange, heroes, maps }) {
           {!last && <p className="text-sm text-amber-300/90">Later rounds were paired with the results as they were; changing results here does not re-pair them.</p>}
           <ol className="space-y-2">
             {round.pairings.map((board, i) => (
-              <Board key={board.id} board={board} number={i + 1} players={members} bye={pointsOf(t).bye} playoffOn={t.usePlayoff !== false} edit={edit} onChange={(c) => patch(i, c)} onPlace={(side, id) => place(i, side, id)}
+              <Board key={board.id} locked={t.finished} board={board} number={i + 1} players={members} bye={pointsOf(t).bye} playoffOn={t.usePlayoff !== false} edit={edit && !t.finished} onChange={(c) => patch(i, c)} onPlace={(side, id) => place(i, side, id)}
                 heroOptions={heroOptions} mapOptions={mapOptions} nameOf={nameOf} heroName={heroName} mapName={mapName} />
             ))}
           </ol>

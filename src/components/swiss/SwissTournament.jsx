@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from "react";
+import { usePersistedState } from "@/lib/usePersistedState";
 import { Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import matchupMaps from "@/data/matchupMaps.json";
@@ -23,16 +24,16 @@ export default function SwissTournament({ allHeroes, heroes }) {
   const [data, setData] = useState(loadData);
   const dataRef = useRef(data);
   const [saveFailed, setSaveFailed] = useState(false);
-  const [groupId, setGroupId] = useState(null);
-  const [tournamentId, setTournamentId] = useState(null);
+  const [groupId, setGroupId] = usePersistedState("swiss-open-group", null);
+  const [tournamentId, setTournamentId] = usePersistedState("swiss-open-tournament", null);
   const [newGroup, setNewGroup] = useState("");
   const [note, setNote] = useState({ kind: "ok", text: "" });
   const oneDayFile = useRef(null);
-  const [section, setSection] = useState("groups"); // groups | players | oneday
+  const [section, setSection] = usePersistedState("swiss-section", "groups"); // groups | players | oneday
   const [oneDayNote, setOneDayNote] = useState({ kind: "ok", text: "" });
   const cloud = useCloudSync({ dataRef, apply: setData });
   const oneDay = useOneDay({ client: cloud.client, signedIn: cloud.signedIn });
-  const [oneDayId, setOneDayId] = useState(null);
+  const [oneDayId, setOneDayId] = usePersistedState("swiss-open-oneday", null);
   const oneDayTournament = oneDay.list.find((t) => t.id === oneDayId) ?? null; // one-day tournaments are public: everybody can open and use them
   const allKnown = useMemo(() => knownPlayers(data, null), [data]);
   const playerStats = useMemo(() => new Map(allKnown.map((k) => [k.name.toLowerCase(), k])), [allKnown]);
@@ -198,7 +199,13 @@ export default function SwissTournament({ allHeroes, heroes }) {
       )}
 
       {!oneDayTournament && group && !tournament && (
-        <GroupView showAwards={canEdit} onSkipDates={(list) => change((d) => setSkipDates(d, group.id, list))} canEdit={canEdit} onImportTournament={importTournamentSource} group={group} known={known} heroes={heroList} maps={MAPS} onAddMatch={(m) => change((d) => ensurePlayers(addMatch(d, group.id, m), [m.a, m.b]))} onUpdateMatch={(id, m) => change((d) => updateMatch(d, group.id, id, m))} onDeleteMatch={(id) => change((d) => deleteMatch(d, group.id, id))} onRenamePlayer={renameEverywhereNow} onUpdatePairing={(tid, pid, det) => change((d) => setPairingDetails(d, group.id, tid, pid, det))} onMatchPoints={(p) => change((d) => setMatchPoints(d, group.id, p))} onUsePoints={(on) => change((d) => setGroupUsePoints(d, group.id, on))} onColumns={(list) => change((d) => setGroupColumns(d, group.id, list))} onTiebreakers={(list) => change((d) => setGroupTiebreakers(d, group.id, list))} onBack={() => setGroupId(null)} onOpen={setTournamentId} onCreate={createTournament}
+        <GroupView showAwards={canEdit} onSkipDates={(list) => change((d) => setSkipDates(d, group.id, list))} canEdit={canEdit} onImportTournament={importTournamentSource} group={group} known={known} heroes={heroList} maps={MAPS} onAddMatch={(m) => change((d) => ensurePlayers(addMatch(d, group.id, m), [m.a, m.b]))} onUpdateMatch={(id, m) => change((d) => updateMatch(d, group.id, id, m))} onDeleteMatch={(id) => change((d) => deleteMatch(d, group.id, id))} onRenamePlayer={renameEverywhereNow} onUpdatePairing={(tid, pid, det) => {
+          // a tournament with unsaved changes (draft in this browser) would overwrite a changed winner when it is saved
+          let draft = false;
+          try { draft = localStorage.getItem(`unmatched-swiss-draft-${tid}`) !== null; } catch { /* no storage: no draft */ }
+          if (draft) throw new Error("This tournament has unsaved changes. Open it and save or discard them first.");
+          change((d) => setPairingDetails(d, group.id, tid, pid, det));
+        }} onMatchPoints={(p) => change((d) => setMatchPoints(d, group.id, p))} onUsePoints={(on) => change((d) => setGroupUsePoints(d, group.id, on))} onColumns={(list) => change((d) => setGroupColumns(d, group.id, list))} onTiebreakers={(list) => change((d) => setGroupTiebreakers(d, group.id, list))} onBack={() => setGroupId(null)} onOpen={setTournamentId} onCreate={createTournament}
           onRename={(name) => change((d) => renameGroup(d, group.id, name))} onDelete={removeGroup} />
       )}
 

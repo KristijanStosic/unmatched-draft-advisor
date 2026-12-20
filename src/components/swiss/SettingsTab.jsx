@@ -10,6 +10,9 @@ import { download, fileName } from "@/components/swiss/uiHelpers";
 export default function SettingsTab({ group, onImportTournament, t, onChange, onDelete, heroName, mapName }) {
   const [name, setName] = useState(t.name);
   const [rounds, setRounds] = useState(t.roundsTotal ?? "");
+  const playedDay = new Date(t.createdAt).toLocaleDateString("sv-SE"); // the day shown as the tournament date (YYYY-MM-DD)
+  const [date, setDate] = useState(playedDay);
+  const locked = Boolean(t.finished); // a finished tournament is only changed after "Reopen tournament"
   const [newPlayer, setNewPlayer] = useState("");
   const [message, setMessage] = useState({ kind: "error", text: "" });
   const started = t.rounds.length > 0;
@@ -22,7 +25,9 @@ export default function SettingsTab({ group, onImportTournament, t, onChange, on
     if (checked.error) return say(checked.error);
     const played = regularRounds(t).length; // the bye playoff is not one of the numbered rounds
     if (checked.rounds && checked.rounds < played) return say(`${played} rounds are already created.`);
-    onChange((tour) => ({ ...tour, name: name.trim(), roundsTotal: checked.rounds }));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) return say("Pick the date the tournament was played.");
+    // the date is stored at noon UTC so every time zone shows the same day; an unchanged date keeps the original time
+    onChange((tour) => ({ ...tour, name: name.trim(), roundsTotal: checked.rounds, ...(date !== playedDay ? { createdAt: `${date}T12:00:00.000Z` } : {}) }));
     say("Saved.", "ok");
   };
   const taken = (value, except) => t.players.some((p) => p.id !== except && p.name.toLowerCase() === value.trim().toLowerCase());
@@ -49,13 +54,16 @@ export default function SettingsTab({ group, onImportTournament, t, onChange, on
       <Panel>
         <form onSubmit={saveGeneral} className="flex flex-wrap items-end gap-3">
           <Field label="Tournament name" className="min-w-52 flex-1"><Input value={name} onChange={(e) => setName(e.target.value)} className="border-zinc-700 bg-zinc-950" /></Field>
+          <Field label="Date played"><Input type="date" value={date} onChange={(e) => setDate(e.target.value)} className="w-44 border-zinc-700 bg-zinc-950" /></Field>
           <Field label="Number of rounds" hint={`Empty = automatic (${suggestedRounds(t.players.length)} for ${t.players.length} players). ${t.allowRematch ? "Rematches are allowed." : `At most ${maxRounds(t.players.length)}.`}`}>
-            <Input type="number" min={1} value={rounds} placeholder="Automatic" onChange={(e) => setRounds(e.target.value)} className="w-36 border-zinc-700 bg-zinc-950" />
+            <Input type="number" min={1} disabled={locked} value={rounds} placeholder="Automatic" onChange={(e) => setRounds(e.target.value)} className="w-36 border-zinc-700 bg-zinc-950" />
           </Field>
           <Btn type="submit">Save</Btn>
         </form>
       </Panel>
 
+      {locked && <p className="text-sm text-amber-300/90">This tournament is finished, so points, tie-breakers and players are locked. Use Reopen tournament to change them. The name and the date can still be changed.</p>}
+      <fieldset disabled={locked} className="m-0 min-w-0 space-y-5 border-0 p-0">
       <Panel className="space-y-3">
         <h3 className="font-semibold">Points</h3>
         <p className="text-sm text-zinc-400">Points are recalculated at once. A bye round counts as nothing while the rounds are played. With the bye playoff on, the game in it replaces the bye; only a bye that is not replaced by such a game (a single bye player, or the odd one out of the playoff) gets the bye points, once the table is final. With the playoff off, every bye gets the bye points as soon as the last round is played.</p>
@@ -98,6 +106,7 @@ export default function SettingsTab({ group, onImportTournament, t, onChange, on
           </form>
         )}
       </Panel>
+      </fieldset>
 
       <Panel className="flex flex-wrap items-center gap-2">
         <h3 className="mr-2 font-semibold">Export</h3>

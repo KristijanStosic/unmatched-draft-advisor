@@ -1,4 +1,5 @@
 import HeroName from "@/components/HeroName";
+import { avatarSmall, mapSmall } from "@/lib/thumbs";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronRight, Dices, Eye, Scale, Skull, Swords, TriangleAlert, Users } from "lucide-react";
@@ -118,7 +119,7 @@ function Portrait({ hero, className = "" }) {
   if (!hero) return <div className={`bg-zinc-800 ${className}`} />;
   return (
     <img
-      src={`${BASE}avatars/${hero.slug}.jpg`}
+      src={avatarSmall(hero.slug)}
       alt={hero.name}
       loading="lazy"
       className={`object-cover object-top ${className}`}
@@ -422,8 +423,8 @@ export default function MatchupGenerator({ heroes, index, isLoading }) {
           </Button>
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
-          <SetPicker sets={sets} selected={chosen} onChange={setSelected} names={names} imageOf={(slug) => `${BASE}avatars/${slug}.jpg`} />
-          <SetPicker sets={groups} selected={chosenMapIds} onChange={setSelectedMaps} names={mapNames} imageOf={(id) => `${BASE}maps/${mapFiles.get(id)}`} label="Maps" unit="maps" />
+          <SetPicker sets={sets} selected={chosen} onChange={setSelected} names={names} imageOf={(slug) => avatarSmall(slug)} />
+          <SetPicker sets={groups} selected={chosenMapIds} onChange={setSelectedMaps} names={mapNames} imageOf={(id) => mapSmall(mapFiles.get(id))} label="Maps" unit="maps" />
         </div>
         <p className="text-xs text-zinc-400">
           {pool.length} heroes in the pool · {usableMaps.length} map{usableMaps.length === 1 ? "" : "s"} {adventure ? "with a villain space" : `with ${spotsNeeded} start spaces`}

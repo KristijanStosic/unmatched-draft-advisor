@@ -138,7 +138,9 @@ export function createCloud({ config = defaultConfig, fetchFn = (...args) => fet
   async function saveAll(data) {
     if (!known) {
       known = new Map();
-      for (const k of ["groups", "tournaments", "players", "meta"]) for (const d of await listDocs(COLLECTIONS[k])) known.set(`${COLLECTIONS[k]}/${d.id}`, d.json);
+      const keys = ["groups", "tournaments", "players", "meta"];
+      const lists = await Promise.all(keys.map((k) => listDocs(COLLECTIONS[k])));
+      keys.forEach((k, i) => lists[i].forEach((d) => known.set(`${COLLECTIONS[k]}/${d.id}`, d.json)));
     }
     const docs = splitData(data), next = new Map(docs.map((d) => [d.path, d.json]));
     const writes = docs.filter((d) => known.get(d.path) !== d.json);

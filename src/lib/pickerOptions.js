@@ -1,8 +1,8 @@
 // Options for ImagePicker: heroes (square avatar) and maps (small picture of the map).
-const BASE = import.meta.env.BASE_URL;
+import { avatarSmall, mapSmall } from "@/lib/thumbs";
 
-export const heroImage = (hero) => `${BASE}avatars/${hero.slug}.jpg`;
-export const mapImage = (map) => (map?.file ? `${BASE}maps/${map.file}` : "");
+export const heroImage = (hero) => avatarSmall(hero.slug);
+export const mapImage = (map) => (map?.file ? mapSmall(map.file) : "");
 
 /** `heroes`: [{ slug, name, parent?, image? }]. Variants get a "↳" in front of the name. */
 export const heroPickerOptions = (heroes, placeholder = "— hero —") => [

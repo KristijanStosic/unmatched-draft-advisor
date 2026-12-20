@@ -1,10 +1,17 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, RotateCcw, Eye, EyeOff, Undo2 } from "lucide-react";
+import { X, RotateCcw, Eye, EyeOff, Undo2 } from "lucide-react";
+import { usePersistedState } from "@/lib/usePersistedState";
+import ImagePicker from "@/components/ImagePicker";
+import { heroPickerOptions } from "@/lib/pickerOptions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DECKS, trackedHeroSlugs } from "@/data/decks";
 import { ANY_OWNER, compareDeckCards } from "@/data/deckModel";
 import { animateLayout, readPositions } from "@/lib/cardMotion";
+
+// Card width in px for the Scale slider: sm, md (the usual size), lg.
+const CARD_WIDTHS = [110, 165, 240];
+const SCALE_LABELS = ["sm", "md", "lg"];
 
 const CARD_TYPE_ORDER = ["attack", "versatile", "defense", "scheme"];
 const CARD_TYPE_LABELS = {
@@ -38,45 +45,19 @@ function FilterChip({ active, onClick, children, count }) {
   );
 }
 
-export default function DeckTracker({ heroes, isLoading }) {
-  const [selectedSlug, setSelectedSlug] = useState("");
-  const [search, setSearch] = useState("");
+/* One hero's deck tracker: played cards, filters, Reset deck (all copies back) and Clear (close this tracker). */
+function HeroDeck({ selectedHero, onClear, scale }) {
   const [ownerFilter, setOwnerFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [hidePlayed, setHidePlayed] = useState(false);
-  const [onlyWithDecks, setOnlyWithDecks] = useState(false);
   const gridRef = useRef(null);
   const layoutBefore = useRef(null); // card positions captured right before a change
   const captureLayout = (actedId = null) => {
     if (gridRef.current) layoutBefore.current = { actedId, positions: readPositions(gridRef.current) };
   };
   // Played cards are kept in memory only: a refresh or closing the tab starts every deck fresh.
-  const [trackerState, setTrackerState] = useState({});
-  const selectedHero = heroes.find(({ slug }) => slug === selectedSlug);
-  const deck = selectedSlug ? DECKS[selectedSlug] : null;
-
-  const filteredHeroes = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return heroes.filter(
-      ({ name, slug }) =>
-        name.toLowerCase().includes(query) && (!onlyWithDecks || trackedHeroSlugs.has(slug)),
-    );
-  }, [heroes, search, onlyWithDecks]);
-
-  function chooseHero(slug) {
-    // Opening a hero always starts from a full deck, including one that was used earlier.
-    if (slug) setTrackerState((state) => ({ ...state, [slug]: {} }));
-    setSelectedSlug(slug);
-    setSearch(""); // the hero search box always starts empty when returning to "Choose hero"
-    setOwnerFilter("all");
-    setTypeFilter("all");
-    setHidePlayed(false);
-  }
-
-  const played = useMemo(
-    () => trackerState[selectedSlug] ?? {},
-    [selectedSlug, trackerState],
-  );
+  const [played, setPlayed] = useState({});
+  const deck = DECKS[selectedHero.slug] ?? null;
   const cards = useMemo(() => {
     if (!deck) return [];
     return deck.cards
@@ -92,7 +73,7 @@ export default function DeckTracker({ heroes, isLoading }) {
     const before = layoutBefore.current;
     layoutBefore.current = null;
     if (before && gridRef.current) animateLayout(gridRef.current, before);
-  }, [trackerState]);
+  }, [played]);
   const characters = deck?.characters ?? [];
   // Show the character filter as soon as the deck has at least one named character
   // (a hero without a sidekick, like Liz Sherman, still gets its own chip).
@@ -114,37 +95,34 @@ export default function DeckTracker({ heroes, isLoading }) {
     const next = Math.max(0, Math.min(card.copies, current + direction));
     if (next === current) return;
     captureLayout(card.id);
-    setTrackerState((state) => ({
-      ...state,
-      [selectedSlug]: { ...state[selectedSlug], [card.id]: next },
-    }));
+    setPlayed((state) => ({ ...state, [card.id]: next }));
   }
 
   function resetDeck() {
     captureLayout();
-    setTrackerState((state) => ({ ...state, [selectedSlug]: {} }));
+    setPlayed({});
   }
 
-  if (selectedHero) {
-    return (
+  return (
       <section className="space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
-          <div className="flex min-w-0 items-center gap-3">
-            <img src={selectedHero.image} alt="" className="size-12 rounded-lg object-cover" />
-            <div>
-              <h3 className="text-lg font-bold">{selectedHero.name} deck</h3>
-              {deck ? <p className="text-sm text-zinc-400">Tap or click a card to send one copy to discard. Use the green return button on the card (or right click) to bring one copy back.</p> : <p className="text-sm text-zinc-400">Card images for this hero have not been added yet.</p>}
-            </div>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={() => chooseHero("")}>
-              <ArrowLeft className="mr-1 size-4" /> Choose hero
-            </Button>
-            {deck && <Button variant="outline" onClick={resetDeck}>
-              <RotateCcw className="mr-1 size-4" /> Reset deck
-            </Button>}
+        <div className="flex min-w-0 items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+          <img src={selectedHero.image} alt="" className="size-12 rounded-lg object-cover" />
+          <div>
+            <h3 className="text-lg font-bold">{selectedHero.name} deck</h3>
+            {!deck && <p className="text-sm text-zinc-400">Card images for this hero have not been added yet.</p>}
           </div>
         </div>
+
+        {!deck && (
+          <div className="flex flex-wrap justify-end gap-2">
+          <Button variant="outline" onClick={onClear}>
+            <X className="mr-1 size-4" /> Clear
+          </Button>
+          {deck && <Button variant="outline" onClick={resetDeck}>
+            <RotateCcw className="mr-1 size-4" /> Reset deck
+          </Button>}
+        </div>
+        )}
 
         {deck && (
           <>
@@ -195,7 +173,15 @@ export default function DeckTracker({ heroes, isLoading }) {
                 )}
               </div>
             )}
-            <div ref={gridRef} className="relative grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 2xl:grid-cols-6">
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button variant="outline" onClick={onClear}>
+                <X className="mr-1 size-4" /> Clear
+              </Button>
+              {deck && <Button variant="outline" onClick={resetDeck}>
+                <RotateCcw className="mr-1 size-4" /> Reset deck
+              </Button>}
+            </div>
+            <div ref={gridRef} className="relative grid gap-2" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${CARD_WIDTHS[scale]}px, 1fr))` }}>
               {visibleCards.map((card) => {
                 const remaining = card.copies - card.played;
                 const exhausted = remaining === 0;
@@ -217,7 +203,7 @@ export default function DeckTracker({ heroes, isLoading }) {
                       onClick={() => updateCard(card, 1)}
                       className={`block w-full text-left outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${exhausted ? "cursor-default" : "cursor-pointer"}`}
                     >
-                      <img src={imagePath(card.image)} alt={card.title} className="aspect-63/88 w-full object-cover" />
+                      <img src={imagePath(card.image)} alt={card.title} loading="lazy" decoding="async" className="aspect-63/88 w-full object-cover" />
                     </button>
                     <div className="pointer-events-none absolute right-2.5 top-3 rounded-full border-2 border-amber-200 bg-zinc-950 px-2.5 py-1 text-sm font-black text-amber-200 shadow-lg">
                       {remaining} / {card.copies}
@@ -247,6 +233,56 @@ export default function DeckTracker({ heroes, isLoading }) {
           </>
         )}
       </section>
+  );
+}
+
+export default function DeckTracker({ heroes, isLoading }) {
+  const [selectedSlug, setSelectedSlug] = useState("");
+  const [scale, setScale] = usePersistedState("deck-tracker-scale", 1); // 0 = sm, 1 = md, 2 = lg
+  const [secondSlug, setSecondSlug] = useState(""); // an optional second tracker, shown under the first one
+  const [search, setSearch] = useState("");
+  const [onlyWithDecks, setOnlyWithDecks] = useState(false);
+  const selectedHero = heroes.find(({ slug }) => slug === selectedSlug);
+  const secondHero = heroes.find(({ slug }) => slug === secondSlug);
+  const heroOptions = useMemo(() => heroPickerOptions(heroes, "— add a second hero —"), [heroes]);
+
+  const filteredHeroes = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return heroes.filter(
+      ({ name, slug }) =>
+        name.toLowerCase().includes(query) && (!onlyWithDecks || trackedHeroSlugs.has(slug)),
+    );
+  }, [heroes, search, onlyWithDecks]);
+
+  function chooseHero(slug) {
+    // Opening a hero always starts from a full deck (HeroDeck is created fresh); Clear brings back the list of all heroes.
+    setSelectedSlug(slug);
+    setSecondSlug("");
+    setSearch(""); // the hero search box always starts empty when returning to the list
+  }
+
+  if (selectedHero) {
+    return (
+      <div className="space-y-8">
+        <div className="space-y-3 rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
+          <p className="text-sm text-zinc-400">Tap or click a card to send one copy to discard. Use the green return button on the card (or right click) to bring one copy back.</p>
+          <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
+            <label className="grid w-48 gap-1 text-xs font-semibold text-zinc-300">
+              <span>Scale</span>
+              <input type="range" min={0} max={2} step={1} value={scale} onChange={(e) => setScale(Number(e.target.value))} aria-valuetext={SCALE_LABELS[scale]} className="w-full cursor-pointer accent-amber-400" />
+              <span className="flex justify-between text-[11px] font-normal uppercase text-zinc-400" aria-hidden="true">
+                {SCALE_LABELS.map((label, i) => <span key={label} className={i === scale ? "font-bold text-amber-300" : ""}>{label}</span>)}
+              </span>
+            </label>
+            <div className="grid w-64 max-w-full gap-1 text-xs font-semibold text-zinc-300">
+              <span>Second hero <span className="font-normal text-zinc-400">(its deck appears under the first)</span></span>
+              <ImagePicker options={heroOptions} value={secondSlug} onChange={setSecondSlug} label="Second hero" wide={false} />
+            </div>
+          </div>
+        </div>
+        <HeroDeck key={selectedHero.slug} scale={scale} selectedHero={selectedHero} onClear={() => chooseHero("")} />
+        {secondHero && <HeroDeck key={`second-${secondHero.slug}`} scale={scale} selectedHero={secondHero} onClear={() => setSecondSlug("")} />}
+      </div>
     );
   }
 

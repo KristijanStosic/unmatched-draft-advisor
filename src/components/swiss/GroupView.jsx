@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { usePersistedState } from "@/lib/usePersistedState";
 import { Input } from "@/components/ui/input";
 import { TIEBREAKERS } from "@/lib/swiss/engine";
 import { GROUP_COLUMNS, exportGroupJson, groupColumns, groupGames, groupStandings, groupTiebreakers, parseNames, statusOf } from "@/lib/swiss/store";
@@ -86,7 +87,7 @@ export function NewTournament({ onCreate, known }) {
 }
 
 export default function GroupView({ canEdit = true, showAwards = false, onSkipDates, group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onRenamePlayer, onUpdatePairing, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onImportTournament, onRename, onDelete }) {
-  const [chosenTab, setTab] = useState("tournaments");
+  const [chosenTab, setTab] = usePersistedState("swiss-group-tab", "tournaments");
   const tab = (canEdit || chosenTab !== "tournaments") && (showAwards || chosenTab !== "awards") ? chosenTab : "total"; // viewers get the games and the overall standings only
   const [renaming, setRenaming] = useState(null);
   const [player, setPlayer] = useState(null);

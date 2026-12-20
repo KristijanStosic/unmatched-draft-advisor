@@ -47,7 +47,7 @@ const HeroWheel = memo(function HeroWheel({ pool, draw, onFinish }) {
 function HeroPortrait({ hero, className = "" }) {
   return (
     <figure className={`text-center ${className}`}>
-      {hero.image && <img src={hero.image} alt="" className="mx-auto h-64 w-full rounded-xl object-contain sm:h-80" />}
+      {hero.image && <img src={hero.imageFull ?? hero.image} alt="" className="mx-auto h-64 w-full rounded-xl object-contain sm:h-80" />}
       <figcaption className="mt-3 text-xl font-bold text-amber-100">{hero.name}</figcaption>
     </figure>
   );

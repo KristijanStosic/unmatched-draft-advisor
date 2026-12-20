@@ -2,10 +2,10 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Skull, Trophy } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { HP_MAX, HP_MIN } from "@/lib/swiss/store";
+import { avatarSmall, mapSmall } from "@/lib/thumbs";
 
 import { SELECT } from "@/components/swiss/uiHelpers";
 import { signed } from "@/components/swiss/format";
-const BASE = import.meta.env.BASE_URL;
 
 const HP_VALUES = Array.from({ length: HP_MAX - HP_MIN + 1 }, (_, i) => HP_MIN + i);
 
@@ -23,7 +23,7 @@ export function HpSelect({ value, onChange, disabled, label, placeholder = "HP" 
 export function Avatar({ hero, size = 24 }) {
   if (!hero) return <span aria-hidden="true" className="inline-block shrink-0 rounded-full bg-zinc-800 ring-1 ring-zinc-700" style={{ width: size, height: size }} />;
   return (
-    <img src={`${BASE}avatars/${hero.slug}.jpg`} alt="" title={hero.name} loading="lazy" width={size} height={size}
+    <img src={avatarSmall(hero.slug)} alt="" title={hero.name} loading="lazy" width={size} height={size}
       className="inline-block shrink-0 rounded-full bg-zinc-800 object-cover object-top ring-1 ring-zinc-600" style={{ width: size, height: size }}
       onError={(e) => { if (e.currentTarget.dataset.fallback || !hero.image) { e.currentTarget.style.visibility = "hidden"; return; } e.currentTarget.dataset.fallback = "1"; e.currentTarget.src = hero.image; }} />
   );
@@ -117,7 +117,7 @@ export function MapTag({ map, id, className = "" }) {
   const name = map?.name ?? id;
   return (
     <span className={`flex items-center gap-2.5 ${className}`}>
-      {map?.file && <img src={`${import.meta.env.BASE_URL}maps/${map.file}`} alt="" loading="lazy" className="h-8 w-12 shrink-0 rounded border border-zinc-600 object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
+      {map?.file && <img src={mapSmall(map.file)} alt="" loading="lazy" className="h-8 w-12 shrink-0 rounded border border-zinc-600 object-cover" onError={(e) => { e.currentTarget.style.display = "none"; }} />}
       <span className="min-w-0">{name}</span>
     </span>
   );

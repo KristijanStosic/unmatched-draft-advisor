@@ -786,3 +786,25 @@ test("a tournament gets the date it was played, today when none is given", async
   assert.equal(new Date(mk({ date: "2026-10-03" }).createdAt).toLocaleDateString("sv-SE"), "2026-10-03");
   assert.equal(mk({ date: "garbage" }).createdAt.slice(0, 10), new Date().toISOString().slice(0, 10));
 });
+
+test("changing the winner of a tournament game from the player's list updates that round", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  const made = s.addTournament(d, gid, { name: "T", playerNames: ["Ana", "Bo"], roundsInput: "1" });
+  d = made.data;
+  const tid0 = d.groups[0].tournaments[0].id;
+  d = s.updateTournament(d, gid, tid0, (t) => ({ ...t, rounds: [{ id: "r1", pairings: [{ id: "p1", a: "Ana", b: "Bo", result: "" }] }] }));
+  const t0 = d.groups[0].tournaments[0];
+  const pid = "p1";
+  const set = (data, patch) => s.updateTournament(data, gid, t0.id, (t) => ({ ...t, rounds: t.rounds.map((r) => ({ ...r, pairings: r.pairings.map((p) => (p.id === pid ? { ...p, ...patch } : p)) })) }));
+  d = set(d, { result: "a", hp: 3, loserHp: 0 });
+  const p = () => d.groups[0].tournaments[0].rounds[0].pairings[0];
+  d = s.setPairingDetails(d, gid, t0.id, pid, { result: "b", hp: 3, loserHp: 0 });
+  assert.equal(p().result, "b");
+  assert.equal(p().hp, 3);
+  // an undecided game is never given a winner this way
+  d = set(d, { result: "" });
+  d = s.setPairingDetails(d, gid, t0.id, pid, { result: "a" });
+  assert.notEqual(p().result, "a");
+});

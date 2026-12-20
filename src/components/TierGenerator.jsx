@@ -1,4 +1,5 @@
 import { memo, useCallback, useMemo, useState } from "react";
+import { usePersistedState } from "@/lib/usePersistedState";
 import { ArrowLeft, ArrowRight, Shuffle } from "lucide-react";
 import HeroCard from "@/components/HeroCard";
 import { Button } from "@/components/ui/button";
@@ -98,22 +99,22 @@ function Arrows({ rightLabel, leftLabel, onRight, onLeft, rightOff, leftOff }) {
 }
 
 export default function TierGenerator({ heroes, index, isLoading }) {
-  const [excluded, setExcluded] = useState(() => new Set());
-  const [mandatory, setMandatory] = useState(() => new Set()); // always drawn; everything else comes from Include
-  const [selected, setSelected] = useState(() => new Set());
-  const [players, setPlayers] = useState(10);
-  const [perPlayer, setPerPlayer] = useState(2); // heroes each player gets
-  const [tierCount, setTierCount] = useState(2);
-  const [generator, setGenerator] = useState(GENERATORS[0].name);
+  const [excluded, setExcluded] = usePersistedState("tiers-excluded", () => new Set(), { as: "set" });
+  const [mandatory, setMandatory] = usePersistedState("tiers-mandatory", () => new Set(), { as: "set" }); // always drawn; everything else comes from Include
+  const [selected, setSelected] = usePersistedState("tiers-selected", () => new Set(), { as: "set" });
+  const [players, setPlayers] = usePersistedState("tiers-players", 10);
+  const [perPlayer, setPerPlayer] = usePersistedState("tiers-per-player", 2); // heroes each player gets
+  const [tierCount, setTierCount] = usePersistedState("tiers-count", 2);
+  const [generator, setGenerator] = usePersistedState("tiers-generator", GENERATORS[0].name);
   const [math, setMath] = useState(false); // math mode: scores, ranking and the math tabs
   const [mathTab, setMathTab] = useState("generator");
   const [asking, setAsking] = useState(false);
   const [password, setPassword] = useState("");
   const [wrongPassword, setWrongPassword] = useState(false);
-  const [settings, setSettings] = useState(defaultSettings);
-  const [custom, setCustom] = useState([]);
-  const [byScore, setByScore] = useState(false);
-  const [result, setResult] = useState(null);
+  const [settings, setSettings] = usePersistedState("tiers-settings", defaultSettings);
+  const [custom, setCustom] = usePersistedState("tiers-custom", []);
+  const [byScore, setByScore] = usePersistedState("tiers-by-score", false);
+  const [result, setResult] = usePersistedState("tiers-result", null);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState("");
   // Outside math mode everybody gets the default maths and the loaded data as it is.
