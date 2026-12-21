@@ -2043,7 +2043,7 @@
       {
         "name": "Nunchaku",
         "file": "nunchaku.jpg",
-        "type": "versatile",
+        "type": "scheme",
         "copies": 2,
         "value": 0,
         "owner": "bruce-lee",
