@@ -1496,5 +1496,785 @@
         "id": "ravening-seduction"
       }
     ]
+  },
+  "invisible-man": {
+    "characters": [
+      {
+        "id": "invisible-man",
+        "name": "Invisible Man"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Surprise Attack",
+        "file": "surprise-attack.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 5,
+        "owner": "invisible-man",
+        "id": "surprise-attack"
+      },
+      {
+        "name": "Emerge From Mist",
+        "file": "emerge-from-mist.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "invisible-man",
+        "id": "emerge-from-mist"
+      },
+      {
+        "name": "Slip Away",
+        "file": "slip-away.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "invisible-man",
+        "id": "slip-away"
+      },
+      {
+        "name": "Confound",
+        "file": "confound.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "invisible-man",
+        "id": "confound"
+      },
+      {
+        "name": "Dreaming Of Revenge",
+        "file": "dreaming-of-revenge.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "invisible-man",
+        "id": "dreaming-of-revenge"
+      },
+      {
+        "name": "Impossible To See",
+        "file": "impossible-to-see.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 2,
+        "owner": "invisible-man",
+        "id": "impossible-to-see"
+      },
+      {
+        "name": "Covert Preparation",
+        "file": "covert-preparation.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "invisible-man",
+        "id": "covert-preparation"
+      },
+      {
+        "name": "Into Thing Air",
+        "file": "into-thing-air.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 4,
+        "owner": "invisible-man",
+        "id": "into-thing-air"
+      },
+      {
+        "name": "Coded Notes",
+        "file": "coded-notes.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 3,
+        "owner": "invisible-man",
+        "id": "coded-notes"
+      },
+      {
+        "name": "Lurking",
+        "file": "lurking.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 2,
+        "owner": "invisible-man",
+        "id": "lurking"
+      },
+      {
+        "name": "Rolling Fog",
+        "file": "rolling-fog.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "invisible-man",
+        "id": "rolling-fog"
+      },
+      {
+        "name": "Step Lightly",
+        "file": "step-lightly.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "invisible-man",
+        "id": "step-lightly"
+      },
+      {
+        "name": "Vanish",
+        "file": "vanish.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "invisible-man",
+        "id": "vanish"
+      },
+      {
+        "name": "Reign Of Terror",
+        "file": "reign-of-terror.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "invisible-man",
+        "id": "reign-of-terror"
+      }
+    ]
+  },
+  "jekyll-hyde": {
+    "characters": [
+      {
+        "id": "jekyll-hyde",
+        "name": "Jekyll & Hyde"
+      },
+      {
+        "id": "dr-jekyll",
+        "name": "Dr. Jekyll"
+      },
+      {
+        "id": "mr-hyde",
+        "name": "Mr. Hyde"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Forever Hyde",
+        "file": "forever-hyde.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 5,
+        "owner": "mr-hyde",
+        "id": "forever-hyde"
+      },
+      {
+        "name": "Recoiling Blow",
+        "file": "recoiling-blow.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 5,
+        "owner": "mr-hyde",
+        "id": "recoiling-blow"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "skirmish"
+      },
+      {
+        "name": "Madness Relents",
+        "file": "madness-relents.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "mr-hyde",
+        "id": "madness-relents"
+      },
+      {
+        "name": "Distracted Triage",
+        "file": "distracted-triage.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "dr-jekyll",
+        "id": "distracted-triage"
+      },
+      {
+        "name": "Duality Of Man",
+        "file": "duality-of-man.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "duality-of-man"
+      },
+      {
+        "name": "Succumb To Compulsion",
+        "file": "succumb-to-compulsion.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "dr-jekyll",
+        "id": "succumb-to-compulsion"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "With Haste",
+        "file": "with-haste.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 4,
+        "owner": "dr-jekyll",
+        "id": "with-haste"
+      },
+      {
+        "name": "Scientific Method",
+        "file": "scientific-method.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 2,
+        "owner": "dr-jekyll",
+        "id": "scientific-method"
+      },
+      {
+        "name": "Pure Evil",
+        "file": "pure-evil.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "owner": "mr-hyde",
+        "id": "pure-evil"
+      },
+      {
+        "name": "Strange Case",
+        "file": "strange-case.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "mr-hyde",
+        "id": "strange-case"
+      },
+      {
+        "name": "Calming Research",
+        "file": "calming-research.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "dr-jekyll",
+        "id": "calming-research"
+      }
+    ]
+  },
+  "sherlock-holmes": {
+    "characters": [
+      {
+        "id": "sherlock-holmes",
+        "name": "Sherlock Holmes"
+      },
+      {
+        "id": "dr-watson",
+        "name": "Dr. Watson"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Service Revolver",
+        "file": "service-revolver.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 5,
+        "owner": "dr-watson",
+        "id": "service-revolver"
+      },
+      {
+        "name": "The Game Is Afoot",
+        "file": "the-game-is-afoot.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 5,
+        "owner": "sherlock-holmes",
+        "id": "the-game-is-afoot"
+      },
+      {
+        "name": "Counterpunch",
+        "file": "counterpunch.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "sherlock-holmes",
+        "id": "counterpunch"
+      },
+      {
+        "name": "Fixed Pint In A Changing Age",
+        "file": "fixed-pint-in-a-changing-age.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "dr-watson",
+        "id": "fixed-pint-in-a-changing-age"
+      },
+      {
+        "name": "Education Never Ends",
+        "file": "education-never-ends.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "education-never-ends"
+      },
+      {
+        "name": "Deduce Strategy",
+        "file": "deduce-strategy.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "sherlock-holmes",
+        "id": "deduce-strategy"
+      },
+      {
+        "name": "Study Methods",
+        "file": "study-methods.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "study-methods"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Elementary",
+        "file": "elementary.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 3,
+        "owner": "sherlock-holmes",
+        "id": "elementary"
+      },
+      {
+        "name": "Eliminate The Impossible",
+        "file": "eliminate-the-impossible.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "sherlock-holmes",
+        "id": "eliminate-the-impossible"
+      },
+      {
+        "name": "Confirm Suspicion",
+        "file": "confirm-suspicion.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "owner": "sherlock-holmes",
+        "id": "confirm-suspicion"
+      },
+      {
+        "name": "Master Of Disguise",
+        "file": "master-of-disguise.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "sherlock-holmes",
+        "id": "master-of-disguise"
+      },
+      {
+        "name": "Administer Aid",
+        "file": "administer-aid.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "dr-watson",
+        "id": "administer-aid"
+      }
+    ]
+  },
+  "bruce-lee": {
+    "characters": [
+      {
+        "id": "bruce-lee",
+        "name": "Bruce Lee"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Jeet Kune Do Corkscrew Finger Jab",
+        "file": "jeet-kune-do-corkscrew-finger-jab.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "bruce-lee",
+        "id": "jeet-kune-do-corkscrew-finger-jab"
+      },
+      {
+        "name": "Jeet Kune Do Downward Side Kick",
+        "file": "jeet-kune-do-downward-side-kick.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "bruce-lee",
+        "id": "jeet-kune-do-downward-side-kick"
+      },
+      {
+        "name": "Jeet Kune Do Intercepting Fist",
+        "file": "jeet-kune-do-intercepting-fist.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "bruce-lee",
+        "id": "jeet-kune-do-intercepting-fist"
+      },
+      {
+        "name": "Jeet Kune Do Wrist Lock",
+        "file": "jeet-kune-do-wrist-lock.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "bruce-lee",
+        "id": "jeet-kune-do-wrist-lock"
+      },
+      {
+        "name": "Jeet Kune Do High Straight Lead",
+        "file": "jeet-kune-do-high-straight-lead.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "bruce-lee",
+        "id": "jeet-kune-do-high-straight-lead"
+      },
+      {
+        "name": "Jeet Kune Do Short Lead Hook",
+        "file": "jeet-kune-do-short-lead-hook.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "bruce-lee",
+        "id": "jeet-kune-do-short-lead-hook"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "bruce-lee",
+        "id": "skirmish"
+      },
+      {
+        "name": "Momentous Shift",
+        "file": "momentous-shift.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "bruce-lee",
+        "id": "momentous-shift"
+      },
+      {
+        "name": "Little Dragon",
+        "file": "little-dragon.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 2,
+        "owner": "bruce-lee",
+        "id": "little-dragon"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "bruce-lee",
+        "id": "feint"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "bruce-lee",
+        "id": "regroup"
+      },
+      {
+        "name": "Be Like Water",
+        "file": "be-like-water.jpg",
+        "type": "defense",
+        "copies": 4,
+        "value": 3,
+        "owner": "bruce-lee",
+        "id": "be-like-water"
+      },
+      {
+        "name": "Taste Of Blood",
+        "file": "taste-of-blood.jpg",
+        "type": "defense",
+        "copies": 1,
+        "value": 3,
+        "owner": "bruce-lee",
+        "id": "taste-of-blood"
+      },
+      {
+        "name": "One Inch Punch",
+        "file": "one-inch-punch.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "value": 0,
+        "owner": "bruce-lee",
+        "id": "one-inch-punch"
+      },
+      {
+        "name": "Hoo Whaaaaaa",
+        "file": "hoo-whaaaaaa.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "value": 0,
+        "owner": "bruce-lee",
+        "id": "hoo-whaaaaaa"
+      },
+      {
+        "name": "Bring It On",
+        "file": "bring-it-on.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "value": 0,
+        "owner": "bruce-lee",
+        "id": "bring-it-on"
+      },
+      {
+        "name": "Nunchaku",
+        "file": "nunchaku.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 0,
+        "owner": "bruce-lee",
+        "id": "nunchaku"
+      }
+    ]
+  },
+  "bigfoot": {
+    "characters": [
+      {
+        "id": "bigfoot",
+        "name": "Bigfoot"
+      },
+      {
+        "id": "the-jackalope",
+        "name": "The Jackalope"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Larger Than Life",
+        "file": "larger-than-life.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 6,
+        "owner": "bigfoot",
+        "id": "larger-than-life"
+      },
+      {
+        "name": "Savagery",
+        "file": "savagery.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 4,
+        "owner": "bigfoot",
+        "id": "savagery"
+      },
+      {
+        "name": "Disengage",
+        "file": "disengage.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "disengage"
+      },
+      {
+        "name": "Hoax",
+        "file": "hoax.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "hoax"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "skirmish"
+      },
+      {
+        "name": "Momentous Shift",
+        "file": "momentous-shift.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "momentous-shift"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "Its Just Your Imagination",
+        "file": "its-just-your-imagination.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "its-just-your-imagination"
+      },
+      {
+        "name": "Jackalope Horns",
+        "file": "jackalope-horns.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "value": 0,
+        "owner": "the-jackalope",
+        "id": "jackalope-horns"
+      },
+      {
+        "name": "Crash Through The Trees",
+        "file": "crash-through-the-trees.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "value": 0,
+        "owner": "bigfoot",
+        "id": "crash-through-the-trees"
+      }
+    ]
+  },
+  "robin-hood": {
+    "characters": [
+      {
+        "id": "robin-hood",
+        "name": "Robin Hood"
+      },
+      {
+        "id": "outlaw",
+        "name": "Outlaw"
+      }
+    ],
+    "cards": [
+      {
+        "name": "A Hunters Eye",
+        "file": "a-hunters-eye.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 5,
+        "owner": "robin-hood",
+        "id": "a-hunters-eye"
+      },
+      {
+        "name": "Disarming Shot",
+        "file": "disarming-shot.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 4,
+        "owner": "robin-hood",
+        "id": "disarming-shot"
+      },
+      {
+        "name": "Highway Robbery",
+        "file": "highway-robbery.jpg",
+        "type": "attack",
+        "copies": 4,
+        "value": 2,
+        "owner": "outlaw",
+        "id": "highway-robbery"
+      },
+      {
+        "name": "Ambush",
+        "file": "ambush.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 2,
+        "owner": "any",
+        "id": "ambush"
+      },
+      {
+        "name": "Piercing Shot",
+        "file": "piercing-shot.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 2,
+        "owner": "robin-hood",
+        "id": "piercing-shot"
+      },
+      {
+        "name": "Snark",
+        "file": "snark.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "snark"
+      },
+      {
+        "name": "Wily Fighting",
+        "file": "wily-fighting.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "wily-fighting"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "Defenders Of Sherwood",
+        "file": "defenders-of-sherwood.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "defenders-of-sherwood"
+      },
+      {
+        "name": "Steal From The Rich",
+        "file": "steal-from-the-rich.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "value": 0,
+        "owner": "robin-hood",
+        "id": "steal-from-the-rich"
+      }
+    ]
   }
 }

@@ -1,8 +1,9 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { X, RotateCcw, Eye, EyeOff, Undo2 } from "lucide-react";
+import { X, RotateCcw, Eye, EyeOff, Undo2, ChevronDown, ChevronUp } from "lucide-react";
 import { usePersistedState } from "@/lib/usePersistedState";
 import ImagePicker from "@/components/ImagePicker";
 import { heroPickerOptions } from "@/lib/pickerOptions";
+import { avatarSmall } from "@/lib/thumbs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DECKS, trackedHeroSlugs } from "@/data/decks";
@@ -47,6 +48,7 @@ function FilterChip({ active, onClick, children, count }) {
 
 /* One hero's deck tracker: played cards, filters, Reset deck (all copies back) and Clear (close this tracker). */
 function HeroDeck({ selectedHero, onClear, scale }) {
+  const [filtersOpen, setFiltersOpen] = usePersistedState("deck-filters-open", true); // the filter panel can be collapsed
   const [ownerFilter, setOwnerFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [hidePlayed, setHidePlayed] = useState(false);
@@ -103,25 +105,38 @@ function HeroDeck({ selectedHero, onClear, scale }) {
     setPlayed({});
   }
 
+  // One compact row right above the cards: the hero's avatar and name on the left, the buttons on the right.
+  const titleRow = (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <img src={avatarSmall(selectedHero.slug)} alt="" onError={(e) => { if (!e.currentTarget.dataset.fallback) { e.currentTarget.dataset.fallback = "1"; e.currentTarget.src = selectedHero.image; } }} className="size-9 shrink-0 rounded-lg object-cover" />
+        <h3 className="truncate text-lg font-bold">{selectedHero.name}</h3>
+      </div>
+      <div className="flex flex-wrap justify-end gap-2">
+        {deck && (
+          <Button variant="outline" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
+            {filtersOpen ? <ChevronUp className="mr-1 size-4" /> : <ChevronDown className="mr-1 size-4" />} Filters
+          </Button>
+        )}
+        <Button variant="outline" onClick={onClear}>
+          <X className="mr-1 size-4" /> Clear
+        </Button>
+        {deck && (
+          <Button variant="outline" onClick={resetDeck}>
+            <RotateCcw className="mr-1 size-4" /> Reset deck
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+
   return (
       <section className="space-y-5">
-        <div className="flex min-w-0 items-center gap-3 rounded-xl border border-zinc-800 bg-zinc-900/80 p-4">
-          <img src={selectedHero.image} alt="" className="size-12 rounded-lg object-cover" />
-          <div>
-            <h3 className="text-lg font-bold">{selectedHero.name} deck</h3>
-            {!deck && <p className="text-sm text-zinc-400">Card images for this hero have not been added yet.</p>}
-          </div>
-        </div>
-
         {!deck && (
-          <div className="flex flex-wrap justify-end gap-2">
-          <Button variant="outline" onClick={onClear}>
-            <X className="mr-1 size-4" /> Clear
-          </Button>
-          {deck && <Button variant="outline" onClick={resetDeck}>
-            <RotateCcw className="mr-1 size-4" /> Reset deck
-          </Button>}
-        </div>
+          <>
+            {titleRow}
+            <p className="text-sm text-zinc-400">Card images for this hero have not been added yet.</p>
+          </>
         )}
 
         {deck && (
@@ -134,7 +149,7 @@ function HeroDeck({ selectedHero, onClear, scale }) {
                 </div>
               ))}
             </div>
-            <div className="space-y-3 rounded-xl border border-zinc-700 bg-zinc-900/80 p-3">
+            {filtersOpen && <div className="space-y-3 rounded-xl border border-zinc-700 bg-zinc-900/80 p-3">
               {hasOwners && (
                 <div role="group" aria-label="Filter by character" className="flex flex-wrap items-center gap-2">
                   <span className="w-20 text-xs font-semibold tracking-wide text-zinc-400 uppercase">Character</span>
@@ -162,7 +177,7 @@ function HeroDeck({ selectedHero, onClear, scale }) {
               <p className="text-xs text-zinc-400">
                 Showing {visibleCards.length} of {cards.length} cards. Numbers on the chips are copies still in the deck.
               </p>
-            </div>
+            </div>}
             {visibleCards.length === 0 && (
               <div className="rounded-xl border border-zinc-700 bg-zinc-900/60 p-6 text-center">
                 <p className="text-zinc-300">No cards match these filters.</p>
@@ -173,14 +188,7 @@ function HeroDeck({ selectedHero, onClear, scale }) {
                 )}
               </div>
             )}
-            <div className="flex flex-wrap justify-end gap-2">
-              <Button variant="outline" onClick={onClear}>
-                <X className="mr-1 size-4" /> Clear
-              </Button>
-              {deck && <Button variant="outline" onClick={resetDeck}>
-                <RotateCcw className="mr-1 size-4" /> Reset deck
-              </Button>}
-            </div>
+            {titleRow}
             <div ref={gridRef} className="relative grid gap-2" style={{ gridTemplateColumns: `repeat(auto-fill, minmax(${CARD_WIDTHS[scale]}px, 1fr))` }}>
               {visibleCards.map((card) => {
                 const remaining = card.copies - card.played;
