@@ -11,7 +11,7 @@ import { ANY_OWNER, compareDeckCards } from "@/data/deckModel";
 import { animateLayout, readPositions } from "@/lib/cardMotion";
 
 // Card width in px for the Scale slider: sm, md (the usual size), lg.
-const CARD_WIDTHS = [110, 165, 240];
+const CARD_WIDTHS = [150, 185, 240];
 const SCALE_LABELS = ["sm", "md", "lg"];
 
 const CARD_TYPE_ORDER = ["attack", "versatile", "defense", "scheme"];
