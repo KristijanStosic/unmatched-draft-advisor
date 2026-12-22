@@ -2018,7 +2018,6 @@
         "file": "one-inch-punch.jpg",
         "type": "scheme",
         "copies": 1,
-        "value": 0,
         "owner": "bruce-lee",
         "id": "one-inch-punch"
       },
@@ -2027,7 +2026,6 @@
         "file": "hoo-whaaaaaa.jpg",
         "type": "scheme",
         "copies": 1,
-        "value": 0,
         "owner": "bruce-lee",
         "id": "hoo-whaaaaaa"
       },
@@ -2036,7 +2034,6 @@
         "file": "bring-it-on.jpg",
         "type": "scheme",
         "copies": 1,
-        "value": 0,
         "owner": "bruce-lee",
         "id": "bring-it-on"
       },
@@ -2045,7 +2042,6 @@
         "file": "nunchaku.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "bruce-lee",
         "id": "nunchaku"
       }
@@ -2149,7 +2145,6 @@
         "file": "jackalope-horns.jpg",
         "type": "scheme",
         "copies": 3,
-        "value": 0,
         "owner": "the-jackalope",
         "id": "jackalope-horns"
       },
@@ -2158,7 +2153,6 @@
         "file": "crash-through-the-trees.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "bigfoot",
         "id": "crash-through-the-trees"
       }
@@ -2271,9 +2265,1242 @@
         "file": "steal-from-the-rich.jpg",
         "type": "scheme",
         "copies": 3,
-        "value": 0,
         "owner": "robin-hood",
         "id": "steal-from-the-rich"
+      }
+    ]
+  },
+  "achilles": {
+    "characters": [
+      {
+        "id": "achilles",
+        "name": "Achilles"
+      },
+      {
+        "id": "patroclus",
+        "name": "Patroclus"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Brothers In Arms",
+        "file": "brothers-in-arms.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "brothers-in-arms"
+      },
+      {
+        "name": "Battle Frenzy",
+        "file": "battle-frenzy.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "patroclus",
+        "id": "battle-frenzy"
+      },
+      {
+        "name": "The Day Of Your Doom",
+        "file": "the-day-of-your-doom.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "patroclus",
+        "id": "the-day-of-your-doom"
+      },
+      {
+        "name": "Test For Weakness",
+        "file": "test-for-weakness.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "test-for-weakness"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "skirmish"
+      },
+      {
+        "name": "Wily Fighting",
+        "file": "wily-fighting.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "wily-fighting"
+      },
+      {
+        "name": "Blessed By Hermes",
+        "file": "blessed-by-hermes.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "blessed-by-hermes"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Battle Hardened",
+        "file": "battle-hardened.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 2,
+        "owner": "any",
+        "id": "battle-hardened"
+      },
+      {
+        "name": "Achilles Heel",
+        "file": "achilles-heel.jpg",
+        "type": "defense",
+        "copies": 3,
+        "value": 4,
+        "owner": "achilles",
+        "id": "achilles-heel"
+      },
+      {
+        "name": "Under Achilles Helm",
+        "file": "under-achilles-helm.jpg",
+        "type": "defense",
+        "copies": 3,
+        "value": 2,
+        "owner": "achilles",
+        "id": "under-achilles-helm"
+      },
+      {
+        "name": "Spear Throw",
+        "file": "spear-throw.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "achilles",
+        "id": "spear-throw"
+      }
+    ]
+  },
+  "bloody-mary": {
+    "characters": [
+      {
+        "id": "bloody-mary",
+        "name": "Bloody Mary"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Speak Three Times",
+        "file": "speak-three-times.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "bloody-mary",
+        "id": "speak-three-times"
+      },
+      {
+        "name": "Bloody Requiem",
+        "file": "bloody-requiem.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "bloody-mary",
+        "id": "bloody-requiem"
+      },
+      {
+        "name": "Out Of The Mirror",
+        "file": "out-of-the-mirror.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 1,
+        "owner": "bloody-mary",
+        "id": "out-of-the-mirror"
+      },
+      {
+        "name": "Ghostly Touch",
+        "file": "ghostly-touch.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 1,
+        "owner": "bloody-mary",
+        "id": "ghostly-touch"
+      },
+      {
+        "name": "Infinity Mirror",
+        "file": "infinity-mirror.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "bloody-mary",
+        "id": "infinity-mirror"
+      },
+      {
+        "name": "Broken Glass",
+        "file": "broken-glass.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "bloody-mary",
+        "id": "broken-glass"
+      },
+      {
+        "name": "Jump Scare",
+        "file": "jump-scare.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "bloody-mary",
+        "id": "jump-scare"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 2,
+        "owner": "bloody-mary",
+        "id": "feint"
+      },
+      {
+        "name": "Trick Of The Light",
+        "file": "trick-of-the-light.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "bloody-mary",
+        "id": "trick-of-the-light"
+      },
+      {
+        "name": "Evade",
+        "file": "evade.jpg",
+        "type": "defense",
+        "copies": 3,
+        "value": 3,
+        "owner": "bloody-mary",
+        "id": "evade"
+      },
+      {
+        "name": "Mirror Image",
+        "file": "mirror-image.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 0,
+        "owner": "bloody-mary",
+        "id": "mirror-image"
+      },
+      {
+        "name": "Stolen Memories",
+        "file": "stolen-memories.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "bloody-mary",
+        "id": "stolen-memories"
+      },
+      {
+        "name": "Closer Than She Appears",
+        "file": "closer-than-she-appears.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "bloody-mary",
+        "id": "closer-than-she-appears"
+      }
+    ]
+  },
+  "sun-wukong": {
+    "characters": [
+      {
+        "id": "sun-wukong",
+        "name": "Sun Wukong"
+      },
+      {
+        "id": "clone",
+        "name": "Clone"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Ox Form",
+        "file": "ox-form.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 7,
+        "owner": "any",
+        "id": "ox-form"
+      },
+      {
+        "name": "Taunting Laughter",
+        "file": "taunting-laughter.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "taunting-laughter"
+      },
+      {
+        "name": "Infinite Strikes",
+        "file": "infinite-strikes.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "infinite-strikes"
+      },
+      {
+        "name": "Ruyi Jingo Bang",
+        "file": "ruyi-jingo-bang.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 0,
+        "owner": "any",
+        "id": "ruyi-jingo-bang"
+      },
+      {
+        "name": "Wily Fighting",
+        "file": "wily-fighting.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "wily-fighting"
+      },
+      {
+        "name": "72 Transformations",
+        "file": "72-transformations.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "72-transformations"
+      },
+      {
+        "name": "Sly Monkey",
+        "file": "sly-monkey.jpg",
+        "type": "versatile",
+        "copies": 4,
+        "value": 2,
+        "owner": "any",
+        "id": "sly-monkey"
+      },
+      {
+        "name": "Tortoise Form",
+        "file": "tortoise-form.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 5,
+        "owner": "any",
+        "id": "tortoise-form"
+      },
+      {
+        "name": "Golden Chain Mail",
+        "file": "golden-chain-mail.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "golden-chain-mail"
+      },
+      {
+        "name": "Bewilderment",
+        "file": "bewilderment.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 0,
+        "owner": "any",
+        "id": "bewilderment"
+      },
+      {
+        "name": "Fiery Eyes That See",
+        "file": "fiery-eyes-that-see.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "any",
+        "id": "fiery-eyes-that-see"
+      },
+      {
+        "name": "Phoenix Form",
+        "file": "phoenix-form.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "owner": "any",
+        "id": "phoenix-form"
+      }
+    ]
+  },
+  "yennenga": {
+    "characters": [
+      {
+        "id": "yennenga",
+        "name": "Yennenga"
+      },
+      {
+        "id": "archer",
+        "name": "Archer"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Surprise Volley",
+        "file": "surprise-volley.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "surprise-volley"
+      },
+      {
+        "name": "Rain Of Arrows",
+        "file": "rain-of-arrows.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "yennenga",
+        "id": "rain-of-arrows"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "skirmish"
+      },
+      {
+        "name": "Jaws Of The Beast",
+        "file": "jaws-of-the-beast.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "yennenga",
+        "id": "jaws-of-the-beast"
+      },
+      {
+        "name": "Momentous Shift",
+        "file": "momentous-shift.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "momentous-shift"
+      },
+      {
+        "name": "Stallion Charge",
+        "file": "stallion-charge.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "yennenga",
+        "id": "stallion-charge"
+      },
+      {
+        "name": "Divide And Conquer",
+        "file": "divide-and-conquer.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 2,
+        "owner": "archer",
+        "id": "divide-and-conquer"
+      },
+      {
+        "name": "Point Blank",
+        "file": "point-blank.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "yennenga",
+        "id": "point-blank"
+      },
+      {
+        "name": "Pin The Prey",
+        "file": "pin-the-prey.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 1,
+        "owner": "archer",
+        "id": "pin-the-prey"
+      },
+      {
+        "name": "Shield Formation",
+        "file": "shield-formation.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 3,
+        "owner": "yennenga",
+        "id": "shield-formation"
+      },
+      {
+        "name": "Master Of The Hunt",
+        "file": "master-of-the-hunt.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "yennenga",
+        "id": "master-of-the-hunt"
+      },
+      {
+        "name": "One With The Land",
+        "file": "one-with-the-land.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "yennenga",
+        "id": "one-with-the-land"
+      }
+    ]
+  },
+  "beowulf": {
+    "characters": [
+      {
+        "id": "beowulf",
+        "name": "Beowulf"
+      },
+      {
+        "id": "wiglaf",
+        "name": "Wiglaf"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Fatal Struggle",
+        "file": "fatal-struggle.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "fatal-struggle"
+      },
+      {
+        "name": "The Ancient Heirloom",
+        "file": "the-ancient-heirloom.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "beowulf",
+        "id": "the-ancient-heirloom"
+      },
+      {
+        "name": "Hot For Battle",
+        "file": "hot-for-battle.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "wiglaf",
+        "id": "hot-for-battle"
+      },
+      {
+        "name": "No Contest Expecteth",
+        "file": "no-contest-expecteth.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "beowulf",
+        "id": "no-contest-expecteth"
+      },
+      {
+        "name": "Epic Poem",
+        "file": "epic-poem.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 2,
+        "owner": "beowulf",
+        "id": "epic-poem"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "skirmish"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "The War King",
+        "file": "the-war-king.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "beowulf",
+        "id": "the-war-king"
+      },
+      {
+        "name": "The Equal Of Grendel",
+        "file": "the-equal-of-grendel.jpg",
+        "type": "defense",
+        "copies": 3,
+        "value": 3,
+        "owner": "beowulf",
+        "id": "the-equal-of-grendel"
+      },
+      {
+        "name": "Remnant Of Valor",
+        "file": "remnant-of-valor.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "wiglaf",
+        "id": "remnant-of-valor"
+      },
+      {
+        "name": "Golden Drinking Horn",
+        "file": "golden-drinking-horn.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "beowulf",
+        "id": "golden-drinking-horn"
+      },
+      {
+        "name": "Vigor And Courage",
+        "file": "vigor-and-courage.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "owner": "beowulf",
+        "id": "vigor-and-courage"
+      }
+    ]
+  },
+  "little-red-riding-hood": {
+    "characters": [
+      {
+        "id": "little-red-riding-hood",
+        "name": "Little Red"
+      },
+      {
+        "id": "huntsman",
+        "name": "Huntsman"
+      }
+    ],
+    "cards": [
+      {
+        "name": "What Big Ears You Have",
+        "file": "what-big-ears-you-have.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 4,
+        "owner": "little-red-riding-hood",
+        "id": "what-big-ears-you-have"
+      },
+      {
+        "name": "Long Have I Sought You",
+        "file": "long-have-i-sought-you.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 4,
+        "owner": "huntsman",
+        "id": "long-have-i-sought-you"
+      },
+      {
+        "name": "What Large Hands You Have",
+        "file": "what-large-hands-you-have.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 2,
+        "owner": "little-red-riding-hood",
+        "id": "what-large-hands-you-have"
+      },
+      {
+        "name": "Whats That In My Basket",
+        "file": "whats-that-in-my-basket.jpg",
+        "type": "versatile",
+        "copies": 4,
+        "value": 4,
+        "owner": "little-red-riding-hood",
+        "id": "whats-that-in-my-basket"
+      },
+      {
+        "name": "What Big Eyes You Have",
+        "file": "what-big-eyes-you-have.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "little-red-riding-hood",
+        "id": "what-big-eyes-you-have"
+      },
+      {
+        "name": "Once Upon A Time",
+        "file": "once-upon-a-time.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 2,
+        "owner": "any",
+        "id": "once-upon-a-time"
+      },
+      {
+        "name": "Stones In The Belly",
+        "file": "stones-in-the-belly.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "stones-in-the-belly"
+      },
+      {
+        "name": "The Wolfs Skin",
+        "file": "the-wolfs-skin.jpg",
+        "type": "defense",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "the-wolfs-skin"
+      },
+      {
+        "name": "What A Terrible Big Mouth You Have",
+        "file": "what-a-terrible-big-mouth-you-have.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 2,
+        "owner": "little-red-riding-hood",
+        "id": "what-a-terrible-big-mouth-you-have"
+      },
+      {
+        "name": "Never Leave The Path",
+        "file": "never-leave-the-path.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "little-red-riding-hood",
+        "id": "never-leave-the-path"
+      },
+      {
+        "name": "A Grimm Tale",
+        "file": "a-grimm-tale.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "huntsman",
+        "id": "a-grimm-tale"
+      },
+      {
+        "name": "Into The Woods",
+        "file": "into-the-woods.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "owner": "little-red-riding-hood",
+        "id": "into-the-woods"
+      }
+    ]
+  },
+  "buffy": {
+    "characters": [
+      {
+        "id": "buffy",
+        "name": "Buffy"
+      },
+      {
+        "id": "giles",
+        "name": "Giles"
+      },
+      {
+        "id": "xander",
+        "name": "Xander"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Mr Pointy",
+        "file": "mr-pointy.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 5,
+        "owner": "buffy",
+        "id": "mr-pointy"
+      },
+      {
+        "name": "Daring Strike",
+        "file": "daring-strike.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "daring-strike"
+      },
+      {
+        "name": "Military Knowledge",
+        "file": "military-knowledge.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 4,
+        "owner": "xander",
+        "id": "military-knowledge"
+      },
+      {
+        "name": "Switft Strike",
+        "file": "switft-strike.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "switft-strike"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "skirmish"
+      },
+      {
+        "name": "Slayers Strength",
+        "file": "slayers-strength.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "buffy",
+        "id": "slayers-strength"
+      },
+      {
+        "name": "Rapid Recovery",
+        "file": "rapid-recovery.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "buffy",
+        "id": "rapid-recovery"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Right Hand Man",
+        "file": "right-hand-man.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 2,
+        "owner": "xander",
+        "id": "right-hand-man"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "Cartwheel Kick",
+        "file": "cartwheel-kick.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 2,
+        "owner": "buffy",
+        "id": "cartwheel-kick"
+      },
+      {
+        "name": "Insight",
+        "file": "insight.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "value": 0,
+        "owner": "giles",
+        "id": "insight"
+      },
+      {
+        "name": "Training",
+        "file": "training.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "value": 0,
+        "owner": "giles",
+        "id": "training"
+      }
+    ]
+  },
+  "spike": {
+    "characters": [
+      {
+        "id": "spike",
+        "name": "Spike"
+      },
+      {
+        "id": "drusilla",
+        "name": "Drusilla"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Arrogance",
+        "file": "arrogance.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 4,
+        "owner": "spike",
+        "id": "arrogance"
+      },
+      {
+        "name": "The Rush",
+        "file": "the-rush.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "spike",
+        "id": "the-rush"
+      },
+      {
+        "name": "Leap Away",
+        "file": "leap-away.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "leap-away"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "skirmish"
+      },
+      {
+        "name": "Lets Dance",
+        "file": "lets-dance.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "spike",
+        "id": "lets-dance"
+      },
+      {
+        "name": "Bloody Hell",
+        "file": "bloody-hell.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "spike",
+        "id": "bloody-hell"
+      },
+      {
+        "name": "Empathy",
+        "file": "empathy.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "drusilla",
+        "id": "empathy"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Always Surprising",
+        "file": "always-surprising.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "drusilla",
+        "id": "always-surprising"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "The Sight",
+        "file": "the-sight.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "value": 0,
+        "owner": "drusilla",
+        "id": "the-sight"
+      },
+      {
+        "name": "Seek The Shadows",
+        "file": "seek-the-shadows.jpg",
+        "type": "scheme",
+        "copies": 4,
+        "value": 0,
+        "owner": "spike",
+        "id": "seek-the-shadows"
+      }
+    ]
+  },
+  "willow": {
+    "characters": [
+      {
+        "id": "willow",
+        "name": "Willow"
+      },
+      {
+        "id": "tara",
+        "name": "Tara"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Flayed Alive",
+        "file": "flayed-alive.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 4,
+        "owner": "willow",
+        "id": "flayed-alive"
+      },
+      {
+        "name": "When Good Magic Fails",
+        "file": "when-good-magic-fails.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 4,
+        "owner": "willow",
+        "id": "when-good-magic-fails"
+      },
+      {
+        "name": "Rending Shot",
+        "file": "rending-shot.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "rending-shot"
+      },
+      {
+        "name": "Swift Strike",
+        "file": "swift-strike.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "swift-strike"
+      },
+      {
+        "name": "Knowledge Of The Craft",
+        "file": "knowledge-of-the-craft.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 4,
+        "owner": "tara",
+        "id": "knowledge-of-the-craft"
+      },
+      {
+        "name": "Black Magic",
+        "file": "black-magic.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "willow",
+        "id": "black-magic"
+      },
+      {
+        "name": "Revoke",
+        "file": "revoke.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "tara",
+        "id": "revoke"
+      },
+      {
+        "name": "Hacker",
+        "file": "hacker.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 2,
+        "owner": "any",
+        "id": "hacker"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "Meditation",
+        "file": "meditation.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 5,
+        "owner": "willow",
+        "id": "meditation"
+      },
+      {
+        "name": "Love And Loss",
+        "file": "love-and-loss.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "value": 0,
+        "owner": "willow",
+        "id": "love-and-loss"
+      },
+      {
+        "name": "Resurrect",
+        "file": "resurrect.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "value": 0,
+        "owner": "willow",
+        "id": "resurrect"
+      }
+    ]
+  },
+  "angel": {
+    "characters": [
+      {
+        "id": "angel",
+        "name": "Angel"
+      },
+      {
+        "id": "faith",
+        "name": "Faith"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Angelus Scourge Of Europe",
+        "file": "angelus-scourge-of-europe.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 5,
+        "owner": "angel",
+        "id": "angelus-scourge-of-europe"
+      },
+      {
+        "name": "Five By Five",
+        "file": "five-by-five.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 5,
+        "owner": "faith",
+        "id": "five-by-five"
+      },
+      {
+        "name": "Disengage",
+        "file": "disengage.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "disengage"
+      },
+      {
+        "name": "Cursed With A Soul",
+        "file": "cursed-with-a-soul.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 4,
+        "owner": "angel",
+        "id": "cursed-with-a-soul"
+      },
+      {
+        "name": "Wisdom Of Ages",
+        "file": "wisdom-of-ages.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "angel",
+        "id": "wisdom-of-ages"
+      },
+      {
+        "name": "Brooding",
+        "file": "brooding.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "angel",
+        "id": "brooding"
+      },
+      {
+        "name": "The Rogue Slayer",
+        "file": "the-rogue-slayer.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "faith",
+        "id": "the-rogue-slayer"
+      },
+      {
+        "name": "Momentous Shift",
+        "file": "momentous-shift.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "momentous-shift"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "Haunted By The Faces",
+        "file": "haunted-by-the-faces.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 3,
+        "owner": "angel",
+        "id": "haunted-by-the-faces"
+      },
+      {
+        "name": "Killer Of The Dead",
+        "file": "killer-of-the-dead.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "value": 0,
+        "owner": "faith",
+        "id": "killer-of-the-dead"
       }
     ]
   }
