@@ -3114,7 +3114,6 @@
         "file": "insight.jpg",
         "type": "scheme",
         "copies": 3,
-        "value": 0,
         "owner": "giles",
         "id": "insight"
       },
@@ -3123,7 +3122,6 @@
         "file": "training.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "giles",
         "id": "training"
       }
@@ -3236,7 +3234,6 @@
         "file": "the-sight.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "drusilla",
         "id": "the-sight"
       },
@@ -3245,7 +3242,6 @@
         "file": "seek-the-shadows.jpg",
         "type": "scheme",
         "copies": 4,
-        "value": 0,
         "owner": "spike",
         "id": "seek-the-shadows"
       }
@@ -3367,7 +3363,6 @@
         "file": "love-and-loss.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "willow",
         "id": "love-and-loss"
       },
@@ -3376,7 +3371,6 @@
         "file": "resurrect.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "willow",
         "id": "resurrect"
       }
@@ -3498,9 +3492,312 @@
         "file": "killer-of-the-dead.jpg",
         "type": "scheme",
         "copies": 3,
-        "value": 0,
         "owner": "faith",
         "id": "killer-of-the-dead"
+      }
+    ]
+  },
+  "elektra": {
+    "characters": [
+      {
+        "id": "elektra",
+        "name": "Elektra & The Hand"
+      },
+      {
+        "id": "the-hand",
+        "name": "The Hand"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Mystic Assassin",
+        "file": "mystic-assassin.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "mystic-assassin"
+      },
+      {
+        "name": "Hands Of Red",
+        "file": "hands-of-red.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "hands-of-red"
+      },
+      {
+        "name": "The Fist",
+        "file": "the-fist.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "the-fist"
+      },
+      {
+        "name": "Sai",
+        "file": "sai.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "sai"
+      },
+      {
+        "name": "Ninjitsu",
+        "file": "ninjitsu.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "ninjitsu"
+      },
+      {
+        "name": "Cloaked In Shadow",
+        "file": "cloaked-in-shadow.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "cloaked-in-shadow"
+      },
+      {
+        "name": "Whirlwind",
+        "file": "whirlwind.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "whirlwind"
+      },
+      {
+        "name": "Intercept",
+        "file": "intercept.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "intercept"
+      },
+      {
+        "name": "Snakeroot Clan",
+        "file": "snakeroot-clan.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "snakeroot-clan"
+      },
+      {
+        "name": "Mesmerize",
+        "file": "mesmerize.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "mesmerize"
+      }
+    ]
+  },
+  "daredevil": {
+    "characters": [
+      {
+        "id": "daredevil",
+        "name": "Daredevil"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Devil Of Hells Kitchen",
+        "file": "devil-of-hells-kitchen.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "devil-of-hells-kitchen"
+      },
+      {
+        "name": "Man Without Fear",
+        "file": "man-without-fear.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "man-without-fear"
+      },
+      {
+        "name": "Take A Knee",
+        "file": "take-a-knee.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "take-a-knee"
+      },
+      {
+        "name": "Grappling Hook",
+        "file": "grappling-hook.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "grappling-hook"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Son Of A Boxer",
+        "file": "son-of-a-boxer.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "son-of-a-boxer"
+      },
+      {
+        "name": "Breather",
+        "file": "breather.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "breather"
+      },
+      {
+        "name": "Through Adversity",
+        "file": "through-adversity.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "through-adversity"
+      }
+    ]
+  },
+  "bullseye": {
+    "characters": [
+      {
+        "id": "bullseye",
+        "name": "Bullseye"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Worlds Greatest Assassin",
+        "file": "worlds-greatest-assassin.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "worlds-greatest-assassin"
+      },
+      {
+        "name": "I Never Miss",
+        "file": "i-never-miss.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "i-never-miss"
+      },
+      {
+        "name": "For My Next Trick",
+        "file": "for-my-next-trick.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "for-my-next-trick"
+      },
+      {
+        "name": "I Planned To Be Here",
+        "file": "i-planned-to-be-here.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "i-planned-to-be-here"
+      },
+      {
+        "name": "Ricochet",
+        "file": "ricochet.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "ricochet"
+      },
+      {
+        "name": "Master Strategist",
+        "file": "master-strategist.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "master-strategist"
+      },
+      {
+        "name": "Right Between The Eyes",
+        "file": "right-between-the-eyes.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "right-between-the-eyes"
+      },
+      {
+        "name": "Im Better And Ill Prove It",
+        "file": "im-better-and-ill-prove-it.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "im-better-and-ill-prove-it"
+      },
+      {
+        "name": "Arrogant But Effective",
+        "file": "arrogant-but-effective.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "arrogant-but-effective"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Tactical Retreat",
+        "file": "tactical-retreat.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "tactical-retreat"
+      },
+      {
+        "name": "Study The Target",
+        "file": "study-the-target.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "any",
+        "id": "study-the-target"
       }
     ]
   }

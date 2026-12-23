@@ -30,7 +30,7 @@ test("every deck in decks.json is valid and points at real images", () => {
       assert(existsSync(new URL(`../public/${decodeURIComponent(card.image)}`, import.meta.url)), `${slug}/${card.id}: missing image`);
     }
     // Character filter order: hero first, "any" last, and nobody without cards.
-    assert.equal(deck.characters[0].id, slug, `${slug}: the hero should be the first character`);
+    if (deck.characters.some(({ id }) => id === slug)) assert.equal(deck.characters[0].id, slug, `${slug}: the hero should be the first character`); // a hero without cards of its own is not listed
     const anyAt = deck.characters.findIndex(({ id }) => id === ANY_OWNER);
     assert(anyAt === -1 || anyAt === deck.characters.length - 1, `${slug}: "any" must be last`);
     assert.equal(new Set(deck.characters.map(({ id }) => id)).size, deck.characters.length, `${slug}: duplicate character`); // a character may have no cards yet (the filter only offers the ones that do)

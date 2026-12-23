@@ -4,6 +4,7 @@ import { Skull, Users } from "lucide-react";
 import { BASE, SIZE_LABEL, releasedOf, mapById, mapPath, matchupMaps, heroBySlug, setById, setNameOf, setPath, villainByMap } from "./data";
 import { BackButton, Chip, Img, NotFoundNote, PillTabs, SearchBox, Section, Select, Toolbar } from "./ui";
 import { HeroRow } from "./HeroesPage";
+import DistanceMap from "./DistanceMap";
 
 import { useQueryState } from "@/components/game/uiHelpers";
 export function MapCard({ map }) {
@@ -49,14 +50,7 @@ function MapDetail({ map }) {
           </div>
         </div>
       )}
-      <div className="relative overflow-hidden rounded-2xl border-4 border-black bg-black shadow-xl shadow-black/40" style={{ aspectRatio: `${map.width} / ${map.height}` }}>
-        <img src={`${BASE}maps/${map.file}`} alt={`${map.title} map`} className="block w-full" />
-        {spots.map((s) => (
-          <span key={s.label} className={`pointer-events-none absolute grid size-[4.5%] min-h-6 min-w-6 -translate-x-1/2 -translate-y-1/2 rotate-45 place-items-center border-2 border-white shadow-lg ${s.villain ? "bg-fuchsia-600" : "bg-emerald-500"}`} style={{ left: `${(s.x / map.width) * 100}%`, top: `${(s.y / map.height) * 100}%` }}>
-            <span className="-rotate-45 text-sm font-black text-white">{s.label}</span>
-          </span>
-        ))}
-      </div>
+      <DistanceMap map={map} spots={spots} />
       <p className="text-sm text-zinc-400">Green diamonds are the start spaces (1–{map.spots.length}){villain ? "; the purple diamond is the villain's space (5)." : "."}</p>
       {setHeroes.length > 0 && (
         <Section title="Heroes in this set" hint={setNameOf(map.setId)}>

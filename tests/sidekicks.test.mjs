@@ -12,13 +12,15 @@ test("manifest groups numbered portraits and keeps single ones", () => {
 
 test("sidekick names map to their portraits", () => {
   assert.equal(sidekickKey("April O'Neil"), "april-oneil");
-  const m = { "culper-spy": ["a", "b", "c"], harpy: ["h1"], jackalope: ["j"], "beboy-rocksteady": ["br"], "doc-holiday": ["d"], "bprd-agent": ["x"], wendy: ["w"] };
+  const m = { "culper-spy": ["a", "b", "c"], harpy: ["h1"], jackalope: ["j"], "bebop-rocksteady": ["br"], "doc-holliday": ["d"], "bprd-agent": ["x"], wendy: ["w"] };
   assert.equal(findSidekickImages("Culper Spy", m).length, 3);
   assert.deepEqual(findSidekickImages("Harpies", m), ["h1"]);
   assert.deepEqual(findSidekickImages("The Jackalope", m), ["j"]);
   assert.deepEqual(findSidekickImages("Bebop & Rocksteady", m), ["br"]);
   assert.deepEqual(findSidekickImages("Doc Holliday", m), ["d"]);
-  assert.deepEqual(findSidekickImages("B.P.R.D. Agent Carla", m), ["x"]);
+  assert.deepEqual(findSidekickImages("B.P.R.D. Agents", m), ["x"]);
+  assert.deepEqual(findSidekickImages("B.P.R.D. Agent", m), ["x"]);
+  assert.equal(sidekickKey("B.P.R.D. Agents"), "bprd-agents");
   assert.deepEqual(findSidekickImages("Wendy the Welder", m), ["w"]);
   assert.deepEqual(findSidekickImages("Nobody", m), []);
 });
@@ -36,7 +38,8 @@ test("sidekick labels carry the number of figures", async () => {
   assert.equal(sidekickLabel("Culper Spy", 3), "3 Culper Spies");
   assert.equal(sidekickLabel("Wolf", 2), "2 Wolves");
   assert.equal(sidekickLabel("The Sisters", 3), "3 Sisters");
-  assert.equal(sidekickLabel("B.P.R.D. Agent Carla", 3), "3 B.P.R.D. Agents");
+  assert.equal(sidekickLabel("B.P.R.D. Agents", 3), "3 B.P.R.D. Agents");
+  assert.equal(sidekickLabel("B.P.R.D. Agent", 3), "3 B.P.R.D. Agents");
   assert.equal(sidekickLabel("The Hand", 4), "4× The Hand");
   assert.equal(sidekickLabel("Merlin", 1), "Merlin");
 });

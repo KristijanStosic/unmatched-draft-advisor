@@ -276,7 +276,7 @@
   },
   "ability": {
    "name": null,
-   "text": "Resolve an effect on a card you play if the symbol next to the effect matches the item in your basket. At the start of the game, place LITTLE RED's BASKET in your discard pile."
+   "text": "Resolve an effect on a card you play if the symbol next to the effect matches the item in your basket. At the start of the game, place LITTLE RED's BASKET in your discard pile. Little Red's Basket: This starts in your discard pile. It does not count as a card. Counts as any one 🐺🌹⚔️ symbol."
   },
   "color": "#b26333"
  },
@@ -388,7 +388,7 @@
   "name": "Raptors",
   "setId": "jurassic-park-ingen-vs-raptors",
   "attack": "Melee",
-  "hp": 7,
+  "hp": 21,
   "move": 3,
   "ability": {
    "name": null,
@@ -654,7 +654,7 @@
   "name": "Cloak & Dagger",
   "setId": "teen-spirit",
   "attack": "Melee",
-  "hp": 8,
+  "hp": 16,
   "move": 2,
   "ability": {
    "name": "Umbra",
@@ -871,7 +871,7 @@
   "name": "The Wayward Sisters",
   "setId": "slings-and-arrows",
   "attack": "Melee",
-  "hp": 6,
+  "hp": 18,
   "move": 2,
   "ability": {
    "name": "Bubbling Brew",
@@ -1203,13 +1203,13 @@
  },
  {
   "slug": "abe-sapien",
-  "name": "Abe Sapien & B.P.R.D. Agent Carla",
+  "name": "Abe Sapien & B.P.R.D. Agents",
   "setId": "hellboy",
   "attack": "Range",
   "hp": 13,
   "move": 2,
   "sidekick": {
-   "name": "B.P.R.D. Agent Carla",
+   "name": "B.P.R.D. Agents",
    "attack": "Range",
    "hp": 1
   },

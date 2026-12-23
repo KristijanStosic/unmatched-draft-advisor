@@ -1438,7 +1438,7 @@
     "info": {
       "zones": 7,
       "spaces": 31,
-      "moveCenter": 7,
+      "moveCenter": 5,
       "rangedCenter": 4
     }
   }

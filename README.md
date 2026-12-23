@@ -295,3 +295,19 @@ Awards and games outside tournaments: all games of a group with the same date co
 - Velike slike (karte heroja ~760 px, avatari 400 px, mape ~1300 px) se u listama i pickerima prikazuju kao sličice od 24–60 px. Zato `python scripts/make_thumbs.py` pravi male kopije (`card-back-thumbs`, `avatars-sm`, `maps-sm`) i fajl `src/data/thumbs.json` sa spiskom šta postoji. Aplikacija koristi malu kopiju kad postoji, a original kad ne postoji. **Pokreni skriptu kad dodaš novog heroja ili mapu** (treba Pillow: `pip install pillow`). Bez Pythona: `npm install --save-dev sharp`, pa `node scripts/make_thumbs.mjs` (isto radi); pravi samo ono što fali.
 - `public/_headers`: fajlovi iz `/assets` se keširaju godinu dana (imaju hash u imenu), slike nedelju dana, a CSV podaci se proveravaju pri svakom učitavanju (kratak odgovor 304 ako se nisu promenili), pa novi CSV važi odmah.
 - Slike špilova se učitavaju tek kad se približe ekranu (`loading="lazy"`).
+
+## Heroes: tabovi Deck i Ability
+
+Na stranici heroja (Heroes → heroj) postoje dva taba. **Deck** pokazuje sve karte heroja iz `public/decks` (podaci iz `decks.json`), sortirane po tipu pa po vrednosti, a u gornjem desnom uglu svake karte je broj kopija. **Ability** pokazuje sposobnost i sidekick-a. Heroj bez špila otvara Ability. Slike sidekick-a se pronalaze po imenu (tačke i apostrofi se ignorišu: „B.P.R.D. Agents" → `bprd-agent-1.jpg`, `bprd-agent-2.jpg`, ...), bez ikakvih aliasa; typo se ispravlja u `heroes.json` ili preimenovanjem fajla.
+
+## Maps: udaljenosti i centri
+
+Na stranici svake mape (svih 37) prelazak mišem (ili tap) preko kruga prikazuje broj poteza do svakog drugog polja; ponovni klik/tap
+zaključava izabrano polje. Prekidač **Moves / Ranged** menja vrstu udaljenosti (ranged = potezi do najbližeg polja iste zone),
+a prekidači **Melee center** i **Ranged center** pale (pulsirajući prsten) polja centra.
+
+- Podaci: `src/data/mapSpaces.json` (koordinate krugova u originalnoj slici table, susedstva, zone, jednosmerni potezi, prolazi),
+  preuzeti sa surpy.be/maps; svi krugovi imaju poluprečnik 63, pa oznake leže tačno na štampanim krugovima (SVG preko slike).
+- Računanje: `src/lib/mapSpaces.js` (BFS, melee center = polja sa najmanjom najvećom udaljenošću, ranged center = polja iz kojih je
+  svaka zona najbliža). `tests/mapSpaces.test.mjs` proverava da se centri poklapaju sa objavljenima i sa `matchupMaps.json`.
+- Obrisano kao nepotrebno: `src/lib/mapGraph.js`, `src/data/mapGraphs.json`, `src/data/mapGraphOverrides.json`, `scripts/map-coordinates.html`, `tests/mapGraph.test.mjs`.

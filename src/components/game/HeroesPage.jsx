@@ -2,10 +2,14 @@ import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Footprints, Heart } from "lucide-react";
 import { BASE, releasedOf, heroBg, heroBySlug, heroData, heroPath, heroTitle, setById, setNameOf, setPath } from "./data";
-import { AttackChip, BackButton, Chip, Img, NotFoundNote, SearchBox, Section, Select, Toolbar } from "./ui";
+import { AttackChip, BackButton, Chip, Img, NotFoundNote, PillTabs, SearchBox, Section, Select, Toolbar } from "./ui";
+import { DECKS, CARD_TYPES } from "@/data/decks";
+import { compareDeckCards } from "@/data/deckModel";
 import SetFilter from "./SetFilter";
 import SidekickAvatars from "./Sidekicks";
 import { useSidekickLabel } from "./useSidekickLabel";
+import manifest from "@/data/sidekickImages.json";
+import { findSidekickImages } from "@/lib/sidekicks";
 
 import { useQueryState } from "@/components/game/uiHelpers";
 export function HeroRow({ hero }) {
@@ -36,11 +40,44 @@ export function HeroRow({ hero }) {
   );
 }
 
+function SidekickCount({ name }) {
+  const count = useMemo(() => findSidekickImages(name, manifest).length, [name]);
+  return count > 1 ? <>{count}x{" "}</> : null;
+}
+
 function SidekickName({ name }) {
   return <span className="ml-1">{useSidekickLabel(name)}</span>;
 }
 
+/* The hero's whole deck as a plain list of cards (not the tracker): the number of copies sits in the top right corner of each card. */
+function DeckList({ slug }) {
+  const cards = useMemo(() => {
+    const deck = DECKS[slug];
+    if (!deck) return [];
+    return [...deck.cards].sort((a, b) => CARD_TYPES.indexOf(a.type) - CARD_TYPES.indexOf(b.type) || compareDeckCards(a, b));
+  }, [slug]);
+  if (!cards.length) return <p className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 text-zinc-300">The deck of this hero has not been added yet.</p>;
+  const total = cards.reduce((sum, card) => sum + card.copies, 0);
+  return (
+    <div className="space-y-3">
+      <p className="text-sm text-zinc-400">{total} cards ({cards.length} different). The number in the corner is how many copies are in the deck.</p>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+        {cards.map((card) => (
+          <figure key={card.id} className="relative overflow-hidden rounded-xl bg-zinc-900 shadow-lg shadow-black/40">
+            <img src={`${BASE}${card.image}`} alt={card.title} loading="lazy" decoding="async" className="aspect-63/88 w-full object-cover" />
+            <figcaption className="sr-only">{card.title}, {card.copies} {card.copies === 1 ? "copy" : "copies"}</figcaption>
+            <span aria-hidden="true" className="absolute right-1.5 top-1.5 min-w-7 rounded-full bg-zinc-950/85 px-2 py-0.5 text-center text-sm font-black text-amber-300 ring-1 ring-white/20">×{card.copies}</span>
+          </figure>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function HeroDetail({ hero }) {
+  const hasDeck = Boolean(DECKS[hero.slug]);
+  const [tabParam, setTab] = useQueryState("tab", hasDeck ? "deck" : "ability");
+  const tab = tabParam === "deck" || tabParam === "ability" ? tabParam : hasDeck ? "deck" : "ability";
   const siblings = heroData.filter((h) => h.setId === hero.setId && h.slug !== hero.slug);
   return (
     <div className="space-y-8">
@@ -73,21 +110,32 @@ function HeroDetail({ hero }) {
 
       {hero.hp == null && <p className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 text-zinc-300">Stats and abilities for this hero have not been published yet.</p>}
 
-      {hero.ability?.text && (
-        <Section title="Special ability" hint={hero.ability.name}>
-          <p className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 text-justify leading-relaxed text-zinc-200 hyphens-auto" lang="en">{hero.ability.text}</p>
-        </Section>
-      )}
+      <PillTabs value={tab} onChange={setTab} options={[["deck", "Deck"], ["ability", "Ability"]]} />
 
-      {hero.sidekick && (
-        <Section title="Sidekick">
-          <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5">
-            <SidekickAvatars name={hero.sidekick.name} size="lg" max={Infinity} />
-            <span className="text-xl font-black text-zinc-50">{hero.sidekick.name}</span>
-            <AttackChip type={hero.sidekick.attack} />
-            <Chip><Heart className="size-3.5 fill-rose-400 text-rose-400" aria-hidden="true" />{hero.sidekick.hp} HP</Chip>
-          </div>
-        </Section>
+      {tab === "deck" && <DeckList slug={hero.slug} />}
+
+      {tab === "ability" && (
+        <div style={heroBg(hero.color)} className="flex flex-col items-center gap-4 rounded-3xl p-5 shadow-xl shadow-black/40 sm:p-8">
+          {hero.ability?.text && (
+            <div className="w-full max-w-xl rounded-2xl border-2 border-white/25 bg-black/35 px-5 py-4 text-center shadow-lg shadow-black/30">
+              {hero.ability.name && <h3 className="text-lg font-black text-white">{hero.ability.name}</h3>}
+              <p className="mt-1 font-semibold leading-relaxed text-white/90" lang="en">{hero.ability.text}</p>
+            </div>
+          )}
+          {hero.sidekick && (
+            <div className="flex w-full max-w-xl flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-2xl border-2 border-white/25 bg-black/35 px-5 py-4 shadow-lg shadow-black/30">
+              <SidekickAvatars name={hero.sidekick.name} size="lg" max={Infinity} />
+              <div className="flex flex-col items-center gap-2 sm:items-start">
+                <span className="text-xl font-black text-white"><SidekickCount name={hero.sidekick.name} />{hero.sidekick.name}</span>
+                <div className="flex flex-wrap justify-center gap-2">
+                  <AttackChip type={hero.sidekick.attack} />
+                  <Chip solid><Heart className="size-3.5 fill-rose-400 text-rose-400" aria-hidden="true" />{hero.sidekick.hp}</Chip>
+                </div>
+              </div>
+            </div>
+          )}
+          {!hero.ability?.text && !hero.sidekick && <p className="text-white/80">No ability published yet.</p>}
+        </div>
       )}
 
       {siblings.length > 0 && (
