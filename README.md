@@ -311,3 +311,26 @@ a prekidači **Melee center** i **Ranged center** pale (pulsirajući prsten) pol
 - Računanje: `src/lib/mapSpaces.js` (BFS, melee center = polja sa najmanjom najvećom udaljenošću, ranged center = polja iz kojih je
   svaka zona najbliža). `tests/mapSpaces.test.mjs` proverava da se centri poklapaju sa objavljenima i sa `matchupMaps.json`.
 - Obrisano kao nepotrebno: `src/lib/mapGraph.js`, `src/data/mapGraphs.json`, `src/data/mapGraphOverrides.json`, `scripts/map-coordinates.html`, `tests/mapGraph.test.mjs`.
+
+## Tokeni heroja (Ability tab)
+
+Heroji sa tokenima (Abe Sapien: Intuition, Rosie the Riveter: upgrade tokeni) dobijaju ispod opisa abilityja tokene koji se klikom
+okreću (3D rotacija) između active i inactive strane. **Reset** vraća početno stanje, dugme sa strelicama uvećava/smanjuje tokene,
+stanje se pamti dok je tab otvoren.
+
+- Konfiguracija: `src/data/heroTokens.json`, po slug-u heroja niz `tokens` (redosled prikaza) sa poljima `name`, `image`
+  (putanja u `public/tokens/` bez ekstenzije), `start` (`active`/`inactive`), opciono `copies` (broj istih tokena) i `twoSided: false`
+  (jedna slika, inactive strana je zatamnjena kopija). Opciono `resetWhenAllActive: true` (Rosie: kad su svi aktivni, dugme „deactivate all“).
+- Slike: `public/tokens/<slug>/<naziv>-active.webp` i `<naziv>-inactive.webp` (ili samo `<naziv>.webp` za `twoSided: false`).
+- Novi heroj sa tokenima: ubaci slike, dodaj blok u JSON; `tests/heroTokens.test.mjs` proverava slug, polja i da slike postoje.
+- Token sa dve ravnopravne strane (Hellboy: Occult Detective / Anung Un Rama, uvek je jedna strana gore, nema „inactive“): umesto
+  `image` navedi `faces` (dve putanje bez ekstenzije), opciono `faceNames`, `ext` (podrazumevano `webp`; npr. `png`, `jpg`) i `start` (`0` = prva strana gore):
+  `{ "name": "Hellboy Special Ability", "faces": ["hellboy/occult-detective", "hellboy/anung-un-rama"], "faceNames": ["Occult Detective", "Anung Un Rama"], "ext": "png", "start": 0 }`
+- `reset: false` skriva dugme Reset za tog heroja (Hellboy).
+- Token koji se samo prikazuje (George Washington: Ruse), bez okretanja i bez stanja: `{ "name": "Ruse", "image": "george-washington/ruse", "static": true }`
+  (opciono `ext`, `copies`). Ako heroj ima samo ovakve tokene, dugme Reset se ne prikazuje; dugme za uvećanje važi za sve.
+- Veličina pojedinog tokena: opciono `"scale"` (1 = podrazumevano; `0.7` = 30% manji, `1.3` = 30% veći), važi za sve vrste tokena.
+- Tokeni u krugu / zvezdi (Beowulf: Rage, Ghost Rider: Hellfire): na nivou heroja `"ring": true` (ili `{ "gap": 2.5, "width": 43.6 }`). Svaki token je klin čiji je vrh u sredini;
+  tokeni se okreću oko sredine za 360° / broj tokena. Širina klina se sama računa iz proporcija slike (`width` je u % prečnika kruga, samo ako treba ručno),
+  `gap` je mali razmak od sredine. Veličina celog kruga: `"scale"` na nivou heroja. Za token sa `copies` početni `start` može biti broj (koliko prvih kopija je aktivno).
+- Ring: `"ring": { "rotate": 180 }` okreće svaki klin oko sopstvene sredine (180 = vrh klina ide napolje, široki deo je u sredini kruga; Ghost Rider).

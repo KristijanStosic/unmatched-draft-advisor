@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
-import { Skull, Users } from "lucide-react";
+import { Crosshair, Footprints, Skull, Users } from "lucide-react";
 import { BASE, SIZE_LABEL, releasedOf, mapById, mapPath, matchupMaps, heroBySlug, setById, setNameOf, setPath, villainByMap } from "./data";
 import { BackButton, Chip, Img, NotFoundNote, PillTabs, SearchBox, Section, Select, Toolbar } from "./ui";
 import { HeroRow } from "./HeroesPage";
@@ -15,6 +15,12 @@ export function MapCard({ map }) {
       <p className="mt-0.5 text-sm font-semibold text-zinc-400">{setNameOf(map.setId)}</p>
       <div className="mt-2 flex flex-wrap gap-1.5">
         <Chip><Users className="size-3.5" aria-hidden="true" />{map.players}</Chip>
+        {map.info && (
+          <>
+            <span title={`Melee (move) center: ${map.info.moveCenter}`}><Chip><Footprints className="size-3.5" aria-hidden="true" /><span className="sr-only">Move center </span>{map.info.moveCenter}</Chip></span>
+            <span title={`Ranged center: ${map.info.rangedCenter}`}><Chip><Crosshair className="size-3.5" aria-hidden="true" /><span className="sr-only">Ranged center </span>{map.info.rangedCenter}</Chip></span>
+          </>
+        )}
         {v && <Chip tone="purple"><Skull className="size-3.5" aria-hidden="true" />{v.name}</Chip>}
       </div>
       <div className="mt-3 overflow-hidden rounded-lg border-4 border-black bg-black" style={{ aspectRatio: `${map.width} / ${map.height}` }}>

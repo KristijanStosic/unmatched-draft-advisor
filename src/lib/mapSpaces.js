@@ -7,6 +7,7 @@
 //   z  zones: { zoneName: [space numbers] } (a circle split over two zones is in both)
 //   e  connections [[a, b], ...] (both directions)      d  connections as { space: [neighbours] } for maps with one-way moves
 //   ow spaces whose connections only lead away from them (one-way)   pa  passages: { space: [all spaces reachable in one move] }
+//   c  zone colors { zoneName: "#rrggbb" }
 //   st start spaces   m / g  melee center / ranged center spaces as published (the tests check that we compute the same)
 // Space numbers are 1-based, exactly as on the map.
 import data from "../data/mapSpaces.json" with { type: "json" };
@@ -90,6 +91,7 @@ export function mapSpaces(id) {
     radius: SPACE_RADIUS,
     spaces,
     zones: raw.z,
+    zoneColors: raw.c,
     starts: raw.st,
     steps,
     ranged,
@@ -101,6 +103,13 @@ export function mapSpaces(id) {
   };
   cache.set(id, result);
   return result;
+}
+
+/** Readable zone name: "green-light" -> "Green light", "zone3" -> "Zone 3" (a few typos in the source names are fixed). */
+export function zoneLabel(name) {
+  const fixed = { "brown-ligt": "brown light", biege: "beige", roze: "pink" }[name] ?? name;
+  const text = fixed.replace(/^zone(\d+)$/, "zone $1").replace(/-/g, " ");
+  return text[0].toUpperCase() + text.slice(1);
 }
 
 export const mapSpaceIds = () => Object.keys(data);

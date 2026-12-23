@@ -51,3 +51,15 @@ test("one-way moves and passages", () => {
   assert.equal(b.steps(1, 28), 1, "passage 1 -> 28");
   assert.equal(b.steps(6, 17), 1);
 });
+
+test("every zone has a color and a readable name", async () => {
+  const { zoneLabel } = await import("../src/lib/mapSpaces.js");
+  for (const map of maps) {
+    const m = mapSpaces(map.id);
+    assert.deepEqual(Object.keys(m.zoneColors).sort(), Object.keys(m.zones).sort(), map.id);
+    for (const c of Object.values(m.zoneColors)) assert.match(c, /^#[0-9a-f]{6}$/i);
+  }
+  assert.equal(zoneLabel("zone3"), "Zone 3");
+  assert.equal(zoneLabel("green-light"), "Green light");
+  assert.equal(zoneLabel("brown-ligt"), "Brown light");
+});

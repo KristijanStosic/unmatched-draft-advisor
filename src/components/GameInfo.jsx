@@ -303,7 +303,7 @@ function HeroPage({ hero, onBack, go }) {
 
       {hero.ability?.text && (
         <Section title="Special ability" hint={hero.ability.name}>
-          <p className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 text-justify leading-relaxed text-zinc-200 hyphens-auto" lang="en">{hero.ability.text}</p>
+          <p className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5 text-justify leading-relaxed text-zinc-200 hyphens-auto whitespace-pre-line" lang="en">{hero.ability.text}</p>
         </Section>
       )}
 

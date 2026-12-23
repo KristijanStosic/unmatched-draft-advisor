@@ -1,0 +1,234 @@
+{
+  "abe-sapien": {
+    "tokens": [
+      {
+        "name": "Intuition token",
+        "image": "abe-sapien/intuition-token",
+        "twoSided": false,
+        "copies": 2,
+        "start": "active"
+      }
+    ]
+  },
+  "rosie-the-riveter": {
+    "tokens": [
+      {
+        "name": "Merlin Engine",
+        "image": "rosie-the-riveter/merlin-engine",
+        "start": "inactive"
+      },
+      {
+        "name": "Cavity Magnetron",
+        "image": "rosie-the-riveter/cavity-magnetron",
+        "start": "inactive"
+      },
+      {
+        "name": "Sedgley Fist Gun",
+        "image": "rosie-the-riveter/sedgley-fist-gun",
+        "start": "inactive"
+      },
+      {
+        "name": "Whizbang",
+        "image": "rosie-the-riveter/whizbang",
+        "start": "inactive"
+      }
+    ],
+    "resetWhenAllActive": true
+  },
+  "hellboy": {
+    "tokens": [
+      {
+        "name": "Hellboy Special Ability",
+        "faces": ["hellboy/occult-detective", "hellboy/annung-un-rama"],
+        "faceNames": ["Occult Detective", "Anung Un Rama"],
+        "start": 0
+      }
+    ],
+    "reset": false
+  },
+  "george-washington": {
+    "tokens": [
+      {
+        "name": "Ruse Token",
+        "image": "george-washington/ruse",
+        "static": true
+      }
+    ]
+  },
+  "john-henry": {
+    "tokens": [
+      {
+        "name": "Rail Token",
+        "image": "john-henry/rail",
+        "static": true,
+        "scale": 0.6
+      }
+    ]
+  },
+  "muhammad-ali": {
+    "tokens": [
+      {
+        "name": "Muhammad Ali Special Ability",
+        "faces": [
+          "muhammad-ali/bee-butterfly-float-like-a-butterfly",
+          "muhammad-ali/bee-butterfly-sting-like-a-bee"
+        ],
+        "faceNames": ["Float Like a Butterfly", "Sting Like a Bee"],
+        "start": 0,
+        "scale": 0.7
+      }
+    ],
+    "reset": false
+  },
+  "krang": {
+    "tokens": [
+      {
+        "name": "Doomsday Machine",
+        "image": "krang/machine",
+        "start": "active"
+      },
+      {
+        "name": "Doomsday Machine",
+        "image": "krang/machine",
+        "start": "inactive"
+      },
+      {
+        "name": "Doomsday Machine",
+        "image": "krang/machine",
+        "start": "inactive"
+      }
+    ]
+  },
+  "hamlet": {
+    "tokens": [
+      {
+        "name": "Hamlet Special Ability",
+        "faces": ["hamlet/to-be", "hamlet/not-to-be"],
+        "faceNames": ["To Be", "Not To Be"],
+        "start": 0,
+        "scale": 0.4
+      }
+    ],
+    "reset": false
+  },
+  "the-wayward-sisters": {
+    "tokens": [
+      {
+        "name": "Cauldron",
+        "image": "the-wayward-sisters/cauldron",
+        "static": true
+      }
+    ]
+  },
+  "dr-jill-trent": {
+    "tokens": [
+      {
+        "name": "Dr Jill Trent Special Ability",
+        "faces": [
+          "dr-jill-trent/gadget-hypnoray-blaster",
+          "dr-jill-trent/gadget-ultrabiotic-tonic"
+        ],
+        "faceNames": ["Gadget Hypnoray Blaster", "Gadget Ultrabiotic Tonic"],
+        "start": 0,
+        "scale": 0.9
+      }
+    ],
+    "reset": false
+  },
+  "nikola-tesla": {
+    "tokens": [
+      { "name": "Coil", "image": "nikola-tesla/coil", "start": "active" },
+      { "name": "Coil", "image": "nikola-tesla/coil", "start": "inactive" }
+    ]
+  },
+  "dr-sattler": {
+    "tokens": [
+      {
+        "name": "Insight x5",
+        "image": "dr-sattler/insight",
+        "static": true,
+        "scale": 0.7
+      }
+    ]
+  },
+  "ghost-rider": {
+    "tokens": [
+      {
+        "name": "Hellfire Token 1",
+        "image": "ghost-rider/hellfire-1",
+        "twoSided": false,
+        "start": "active"
+      },
+      {
+        "name": "Hellfire Token 2",
+        "image": "ghost-rider/hellfire-2",
+        "twoSided": false,
+        "start": "active"
+      },
+      {
+        "name": "Hellfire Token 3",
+        "image": "ghost-rider/hellfire-3",
+        "twoSided": false,
+        "start": "active"
+      },
+      {
+        "name": "Hellfire Token 4",
+        "image": "ghost-rider/hellfire-4",
+        "twoSided": false,
+        "start": "active"
+      },
+      {
+        "name": "Hellfire Token 5",
+        "image": "ghost-rider/hellfire-5",
+        "twoSided": false,
+        "start": "active"
+      }
+    ],
+    "ring": { "rotate": 180 }
+  },
+  "beowulf": {
+    "tokens": [
+      {
+        "name": "Rage",
+        "image": "beowulf/rage",
+        "twoSided": false,
+        "copies": 3,
+        "start": 1
+      }
+    ],
+    "ring": true
+  },
+  "spike": {
+    "tokens": [{ "name": "Shadow x3", "image": "spike/shadow", "static": true }]
+  },
+  "willow": {
+    "tokens": [
+      {
+        "name": "Willow Special Ability",
+        "faces": ["willow/willow-willow", "willow/willow-dark-willow"],
+        "faceNames": ["Willow", "Dark Willow"],
+        "start": 0,
+        "scale": 0.7
+      }
+    ],
+    "reset": false
+  },
+  "invisible-man": {
+    "tokens": [{ "name": "Fog", "image": "invisible-man/fog", "static": true }]
+  },
+  "ingen": {
+    "tokens": [{ "name": "Trap x8", "image": "ingen/trap", "static": true, "scale": 0.7 }]
+  },
+  "alice": {
+    "tokens": [
+      {
+        "name": "Alice Special Ability",
+        "faces": ["alice/big-small-alice-big-alice", "alice/big-small-alice-small-alice"],
+        "faceNames": ["Big Alice", "Small Alice"],
+        "start": 0,
+        "scale": 0.4
+      }
+    ],
+    "reset": false
+  }
+}

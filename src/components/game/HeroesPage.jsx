@@ -8,6 +8,10 @@ import { compareDeckCards } from "@/data/deckModel";
 import SetFilter from "./SetFilter";
 import SidekickAvatars from "./Sidekicks";
 import { useSidekickLabel } from "./useSidekickLabel";
+import matchupMaps from "@/data/matchupMaps.json";
+import { MapCard } from "./MapsPage";
+import HeroTokens from "./HeroTokens";
+import { hasTokens } from "@/lib/heroTokens";
 import manifest from "@/data/sidekickImages.json";
 import { findSidekickImages } from "@/lib/sidekicks";
 
@@ -78,6 +82,7 @@ function HeroDetail({ hero }) {
   const hasDeck = Boolean(DECKS[hero.slug]);
   const [tabParam, setTab] = useQueryState("tab", hasDeck ? "deck" : "ability");
   const tab = tabParam === "deck" || tabParam === "ability" ? tabParam : hasDeck ? "deck" : "ability";
+  const setMaps = matchupMaps.filter((m) => m.setId === hero.setId).sort((a, b) => a.title.localeCompare(b.title));
   const siblings = heroData.filter((h) => h.setId === hero.setId && h.slug !== hero.slug);
   return (
     <div className="space-y-8">
@@ -119,9 +124,10 @@ function HeroDetail({ hero }) {
           {hero.ability?.text && (
             <div className="w-full max-w-xl rounded-2xl border-2 border-white/25 bg-black/35 px-5 py-4 text-center shadow-lg shadow-black/30">
               {hero.ability.name && <h3 className="text-lg font-black text-white">{hero.ability.name}</h3>}
-              <p className="mt-1 font-semibold leading-relaxed text-white/90" lang="en">{hero.ability.text}</p>
+              <p className="mt-1 font-semibold leading-relaxed text-white/90 whitespace-pre-line" lang="en">{hero.ability.text}</p>
             </div>
           )}
+          <HeroTokens slug={hero.slug} />
           {hero.sidekick && (
             <div className="flex w-full max-w-xl flex-wrap items-center justify-center gap-x-5 gap-y-3 rounded-2xl border-2 border-white/25 bg-black/35 px-5 py-4 shadow-lg shadow-black/30">
               <SidekickAvatars name={hero.sidekick.name} size="lg" max={Infinity} />
@@ -134,13 +140,19 @@ function HeroDetail({ hero }) {
               </div>
             </div>
           )}
-          {!hero.ability?.text && !hero.sidekick && <p className="text-white/80">No ability published yet.</p>}
+          {!hero.ability?.text && !hero.sidekick && !hasTokens(hero.slug) && <p className="text-white/80">No ability published yet.</p>}
         </div>
       )}
 
       {siblings.length > 0 && (
         <Section title="More from this set">
           <div className="grid gap-5 lg:grid-cols-2">{siblings.map((h) => <HeroRow key={h.slug} hero={h} />)}</div>
+        </Section>
+      )}
+
+      {setMaps.length > 0 && (
+        <Section title="The maps in this set">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{setMaps.map((m) => <MapCard key={m.id} map={m} />)}</div>
         </Section>
       )}
     </div>
@@ -151,7 +163,7 @@ function HeroList() {
   const [q, setQ] = useQueryState("q");
   const [setId, setSetId] = useQueryState("set", "all");
   const [attack, setAttack] = useQueryState("attack", "all");
-  const [sort, setSort] = useQueryState("sort", "name");
+  const [sort, setSort] = useQueryState("sort", "new");
   const list = useMemo(() => {
     const t = q.trim().toLowerCase();
     return heroData

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Crosshair, Swords } from "lucide-react";
-import { mapSpaces } from "@/lib/mapSpaces";
+import { mapSpaces, zoneLabel } from "@/lib/mapSpaces";
 import { usePersistedState } from "@/lib/usePersistedState";
 import { BASE } from "./data";
 
@@ -25,6 +25,9 @@ export default function DistanceMap({ map, spots = [] }) {
   const [pinned, setPinned] = useState(null);
   const [showMelee, setShowMelee] = usePersistedState("map-show-melee", false);
   const [showRanged, setShowRanged] = usePersistedState("map-show-ranged", false);
+  const [pinnedZone, setZone] = useState(null);
+  const [hoverZone, setHoverZone] = useState(null);
+  const zone = hoverZone ?? pinnedZone;
   const pct = (v, total) => `${(v / total) * 100}%`;
   const origin = hover ?? pinned;
   const active = origin != null && model;
@@ -35,6 +38,13 @@ export default function DistanceMap({ map, spots = [] }) {
         <div className="flex flex-wrap items-center gap-2">
           <Toggle on={showMelee} onChange={setShowMelee} tone="melee" icon={Swords}>Melee center</Toggle>
           <Toggle on={showRanged} onChange={setShowRanged} tone="ranged" icon={Crosshair}>Ranged center</Toggle>
+        </div>
+      )}
+      {model && (
+        <div className="flex flex-wrap justify-center gap-2.5" role="group" aria-label="Zones">
+          {Object.keys(model.zones).map((z) => (
+            <button key={z} type="button" aria-pressed={pinnedZone === z} aria-label={`Highlight ${zoneLabel(z)}`} title={zoneLabel(z)} onMouseEnter={() => setHoverZone(z)} onMouseLeave={() => setHoverZone(null)} onFocus={() => setHoverZone(z)} onBlur={() => setHoverZone(null)} onClick={() => setZone((cur) => (cur === z ? null : z))} className={`size-9 cursor-pointer rounded-full border-2 transition sm:size-10 ${zone === z ? "scale-110 border-white ring-4 ring-white/40" : "border-black/60 hover:scale-110 hover:border-white/80"}`} style={{ background: model.zoneColors[z] }} />
+          ))}
         </div>
       )}
       <div className="relative overflow-hidden rounded-2xl border-4 border-black bg-black shadow-xl shadow-black/40" style={{ aspectRatio: `${map.width} / ${map.height}` }}>
@@ -48,6 +58,21 @@ export default function DistanceMap({ map, spots = [] }) {
         </div>
         {model && (
           <svg viewBox={`0 0 ${model.width} ${model.height}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" role="group" aria-label={`${map.title} spaces`}>
+            {zone && model.spaces.map((s) => {
+              const inZone = s.zones.includes(zone);
+              const color = model.zoneColors[zone];
+              return (
+                <g key={`z${s.n}`} pointerEvents="none">
+                  {!inZone && <circle cx={s.x} cy={s.y} r={model.radius + 2} fill="#000" fillOpacity="0.6" />}
+                  {inZone && (
+                    <>
+                      <circle cx={s.x} cy={s.y} r={model.radius + 5} fill="none" stroke="#000" strokeWidth="15" />
+                      <circle cx={s.x} cy={s.y} r={model.radius + 5} fill="none" stroke={color} strokeWidth="8" />
+                    </>
+                  )}
+                </g>
+              );
+            })}
             {model.spaces.map((s) => {
               const melee = showMelee && model.meleeCenter.includes(s.n);
               const rangedHere = showRanged && model.rangedCenter.includes(s.n);
