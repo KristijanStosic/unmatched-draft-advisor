@@ -1267,5 +1267,18 @@
       "text": "At the start of the game, place the Hellboy Special Ability Token over this card with the OCCULT DETECTIVE side up."
     },
     "color": "#b2472e"
+  },
+  {
+    "slug": "big-bad-wolf",
+    "name": "Big Bad Wolf",
+    "setId": "once-upon-a-time",
+    "attack": "Melee",
+    "hp": 20,
+    "move": 2,
+    "ability": {
+      "name": "Ahh Crap!",
+      "text": "At the start of the game, place the Hellboy Special Ability Token over this card with the OCCULT DETECTIVE side up."
+    },
+    "color": "#b2472e"
   }
 ]

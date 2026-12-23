@@ -48,7 +48,7 @@ function FilterChip({ active, onClick, children, count }) {
 
 /* One hero's deck tracker: played cards, filters, Reset deck (all copies back) and Clear (close this tracker). */
 function HeroDeck({ selectedHero, onClear, scale }) {
-  const [filtersOpen, setFiltersOpen] = usePersistedState("deck-filters-open", true); // the filter panel can be collapsed
+  const [filtersOpen, setFiltersOpen] = usePersistedState("deck-filters-open", false); // the filter panel can be collapsed
   const [ownerFilter, setOwnerFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [hidePlayed, setHidePlayed] = useState(false);
@@ -113,6 +113,9 @@ function HeroDeck({ selectedHero, onClear, scale }) {
         <h3 className="truncate text-lg font-bold">{selectedHero.name}</h3>
       </div>
       <div className="flex flex-wrap justify-end gap-2">
+        <Button variant="outline" onClick={onClear}>
+          ALL HEROES
+        </Button>
         {deck && (
           <Button variant="outline" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
             {filtersOpen ? <ChevronUp className="mr-1 size-4" /> : <ChevronDown className="mr-1 size-4" />} Filters

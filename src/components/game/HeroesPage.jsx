@@ -145,13 +145,13 @@ function HeroDetail({ hero }) {
       )}
 
       {siblings.length > 0 && (
-        <Section title="More from this set">
+        <Section title="More heroes from this set">
           <div className="grid gap-5 lg:grid-cols-2">{siblings.map((h) => <HeroRow key={h.slug} hero={h} />)}</div>
         </Section>
       )}
 
       {setMaps.length > 0 && (
-        <Section title="The maps in this set">
+        <Section title="More maps from this set">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{setMaps.map((m) => <MapCard key={m.id} map={m} />)}</div>
         </Section>
       )}

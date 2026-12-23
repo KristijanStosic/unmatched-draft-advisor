@@ -320,5 +320,18 @@
     ],
     "released": "2026-08",
     "image": "sets/hellboy.jpg"
+  },
+  {
+    "id": "once-upon-a-time",
+    "name": "Once Upon a Time",
+    "year": "2027",
+    "heroes": [
+      "big-bad-wolf",
+      "mulan",
+      "pinocchio",
+      "snow-white"
+    ],
+    "released": "2027-08",
+    "image": "sets/hellboy.jpg"
   }
 ]

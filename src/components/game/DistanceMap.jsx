@@ -47,8 +47,9 @@ export default function DistanceMap({ map, spots = [] }) {
           ))}
         </div>
       )}
-      <div className="relative overflow-hidden rounded-2xl border-4 border-black bg-black shadow-xl shadow-black/40" style={{ aspectRatio: `${map.width} / ${map.height}` }}>
-        <img src={`${BASE}maps/${map.file}`} alt={`${map.title} map`} className="block w-full" />
+      <div className="overflow-hidden rounded-2xl border-4 border-black bg-black shadow-xl shadow-black/40">
+      <div className="relative" style={{ aspectRatio: `${map.width} / ${map.height}` }}>
+        <img src={`${BASE}maps/${map.file}`} alt={`${map.title} map`} className="block size-full" />
         <div className={`pointer-events-none transition-opacity ${active ? "opacity-25" : ""}`}>
           {spots.map((s) => (
             <span key={s.label} className={`absolute grid size-[4.5%] min-h-6 min-w-6 -translate-x-1/2 -translate-y-1/2 rotate-45 place-items-center border-2 border-white shadow-lg ${s.villain ? "bg-fuchsia-600" : "bg-emerald-500"}`} style={{ left: pct(s.x, map.width), top: pct(s.y, map.height) }}>
@@ -142,6 +143,7 @@ export default function DistanceMap({ map, spots = [] }) {
             })}
           </svg>
         )}
+      </div>
       </div>
       {model ? (
         <p className="text-sm text-zinc-400" aria-live="polite">Hover (or tap) a space to see how many moves it takes to reach each space. Tap it again to unpin.</p>
