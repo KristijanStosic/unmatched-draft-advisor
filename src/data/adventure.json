@@ -123,6 +123,24 @@
         "technodrome",
         "new-york-city"
       ]
+    },
+    "adventures-a-study-in-terror": {
+      "villains": [
+        "dr-frankenstein",
+        "professor-moriarty"
+      ],
+      "minions": [
+        "baxter-stockman",
+        "leatherhead",
+        "rat-king",
+        "bebop-rocksteady",
+        "slash",
+        "wingnut"
+      ],
+      "maps": [
+        "technodrome",
+        "new-york-city"
+      ]
     }
   }
 }

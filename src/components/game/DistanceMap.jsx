@@ -145,11 +145,6 @@ export default function DistanceMap({ map, spots = [] }) {
         )}
       </div>
       </div>
-      {model ? (
-        <p className="text-sm text-zinc-400" aria-live="polite">Hover (or tap) a space to see how many moves it takes to reach each space. Tap it again to unpin.</p>
-      ) : (
-        <p className="text-sm text-zinc-500">Distances are not available for this map yet.</p>
-      )}
     </div>
   );
 }

@@ -114,7 +114,7 @@ function HeroDeck({ selectedHero, onClear, scale }) {
       </div>
       <div className="flex flex-wrap justify-end gap-2">
         <Button variant="outline" onClick={onClear}>
-          ALL HEROES
+          HEROES
         </Button>
         {deck && (
           <Button variant="outline" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>

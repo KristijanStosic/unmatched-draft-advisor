@@ -57,7 +57,6 @@ function MapDetail({ map }) {
         </div>
       )}
       <DistanceMap map={map} spots={spots} />
-      <p className="text-sm text-zinc-400">Green diamonds are the start spaces (1–{map.spots.length}){villain ? "; the purple diamond is the villain's space (5)." : "."}</p>
       {setHeroes.length > 0 && (
         <Section title="Heroes in this set">
           <div className="grid gap-5 lg:grid-cols-2">{setHeroes.map((h) => <HeroRow key={h.slug} hero={h} />)}</div>

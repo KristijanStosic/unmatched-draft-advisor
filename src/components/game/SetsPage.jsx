@@ -64,6 +64,7 @@ function SetDetail({ set }) {
             <Chip>{ms.length} {ms.length === 1 ? "map" : "maps"}</Chip>
             {adv && <Chip tone="purple">Adventure set</Chip>}
           </div>
+          <p className="mt-1 text-sm text-zinc-400 text-justify">{set.description}</p>
         </div>
       </div>
 

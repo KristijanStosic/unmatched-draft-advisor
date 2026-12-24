@@ -13,30 +13,36 @@
     "image": "sets/battle-of-legends-volume-one.jpg"
   },
   {
-    "id": "battle-of-legends-volume-two",
-    "name": "Battle of Legends, Volume Two",
-    "year": "2021",
+    "id": "robin-hood-vs-bigfoot",
+    "name": "Robin Hood vs. Bigfoot",
+    "year": "2020",
     "heroes": [
-      "achilles",
-      "bloody-mary",
-      "sun-wukong",
-      "yennenga"
+      "bigfoot",
+      "robin-hood"
     ],
-    "released": "2022-01",
-    "image": "sets/battle-of-legends-volume-two.jpg"
+    "released": "2019-10",
+    "image": "sets/robin-hood-vs-bigfoot.jpg"
   },
   {
-    "id": "battle-of-legends-volume-three",
-    "name": "Battle of Legends, Volume Three",
-    "year": "2025",
+    "id": "bruce-lee",
+    "name": "Bruce Lee",
+    "year": "2022",
     "heroes": [
-      "blackbeard",
-      "pandora",
-      "loki",
-      "chupacabra"
+      "bruce-lee"
     ],
-    "released": "2025-10",
-    "image": "sets/battle-of-legends-volume-three.jpg"
+    "released": "2019-10",
+    "image": "sets/bruce-lee.jpg"
+  },
+  {
+    "id": "jurassic-park-ingen-vs-raptors",
+    "name": "Jurassic Park: InGen vs. Raptors",
+    "year": "2021",
+    "heroes": [
+      "ingen",
+      "raptors"
+    ],
+    "released": "2020-04",
+    "image": "sets/jurassic-park-ingen-vs-raptors.jpg"
   },
   {
     "id": "cobble-fog",
@@ -52,50 +58,6 @@
     "image": "sets/cobble-fog.jpg"
   },
   {
-    "id": "little-red-riding-hood-vs-beowulf",
-    "name": "Little Red Riding Hood vs. Beowulf",
-    "year": "2021",
-    "heroes": [
-      "little-red-riding-hood",
-      "beowulf"
-    ],
-    "released": "2020-12",
-    "image": "sets/little-red-riding-hood-vs-beowulf.jpg"
-  },
-  {
-    "id": "robin-hood-vs-bigfoot",
-    "name": "Robin Hood vs. Bigfoot",
-    "year": "2020",
-    "heroes": [
-      "bigfoot",
-      "robin-hood"
-    ],
-    "released": "2019-10",
-    "image": "sets/robin-hood-vs-bigfoot.jpg"
-  },
-  {
-    "id": "jurassic-park-sattler-vs-trex",
-    "name": "Jurassic Park: Sattler vs. T. Rex",
-    "year": "2021",
-    "heroes": [
-      "dr-sattler",
-      "t-rex"
-    ],
-    "released": "2022-05",
-    "image": "sets/jurassic-park-sattler-vs-trex.jpg"
-  },
-  {
-    "id": "jurassic-park-ingen-vs-raptors",
-    "name": "Jurassic Park: InGen vs. Raptors",
-    "year": "2021",
-    "heroes": [
-      "ingen",
-      "raptors"
-    ],
-    "released": "2020-04",
-    "image": "sets/jurassic-park-ingen-vs-raptors.jpg"
-  },
-  {
     "id": "buffy-the-vampire-slayer",
     "name": "Buffy the Vampire Slayer",
     "year": "2021",
@@ -107,6 +69,40 @@
     ],
     "released": "2020-10",
     "image": "sets/buffy-the-vampire-slayer.jpg"
+  },
+  {
+    "id": "little-red-riding-hood-vs-beowulf",
+    "name": "Little Red Riding Hood vs. Beowulf",
+    "year": "2021",
+    "heroes": [
+      "little-red-riding-hood",
+      "beowulf"
+    ],
+    "released": "2020-12",
+    "image": "sets/little-red-riding-hood-vs-beowulf.jpg"
+  },
+  {
+    "id": "deadpool",
+    "name": "Deadpool",
+    "year": "2025",
+    "heroes": [
+      "deadpool"
+    ],
+    "released": "2021-07",
+    "image": "sets/deadpool.jpg"
+  },
+  {
+    "id": "battle-of-legends-volume-two",
+    "name": "Battle of Legends, Volume Two",
+    "year": "2021",
+    "heroes": [
+      "achilles",
+      "bloody-mary",
+      "sun-wukong",
+      "yennenga"
+    ],
+    "released": "2022-01",
+    "image": "sets/battle-of-legends-volume-two.jpg"
   },
   {
     "id": "hells-kitchen",
@@ -133,28 +129,26 @@
     "image": "sets/redemption-row.jpg"
   },
   {
-    "id": "brains-and-brawn",
-    "name": "Brains and Brawn",
-    "year": "2023",
+    "id": "jurassic-park-sattler-vs-trex",
+    "name": "Jurassic Park: Sattler vs. T. Rex",
+    "year": "2021",
     "heroes": [
-      "she-hulk",
-      "spider-man",
-      "doctor-strange"
+      "dr-sattler",
+      "t-rex"
     ],
-    "released": "2023-06",
-    "image": "sets/brains-and-brawn.jpg"
+    "released": "2022-05",
+    "image": "sets/jurassic-park-sattler-vs-trex.jpg"
   },
   {
-    "id": "for-king-and-country",
-    "name": "For King and Country",
-    "year": "2023",
+    "id": "houdini-vs-the-genie",
+    "name": "Houdini vs. The Genie",
+    "year": "2022",
     "heroes": [
-      "black-widow",
-      "winter-soldier",
-      "black-panther"
+      "houdini",
+      "the-genie"
     ],
-    "released": "2023-04",
-    "image": "sets/for-king-and-country.jpg"
+    "released": "2022-12",
+    "image": "sets/houdini-vs-the-genie.jpg"
   },
   {
     "id": "teen-spirit",
@@ -169,25 +163,28 @@
     "image": "sets/teen-spirit.jpg"
   },
   {
-    "id": "houdini-vs-the-genie",
-    "name": "Houdini vs. The Genie",
-    "year": "2022",
+    "id": "for-king-and-country",
+    "name": "For King and Country",
+    "year": "2023",
     "heroes": [
-      "houdini",
-      "the-genie"
+      "black-widow",
+      "winter-soldier",
+      "black-panther"
     ],
-    "released": "2022-12",
-    "image": "sets/houdini-vs-the-genie.jpg"
+    "released": "2023-04",
+    "image": "sets/for-king-and-country.jpg"
   },
   {
-    "id": "bruce-lee",
-    "name": "Bruce Lee",
-    "year": "2022",
+    "id": "brains-and-brawn",
+    "name": "Brains and Brawn",
+    "year": "2023",
     "heroes": [
-      "bruce-lee"
+      "she-hulk",
+      "spider-man",
+      "doctor-strange"
     ],
-    "released": "2019-10",
-    "image": "sets/bruce-lee.jpg"
+    "released": "2023-06",
+    "image": "sets/brains-and-brawn.jpg"
   },
   {
     "id": "adventures-tales-to-amaze",
@@ -251,18 +248,23 @@
     "image": "sets/the-witcher-realms-fall.jpg"
   },
   {
-    "id": "deadpool",
-    "name": "Deadpool",
+    "id": "battle-of-legends-volume-three",
+    "name": "Battle of Legends, Volume Three",
+    "description": "In battle, there are no equals. Unmatched is a highly asymmetrical miniature fighting game for two or four players. Each hero is represented by a unique deck designed to evoke their style and legend. Tactical movement and no-luck combat resolution create a unique play experience that rewards expertise, but just when you've mastered one set, new heroes arrive to provide all new match-ups. Battle of Legends, Volume Three features four disparate heroes: the pirate Blackbeard, the beastly Chupacabra, the trickster Loki, and the cursed and gifted Pandora. (Blackbeard, Chupacabra, and Loki are all runners-up from a deck-design contest.) Combat is resolved quickly by comparing attack and defense cards. However, each card's unique effects and a simple but deep timing system lead to interesting decisions each time. The game includes a double-sided board with two different battlefields (one of which is Santa's Workshop, which features a new map mechanism), pre-washed miniatures for each hero, and custom life trackers. As with every Unmatched set, these heroes can face off against fighters from other sets – even the villains in Unmatched Adventures.",
     "year": "2025",
     "heroes": [
-      "deadpool"
+      "blackbeard",
+      "pandora",
+      "loki",
+      "chupacabra"
     ],
-    "released": "2021-07",
-    "image": "sets/deadpool.jpg"
+    "released": "2025-07",
+    "image": "sets/battle-of-legends-volume-three.jpg"
   },
   {
     "id": "adventures-teenage-mutant-ninja-turtles",
     "name": "Adventures: Teenage Mutant Ninja Turtles",
+    "description": "Unmatched Adventures: Teenage Mutant Ninja Turtles is the second title in the co-operative Unmatched Adventures series. Play as Leonardo, Raphael, Donatello, and Michelangelo to take down Shredder or fight off Krang. They'll be joined by a host of TMNT characters.",
     "year": "2025",
     "heroes": [
       "michelangelo",
@@ -276,6 +278,7 @@
   {
     "id": "tmnt-shredder-vs-krang",
     "name": "TMNT: Shredder vs. Krang",
+    "description": "Turn Shredder and Krang into unlikely heroes. Shredder uses waves of Foot soldiers (and his loyal sidekicks, Bebop and Rocksteady) to control the battlefield. The inscrutable Krang uses the Die of Ultimate Destruction for unpredictable results - something only an IQ of 968 could comprehend. * Requires Adventures: Teenage Mutant Ninja Turtles",
     "year": "2025",
     "heroes": [
       "krang",
@@ -287,6 +290,7 @@
   {
     "id": "muhammad-ali-vs-bruce-lee",
     "name": "Muhammad Ali vs. Bruce Lee",
+    "description": "The most epic sports showdowns in history can be played in Unmatched: Muhammad Ali vs Bruce Lee. This set brings back the in-demand Bruce Lee hero first released in 2019 and introduces the new Muhammad Ali fighter with a double-sided game board featuring two new battlefields.",
     "year": "2025",
     "heroes": [
       "muhammad-ali",
@@ -298,6 +302,7 @@
   {
     "id": "stars-and-stripes",
     "name": "Stars and Stripes",
+    "description": "Every country has its legends. Featuring three fighters from the Unmatched design contest, American heroes come to life in a new historical Unmatched set.",
     "year": "2026",
     "heroes": [
       "rosie-the-riveter",
@@ -311,6 +316,7 @@
   {
     "id": "hellboy",
     "name": "Hellboy",
+    "description": "Unmatched: Hellboy brings four characters from Mike Mignola's Hellboy comic series to this expansive game series. Featuring cover art by the Hellboy creator, Unmatched: Hellboy includes two new battlefields and can mix and match with all other Unmatched sets.",
     "year": "2026",
     "heroes": [
       "abe-sapien",
@@ -324,6 +330,7 @@
   {
     "id": "once-upon-a-time",
     "name": "Once Upon a Time",
+    "description": "Unmatched: Once Upon a Time featuring classic characters from folklore and fairy tales like the Big Bad Wolf, Mulan, Snow White, and Pinocchio, this four-character box set will be a great intro to the series both mechanically and artistically. But don’t worry, fans of Unmatched will still find fun things to sink their teeth into with this set.",
     "year": "2027",
     "heroes": [
       "big-bad-wolf",
@@ -332,6 +339,6 @@
       "snow-white"
     ],
     "released": "2027-08",
-    "image": "sets/hellboy.jpg"
+    "image": "sets/coming-soon.jpg"
   }
 ]

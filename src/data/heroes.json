@@ -15,7 +15,7 @@
       "name": null,
       "text": "When you place Alice, choose whether she starts the game BIG or SMALL. When Alice is BIG, add 2 to the value of her attack cards. When Alice is SMALL, add 1 to the value of her defense cards."
     },
-    "color": "#714d81"
+    "color": "linear-gradient(90deg, rgb(86, 144, 190) 0%, rgb(47, 79, 105) 100%)"
   },
   {
     "slug": "sinbad",
@@ -33,7 +33,7 @@
       "name": null,
       "text": "When you maneuver, you may move fighters +1 space for each VOYAGE card in your discard pile."
     },
-    "color": "#b27140"
+    "color": "linear-gradient(90deg, rgb(215, 117, 13) 0%, rgb(118, 64, 7) 100%)"
   },
   {
     "slug": "king-arthur",
@@ -51,7 +51,7 @@
       "name": null,
       "text": "When King Arthur attacks, you may BOOST that attack. Play the BOOST card, face down, along with your attack card. If your opponent cancels the effects on your attack card, the BOOST is discarded without effect."
     },
-    "color": "#b23b35"
+    "color": "linear-gradient(90deg, rgb(197, 60, 51) 0%, rgb(108, 33, 28) 100%)"
   },
   {
     "slug": "medusa",
@@ -69,234 +69,7 @@
       "name": null,
       "text": "At the start of your turn, you may deal 1 damage to an opposing fighter in Medusa's zone."
     },
-    "color": "#749965"
-  },
-  {
-    "slug": "achilles",
-    "name": "Achilles & Patroclus",
-    "setId": "battle-of-legends-volume-two",
-    "attack": "Melee",
-    "hp": 18,
-    "move": 2,
-    "sidekick": {
-      "name": "Patroclus",
-      "attack": "Melee",
-      "hp": 6
-    },
-    "ability": {
-      "name": null,
-      "text": "When Patroclus is defeated, discard 2 random cards. While Patroclus is defeated: add +2 to the value of all Achilles' attacks; if Achilles wins combat, draw 1 card."
-    },
-    "color": "#89563d"
-  },
-  {
-    "slug": "bloody-mary",
-    "name": "Bloody Mary",
-    "setId": "battle-of-legends-volume-two",
-    "attack": "Melee",
-    "hp": 16,
-    "move": 3,
-    "ability": {
-      "name": null,
-      "text": "At the start of your turn, if you have exactly 3 cards in hand, gain 1 action."
-    },
-    "color": "#854a53"
-  },
-  {
-    "slug": "sun-wukong",
-    "name": "Sun Wukong & Clones",
-    "setId": "battle-of-legends-volume-two",
-    "attack": "Melee",
-    "hp": 17,
-    "move": 2,
-    "sidekick": {
-      "name": "Clones",
-      "attack": "Melee",
-      "hp": 1
-    },
-    "ability": {
-      "name": null,
-      "text": "At the start of your turn, you may take 1 damage to summon a Clone in an empty space adjacent to Sun Wukong. Do not start with any Clones on the board."
-    },
-    "color": "#905535"
-  },
-  {
-    "slug": "yennenga",
-    "name": "Yennenga & Archers",
-    "setId": "battle-of-legends-volume-two",
-    "attack": "Range",
-    "hp": 15,
-    "move": 2,
-    "sidekick": {
-      "name": "Archers",
-      "attack": "Range",
-      "hp": 2
-    },
-    "ability": {
-      "name": null,
-      "text": "If Yennenga would take damage, you may assign any amount of that damage to one or more Archers in her zone instead (not more than their remaining health)."
-    },
-    "color": "#744f46"
-  },
-  {
-    "slug": "blackbeard",
-    "name": "Blackbeard & Seadog",
-    "setId": "battle-of-legends-volume-three",
-    "attack": "Range",
-    "hp": 13,
-    "move": 2,
-    "sidekick": {
-      "name": "Seadog",
-      "attack": "Melee",
-      "hp": 1
-    },
-    "ability": {
-      "name": "Privateer Turned Pirate",
-      "text": "Start the game with 1 doubloon in the treasury, you have the other 2.\n- At the start of your turn, you may pay 1 doubloon to gain 1 action.\n- When Blackbeard takes combat damage, pay 1 doubloon.\nBLACKBEARD'S DOUBLOONS\nDoubloons that Blackbeard doesn't have are kept in the Treasury. Blackbeard pays a doubloon to the Treasury when he takes combat damage. He may also pay a doubloon at the start of his turn to gain an extra action.\nThe effects on many of Blackbeard's cards can be ignored by paying a ransom.\nAny opponent can pay the amount of doubloons shown at the end of an effect to ignore that effect. These doubloons are taken from the Treasury and given to Blackbeard."
-    },
-    "color": "#9e845f"
-  },
-  {
-    "slug": "pandora",
-    "name": "Pandora & Kakodaemon",
-    "setId": "battle-of-legends-volume-three",
-    "attack": "Melee",
-    "hp": 14,
-    "move": 2,
-    "sidekick": {
-      "name": "Kakodaemon",
-      "attack": "Melee",
-      "hp": 1
-    },
-    "ability": {
-      "name": "Pandora'S Box",
-      "text": "At the start of your turn, open Pandora's Box (a deck of seven MISERIES): reveal the top card and resolve its effect. You may keep revealing until you choose to stop. With three or more feathers on revealed cards you must stop, and Pandora takes 1 damage for each revealed MISERY."
-    },
-    "color": "#935439"
-  },
-  {
-    "slug": "loki",
-    "name": "Loki",
-    "setId": "battle-of-legends-volume-three",
-    "attack": "Melee",
-    "hp": 16,
-    "move": 2,
-    "ability": {
-      "name": "Mischief-Monger",
-      "text": "After you play a TRICK, put that card into your opponent's hand instead of your discard pile. If an opponent discards a TRICK from their hand, return that card to your hand or the top of your deck. Add +1 to your move value for each TRICK in your opponents' hands."
-    },
-    "color": "#978353"
-  },
-  {
-    "slug": "chupacabra",
-    "name": "Chupacabra",
-    "setId": "battle-of-legends-volume-three",
-    "attack": "Melee",
-    "hp": 14,
-    "move": 3,
-    "ability": {
-      "name": "The Hunger",
-      "text": "After you attack, you may draw a card."
-    },
-    "color": "#667231"
-  },
-  {
-    "slug": "jekyll-hyde",
-    "name": "Jekyll & Hyde",
-    "setId": "cobble-fog",
-    "attack": "Melee",
-    "hp": 16,
-    "move": 2,
-    "ability": {
-      "name": null,
-      "text": "Start the game as Dr. Jekyll. At the start of your turn, you may transform into Dr. Jekyll or Mr. Hyde. While Mr. Hyde, after you maneuver, take 1 damage."
-    },
-    "color": "#5a856b"
-  },
-  {
-    "slug": "sherlock-holmes",
-    "name": "Sherlock Holmes & Dr. Watson",
-    "setId": "cobble-fog",
-    "attack": "Melee",
-    "hp": 16,
-    "move": 2,
-    "sidekick": {
-      "name": "Dr. Watson",
-      "attack": "Range",
-      "hp": 8
-    },
-    "ability": {
-      "name": null,
-      "text": "Effects on HOLMES and DR. WATSON cards cannot be canceled by an opponent. Effects on ANY cards can be canceled."
-    },
-    "color": "#a58a60"
-  },
-  {
-    "slug": "invisible-man",
-    "name": "Invisible Man",
-    "setId": "cobble-fog",
-    "attack": "Melee",
-    "hp": 15,
-    "move": 2,
-    "ability": {
-      "name": null,
-      "text": "At the start of the game, place 3 fog tokens in separate spaces in his zone. When Invisible Man is on a space with a fog token, add 1 to the value of his defense cards. He may move between two spaces with fog tokens as if they were adjacent."
-    },
-    "color": "#5f7d92"
-  },
-  {
-    "slug": "dracula",
-    "name": "Dracula & The Sisters",
-    "setId": "cobble-fog",
-    "attack": "Melee",
-    "hp": 13,
-    "move": 2,
-    "sidekick": {
-      "name": "The Sisters",
-      "attack": "Melee",
-      "hp": 1
-    },
-    "ability": {
-      "name": null,
-      "text": "At the start of your turn, you may deal 1 damage to a fighter adjacent to Dracula. If you do, draw a card."
-    },
-    "color": "#94453f"
-  },
-  {
-    "slug": "little-red-riding-hood",
-    "name": "Little Red & Huntsman",
-    "setId": "little-red-riding-hood-vs-beowulf",
-    "attack": "Melee",
-    "hp": 14,
-    "move": 2,
-    "sidekick": {
-      "name": "Huntsman",
-      "attack": "Range",
-      "hp": 9
-    },
-    "ability": {
-      "name": null,
-      "text": "Resolve an effect on a card you play if the symbol next to the effect matches the item in your basket. At the start of the game, place LITTLE RED's BASKET in your discard pile."
-    },
-    "color": "#b26333"
-  },
-  {
-    "slug": "beowulf",
-    "name": "Beowulf & Wiglaf",
-    "setId": "little-red-riding-hood-vs-beowulf",
-    "attack": "Melee",
-    "hp": 17,
-    "move": 2,
-    "sidekick": {
-      "name": "Wiglaf",
-      "attack": "Melee",
-      "hp": 9
-    },
-    "ability": {
-      "name": null,
-      "text": "Beowulf starts with 1 Rage. When Beowulf is dealt damage, he gains 1 Rage. Beowulf has a maximum of 3 Rage."
-    },
-    "color": "#844c2a"
+    "color": "linear-gradient(90deg, rgb(79, 150, 49) 0%, rgb(43, 83, 27) 100%)"
   },
   {
     "slug": "bigfoot",
@@ -314,7 +87,7 @@
       "name": null,
       "text": "At the end of your turn, if there are no opposing fighters in Bigfoot's zone, you may draw 1 card."
     },
-    "color": "#724538"
+    "color": "linear-gradient(90deg, rgb(142, 95, 41) 0%, rgb(78, 52, 23) 100%)"
   },
   {
     "slug": "robin-hood",
@@ -332,38 +105,20 @@
       "name": null,
       "text": "After you attack, you may move your attacking fighter up to 2 spaces."
     },
-    "color": "#934b42"
+    "color": "linear-gradient(90deg, rgb(25, 91, 63) 0%, rgb(14, 50, 35) 100%)"
   },
   {
-    "slug": "dr-sattler",
-    "name": "Dr. Sattler & Dr. Malcolm",
-    "setId": "jurassic-park-sattler-vs-trex",
+    "slug": "bruce-lee",
+    "name": "Bruce Lee",
+    "setId": "bruce-lee",
     "attack": "Melee",
-    "hp": 13,
-    "move": 2,
-    "sidekick": {
-      "name": "Dr. Malcolm",
-      "attack": "Melee",
-      "hp": 7
-    },
+    "hp": 14,
+    "move": 3,
     "ability": {
       "name": null,
-      "text": "After Dr. Sattler or Dr. Malcolm move, place an insight token in their new space. You have 5 insight tokens. Your cards interact with them; removed tokens return to your supply."
+      "text": "At the end of your turn, you may move Bruce Lee 1 space."
     },
-    "color": "#a77a6e"
-  },
-  {
-    "slug": "t-rex",
-    "name": "T. Rex",
-    "setId": "jurassic-park-sattler-vs-trex",
-    "attack": "Melee",
-    "hp": 27,
-    "move": 1,
-    "ability": {
-      "name": null,
-      "text": "T-Rex is a large fighter (she can attack up to 2 spaces away, even over other fighters). At the end of your turn, draw a card. Large fighters ignore one-way arrows on maps and cannot use secret passages."
-    },
-    "color": "#824c3f"
+    "color": "linear-gradient(90deg, rgb(235, 181, 20) 0%, rgb(129, 100, 11) 100%)"
   },
   {
     "slug": "ingen",
@@ -381,20 +136,82 @@
       "name": null,
       "text": "At the start of your turn, you may place a trap. Whenever one of your traps is returned to the box, draw a card. Muldoon starts with 8 traps."
     },
-    "color": "#b26c3c"
+    "color": "linear-gradient(90deg, rgb(210, 69, 15) 0%, rgb(116, 38, 8) 100%)"
   },
   {
     "slug": "raptors",
     "name": "Raptors",
     "setId": "jurassic-park-ingen-vs-raptors",
     "attack": "Melee",
-    "hp": 7,
+    "hp": 21,
     "move": 3,
     "ability": {
       "name": null,
       "text": "Raptors add 1 to the value of their attack cards for each of your other Raptors adjacent to the defender."
     },
-    "color": "#939b48"
+    "color": "linear-gradient(90deg, rgb(174, 197, 94) 0%, rgb(96, 108, 52) 100%)"
+  },
+  {
+    "slug": "jekyll-hyde",
+    "name": "Jekyll & Hyde",
+    "setId": "cobble-fog",
+    "attack": "Melee",
+    "hp": 16,
+    "move": 2,
+    "ability": {
+      "name": null,
+      "text": "Start the game as Dr. Jekyll. At the start of your turn, you may transform into Dr. Jekyll or Mr. Hyde. While Mr. Hyde, after you maneuver, take 1 damage."
+    },
+    "color": "linear-gradient(90deg, rgb(132, 202, 127) 0%, rgb(73, 111, 70) 100%)"
+  },
+  {
+    "slug": "sherlock-holmes",
+    "name": "Sherlock Holmes & Dr. Watson",
+    "setId": "cobble-fog",
+    "attack": "Melee",
+    "hp": 16,
+    "move": 2,
+    "sidekick": {
+      "name": "Dr. Watson",
+      "attack": "Range",
+      "hp": 8
+    },
+    "ability": {
+      "name": null,
+      "text": "Effects on HOLMES and DR. WATSON cards cannot be canceled by an opponent. Effects on ANY cards can be canceled."
+    },
+    "color": "linear-gradient(90deg, rgb(184, 155, 59) 0%, rgb(101, 85, 32) 100%)"
+  },
+  {
+    "slug": "invisible-man",
+    "name": "Invisible Man",
+    "setId": "cobble-fog",
+    "attack": "Melee",
+    "hp": 15,
+    "move": 2,
+    "ability": {
+      "name": null,
+      "text": "At the start of the game, place 3 fog tokens in separate spaces in his zone. When Invisible Man is on a space with a fog token, add 1 to the value of his defense cards. He may move between two spaces with fog tokens as if they were adjacent."
+    },
+    "color": "linear-gradient(90deg, rgb(129, 189, 213) 0%, rgb(71, 104, 117) 100%)"
+  },
+  {
+    "slug": "dracula",
+    "name": "Dracula & The Sisters",
+    "setId": "cobble-fog",
+    "attack": "Melee",
+    "hp": 13,
+    "move": 2,
+    "sidekick": {
+      "name": "The Sisters",
+      "attack": "Melee",
+      "hp": 1
+    },
+    "ability": {
+      "name": null,
+      "text": "At the start of your turn, you may deal 1 damage to a fighter adjacent to Dracula. If you do, draw a card."
+    },
+    "color": "linear-gradient(90deg, rgb(75, 71, 69) 0%, rgb(41, 39, 38) 100%)"
   },
   {
     "slug": "angel",
@@ -412,7 +229,7 @@
       "name": null,
       "text": "After Angel or Faith attacks, if you lost the combat, draw 1 card."
     },
-    "color": "#723f48"
+    "color": "linear-gradient(90deg, rgb(120, 61, 114) 0%, rgb(66, 34, 63) 100%)"
   },
   {
     "slug": "willow",
@@ -430,7 +247,7 @@
       "name": null,
       "text": "When Willow or Tara is dealt damage, Willow becomes Dark Willow. At the end of your turn, if Dark Willow is adjacent to Tara, she becomes Willow."
     },
-    "color": "#b16c51"
+    "color": "linear-gradient(90deg, rgb(51, 162, 151) 0%, rgb(28, 89, 83) 100%)"
   },
   {
     "slug": "buffy",
@@ -448,7 +265,7 @@
       "name": null,
       "text": "Buffy may move through spaces containing opposing fighters (including when she is moved by effects)."
     },
-    "color": "#b2745d"
+    "color": "linear-gradient(90deg, rgb(222, 197, 5) 0%, rgb(122, 108, 3) 100%)"
   },
   {
     "slug": "spike",
@@ -466,7 +283,123 @@
       "name": null,
       "text": "At the start of your turn, you may place a Shadow token in any space adjacent to Spike or Drusilla."
     },
-    "color": "#a15f55"
+    "color": "linear-gradient(90deg, rgb(202, 53, 81) 0%, rgb(111, 29, 45) 100%)"
+  },
+  {
+    "slug": "little-red-riding-hood",
+    "name": "Little Red & Huntsman",
+    "setId": "little-red-riding-hood-vs-beowulf",
+    "attack": "Melee",
+    "hp": 14,
+    "move": 2,
+    "sidekick": {
+      "name": "Huntsman",
+      "attack": "Range",
+      "hp": 9
+    },
+    "ability": {
+      "name": null,
+      "text": "Resolve an effect on a card you play if the symbol next to the effect matches the item in your basket. At the start of the game, place LITTLE RED's BASKET in your discard pile."
+    },
+    "color": "linear-gradient(90deg, rgb(152, 47, 47) 0%, rgb(84, 26, 26) 100%)"
+  },
+  {
+    "slug": "beowulf",
+    "name": "Beowulf & Wiglaf",
+    "setId": "little-red-riding-hood-vs-beowulf",
+    "attack": "Melee",
+    "hp": 17,
+    "move": 2,
+    "sidekick": {
+      "name": "Wiglaf",
+      "attack": "Melee",
+      "hp": 9
+    },
+    "ability": {
+      "name": null,
+      "text": "Beowulf starts with 1 Rage. When Beowulf is dealt damage, he gains 1 Rage. Beowulf has a maximum of 3 Rage."
+    },
+    "color": "linear-gradient(90deg, rgb(59, 96, 92) 0%, rgb(32, 53, 51) 100%)"
+  },
+  {
+    "slug": "deadpool",
+    "name": "Deadpool",
+    "setId": "deadpool",
+    "attack": "Melee",
+    "hp": 10,
+    "move": 2,
+    "ability": {
+      "name": null,
+      "text": "After you attack, Deadpool recovers 1 health. Also, if your opponent's real name is Logan, all your attacks are +5."
+    },
+    "color": "linear-gradient(90deg, rgb(185, 36, 27) 0%, rgb(102, 20, 15) 100%)"
+  },
+  {
+    "slug": "achilles",
+    "name": "Achilles & Patroclus",
+    "setId": "battle-of-legends-volume-two",
+    "attack": "Melee",
+    "hp": 18,
+    "move": 2,
+    "sidekick": {
+      "name": "Patroclus",
+      "attack": "Melee",
+      "hp": 6
+    },
+    "ability": {
+      "name": null,
+      "text": "When Patroclus is defeated, discard 2 random cards. While Patroclus is defeated: add +2 to the value of all Achilles' attacks; if Achilles wins combat, draw 1 card."
+    },
+    "color": "linear-gradient(90deg, rgb(165, 83, 49) 0%, rgb(91, 46, 27) 100%)"
+  },
+  {
+    "slug": "bloody-mary",
+    "name": "Bloody Mary",
+    "setId": "battle-of-legends-volume-two",
+    "attack": "Melee",
+    "hp": 16,
+    "move": 3,
+    "ability": {
+      "name": null,
+      "text": "At the start of your turn, if you have exactly 3 cards in hand, gain 1 action."
+    },
+    "color": "linear-gradient(90deg, rgb(128, 136, 145) 0%, rgb(70, 75, 80) 100%)"
+  },
+  {
+    "slug": "sun-wukong",
+    "name": "Sun Wukong & Clones",
+    "setId": "battle-of-legends-volume-two",
+    "attack": "Melee",
+    "hp": 17,
+    "move": 2,
+    "sidekick": {
+      "name": "Clones",
+      "attack": "Melee",
+      "hp": 1
+    },
+    "ability": {
+      "name": null,
+      "text": "At the start of your turn, you may take 1 damage to summon a Clone in an empty space adjacent to Sun Wukong. Do not start with any Clones on the board."
+    },
+    "color": "linear-gradient(90deg, rgb(227, 195, 25) 0%, rgb(125, 107, 14) 100%)"
+  },
+  {
+    "slug": "yennenga",
+    "name": "Yennenga & Archers",
+    "setId": "battle-of-legends-volume-two",
+    "attack": "Range",
+    "hp": 15,
+    "move": 2,
+    "sidekick": {
+      "name": "Archers",
+      "attack": "Range",
+      "hp": 2
+    },
+    "ability": {
+      "name": null,
+      "text": "If Yennenga would take damage, you may assign any amount of that damage to one or more Archers in her zone instead (not more than their remaining health)."
+    },
+    "color": "linear-gradient(90deg, rgb(16, 82, 146) 0%, rgb(9, 45, 80) 100%)"
   },
   {
     "slug": "bullseye",
@@ -479,7 +412,7 @@
       "name": null,
       "text": "Bullseye can attack from up to 5 spaces away (ignoring zones)."
     },
-    "color": "#aa4a34"
+    "color": "linear-gradient(90deg, rgb(79, 137, 198) 0%, rgb(43, 75, 109) 100%)"
   },
   {
     "slug": "daredevil",
@@ -492,7 +425,7 @@
       "name": null,
       "text": "DURING COMBAT: If you have 2 or fewer cards in your hand, you may BLIND BOOST your attack or defense."
     },
-    "color": "#8c3f26"
+    "color": "linear-gradient(90deg, rgb(219, 59, 39) 0%, rgb(120, 32, 21) 100%)"
   },
   {
     "slug": "elektra",
@@ -510,7 +443,7 @@
       "name": null,
       "text": "The first time Elektra would be defeated, remove her and all Hand from the board. She is not defeated. At the start of your next turn, Resurrect her. When Elektra Resurrects: flip your health dial and shuffle your discard pile into your deck."
     },
-    "color": "#b05740"
+    "color": "linear-gradient(90deg, rgb(14, 14, 12) 0%, rgb(8, 8, 7) 100%)"
   },
   {
     "slug": "ghost-rider",
@@ -523,7 +456,7 @@
       "name": null,
       "text": "Ghost Rider starts the game with 5 Hellfire. When you maneuver you may spend 1 Hellfire. If you do, increase his move value to 4 and he may move through opposing fighters, dealing 1 damage to each one he moved through."
     },
-    "color": "#b2562c"
+    "color": "linear-gradient(90deg, rgb(227, 108, 14) 0%, rgb(125, 59, 8) 100%)"
   },
   {
     "slug": "luke-cage",
@@ -541,7 +474,7 @@
       "name": null,
       "text": "Luke Cage takes 2 less combat damage from attacks."
     },
-    "color": "#b28b2e"
+    "color": "linear-gradient(90deg, rgb(232, 192, 20) 0%, rgb(128, 106, 11) 100%)"
   },
   {
     "slug": "moon-knight",
@@ -554,144 +487,38 @@
       "name": null,
       "text": "Moon Knight: at the start of your turn, move up to 2 spaces. Khonshu: adds +2 to his attack cards and takes no damage except combat damage. Mr. Knight: adds +1 to all his defense values. At the end of your turn, change to your next identity."
     },
-    "color": "#b25d2c"
+    "color": "linear-gradient(90deg, rgb(153, 177, 177) 0%, rgb(84, 97, 97) 100%)"
   },
   {
-    "slug": "she-hulk",
-    "name": "She-Hulk",
-    "setId": "brains-and-brawn",
-    "attack": "Melee",
-    "hp": 20,
-    "move": 2,
-    "ability": {
-      "name": "Just Throw Something",
-      "text": "At the start of your turn, you may discard a card to deal damage equal to its BOOST value to a fighter in your zone."
-    },
-    "color": "#b15697"
-  },
-  {
-    "slug": "spider-man",
-    "name": "Spider-Man",
-    "setId": "brains-and-brawn",
-    "attack": "Melee",
-    "hp": 15,
-    "move": 3,
-    "ability": {
-      "name": "Spidey-Sense",
-      "text": "When an opponent attacks Spider-Man, before you play a defense card, they must tell you the printed value of their card."
-    },
-    "color": "#ab2a34"
-  },
-  {
-    "slug": "doctor-strange",
-    "name": "Doctor Strange & Wong",
-    "setId": "brains-and-brawn",
-    "attack": "Range",
-    "hp": 14,
-    "move": 2,
-    "sidekick": {
-      "name": "Wong",
-      "attack": "Range",
-      "hp": 6
-    },
-    "ability": {
-      "name": "Dark Pact",
-      "text": "After each combat, if Doctor Strange played a card, you may deal 1 damage to him. If you do, put that card on the bottom of your deck and draw 1 card."
-    },
-    "color": "#534181"
-  },
-  {
-    "slug": "black-widow",
-    "name": "Black Widow & Maria Hill",
-    "setId": "for-king-and-country",
-    "attack": "Range",
-    "hp": 13,
-    "move": 2,
-    "sidekick": {
-      "name": "Maria Hill",
-      "attack": "Range",
-      "hp": 6
-    },
-    "ability": {
-      "name": "Mission Ready",
-      "text": "Before drawing your starting hand, add THE MOSCOW PROTOCOL card to your hand. Then shuffle your deck and draw 5 cards (6 in total)."
-    },
-    "color": "#54807c"
-  },
-  {
-    "slug": "winter-soldier",
-    "name": "Winter Soldier",
-    "setId": "for-king-and-country",
-    "attack": "Range",
-    "hp": 15,
-    "move": 2,
-    "ability": {
-      "name": "Brainwashed",
-      "text": "Effects on Winter Soldier's cards cannot be canceled."
-    },
-    "color": "#486a72"
-  },
-  {
-    "slug": "black-panther",
-    "name": "Black Panther & Shuri",
-    "setId": "for-king-and-country",
-    "attack": "Melee",
-    "hp": 14,
-    "move": 2,
-    "sidekick": {
-      "name": "Shuri",
-      "attack": "Range",
-      "hp": 6
-    },
-    "ability": {
-      "name": "Vibranium Suit",
-      "text": "Whenever you BOOST, draw 1 card. Cards stored in your VIBRANIUM SUIT can only be used to BOOST."
-    },
-    "color": "#785c8d"
-  },
-  {
-    "slug": "cloak-dagger",
-    "name": "Cloak & Dagger",
-    "setId": "teen-spirit",
-    "attack": "Melee",
-    "hp": 8,
-    "move": 2,
-    "ability": {
-      "name": "Umbra",
-      "text": "After you attack, if Cloak dealt at least 2 combat damage, your opponent discards 1 card. REFRACTION After you attack, if Dagger dealt at least 2 combat damage, gain 1 action."
-    },
-    "color": "#265e7e"
-  },
-  {
-    "slug": "squirrel-girl",
-    "name": "Squirrel Girl & Squirrel",
-    "setId": "teen-spirit",
+    "slug": "dr-sattler",
+    "name": "Dr. Sattler & Dr. Malcolm",
+    "setId": "jurassic-park-sattler-vs-trex",
     "attack": "Melee",
     "hp": 13,
     "move": 2,
     "sidekick": {
-      "name": "Squirrel",
+      "name": "Dr. Malcolm",
       "attack": "Melee",
-      "hp": 1
+      "hp": 7
     },
     "ability": {
-      "name": "Go Nuts!",
-      "text": "At the start of your turn, summon a squirrel in a space adjacent to Squirrel Girl. Squirrels are small fighters. Do not start with any squirrels on the board."
+      "name": null,
+      "text": "After Dr. Sattler or Dr. Malcolm move, place an insight token in their new space. You have 5 insight tokens. Your cards interact with them; removed tokens return to your supply."
     },
-    "color": "#b26446"
+    "color": "linear-gradient(90deg, rgb(228, 110, 93) 0%, rgb(125, 61, 51) 100%)"
   },
   {
-    "slug": "ms-marvel",
-    "name": "Ms. Marvel",
-    "setId": "teen-spirit",
+    "slug": "t-rex",
+    "name": "T. Rex",
+    "setId": "jurassic-park-sattler-vs-trex",
     "attack": "Melee",
-    "hp": 14,
-    "move": 2,
+    "hp": 27,
+    "move": 1,
     "ability": {
-      "name": "Stretchy",
-      "text": "At the start of your turn, you may move Ms. Marvel 1 space. Ms. Marvel can attack from up to 2 spaces away (ignoring zones)."
+      "name": null,
+      "text": "T-Rex is a large fighter (she can attack up to 2 spaces away, even over other fighters). At the end of your turn, draw a card. Large fighters ignore one-way arrows on maps and cannot use secret passages."
     },
-    "color": "#1c5672"
+    "color": "linear-gradient(90deg, rgb(82, 67, 116) 0%, rgb(45, 37, 64) 100%)"
   },
   {
     "slug": "houdini",
@@ -709,7 +536,7 @@
       "name": "Escape Artist",
       "text": "When you take the maneuver action and BOOST, you may place Houdini in any space instead of moving. (Bess moves as normal.)"
     },
-    "color": "#b28e55"
+    "color": "linear-gradient(90deg, rgb(73, 89, 63) 0%, rgb(40, 49, 35) 100%)"
   },
   {
     "slug": "the-genie",
@@ -722,20 +549,144 @@
       "name": "Infinite Power",
       "text": "At the start of your turn, you may discard 1 card to gain 1 action."
     },
-    "color": "#b2602c"
+    "color": "linear-gradient(90deg, rgb(162, 101, 165) 0%, rgb(89, 56, 91) 100%)"
   },
   {
-    "slug": "bruce-lee",
-    "name": "Bruce Lee",
-    "setId": "bruce-lee",
+    "slug": "cloak-dagger",
+    "name": "Cloak & Dagger",
+    "setId": "teen-spirit",
+    "attack": "Melee",
+    "hp": 16,
+    "move": 2,
+    "ability": {
+      "name": "Umbra",
+      "text": "After you attack, if Cloak dealt at least 2 combat damage, your opponent discards 1 card. REFRACTION After you attack, if Dagger dealt at least 2 combat damage, gain 1 action."
+    },
+    "color": "linear-gradient(90deg, rgb(68, 126, 186) 0%, rgb(37, 69, 102) 100%)"
+  },
+  {
+    "slug": "squirrel-girl",
+    "name": "Squirrel Girl & Squirrel",
+    "setId": "teen-spirit",
+    "attack": "Melee",
+    "hp": 13,
+    "move": 2,
+    "sidekick": {
+      "name": "Squirrel",
+      "attack": "Melee",
+      "hp": 1
+    },
+    "ability": {
+      "name": "Go Nuts!",
+      "text": "At the start of your turn, summon a squirrel in a space adjacent to Squirrel Girl. Squirrels are small fighters. Do not start with any squirrels on the board."
+    },
+    "color": "linear-gradient(90deg, rgb(249, 122, 12) 0%, rgb(137, 67, 7) 100%)"
+  },
+  {
+    "slug": "ms-marvel",
+    "name": "Ms. Marvel",
+    "setId": "teen-spirit",
     "attack": "Melee",
     "hp": 14,
+    "move": 2,
+    "ability": {
+      "name": "Stretchy",
+      "text": "At the start of your turn, you may move Ms. Marvel 1 space. Ms. Marvel can attack from up to 2 spaces away (ignoring zones)."
+    },
+    "color": "linear-gradient(90deg, rgb(208, 194, 3) 0%, rgb(114, 107, 2) 100%)"
+  },
+  {
+    "slug": "black-widow",
+    "name": "Black Widow & Maria Hill",
+    "setId": "for-king-and-country",
+    "attack": "Range",
+    "hp": 13,
+    "move": 2,
+    "sidekick": {
+      "name": "Maria Hill",
+      "attack": "Range",
+      "hp": 6
+    },
+    "ability": {
+      "name": "Mission Ready",
+      "text": "Before drawing your starting hand, add THE MOSCOW PROTOCOL card to your hand. Then shuffle your deck and draw 5 cards (6 in total)."
+    },
+    "color": "linear-gradient(90deg, rgb(170, 25, 28) 0%, rgb(94, 14, 15) 100%)"
+  },
+  {
+    "slug": "winter-soldier",
+    "name": "Winter Soldier",
+    "setId": "for-king-and-country",
+    "attack": "Range",
+    "hp": 15,
+    "move": 2,
+    "ability": {
+      "name": "Brainwashed",
+      "text": "Effects on Winter Soldier's cards cannot be canceled."
+    },
+    "color": "linear-gradient(90deg, rgb(106, 131, 162) 0%, rgb(58, 72, 89) 100%)"
+  },
+  {
+    "slug": "black-panther",
+    "name": "Black Panther & Shuri",
+    "setId": "for-king-and-country",
+    "attack": "Melee",
+    "hp": 14,
+    "move": 2,
+    "sidekick": {
+      "name": "Shuri",
+      "attack": "Range",
+      "hp": 6
+    },
+    "ability": {
+      "name": "Vibranium Suit",
+      "text": "Whenever you BOOST, draw 1 card. Cards stored in your VIBRANIUM SUIT can only be used to BOOST."
+    },
+    "color": "linear-gradient(90deg, rgb(95, 54, 128) 0%, rgb(52, 30, 70) 100%)"
+  },
+  {
+    "slug": "she-hulk",
+    "name": "She-Hulk",
+    "setId": "brains-and-brawn",
+    "attack": "Melee",
+    "hp": 20,
+    "move": 2,
+    "ability": {
+      "name": "Just Throw Something",
+      "text": "At the start of your turn, you may discard a card to deal damage equal to its BOOST value to a fighter in your zone."
+    },
+    "color": "linear-gradient(90deg, rgb(120, 182, 70) 0%, rgb(66, 100, 39) 100%)"
+  },
+  {
+    "slug": "spider-man",
+    "name": "Spider-Man",
+    "setId": "brains-and-brawn",
+    "attack": "Melee",
+    "hp": 15,
     "move": 3,
     "ability": {
-      "name": null,
-      "text": "At the end of your turn, you may move Bruce Lee 1 space."
+      "name": "Spidey-Sense",
+      "text": "When an opponent attacks Spider-Man, before you play a defense card, they must tell you the printed value of their card."
     },
-    "color": "#b2592c"
+    "color": "linear-gradient(90deg, rgb(207, 52, 24) 0%, rgb(114, 29, 13) 100%)"
+  },
+  {
+    "slug": "doctor-strange",
+    "name": "Doctor Strange & Wong",
+    "setId": "brains-and-brawn",
+    "attack": "Range",
+    "hp": 14,
+    "move": 2,
+    "sidekick": {
+      "name": "Wong",
+      "attack": "Range",
+      "hp": 6
+    },
+    "ability": {
+      "name": "Dark Pact",
+      "text": "After each combat, if Doctor Strange played a card, you may deal 1 damage to him. If you do, put that card on the bottom of your deck and draw 1 card."
+    },
+    "color": "linear-gradient(90deg, rgb(54, 131, 175) 0%, rgb(30, 72, 96) 100%)"
   },
   {
     "slug": "nikola-tesla",
@@ -810,7 +761,7 @@
       "name": "Attack Of Opportunity",
       "text": "When an opposing hero leaves Tomoe Gozen's zone, deal 1 damage to that hero."
     },
-    "color": "#3f6a72"
+    "color": "linear-gradient(90deg, rgb(128, 186, 155) 0%, rgb(70, 102, 85) 100%)"
   },
   {
     "slug": "oda-nobunaga",
@@ -828,7 +779,7 @@
       "name": "Master Strategist",
       "text": "Other friendly fighters in Oda Nobunaga's zone add +1 to the value of their played combat cards. (Oda Nobunaga does not benefit from this ability.)"
     },
-    "color": "#394e72"
+    "color": "linear-gradient(90deg, rgb(175, 153, 110) 0%, rgb(96, 84, 61) 100%)"
   },
   {
     "slug": "shakespeare",
@@ -846,7 +797,7 @@
       "name": "Iambic Pentameter",
       "text": "After you attack or defend, add your card to your line. When your line has 10 or more syllables, discard your line. If there are exactly 10 syllables, resolve the completion effect on the last card."
     },
-    "color": "#b29a64"
+    "color": "linear-gradient(90deg, rgb(194, 182, 156) 0%, rgb(107, 100, 86) 100%)"
   },
   {
     "slug": "titania",
@@ -864,20 +815,20 @@
       "name": "Fairy Magic",
       "text": "If you do not have a face-up glamour at the start of your turn, flip the top card of your glamour deck face-up. Its effect is ongoing while it remains face-up."
     },
-    "color": "#854054"
+    "color": "linear-gradient(90deg, rgb(71, 62, 118) 0%, rgb(39, 34, 65) 100%)"
   },
   {
     "slug": "the-wayward-sisters",
     "name": "The Wayward Sisters",
     "setId": "slings-and-arrows",
     "attack": "Melee",
-    "hp": 6,
+    "hp": 18,
     "move": 2,
     "ability": {
       "name": "Bubbling Brew",
       "text": "Your cards go into your cauldron instead of your discard pile. After you attack, you may cast one spell that you have the ingredients for. If you do, discard all the cards in your cauldron."
     },
-    "color": "#91b234"
+    "color": "linear-gradient(90deg, rgb(140, 197, 83) 0%, rgb(77, 108, 46) 100%)"
   },
   {
     "slug": "hamlet",
@@ -895,7 +846,7 @@
       "name": "The Question",
       "text": "At the start of your turn, choose TO BE or NOT TO BE. If you choose NOT TO BE, deal 2 damage to one of your fighters. TO BE: when you maneuver, draw 1 additional card. NOT TO BE: add +2 to the value of Hamlet's attacks."
     },
-    "color": "#853c6f"
+    "color": "linear-gradient(90deg, rgb(193, 38, 49) 0%, rgb(106, 21, 27) 100%)"
   },
   {
     "slug": "geralt-of-rivia",
@@ -913,7 +864,7 @@
       "name": "Always Prepared",
       "text": "At the start of the game, choose your gear. Select a POTION, ARMOR, and SWORD, and shuffle 2 copies of each into your deck."
     },
-    "color": "#875849"
+    "color": "linear-gradient(90deg, rgb(187, 198, 201) 0%, rgb(103, 109, 111) 100%)"
   },
   {
     "slug": "ancient-leshen",
@@ -931,7 +882,7 @@
       "name": "Heart Of The Forest",
       "text": "Add +3 to the value of the Leshen's attacks if it already attacked this turn. Your Wolves have a move value of 3."
     },
-    "color": "#69723b"
+    "color": "linear-gradient(90deg, rgb(72, 81, 37) 0%, rgb(40, 45, 20) 100%)"
   },
   {
     "slug": "ciri",
@@ -949,7 +900,7 @@
       "name": "Uncontainable Power",
       "text": "Effects on Ciri's cards cannot be canceled."
     },
-    "color": "#5f938a"
+    "color": "linear-gradient(90deg, rgb(87, 157, 159) 0%, rgb(48, 86, 87) 100%)"
   },
   {
     "slug": "eredin",
@@ -967,7 +918,7 @@
       "name": "King Of The Wild Hunt",
       "text": "While all of your Red Riders are defeated, Eredin is ENRAGED. If Eredin is ENRAGED, add +1 to the value of your combat cards, and your move value is 3."
     },
-    "color": "#723f49"
+    "color": "linear-gradient(90deg, rgb(73, 71, 71) 0%, rgb(40, 39, 39) 100%)"
   },
   {
     "slug": "yennefer-triss",
@@ -985,7 +936,7 @@
       "name": null,
       "text": "At the beginning of the game, choose Yennefer or Triss to be your hero. SORCERESS OF VENGERBERG: IMMEDIATELY: if Yennefer is attacking, you may BOOST her attack (this effect cannot be canceled). MERIGOLD THE FEARLESS: after Triss plays a scheme, deal 2 damage to a fighter adjacent to Triss."
     },
-    "color": "#45718a"
+    "color": "linear-gradient(90deg, rgb(222, 162, 32) 0%, rgb(122, 89, 18) 100%)"
   },
   {
     "slug": "philippa",
@@ -1003,20 +954,69 @@
       "name": "Two Steps Ahead",
       "text": "At the end of your turn, you may draw until you have a hand of 4 cards."
     },
-    "color": "#9f645e"
+    "color": "linear-gradient(90deg, rgb(199, 77, 60) 0%, rgb(109, 42, 33) 100%)"
+  },
+    {
+    "slug": "blackbeard",
+    "name": "Blackbeard & Seadog",
+    "setId": "battle-of-legends-volume-three",
+    "attack": "Range",
+    "hp": 13,
+    "move": 2,
+    "sidekick": {
+      "name": "Seadog",
+      "attack": "Melee",
+      "hp": 1
+    },
+    "ability": {
+      "name": "Privateer Turned Pirate",
+      "text": "Start the game with 1 doubloon in the treasury, you have the other 2.\n- At the start of your turn, you may pay 1 doubloon to gain 1 action.\n- When Blackbeard takes combat damage, pay 1 doubloon.\nBLACKBEARD'S DOUBLOONS\nDoubloons that Blackbeard doesn't have are kept in the Treasury. Blackbeard pays a doubloon to the Treasury when he takes combat damage. He may also pay a doubloon at the start of his turn to gain an extra action.\nThe effects on many of Blackbeard's cards can be ignored by paying a ransom.\nAny opponent can pay the amount of doubloons shown at the end of an effect to ignore that effect. These doubloons are taken from the Treasury and given to Blackbeard."
+    },
+    "color": "linear-gradient(90deg, rgb(47, 77, 84) 0%, rgb(26, 42, 46) 100%)"
   },
   {
-    "slug": "deadpool",
-    "name": "Deadpool",
-    "setId": "deadpool",
+    "slug": "pandora",
+    "name": "Pandora & Kakodaemon",
+    "setId": "battle-of-legends-volume-three",
     "attack": "Melee",
-    "hp": 10,
+    "hp": 14,
+    "move": 2,
+    "sidekick": {
+      "name": "Kakodaemon",
+      "attack": "Melee",
+      "hp": 1
+    },
+    "ability": {
+      "name": "Pandora'S Box",
+      "text": "At the start of your turn, open Pandora's Box (a deck of seven MISERIES): reveal the top card and resolve its effect. You may keep revealing until you choose to stop. With three or more feathers on revealed cards you must stop, and Pandora takes 1 damage for each revealed MISERY."
+    },
+    "color": "linear-gradient(90deg, rgb(147, 65, 45) 0%, rgb(81, 36, 25) 100%)"
+  },
+  {
+    "slug": "loki",
+    "name": "Loki",
+    "setId": "battle-of-legends-volume-three",
+    "attack": "Melee",
+    "hp": 16,
     "move": 2,
     "ability": {
-      "name": null,
-      "text": "After you attack, Deadpool recovers 1 health. Also, if your opponent's real name is Logan, all your attacks are +5."
+      "name": "Mischief-Monger",
+      "text": "After you play a TRICK, put that card into your opponent's hand instead of your discard pile. If an opponent discards a TRICK from their hand, return that card to your hand or the top of your deck. Add +1 to your move value for each TRICK in your opponents' hands."
     },
-    "color": "#982d30"
+    "color": "linear-gradient(90deg, rgb(65, 84, 51) 0%, rgb(36, 46, 28) 100%)"
+  },
+  {
+    "slug": "chupacabra",
+    "name": "Chupacabra",
+    "setId": "battle-of-legends-volume-three",
+    "attack": "Melee",
+    "hp": 14,
+    "move": 3,
+    "ability": {
+      "name": "The Hunger",
+      "text": "After you attack, you may draw a card."
+    },
+    "color": "linear-gradient(90deg, rgb(98, 66, 79) 0%, rgb(54, 36, 43) 100%)"
   },
   {
     "slug": "michelangelo",
@@ -1034,7 +1034,7 @@
       "name": "Pizza Party",
       "text": "After you attack or scheme, draw 1 card. Your starting and maximum hand size is 3."
     },
-    "color": "#b2772c"
+    "color": "linear-gradient(90deg, rgb(232, 119, 20) 0%, rgb(128, 65, 11) 100%)"
   },
   {
     "slug": "raphael",
@@ -1052,7 +1052,7 @@
       "name": "Anger Issues",
       "text": "On each of your turns, the first time you lose combat, gain 1 action."
     },
-    "color": "#9f3327"
+    "color": "linear-gradient(90deg, rgb(221, 62, 35) 0%, rgb(122, 34, 19) 100%)"
   },
   {
     "slug": "donatello",
@@ -1070,7 +1070,7 @@
       "name": "Inventive",
       "text": "When you maneuver, you may draw 2 cards instead of 1. If you do, put a card in your hand on the bottom of your deck. After you play an invention, tuck it under this card. For the rest of the game, its invention bonus applies."
     },
-    "color": "#6a45aa"
+    "color": "linear-gradient(90deg, rgb(104, 48, 90) 0%, rgb(57, 26, 50) 100%)"
   },
   {
     "slug": "leonardo",
@@ -1088,7 +1088,7 @@
       "name": "Team Tactics",
       "text": "At the start of your turn, move any fighter up to 1 space."
     },
-    "color": "#3b81b1"
+    "color": "linear-gradient(90deg, rgb(15, 77, 139) 0%, rgb(8, 42, 76) 100%)"
   },
   {
     "slug": "krang",
@@ -1101,7 +1101,7 @@
       "name": "Dooooom!",
       "text": "Krang has 3 doomsday machines. Start with one machine active. After you roll the Dice of Ultimate Destruction, you can deactivate an active machine to reroll the die. Add +1 to your move value for each active machine."
     },
-    "color": "#b2894e"
+    "color": "linear-gradient(90deg, rgb(203, 169, 14) 0%, rgb(112, 93, 8) 100%)"
   },
   {
     "slug": "shredder",
@@ -1119,7 +1119,7 @@
       "name": "Master Of The Clan",
       "text": "At the start of your turn, deploy a Foot soldier to a path adjacent to a friendly fighter. You may attack opposing fighters adjacent to Foot soldiers. If an opponent boosts their maneuver, they may remove any Foot soldier their hero moves through."
     },
-    "color": "#633c79"
+    "color": "linear-gradient(90deg, rgb(117, 81, 143) 0%, rgb(64, 45, 79) 100%)"
   },
   {
     "slug": "muhammad-ali",
@@ -1150,7 +1150,7 @@
       "name": "Freedom Xk-Ii Mech Suit",
       "text": "You have 4 upgrade tokens. Start the game with all 4 inactive. At the start of your turn, activate an upgrade. At the end of your turn, if all 4 upgrades are active, deactivate all of them."
     },
-    "color": "#46519e"
+    "color": "linear-gradient(90deg, rgb(63, 119, 196) 0%, rgb(35, 65, 108) 100%)"
   },
   {
     "slug": "john-henry",
@@ -1163,7 +1163,7 @@
       "name": "Steel-Driving Man",
       "text": "You have 10 track tokens. At the start of your turn, summon a track token in a space in John Henry's zone. When you move John Henry, do not count spaces with track tokens."
     },
-    "color": "#724033"
+    "color": "linear-gradient(90deg, rgb(222, 173, 42) 0%, rgb(122, 95, 23) 100%)"
   },
   {
     "slug": "wyatt-earp",
@@ -1181,7 +1181,7 @@
       "name": "Showdown",
       "text": "After you attack and win combat, choose one effect (not the same one twice in a turn): draw 1 card; gain 1 free action to attack; move your fighter up to 1 space."
     },
-    "color": "#586eab"
+    "color": "linear-gradient(90deg, rgb(94, 90, 86) 0%, rgb(52, 50, 47) 100%)"
   },
   {
     "slug": "george-washington",
@@ -1199,7 +1199,7 @@
       "name": "Espionage",
       "text": "You start with 4 ruse tokens. When you attack, you may use a ruse token, placing it next to the card. Before your opponent chooses whether or not to defend, they may discard 1 random card to remove the ruse token."
     },
-    "color": "#b2514a"
+    "color": "linear-gradient(90deg, rgb(183, 36, 53) 0%, rgb(101, 20, 29) 100%)"
   },
   {
     "slug": "abe-sapien",
@@ -1217,7 +1217,7 @@
       "name": "Uncanny Intuition",
       "text": "You have two Intuition tokens. When Abe deals combat damage to an adjacent fighter, activate a token. When Abe is attacked, if you have an active token, deactivate it, then draw 1 card, and the attack is played face up."
     },
-    "color": "#426b72"
+    "color": "linear-gradient(90deg, rgb(130, 158, 137) 0%, rgb(72, 87, 75) 100%)"
   },
   {
     "slug": "liz-sherman",
@@ -1230,7 +1230,7 @@
       "name": "Wildfire",
       "text": "Whenever you discard a burning card from your hand or deck, put it into your hand. At start of your turn, discard the bottom card of your deck. If it's a burning card, deal 1 damage to another fighter in Liz's zone. Otherwise, move Liz up to 2 spaces."
     },
-    "color": "#894d5a"
+    "color": "linear-gradient(90deg, rgb(78, 68, 116) 0%, rgb(43, 37, 64) 100%)"
   },
   {
     "slug": "baba-yaga",
@@ -1248,7 +1248,7 @@
       "name": "Fateful Bargains!",
       "text": "If Baba Yaga and Koschei share a zone and Baba Yaga would take effect damage you may have Koschei take that damage instead."
     },
-    "color": "#3a5d72"
+    "color": "linear-gradient(90deg, rgb(138, 105, 89) 0%, rgb(76, 58, 49) 100%)"
   },
   {
     "slug": "hellboy",
@@ -1266,19 +1266,6 @@
       "name": "Ahh Crap!",
       "text": "At the start of the game, place the Hellboy Special Ability Token over this card with the OCCULT DETECTIVE side up."
     },
-    "color": "#b2472e"
-  },
-  {
-    "slug": "big-bad-wolf",
-    "name": "Big Bad Wolf",
-    "setId": "once-upon-a-time",
-    "attack": "Melee",
-    "hp": 20,
-    "move": 2,
-    "ability": {
-      "name": "Ahh Crap!",
-      "text": "At the start of the game, place the Hellboy Special Ability Token over this card with the OCCULT DETECTIVE side up."
-    },
-    "color": "#b2472e"
+    "color": "linear-gradient(90deg, rgb(216, 56, 32) 0%, rgb(119, 31, 18) 100%)"
   }
 ]

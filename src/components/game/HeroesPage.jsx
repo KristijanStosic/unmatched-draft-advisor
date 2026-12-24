@@ -11,6 +11,7 @@ import { useSidekickLabel } from "./useSidekickLabel";
 import matchupMaps from "@/data/matchupMaps.json";
 import { MapCard } from "./MapsPage";
 import HeroTokens from "./HeroTokens";
+import TiltCard from "./TiltCard";
 import { hasTokens } from "@/lib/heroTokens";
 import manifest from "@/data/sidekickImages.json";
 import { findSidekickImages } from "@/lib/sidekicks";
@@ -26,6 +27,7 @@ export function HeroRow({ hero }) {
             <>
               <AttackChip type={hero.attack} />
               <Chip solid><Heart className="size-3.5 fill-rose-400 text-rose-400" aria-hidden="true" />{hero.hp}</Chip>
+              <Chip solid big><Footprints className="size-4" aria-hidden="true" />Move {hero.move}</Chip>
             </>
           ) : (
             <Chip solid>Stats not published yet</Chip>
@@ -65,13 +67,15 @@ function DeckList({ slug }) {
   return (
     <div className="space-y-3">
       <p className="text-sm text-zinc-400">{total} cards ({cards.length} different). The number in the corner is how many copies are in the deck.</p>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
+      <div className="grid grid-cols-2 gap-5 p-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
         {cards.map((card) => (
-          <figure key={card.id} className="relative overflow-hidden rounded-xl bg-zinc-900 shadow-lg shadow-black/40">
+          <TiltCard key={card.id}>
+          <figure className="relative overflow-hidden rounded-xl bg-zinc-900 shadow-lg shadow-black/40 transition-shadow duration-150 group-hover:shadow-2xl group-hover:shadow-black/80">
             <img src={`${BASE}${card.image}`} alt={card.title} loading="lazy" decoding="async" className="aspect-63/88 w-full object-cover" />
             <figcaption className="sr-only">{card.title}, {card.copies} {card.copies === 1 ? "copy" : "copies"}</figcaption>
             <span aria-hidden="true" className="absolute right-1.5 top-1.5 min-w-7 rounded-full bg-zinc-950/85 px-2 py-0.5 text-center text-sm font-black text-amber-300 ring-1 ring-white/20">×{card.copies}</span>
           </figure>
+          </TiltCard>
         ))}
       </div>
     </div>
@@ -123,7 +127,7 @@ function HeroDetail({ hero }) {
         <div style={heroBg(hero.color)} className="flex flex-col items-center gap-4 rounded-3xl p-5 shadow-xl shadow-black/40 sm:p-8">
           {hero.ability?.text && (
             <div className="w-full max-w-xl rounded-2xl border-2 border-white/25 bg-black/35 px-5 py-4 text-center shadow-lg shadow-black/30">
-              {hero.ability.name && <h3 className="text-lg font-black text-white">{hero.ability.name}</h3>}
+              {hero.ability.name && <h3 className="text-lg font-bold text-white">{hero.ability.name}</h3>}
               <p className="mt-1 font-semibold leading-relaxed text-white/90 whitespace-pre-line" lang="en">{hero.ability.text}</p>
             </div>
           )}
