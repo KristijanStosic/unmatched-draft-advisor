@@ -4422,7 +4422,6 @@
         "file": "a-magician-never-reveals-his-secrets.jpg",
         "type": "scheme",
         "copies": 1,
-        "value": 0,
         "owner": "houdini",
         "id": "a-magician-never-reveals-his-secrets"
       },
@@ -4431,7 +4430,6 @@
         "file": "set-the-stage.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "bess",
         "id": "set-the-stage"
       }
@@ -4531,7 +4529,6 @@
         "file": "fully-charged.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "nikola-tesla",
         "id": "fully-charged"
       },
@@ -4540,7 +4537,6 @@
         "file": "remote-control.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "nikola-tesla",
         "id": "remote-control"
       }
@@ -4671,7 +4667,6 @@
         "file": "helpful-assistant.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "daisy",
         "id": "helpful-assistant"
       }
@@ -4780,7 +4775,6 @@
         "file": "alpine-fortress.jpg",
         "type": "scheme",
         "copies": 3,
-        "value": 0,
         "owner": "golden-bat",
         "id": "alpine-fortress"
       },
@@ -4789,7 +4783,6 @@
         "file": "arrive-just-in-time.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "golden-bat",
         "id": "arrive-just-in-time"
       }
@@ -4902,7 +4895,6 @@
         "file": "captains-orders.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "annie-christmas",
         "id": "captains-orders"
       },
@@ -4911,9 +4903,741 @@
         "file": "a-few-more-pearls.jpg",
         "type": "scheme",
         "copies": 3,
-        "value": 0,
         "owner": "annie-christmas",
         "id": "a-few-more-pearls"
+      }
+    ]
+  },
+  "oda-nobunaga": {
+    "characters": [
+      {
+        "id": "oda-nobunaga",
+        "name": "Oda Nobunaga"
+      },
+      {
+        "id": "honor-guard",
+        "name": "Honor Guard"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Student Of War",
+        "file": "student-of-war.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 5,
+        "owner": "oda-nobunaga",
+        "id": "student-of-war"
+      },
+      {
+        "name": "Lightning And Thunder",
+        "file": "lightning-and-thunder.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 4,
+        "owner": "honor-guard",
+        "id": "lightning-and-thunder"
+      },
+      {
+        "name": "Fire And Flames",
+        "file": "fire-and-flames.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "fire-and-flames"
+      },
+      {
+        "name": "Sun And Moon",
+        "file": "sun-and-moon.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 2,
+        "owner": "honor-guard",
+        "id": "sun-and-moon"
+      },
+      {
+        "name": "Momentous Shift",
+        "file": "momentous-shift.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "any",
+        "id": "momentous-shift"
+      },
+      {
+        "name": "Battle Maneuvers",
+        "file": "battle-maneuvers.jpg",
+        "type": "versatile",
+        "copies": 4,
+        "value": 2,
+        "owner": "any",
+        "id": "battle-maneuvers"
+      },
+      {
+        "name": "Patience And Strategy",
+        "file": "patience-and-strategy.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "patience-and-strategy"
+      },
+      {
+        "name": "Pragmatism",
+        "file": "pragmatism.jpg",
+        "type": "defense",
+        "copies": 3,
+        "value": 3,
+        "owner": "oda-nobunaga",
+        "id": "pragmatism"
+      },
+      {
+        "name": "Spring The Trap",
+        "file": "spring-the-trap.jpg",
+        "type": "defense",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "spring-the-trap"
+      },
+      {
+        "name": "Reinforce",
+        "file": "reinforce.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "value": 0,
+        "owner": "any",
+        "id": "reinforce"
+      },
+      {
+        "name": "Demon King Of The Sixth Heaven",
+        "file": "demon-king-of-the-sixth-heaven.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "value": 0,
+        "owner": "oda-nobunaga",
+        "id": "demon-king-of-the-sixth-heaven"
+      }
+    ]
+  },
+  "tomoe-gozen": {
+    "characters": [
+      {
+        "id": "tomoe-gozen",
+        "name": "Tomoe Gozen"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Witness My Last Battle",
+        "file": "witness-my-last-battle.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 7,
+        "owner": "tomoe-gozen",
+        "id": "witness-my-last-battle"
+      },
+      {
+        "name": "Five Against Thousands",
+        "file": "five-against-thousands.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 4,
+        "owner": "tomoe-gozen",
+        "id": "five-against-thousands"
+      },
+      {
+        "name": "Fearsome Strength",
+        "file": "fearsome-strength.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "tomoe-gozen",
+        "id": "fearsome-strength"
+      },
+      {
+        "name": "A Warriors Way",
+        "file": "a-warriors-way.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 2,
+        "owner": "tomoe-gozen",
+        "id": "a-warriors-way"
+      },
+      {
+        "name": "Piercing Shot",
+        "file": "piercing-shot.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 2,
+        "owner": "tomoe-gozen",
+        "id": "piercing-shot"
+      },
+      {
+        "name": "Skirmish",
+        "file": "skirmish.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "tomoe-gozen",
+        "id": "skirmish"
+      },
+      {
+        "name": "A Worthy Opponent",
+        "file": "a-worthy-opponent.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "tomoe-gozen",
+        "id": "a-worthy-opponent"
+      },
+      {
+        "name": "Confront Any Demon Or God",
+        "file": "confront-any-demon-or-god.jpg",
+        "type": "versatile",
+        "copies": 2,
+        "value": 3,
+        "owner": "tomoe-gozen",
+        "id": "confront-any-demon-or-god"
+      },
+      {
+        "name": "Flash Of Steel",
+        "file": "flash-of-steel.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "tomoe-gozen",
+        "id": "flash-of-steel"
+      },
+      {
+        "name": "Refuse To Retreat",
+        "file": "refuse-to-retreat.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 3,
+        "owner": "tomoe-gozen",
+        "id": "refuse-to-retreat"
+      },
+      {
+        "name": "Deeds Of Valor",
+        "file": "deeds-of-valor.jpg",
+        "type": "defense",
+        "copies": 3,
+        "value": 2,
+        "owner": "tomoe-gozen",
+        "id": "deeds-of-valor"
+      },
+      {
+        "name": "Lord Kisos Final Stand",
+        "file": "lord-kisos-final-stand.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "value": 0,
+        "owner": "tomoe-gozen",
+        "id": "lord-kisos-final-stand"
+      }
+    ]
+  },
+  "raptors": {
+    "characters": [
+      {
+        "id": "raptors",
+        "name": "Raptors"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Eviscerate",
+        "file": "eviscerate.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 5,
+        "owner": "any",
+        "id": "eviscerate"
+      },
+      {
+        "name": "Disengage",
+        "file": "disengage.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "disengage"
+      },
+      {
+        "name": "Pack Hunters",
+        "file": "pack-hunters.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 4,
+        "owner": "any",
+        "id": "pack-hunters"
+      },
+      {
+        "name": "Clever Girl",
+        "file": "clever-girl.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 3,
+        "owner": "any",
+        "id": "clever-girl"
+      },
+      {
+        "name": "They Remember",
+        "file": "they-remember.jpg",
+        "type": "attack",
+        "copies": 4,
+        "value": 2,
+        "owner": "any",
+        "id": "they-remember"
+      },
+      {
+        "name": "Ambush",
+        "file": "ambush.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "ambush"
+      },
+      {
+        "name": "Eaten Alive",
+        "file": "eaten-alive.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "eaten-alive"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Decoy",
+        "file": "decoy.jpg",
+        "type": "defense",
+        "copies": 4,
+        "value": 3,
+        "owner": "any",
+        "id": "decoy"
+      },
+      {
+        "name": "Working Things Out",
+        "file": "working-things-out.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "value": 0,
+        "owner": "any",
+        "id": "working-things-out"
+      },
+      {
+        "name": "Coordinated Attack Pattern",
+        "file": "coordinated-attack-pattern.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "value": 0,
+        "owner": "any",
+        "id": "coordinated-attack-pattern"
+      }
+    ]
+  },
+  "ingen": {
+    "characters": [
+      {
+        "id": "ingen",
+        "name": "Robert Muldoon"
+      },
+      {
+        "id": "ingen-worker",
+        "name": "Ingen Worker"
+      }
+    ],
+    "cards": [
+      {
+        "name": "They Should All Be Destroyed",
+        "file": "they-should-all-be-destroyed.jpg",
+        "type": "attack",
+        "copies": 3,
+        "value": 4,
+        "owner": "ingen",
+        "id": "they-should-all-be-destroyed"
+      },
+      {
+        "name": "Shoot Her",
+        "file": "shoot-her.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 3,
+        "owner": "ingen",
+        "id": "shoot-her"
+      },
+      {
+        "name": "Rending Shot",
+        "file": "rending-shot.jpg",
+        "type": "attack",
+        "copies": 4,
+        "value": 3,
+        "owner": "any",
+        "id": "rending-shot"
+      },
+      {
+        "name": "Second Shot",
+        "file": "second-shot.jpg",
+        "type": "attack",
+        "copies": 2,
+        "value": 2,
+        "owner": "any",
+        "id": "second-shot"
+      },
+      {
+        "name": "Leap Away",
+        "file": "leap-away.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 4,
+        "owner": "any",
+        "id": "leap-away"
+      },
+      {
+        "name": "Tactical Advance",
+        "file": "tactical-advance.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 3,
+        "owner": "ingen-worker",
+        "id": "tactical-advance"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 2,
+        "owner": "any",
+        "id": "feint"
+      },
+      {
+        "name": "Regroup",
+        "file": "regroup.jpg",
+        "type": "versatile",
+        "copies": 3,
+        "value": 1,
+        "owner": "any",
+        "id": "regroup"
+      },
+      {
+        "name": "Ive Hunted Most Things That Can Hunt You",
+        "file": "ive-hunted-most-things-that-can-hunt-you.jpg",
+        "type": "defense",
+        "copies": 2,
+        "value": 4,
+        "owner": "ingen",
+        "id": "ive-hunted-most-things-that-can-hunt-you"
+      },
+      {
+        "name": "Call For Backup",
+        "file": "call-for-backup.jpg",
+        "type": "scheme",
+        "copies": 2,
+        "value": 0,
+        "owner": "ingen",
+        "id": "call-for-backup"
+      },
+      {
+        "name": "Remote Detonation",
+        "file": "remote-detonation.jpg",
+        "type": "scheme",
+        "copies": 3,
+        "value": 0,
+        "owner": "any",
+        "id": "remote-detonation"
+      }
+    ]
+  },
+  "deadpool": {
+    "characters": [
+      {
+        "id": "deadpool",
+        "name": "Deadpool"
+      }
+    ],
+    "cards": [
+      {
+        "name": "Underrated Super Heroes",
+        "file": "underrated-super-heroes.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 6,
+        "owner": "deadpool",
+        "id": "underrated-super-heroes"
+      },
+      {
+        "name": "Deadpooltm Merc For Hire",
+        "file": "deadpooltm-merc-for-hire.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 5,
+        "owner": "deadpool",
+        "id": "deadpooltm-merc-for-hire"
+      },
+      {
+        "name": "Robs Pouch And Shoe Emporium",
+        "file": "robs-pouch-and-shoe-emporium.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 4,
+        "owner": "deadpool",
+        "id": "robs-pouch-and-shoe-emporium"
+      },
+      {
+        "name": "Klunkin Heads",
+        "file": "klunkin-heads.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 4,
+        "owner": "deadpool",
+        "id": "klunkin-heads"
+      },
+      {
+        "name": "Xavier Institute Faculty",
+        "file": "xavier-institute-faculty.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "deadpool",
+        "id": "xavier-institute-faculty"
+      },
+      {
+        "name": "3 Of Hearts",
+        "file": "3-of-hearts.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "deadpool",
+        "id": "3-of-hearts"
+      },
+      {
+        "name": "Excuse Me While I Grow Some Limbs",
+        "file": "excuse-me-while-i-grow-some-limbs.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 3,
+        "owner": "deadpool",
+        "id": "excuse-me-while-i-grow-some-limbs"
+      },
+      {
+        "name": "Wanna Bet",
+        "file": "wanna-bet.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 2,
+        "owner": "deadpool",
+        "id": "wanna-bet"
+      },
+      {
+        "name": "Gaze Of Stone",
+        "file": "gaze-of-stone.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 2,
+        "owner": "deadpool",
+        "id": "gaze-of-stone"
+      },
+      {
+        "name": "Exploding Card",
+        "file": "exploding-card.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 1,
+        "owner": "deadpool",
+        "id": "exploding-card"
+      },
+      {
+        "name": "Cha Ching",
+        "file": "cha-ching.jpg",
+        "type": "attack",
+        "copies": 1,
+        "value": 1,
+        "owner": "deadpool",
+        "id": "cha-ching"
+      },
+      {
+        "name": "Super Feint",
+        "file": "super-feint.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 4,
+        "owner": "deadpool",
+        "id": "super-feint"
+      },
+      {
+        "name": "Non Retinal Scan Access To Danger Room",
+        "file": "non-retinal-scan-access-to-danger-room.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 3,
+        "owner": "deadpool",
+        "id": "non-retinal-scan-access-to-danger-room"
+      },
+      {
+        "name": "Gimme Gimme Chimichanga",
+        "file": "gimme-gimme-chimichanga.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 3,
+        "owner": "deadpool",
+        "id": "gimme-gimme-chimichanga"
+      },
+      {
+        "name": "I Always Get The Last Word",
+        "file": "i-always-get-the-last-word.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 3,
+        "owner": "deadpool",
+        "id": "i-always-get-the-last-word"
+      },
+      {
+        "name": "Call Me",
+        "file": "call-me.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 3,
+        "owner": "deadpool",
+        "id": "call-me"
+      },
+      {
+        "name": "And For My Next Move",
+        "file": "and-for-my-next-move.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 2,
+        "owner": "deadpool",
+        "id": "and-for-my-next-move"
+      },
+      {
+        "name": "Chimichanga Break",
+        "file": "chimichanga-break.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 2,
+        "owner": "deadpool",
+        "id": "chimichanga-break"
+      },
+      {
+        "name": "Feint",
+        "file": "feint.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 2,
+        "owner": "deadpool",
+        "id": "feint"
+      },
+      {
+        "name": "Im Not Wearing Pants",
+        "file": "im-not-wearing-pants.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 2,
+        "owner": "deadpool",
+        "id": "im-not-wearing-pants"
+      },
+      {
+        "name": "Push To Teleport",
+        "file": "push-to-teleport.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 2,
+        "owner": "deadpool",
+        "id": "push-to-teleport"
+      },
+      {
+        "name": "Time Out Time Out Time Out",
+        "file": "time-out-time-out-time-out.jpg",
+        "type": "versatile",
+        "copies": 1,
+        "value": 0,
+        "owner": "deadpool",
+        "id": "time-out-time-out-time-out"
+      },
+      {
+        "name": "Passwords",
+        "file": "passwords.jpg",
+        "type": "defense",
+        "copies": 1,
+        "value": 5,
+        "owner": "deadpool",
+        "id": "passwords"
+      },
+      {
+        "name": "They Have An Amazing Buffet",
+        "file": "they-have-an-amazing-buffet.jpg",
+        "type": "defense",
+        "copies": 1,
+        "value": 3,
+        "owner": "deadpool",
+        "id": "they-have-an-amazing-buffet"
+      },
+      {
+        "name": "Transit Card",
+        "file": "transit-card.jpg",
+        "type": "defense",
+        "copies": 1,
+        "value": 2,
+        "owner": "deadpool",
+        "id": "transit-card"
+      },
+      {
+        "name": "Eat Me",
+        "file": "eat-me.jpg",
+        "type": "defense",
+        "copies": 1,
+        "value": 2,
+        "owner": "deadpool",
+        "id": "eat-me"
+      },
+      {
+        "name": "Sweeet",
+        "file": "sweeet.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "value": 0,
+        "owner": "deadpool",
+        "id": "sweeet"
+      },
+      {
+        "name": "Dumpster Divin Deadpool",
+        "file": "dumpster-divin-deadpool.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "value": 0,
+        "owner": "deadpool",
+        "id": "dumpster-divin-deadpool"
+      },
+      {
+        "name": "Faint",
+        "file": "faint.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "value": 0,
+        "owner": "deadpool",
+        "id": "faint"
+      },
+      {
+        "name": "Holy Mackerel",
+        "file": "holy-mackerel.jpg",
+        "type": "scheme",
+        "copies": 1,
+        "value": 0,
+        "owner": "deadpool",
+        "id": "holy-mackerel"
       }
     ]
   }
