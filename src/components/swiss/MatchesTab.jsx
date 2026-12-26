@@ -49,7 +49,7 @@ function Pager({ page, pages, onPage }) {
 }
 
 /* Games played outside any tournament. They count in the overall standings of the group. */
-export default function MatchesTab({ canEdit = true, group, known, heroes, maps, onAdd, onUpdate, onDelete, onUpdatePairing, onPoints, children }) {
+export default function MatchesTab({ canEdit = true, group, known, heroes, maps, onAdd, onUpdate, onDelete, onUpdatePairing, onPoints }) {
   const [editing, setEditing] = useState(null);
   const [saved, setSaved] = useState("");
   const heroName = (slug) => heroes.find((h) => h.slug === slug)?.name ?? slug;
@@ -73,14 +73,9 @@ export default function MatchesTab({ canEdit = true, group, known, heroes, maps,
         <h3 className="font-semibold">Record a game</h3>
         <p className="text-sm text-zinc-400">A game between two players that is not part of a tournament. It is added to the overall standings of this group right away.</p>
         <MatchForm known={known} heroes={heroes} heroOptions={heroOptions} mapOptions={mapOptions} submitLabel="Add game"
-          onSubmit={(m) => { setSaved(""); onAdd(m); setSaved(`Saved: ${m.result === "a" ? m.a : m.b} beat ${m.result === "a" ? m.b : m.a}. The overall standings are updated below.`); }} />
+          onSubmit={(m) => { setSaved(""); onAdd(m); setSaved(`Saved: ${m.result === "a" ? m.a : m.b} beat ${m.result === "a" ? m.b : m.a}. The overall standings are updated.`); }} />
         {saved && <p role="status" className="text-sm text-emerald-300">{saved}</p>}
       </Panel>}
-
-      <section className="space-y-2" aria-label="Overall standings">
-        <h3 className="text-lg font-bold">Overall standings</h3>
-        {children}
-      </section>
 
       <section className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">

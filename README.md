@@ -368,7 +368,7 @@ stanje se pamti dok je tab otvoren.
 Play-in per group: in the Overview (before the line-up is confirmed) or in Settings you choose which group plays the play-in. The other group sends its first places straight to the play-off; if neither group plays it, the event goes directly to the play-off.
 
 ### Community export / import
-Settings tab of a community → **Export community (JSON)**: one file with its groups, tournaments, games, players and play-in / play-off events. On the list of communities → **Import community (JSON)**: a community with the same id is replaced after a confirmation, otherwise it is added (the play-in / play-off events are saved with it).
+Settings tab of a community → **Export community (JSON)**: one file with its groups, tournaments, games, players and play-in / play-off events. The same Settings tab has **Import community (JSON)**: after a confirmation the groups, players and play-in / play-off events of that community are replaced by the ones from the file (its name, date and settings stay). To bring a community into a new one, create it first, then import the file in its Settings tab.
 
 ### Play-in / play-off files
 

@@ -2,12 +2,12 @@ import { useState } from "react";
 import { X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { DEFAULT_POINTS, TIEBREAKERS, maxRounds, playoffRound, pointsOf, regularRounds, suggestedRounds } from "@/lib/swiss/engine";
-import { checkRounds, exportTournamentJson, matchesCsv, standingsCsv } from "@/lib/swiss/store";
+import { checkRounds, exportTournamentJson } from "@/lib/swiss/store";
 import TiebreakerEditor from "./TiebreakerEditor";
-import { Btn, ConfirmButton, Field, FileButton, Message, Panel } from "./ui";
+import { Btn, ConfirmButton, Field, Message, Panel } from "./ui";
 
 import { download, fileName } from "@/components/swiss/uiHelpers";
-export default function SettingsTab({ group, onImportTournament, t, onChange, onDelete, heroName, mapName }) {
+export default function SettingsTab({ group, t, onChange, onDelete }) {
   const [name, setName] = useState(t.name);
   const [rounds, setRounds] = useState(t.roundsTotal ?? "");
   const playedDay = new Date(t.createdAt).toLocaleDateString("sv-SE"); // the day shown as the tournament date (YYYY-MM-DD)
@@ -63,7 +63,7 @@ export default function SettingsTab({ group, onImportTournament, t, onChange, on
       </Panel>
 
       {locked && <p className="text-sm text-amber-300/90">This tournament is finished, so points, tie-breakers and players are locked. Use Reopen tournament to change them. The name and the date can still be changed.</p>}
-      <fieldset disabled={locked} className="m-0 min-w-0 space-y-5 border-0 p-0">
+      <fieldset disabled={locked} className="mb-5 min-w-0 space-y-5 border-0 p-0">
       <Panel className="space-y-3">
         <h3 className="font-semibold">Points</h3>
         <p className="text-sm text-zinc-400">Points are recalculated at once. A bye round counts as nothing while the rounds are played. With the bye playoff on, the game in it replaces the bye; only a bye that is not replaced by such a game (a single bye player, or the odd one out of the playoff) gets the bye points, once the table is final. With the playoff off, every bye gets the bye points as soon as the last round is played.</p>
@@ -110,10 +110,7 @@ export default function SettingsTab({ group, onImportTournament, t, onChange, on
 
       <Panel className="flex flex-wrap items-center gap-2">
         <h3 className="mr-2 font-semibold">Export</h3>
-        <Btn type="button" onClick={() => download(`${fileName(t.name)}-matches.csv`, matchesCsv(t, { heroName, mapName }))}>Games CSV</Btn>
-        <Btn type="button" onClick={() => download(`${fileName(t.name)}-standings.csv`, standingsCsv(t))}>Standings CSV</Btn>
         {group?.id && <Btn type="button" title="All data of this tournament; it can be imported again" onClick={() => download(`${fileName(t.name)}-tournament.json`, exportTournamentJson(group, t), "application/json")}>Export tournament (JSON)</Btn>}
-        {group?.id && onImportTournament && <FileButton label="Import tournament (JSON)" title="Restores a tournament file; this tournament is replaced when it has the same id" onText={onImportTournament} />}
         <ConfirmButton label="Delete tournament" onConfirm={onDelete} className="ml-auto" />
       </Panel>
     </div>

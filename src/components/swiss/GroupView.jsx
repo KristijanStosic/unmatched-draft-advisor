@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { usePersistedState } from "@/lib/usePersistedState";
 import { Input } from "@/components/ui/input";
 import { TIEBREAKERS } from "@/lib/swiss/engine";
-import { GROUP_COLUMNS, exportGroupJson, groupColumns, groupGames, groupStandings, groupTiebreakers, parseNames, statusOf } from "@/lib/swiss/store";
+import { GROUP_COLUMNS, exportGroupJson, exportTournamentsJson, groupColumns, groupGames, groupStandings, groupTiebreakers, parseNames, statusOf } from "@/lib/swiss/store";
 import MatchesTab from "./MatchesTab";
 import PlayerDialog from "./PlayerDialog";
 import OverallTable from "./OverallTable";
@@ -86,10 +86,49 @@ export function NewTournament({ onCreate, known }) {
   );
 }
 
+/* The settings of one group: its name, a backup file of its data, and deleting it. */
+function GroupSettings({ group, onRename, onDelete, onImport }) {
+  const [name, setName] = useState(group.name);
+  const changed = name.trim() && name.trim() !== group.name;
+  return (
+    <div className="space-y-4">
+      <Panel className="space-y-3">
+        <h3 className="font-semibold">Name</h3>
+        <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (changed) onRename(name.trim()); }}>
+          <Input aria-label="Group name" value={name} onChange={(e) => setName(e.target.value)} className="w-full max-w-xs border-zinc-700 bg-zinc-950" />
+          <Btn type="submit" primary disabled={!changed}>Save name</Btn>
+        </form>
+      </Panel>
+      {onImport && (
+        <Panel className="space-y-3">
+          <h3 className="font-semibold">Import / export</h3>
+          <p className="text-sm text-zinc-400">Backup of this group only. Importing adds the games and tournaments of the file that are not in the group yet and never overwrites what is already here.</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Btn type="button" onClick={() => download(`${fileName(group.name)}-group-data.json`, exportGroupJson(group), "application/json")}>Export group data</Btn>
+            <FileButton label="Import group data" title="Adds the games and tournaments of an exported group file that are not in this group yet. Nothing that is already here is overwritten." onText={onImport} />
+          </div>
+          <p className="text-sm text-zinc-400">One tournament: adds a tournament exported earlier from its own page, also a deleted one (a tournament that is already in the group is not overwritten).</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <FileButton label="Import tournament (JSON)" title="Restore a tournament from its exported file, e.g. one that was deleted" onText={onImport} />
+          </div>
+          <p className="text-sm text-zinc-400">Only the tournaments (all of them in one file, without the single games):</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <Btn type="button" disabled={!group.tournaments.length} onClick={() => download(`${fileName(group.name)}-tournaments.json`, exportTournamentsJson(group), "application/json")}>Export all tournaments</Btn>
+            <FileButton label="Import all tournaments" title="Adds the tournaments of an exported tournaments file that are not in this group yet. Nothing that is already here is overwritten." onText={onImport} />
+          </div>
+        </Panel>
+      )}
+      <Panel className="flex flex-wrap items-center gap-3">
+        <span className="mr-auto text-sm text-zinc-400">Deleting the group removes its {group.tournaments.length} tournaments and all its games.</span>
+        <ConfirmButton label="Delete group" confirmLabel={`Click again: delete ${group.tournaments.length} tournaments`} onConfirm={onDelete} />
+      </Panel>
+    </div>
+  );
+}
+
 export default function GroupView({ canEdit = true, showAwards = false, onSkipDates, onApplyBonus, onUndoBonus, group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onRenamePlayer, onUpdatePairing, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onImportTournament, onRename, onDelete }) {
   const [chosenTab, setTab] = usePersistedState("swiss-group-tab", "tournaments");
-  const tab = (canEdit || chosenTab !== "tournaments") && (showAwards || chosenTab !== "awards") ? chosenTab : "total"; // viewers get the games and the overall standings only
-  const [renaming, setRenaming] = useState(null);
+  const tab = (canEdit || !["tournaments", "settings"].includes(chosenTab)) && (showAwards || chosenTab !== "awards") ? chosenTab : "total"; // viewers get the games and the overall standings only
   const [player, setPlayer] = useState(null);
   const total = useMemo(() => groupStandings(group), [group]);
   const shown = Object.keys(GROUP_COLUMNS).filter((k) => groupColumns(group).includes(k));
@@ -98,38 +137,16 @@ export default function GroupView({ canEdit = true, showAwards = false, onSkipDa
     <div className="space-y-5">
       <div className="space-y-3">
         <BackLink onClick={onBack}>All groups</BackLink>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        {renaming === null ? (
-          <>
-            <h2 className="text-xl font-bold">{group.name}</h2>
-            {canEdit && <Btn type="button" onClick={() => setRenaming(group.name)}>Rename</Btn>}
-          </>
-        ) : (
-          <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); if (renaming.trim()) onRename(renaming.trim()); setRenaming(null); }}>
-            <Input autoFocus aria-label="Group name" value={renaming} onChange={(e) => setRenaming(e.target.value)} className="w-56 border-zinc-700 bg-zinc-950" />
-            <Btn type="submit">Save</Btn>
-            <Btn type="button" variant="ghost" onClick={() => setRenaming(null)}>Cancel</Btn>
-          </form>
-        )}
-        {canEdit && <ConfirmButton label="Delete group" confirmLabel={`Click again: delete ${group.tournaments.length} tournaments`} onConfirm={onDelete} className="ml-auto" />}
+        <h2 className="text-xl font-bold">{group.name}</h2>
       </div>
-      {canEdit && onImportTournament && (
-        <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
-          <Btn type="button" onClick={() => download(`${fileName(group.name)}-group-data.json`, exportGroupJson(group), "application/json")}>Export group data</Btn>
-          <FileButton label="Import group data" title="Adds the games and tournaments of an exported group file that are not in this group yet. Nothing that is already here is overwritten." onText={onImportTournament} />
-          <span>Backup of this group only. Importing never overwrites what is already in the group.</span>
-        </div>
-      )}
-      </div>
-      <Tabs label="Group" value={tab} onChange={setTab} tabs={[...(canEdit ? [["tournaments", `Tournaments (${group.tournaments.length})`]] : []), ["matches", `Matches (${groupGames(group).length})`], ["total", "Overall standings"], ...(showAwards ? [["awards", "Awards"]] : [])]} />
+      <Tabs label="Group" value={tab} onChange={setTab} tabs={[...(canEdit ? [["tournaments", `Tournaments (${group.tournaments.length})`]] : []), ["matches", `Matches (${groupGames(group).length})`], ["total", "Overall standings"], ...(showAwards ? [["awards", "Awards"]] : []), ...(canEdit ? [["settings", "Settings"]] : [])]} />
 
       {tab === "tournaments" && (
         <div className="space-y-4">
           <NewTournament onCreate={onCreate} known={known} />
-          {onImportTournament && <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400"><FileButton label="Import tournament (JSON)" title="Restore a tournament from its exported file, e.g. one that was deleted" onText={onImportTournament} />Adds a tournament exported earlier, also a deleted one (a tournament that is already in the group is not overwritten).</div>}
           {!group.tournaments.length && <p className="text-zinc-400">No tournaments in this group yet.</p>}
           <ul className="grid gap-3 md:grid-cols-2">
-            {group.tournaments.map((t) => (
+            {[...group.tournaments].sort((a, b) => (Date.parse(a.createdAt) || 0) - (Date.parse(b.createdAt) || 0)).map((t) => (
               <li key={t.id}>
                 <button type="button" onClick={() => onOpen(t.id)} className="w-full rounded-xl border border-zinc-800 bg-zinc-900 p-4 text-left transition-colors hover:border-amber-400/60">
                   <span className="block text-lg font-bold">{t.name}</span>
@@ -141,12 +158,12 @@ export default function GroupView({ canEdit = true, showAwards = false, onSkipDa
         </div>
       )}
 
+      {tab === "settings" && canEdit && <GroupSettings key={group.id} group={group} onRename={onRename} onDelete={onDelete} onImport={onImportTournament} />}
+
       {tab === "awards" && showAwards && <AwardsTab group={group} onPlayer={setPlayer} onSkipDates={onSkipDates} onApplyBonus={onApplyBonus} onUndoBonus={onUndoBonus} />}
 
       {tab === "matches" && (
-        <MatchesTab canEdit={canEdit} group={group} known={known} heroes={heroes} maps={maps} onAdd={onAddMatch} onUpdate={onUpdateMatch} onDelete={onDeleteMatch} onUpdatePairing={onUpdatePairing} onPoints={onMatchPoints}>
-          <OverallTable group={group} rows={total.rows} onPlayer={setPlayer} />
-        </MatchesTab>
+        <MatchesTab canEdit={canEdit} group={group} known={known} heroes={heroes} maps={maps} onAdd={onAddMatch} onUpdate={onUpdateMatch} onDelete={onDeleteMatch} onUpdatePairing={onUpdatePairing} onPoints={onMatchPoints} />
       )}
 
       {tab === "total" && (

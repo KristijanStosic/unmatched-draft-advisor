@@ -1,14 +1,23 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { tournamentList } from "@/lib/swiss/awards";
 import { Btn, ConfirmButton, Field, Message, Panel } from "./ui";
 
 /* Settings of one community (admin): name, creation date, the least number of tournaments for the play-in, delete. */
-export default function CommunitySettings({ community, groups, onUpdate, onDelete, onExport }) {
+export default function CommunitySettings({ community, groups, onUpdate, onDelete, onExport, onReadImport, onImport }) {
   const [name, setName] = useState(community.name);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState("");
   const apply = (patch, text) => { try { onUpdate(patch); setError(""); setSaved(text); } catch (e) { setError(e.message); setSaved(""); } };
+  const fileRef = useRef(null);
+  const [pending, setPending] = useState(null); // a read file waiting for the "Replace" click
+  const [importError, setImportError] = useState("");
+  const pickFile = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    try { setPending(onReadImport(await file.text())); setImportError(""); } catch (err) { setPending(null); setImportError(err.message); }
+  };
   const min = community.minTournaments ?? 0;
   const counts = groups.map((g) => ({ id: g.id, name: g.name, n: tournamentList(g).length }));
   return (
@@ -43,9 +52,22 @@ export default function CommunitySettings({ community, groups, onUpdate, onDelet
           </ul>
         )}
       </Panel>
-      <Panel className="flex flex-wrap items-center gap-3">
-        <span className="mr-auto text-sm text-zinc-400">Everything of this community in one file: groups, tournaments, games, players and play-in / play-off. Import it again from the list of communities.</span>
-        <Btn type="button" onClick={onExport}>Export community (JSON)</Btn>
+      <Panel className="space-y-3">
+        <h3 className="font-semibold">Import / export</h3>
+        <p className="text-sm text-zinc-400">Everything of this community in one file: groups, tournaments, games, players and play-in / play-off. Importing a community file replaces the groups, players and play-in / play-off of this community with the ones from the file; the name, the date and the settings above stay.</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <Btn type="button" onClick={onExport}>Export community (JSON)</Btn>
+          <Btn type="button" onClick={() => fileRef.current?.click()}>Import community (JSON)</Btn>
+          <input ref={fileRef} type="file" accept="application/json,.json" hidden aria-label="Import community" onChange={pickFile} />
+        </div>
+        <Message>{importError}</Message>
+        {pending && (
+          <div role="alert" className="flex flex-wrap items-center gap-3 rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
+            <span className="mr-auto">The file has {pending.groups.length} groups, {pending.players.length} players and {pending.events.length} play-in / play-off events. Importing replaces what this community has now.</span>
+            <Btn type="button" primary onClick={() => { onImport(pending); setPending(null); }}>Replace it</Btn>
+            <Btn type="button" variant="ghost" onClick={() => setPending(null)}>Cancel</Btn>
+          </div>
+        )}
       </Panel>
       <Panel className="flex flex-wrap items-center gap-3">
         <span className="mr-auto text-sm text-zinc-400">Deleting the community removes its groups, players and play-in / play-off events.</span>

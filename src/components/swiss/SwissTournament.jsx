@@ -18,7 +18,7 @@ import PlayoffSection from "./PlayoffSection";
 import { addOneDay, deleteOneDay, exportOneDay, importOneDay, renameInOneDay, updateOneDay } from "@/lib/swiss/oneDay";
 
 import { deleteCommunityEvents, eventsOf } from "@/lib/swiss/playoffStore";
-import { applyCommunityFile, exportCommunity, readCommunity } from "@/lib/swiss/communityFile";
+import { applyCommunityFile, exportCommunity, readCommunityInto } from "@/lib/swiss/communityFile";
 import { BackLink, Btn, ConfirmButton, Message, Panel, Tabs } from "./ui";
 
 import { download } from "@/components/swiss/uiHelpers";
@@ -130,26 +130,15 @@ export default function SwissTournament({ allHeroes, heroes }) {
       setCommunityId(created.id); setGroupId(null); setTournamentId(null); setSection("groups");
     } catch (e) { setCommunityError(e.message); }
   };
-  const communityFile = useRef(null);
-  const [pendingImport, setPendingImport] = useState(null); // a read community file that would replace an existing community
   const finishCommunityImport = (read) => {
     let applied = null;
     change((d) => { applied = applyCommunityFile(d, playoff.data, read); return applied.data; }, { all: true });
     playoff.edit(() => applied.playoff);
     playoff.save();
-    setPendingImport(null);
     setCommunityError("");
     setNote({ kind: "ok", text: `Community "${applied.community.name}" imported (${read.groups.length} groups, ${read.players.length} players, ${read.events.length} play-in / play-off events).` });
   };
-  const importCommunityFile = async (event) => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) return;
-    try {
-      const read = readCommunity(whole, await file.text());
-      if (read.replaces) { setPendingImport(read); setCommunityError(""); } else finishCommunityImport(read);
-    } catch (e) { setPendingImport(null); setCommunityError(e.message); }
-  };
+  const readIntoCommunity = (text) => readCommunityInto(whole, community, text); // throws an Error for the user
   const removeCommunity = () => {
     const id = community.id;
     change((d) => deleteCommunity(d, id), { all: true });
@@ -211,17 +200,8 @@ export default function SwissTournament({ allHeroes, heroes }) {
                   <label className="grid gap-1.5 text-sm text-zinc-300">New community
                     <Input value={newCommunity} placeholder="e.g. Unmatched Srbija" onChange={(e) => setNewCommunity(e.target.value)} className="w-64 border-zinc-700 bg-zinc-950" /></label>
                   <Btn type="submit" disabled={!newCommunity.trim()}><Plus className="size-4" aria-hidden="true" /> Create community</Btn>
-                  <Btn type="button" onClick={() => communityFile.current?.click()}>Import community (JSON)</Btn>
-                  <input ref={communityFile} type="file" accept="application/json,.json" hidden onChange={importCommunityFile} />
                   <Message>{communityError}</Message>
                 </form>
-              )}
-              {pendingImport && (
-                <div role="alert" className="flex flex-wrap items-center gap-3 rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-200">
-                  <span className="mr-auto">A community "{pendingImport.community.name}" already exists here. Importing replaces its groups, players and play-in / play-off with the ones from the file.</span>
-                  <Btn type="button" primary onClick={() => finishCommunityImport(pendingImport)}>Replace it</Btn>
-                  <Btn type="button" variant="ghost" onClick={() => setPendingImport(null)}>Cancel</Btn>
-                </div>
               )}
               {!whole.communities.length && <p className="text-zinc-400">No communities yet.{canEdit ? " Create the first one above." : ""}</p>}
               {whole.communities.length > 0 && (
@@ -304,7 +284,7 @@ export default function SwissTournament({ allHeroes, heroes }) {
             </div>
           )}
           {viewSection === "playoff" && <PlayoffSection playoff={playoff} groups={data.groups} communityId={community.id} minTournaments={community.minTournaments ?? 0} canEdit={canEdit} heroes={heroList} maps={MAPS} />}
-          {canEdit && viewSection === "settings" && <CommunitySettings key={community.id} community={community} groups={data.groups} onUpdate={(patch) => change((d) => updateCommunity(d, community.id, patch), { all: true })} onDelete={removeCommunity} onExport={() => download(`community-${community.name.replace(/[^\p{L}\p{N}._-]+/gu, "-")}.json`, exportCommunity(whole, community.id, playoff.data), "application/json")} />}
+          {canEdit && viewSection === "settings" && <CommunitySettings key={community.id} community={community} groups={data.groups} onUpdate={(patch) => change((d) => updateCommunity(d, community.id, patch), { all: true })} onDelete={removeCommunity} onReadImport={readIntoCommunity} onImport={finishCommunityImport} onExport={() => download(`community-${community.name.replace(/[^\p{L}\p{N}._-]+/gu, "-")}.json`, exportCommunity(whole, community.id, playoff.data), "application/json")} />}
           {canEdit && viewSection === "players" && (
             <div className="space-y-4">
           <PlayersPanel players={data.players ?? []} stats={playerStats} missing={missingPlayers} onSync={() => change((d) => syncPlayers(d))} onAdd={(n) => change((d) => addPlayer(d, n))} onRename={(id, n) => renameEverywhereNow((data.players ?? []).find((p) => p.id === id)?.name ?? "", n)} onDelete={(id) => change((d) => deleteSavedPlayer(d, id))} onExport={() => download("swiss-players.json", exportPlayersJson(data), "application/json")} onImport={(text) => { change((d) => importJson(d, text)); setNote({ kind: "ok", text: "Players imported (only names that were not on the list were added)." }); }} />
@@ -315,7 +295,7 @@ export default function SwissTournament({ allHeroes, heroes }) {
 
 
       {!oneDayTournament && group && !tournament && (
-        <GroupView showAwards={canEdit} onApplyBonus={(entries) => change((d) => addAdjustment(d, group.id, { label: BONUS_LABEL, entries }))} onUndoBonus={(id) => change((d) => undoAdjustment(d, group.id, id))} onSkipDates={(list) => change((d) => setSkipDates(d, group.id, list))} canEdit={canEdit} onImportTournament={importTournamentSource} group={group} known={known} heroes={heroList} maps={MAPS} onAddMatch={(m) => change((d) => ensurePlayers(addMatch(d, group.id, m), [m.a, m.b]))} onUpdateMatch={(id, m) => change((d) => updateMatch(d, group.id, id, m))} onDeleteMatch={(id) => change((d) => deleteMatch(d, group.id, id))} onRenamePlayer={renameEverywhereNow} onUpdatePairing={(tid, pid, det) => {
+        <GroupView onImportTournament={importTournamentSource} showAwards={canEdit} onApplyBonus={(entries) => change((d) => addAdjustment(d, group.id, { label: BONUS_LABEL, entries }))} onUndoBonus={(id) => change((d) => undoAdjustment(d, group.id, id))} onSkipDates={(list) => change((d) => setSkipDates(d, group.id, list))} canEdit={canEdit} group={group} known={known} heroes={heroList} maps={MAPS} onAddMatch={(m) => change((d) => ensurePlayers(addMatch(d, group.id, m), [m.a, m.b]))} onUpdateMatch={(id, m) => change((d) => updateMatch(d, group.id, id, m))} onDeleteMatch={(id) => change((d) => deleteMatch(d, group.id, id))} onRenamePlayer={renameEverywhereNow} onUpdatePairing={(tid, pid, det) => {
           // a tournament with unsaved changes (draft in this browser) would overwrite a changed winner when it is saved
           let draft = false;
           try { draft = localStorage.getItem(`unmatched-swiss-draft-${tid}`) !== null; } catch { /* no storage: no draft */ }
@@ -326,7 +306,7 @@ export default function SwissTournament({ allHeroes, heroes }) {
       )}
 
       {!oneDayTournament && tournament && (
-        <TournamentView key={tournament.id} group={group} t={tournament} heroes={heroList} maps={MAPS} onBack={() => setTournamentId(null)} onDelete={removeTournament} onImportTournament={importTournamentSource}
+        <TournamentView key={tournament.id} group={group} t={tournament} heroes={heroList} maps={MAPS} onBack={() => setTournamentId(null)} onDelete={removeTournament}
           onChange={(fn) => change((d) => updateTournament(d, group.id, tournament.id, fn))} />
       )}
     </div>

@@ -58,7 +58,6 @@ export default function PlayoffSection({ playoff, groups, communityId, minTourna
   const statusLine = <>
     {failed && <p role="alert" className="text-rose-300">Could not save in this browser. Use Export to keep your data.</p>}
     {status.text && <Message kind={status.kind === "error" ? "error" : "ok"}>{status.text}</Message>}
-    {canEdit && online && !dirty && <div><Btn type="button" onClick={loadOnline}>Reload online version</Btn></div>}
   </>;
 
   if (event) {

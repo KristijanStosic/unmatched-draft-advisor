@@ -155,6 +155,9 @@ export function importJson(data, source) {
   return { ...data, groups: [...data.groups.filter((g) => !ids.has(g.id)), ...incoming.groups], players: [...(data.players ?? []), ...incoming.players.filter((p) => !have.has(p.name.toLowerCase()))] };
 }
 
+/** All tournaments of a group together as one file ("Import all tournaments" adds the ones that are not in the group yet). */
+export const exportTournamentsJson = (group) => JSON.stringify({ version: 1, kind: "swiss-group-tournaments", group: { id: group.id, name: group.name }, tournaments: group.tournaments }, null, 2);
+
 /** One whole group (its games, tournaments and settings) as a file, to be imported again into a group with "Import group data". */
 export const exportGroupJson = (group) => JSON.stringify({ version: 1, kind: "swiss-group", group }, null, 2);
 
@@ -176,6 +179,9 @@ export function importIntoGroup(data, groupId, source) {
     const t = cleanData({ groups: [{ ...raw.group, tournaments: [raw.tournament] }] }).groups[0]?.tournaments[0];
     if (!t) throw new Error("The file has no tournament.");
     tournaments = [t];
+  } else if (raw?.kind === "swiss-group-tournaments") {
+    tournaments = cleanData({ groups: [{ ...raw.group, tournaments: Array.isArray(raw.tournaments) ? raw.tournaments : [] }] }).groups[0]?.tournaments ?? [];
+    if (!tournaments.length) throw new Error("The file has no tournaments.");
   } else throw new Error("This is not a group file (use Export group data in a group).");
   const out = mapGroup(data, groupId, (g) => {
     const haveM = new Set(g.matches.map((m) => m.id)), haveT = new Set(g.tournaments.map((x) => x.id));

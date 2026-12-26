@@ -915,3 +915,38 @@ test("community export / import round trip", async () => {
   assert.throws(() => f.readCommunity(d, "{}"), /not a community file/);
   assert.throws(() => f.readCommunity(d, "nope"), /not a valid/);
 });
+
+test("all tournaments of a group as one file: added when missing, never overwritten, wrong files refused", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  d = s.addTournament(d, gid, { name: "One", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1", date: "2026-03-01" }).data;
+  d = s.addTournament(d, gid, { name: "Two", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1", date: "2026-02-01" }).data;
+  const file = s.exportTournamentsJson(d.groups[0]);
+  assert.equal(JSON.parse(file).kind, "swiss-group-tournaments");
+  assert.equal(s.importIntoGroup(d, gid, file).addedTournaments, 0);
+  const empty = s.addGroup(s.emptyData(), "H");
+  const r = s.importIntoGroup(empty, empty.groups[0].id, file);
+  assert.equal(r.addedTournaments, 2); assert.equal(r.addedMatches, 0);
+  const gone = s.deleteTournament(d, gid, d.groups[0].tournaments[0].id);
+  assert.equal(s.importIntoGroup(gone, gid, file).addedTournaments, 1);
+  assert.throws(() => s.importIntoGroup(d, gid, JSON.stringify({ kind: "swiss-group-tournaments", group: { id: gid, name: "G" }, tournaments: [] })), /no tournaments/);
+});
+
+test("community file imported INTO a community keeps its name, date and id", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const f = await import("../src/lib/swiss/communityFile.js");
+  let d = s.addCommunity(s.emptyData(), "Source").data;
+  const src = d.communities[0];
+  d = s.addGroup(d, "G", src.id);
+  d = s.addTournament(d, d.groups[0].id, { name: "T", playerNames: ["Ana", "Bo", "Cy", "Di"], roundsInput: "1" }).data;
+  const text = f.exportCommunity(d, src.id, { events: [] });
+  const fresh = s.addCommunity(s.emptyData(), "Target").data;
+  const target = fresh.communities[0];
+  const read = f.readCommunityInto(fresh, target, text);
+  assert.equal(read.community.id, target.id); assert.equal(read.community.name, "Target");
+  assert.equal(read.groups.length, 1); assert.ok(read.groups.every((g) => g.communityId === target.id));
+  const out = f.applyCommunityFile(fresh, { events: [] }, read).data;
+  assert.equal(out.communities.length, 1); assert.equal(out.groups.filter((g) => g.communityId === target.id).length, 1);
+  assert.throws(() => f.readCommunityInto(fresh, target, "{}"), /not a community file/);
+});

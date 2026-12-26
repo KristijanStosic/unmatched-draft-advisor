@@ -18,111 +18,111 @@
         "copies": 1,
         "owner": "king-arthur",
         "id": "excalibur",
-        "value": 0
+        "value": 6
       },
       {
         "name": "The Aid Of Morgana",
         "file": "the-aid-of-morgana.jpg",
         "type": "attack",
         "copies": 1,
-        "owner": "merlin",
+        "owner": "king-arthur",
         "id": "the-aid-of-morgana",
-        "value": 0
+        "value": 4
       },
       {
         "name": "Aid The Chosen One",
         "file": "aid-the-chosen-one.jpg",
-        "type": "versatile",
+        "type": "attack",
         "copies": 1,
-        "owner": "any",
+        "owner": "merlin",
         "id": "aid-the-chosen-one",
-        "value": 0
+        "value": 4
       },
       {
         "name": "Swift Strike",
         "file": "swift-strike.jpg",
-        "type": "versatile",
-        "copies": 1,
+        "type": "attack",
+        "copies": 2,
         "owner": "any",
         "id": "swift-strike",
-        "value": 0
+        "value": 3
       },
       {
         "name": "Noble Sacrifice",
         "file": "noble-sacrifice.jpg",
-        "type": "versatile",
-        "copies": 1,
-        "owner": "any",
+        "type": "attack",
+        "copies": 3,
+        "owner": "king-arthur",
         "id": "noble-sacrifice",
-        "value": 0
+        "value": 2
       },
       {
         "name": "Skirmish",
         "file": "skirmish.jpg",
         "type": "versatile",
-        "copies": 1,
+        "copies": 3,
         "owner": "any",
         "id": "skirmish",
-        "value": 0
+        "value": 4
       },
       {
         "name": "Momentous Shift",
         "file": "momentous-shift.jpg",
         "type": "versatile",
-        "copies": 1,
+        "copies": 3,
         "owner": "any",
         "id": "momentous-shift",
-        "value": 0
+        "value": 3
       },
       {
         "name": "Divine Intervention",
         "file": "divine-intervention.jpg",
         "type": "versatile",
-        "copies": 1,
-        "owner": "any",
+        "copies": 2,
+        "owner": "king-arthur",
         "id": "divine-intervention",
-        "value": 0
+        "value": 3
       },
       {
         "name": "Feint",
         "file": "feint.jpg",
         "type": "versatile",
-        "copies": 1,
+        "copies": 3,
         "owner": "any",
         "id": "feint",
-        "value": 0
+        "value": 2
       },
       {
         "name": "Regroup",
         "file": "regroup.jpg",
         "type": "versatile",
-        "copies": 1,
+        "copies": 3,
         "owner": "any",
         "id": "regroup",
-        "value": 0
+        "value": 1
       },
       {
         "name": "The Holy Grail",
         "file": "the-holy-grail.jpg",
-        "type": "versatile",
+        "type": "defense",
         "copies": 1,
-        "owner": "any",
+        "owner": "king-arthur",
         "id": "the-holy-grail",
-        "value": 0
+        "value": 1
       },
       {
         "name": "Bewilderment",
         "file": "bewilderment.jpg",
-        "type": "versatile",
-        "copies": 1,
-        "owner": "any",
+        "type": "defense",
+        "copies": 2,
+        "owner": "merlin",
         "id": "bewilderment",
         "value": 0
       },
       {
         "name": "The Lady Of The Lake",
         "file": "the-lady-of-the-lake.jpg",
-        "type": "versatile",
+        "type": "scheme",
         "copies": 1,
         "owner": "any",
         "id": "the-lady-of-the-lake",
@@ -131,27 +131,27 @@
       {
         "name": "Prophecy",
         "file": "prophecy.jpg",
-        "type": "versatile",
+        "type": "scheme",
         "copies": 1,
-        "owner": "any",
+        "owner": "merlin",
         "id": "prophecy",
         "value": 0
       },
       {
         "name": "Command The Storms",
         "file": "command-the-storms.jpg",
-        "type": "versatile",
-        "copies": 1,
-        "owner": "any",
+        "type": "scheme",
+        "copies": 2,
+        "owner": "merlin",
         "id": "command-the-storms",
         "value": 0
       },
       {
         "name": "Restless Spirits",
         "file": "restless-spirits.jpg",
-        "type": "versatile",
+        "type": "scheme",
         "copies": 1,
-        "owner": "any",
+        "owner": "merlin",
         "id": "restless-spirits",
         "value": 0
       }

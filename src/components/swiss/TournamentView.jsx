@@ -7,7 +7,7 @@ import SettingsTab from "./SettingsTab";
 import StandingsTable from "./StandingsTable";
 import { BackLink, Btn, ConfirmButton, Tabs } from "./ui";
 
-export default function TournamentView({ group, t: saved, onBack, onChange: onSave, onDelete, onImportTournament, heroes, maps }) {
+export default function TournamentView({ group, t: saved, onBack, onChange: onSave, onDelete, heroes, maps }) {
   const [tab, setTab] = usePersistedState("swiss-tournament-tab", "rounds");
   const [upTo, setUpTo] = useState(null);
   // Everything done inside the tournament (rounds, results, settings) is a draft until "Save tournament" is clicked.
@@ -28,8 +28,6 @@ export default function TournamentView({ group, t: saved, onBack, onChange: onSa
   const shownRound = Math.min(upTo ?? t.rounds.length, t.rounds.length);
   const rows = useMemo(() => standings(t, shownRound), [t, shownRound]);
   const pendingByes = byePlayers(t).length > 0 && !byesSettled(t, shownRound);
-  const heroName = (slug) => heroes.find((h) => h.slug === slug)?.name ?? slug;
-  const mapName = (id) => maps.find((m) => m.id === id)?.name ?? id;
 
   return (
     <div className="space-y-5">
@@ -71,7 +69,7 @@ export default function TournamentView({ group, t: saved, onBack, onChange: onSa
           <p className="text-sm text-zinc-500">Only games with a result count. Win {pointsOf(t).win}, loss {pointsOf(t).loss}, bye {pointsOf(t).bye}.</p>
         </div>
       )}
-      {tab === "settings" && <SettingsTab key={t.id} group={group} onImportTournament={onImportTournament} t={t} onChange={onChange} onDelete={onDelete} heroName={heroName} mapName={mapName} />}
+      {tab === "settings" && <SettingsTab key={t.id} group={group} t={t} onChange={onChange} onDelete={onDelete} />}
     </div>
   );
 }

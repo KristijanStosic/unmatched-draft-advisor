@@ -44,3 +44,12 @@ export function applyCommunityFile(whole, playoffData, read) {
   const playoff = { ...playoffData, events: [...read.events, ...playoffData.events.filter((e) => e.communityId !== community.id)] };
   return { data, playoff, community };
 }
+
+/** Reads a community file to be imported INTO an existing community: the community keeps its own id, name, date and settings, and everything else of it (groups, players, play-in / play-off) is taken from the file. */
+export function readCommunityInto(whole, community, source) {
+  let raw;
+  try { raw = JSON.parse(source); } catch { throw new Error("This is not a valid community file."); }
+  if (raw?.kind !== COMMUNITY_KIND || !raw.community) throw new Error("This is not a community file (export it from the Settings tab of a community).");
+  const mine = (list) => (Array.isArray(list) ? list : []).map((x) => ({ ...x, communityId: community.id }));
+  return readCommunity(whole, JSON.stringify({ ...raw, community: { ...raw.community, ...community }, groups: mine(raw.groups), players: mine(raw.players) }));
+}
