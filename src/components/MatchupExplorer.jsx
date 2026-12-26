@@ -13,6 +13,7 @@ import { groupVariants, heroLabel } from "@/lib/heroGroups";
 import HeroName from "@/components/HeroName";
 import ImagePicker from "@/components/ImagePicker";
 import { heroImage } from "@/lib/pickerOptions";
+import { avatarFull } from "@/lib/thumbs";
 import HeroMatchupList from "@/components/HeroMatchupList";
 import { heroBarStyle } from "@/lib/heroColor";
 import { closeMatchups, heroPoolMatchups, teamMatchups } from "@/lib/matchupExplorer";
@@ -122,7 +123,7 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                   <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
                     {[[a, "a"], [b, "b"]].map(([hero, side]) => (
                       <div key={hero.slug} className={`flex flex-col items-center gap-2 text-center ${side === "b" ? "order-3" : ""}`}>
-                        <img src={hero.image} alt={hero.name} className="size-24 rounded-full border-4 border-zinc-700 object-cover sm:size-32" />
+                        <img src={avatarFull(hero.slug)} alt={hero.name} onError={(e) => { if (!e.currentTarget.dataset.fallback) { e.currentTarget.dataset.fallback = "1"; e.currentTarget.src = hero.image; } }} className="size-24 rounded-full border-4 border-zinc-700 object-cover sm:size-32" />
                         <p className="text-lg font-bold">{hero.name}</p>
                       </div>
                     ))}

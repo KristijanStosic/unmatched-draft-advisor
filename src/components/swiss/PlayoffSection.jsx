@@ -1,17 +1,17 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { Plus } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { usePersistedState } from "@/lib/usePersistedState";
 import { createEvent } from "@/lib/swiss/knockout";
-import { addEventTo, eventsOf, exportPlayoff, importPlayoff } from "@/lib/swiss/playoffStore";
+import { addEventTo, eventsOf } from "@/lib/swiss/playoffStore";
 import { groupStandings } from "@/lib/swiss/store";
 import { tournamentList } from "@/lib/swiss/awards";
 import PlayoffEvent from "./PlayoffEvent";
-import { SELECT, download } from "./uiHelpers";
+import { SELECT } from "./uiHelpers";
 import { Btn, ConfirmButton, Field, Message, Panel } from "./ui";
 import { fmtDate } from "./format";
 
-/* The Play-in / Play-off section of the Swiss tool: a list of events, a form to make one from two groups, import / export.
+/* The Play-in / Play-off section of the Swiss tool: a form to make an event from two groups and the list of the events below it.
    Everybody sees the events; only the admin (canEdit) changes them. Changes are a draft until "Save changes". */
 export default function PlayoffSection({ playoff, groups, communityId, minTournaments = 0, canEdit, heroes, maps }) {
   const { data: all, dirty, status, failed, online, edit, save, discard, loadOnline } = playoff;
@@ -22,8 +22,6 @@ export default function PlayoffSection({ playoff, groups, communityId, minTourna
   const [b, setB] = useState("");
   const [name, setName] = useState("");
   const [error, setError] = useState("");
-  const [note, setNote] = useState({ kind: "ok", text: "" });
-  const file = useRef(null);
   const event = data.events.find((e) => e.id === openId) ?? null;
   const tableOf = (id) => groupStandings(groups.find((g) => g.id === id) ?? { tournaments: [], matches: [] }).rows.map((r) => r.name);
   const tablesOf = (e) => Object.fromEntries(e.groups.map((g) => [g.id, tableOf(g.id)]));
@@ -42,9 +40,6 @@ export default function PlayoffSection({ playoff, groups, communityId, minTourna
       edit((d) => addEventTo(d, made));
       setOpenId(made.id); setName(""); setError("");
     } catch (err) { setError(err.message); }
-  };
-  const importFile = async (text) => {
-    try { const r = importPlayoff(all, text, communityId); edit(() => r.data); setNote({ kind: "ok", text: `Imported: ${r.imported.map((x) => x.name).join(", ")}. Save the changes to keep it.` }); } catch (err) { setNote({ kind: "error", text: err.message }); }
   };
 
   const bar = canEdit && dirty && (
@@ -72,31 +67,6 @@ export default function PlayoffSection({ playoff, groups, communityId, minTourna
   return (
     <div className="space-y-4">
       {bar}{statusLine}
-      <Panel className="space-y-3">
-        <h3 className="font-semibold">Play-in and play-off ({data.events.length})</h3>
-        <p className="text-sm text-zinc-400">The best players of two groups play a play-in and then a play-off. These games are separate: they never count in the overall standings of any group. Everybody can look at them; the admin enters and changes the games.</p>
-        {!data.events.length && <p className="text-zinc-500">No play-in / play-off yet.</p>}
-        {data.events.length > 0 && (
-          <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
-            {data.events.map((e) => (
-              <li key={e.id}>
-                <button type="button" onClick={() => setOpenId(e.id)} className="w-full cursor-pointer rounded-lg border border-zinc-800 bg-zinc-950/60 p-3 text-left transition-colors hover:border-amber-400/60">
-                  <span className="block text-base font-bold">{e.name}</span>
-                  <span className="text-sm text-zinc-400">{e.groups.map((g) => g.name).join(" vs ")} · {fmtDate((e.createdAt || "").slice(0, 10))} · {e.playoff ? "play-off" : e.playin ? "play-in" : "not started"}</span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {canEdit && (
-          <div className="flex flex-wrap items-center gap-2">
-            <Btn type="button" onClick={() => file.current?.click()}>Import (JSON)</Btn>
-            <input ref={file} type="file" accept="application/json,.json" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) importFile(await f.text()); }} />
-            {data.events.length > 0 && <Btn type="button" onClick={() => download("swiss-play-off.json", exportPlayoff(data), "application/json")}>Export all (JSON)</Btn>}
-            <Message kind={note.kind}>{note.text}</Message>
-          </div>
-        )}
-      </Panel>
       {canEdit && (
         <Panel className="space-y-3">
           <h3 className="font-semibold">New play-in / play-off</h3>
@@ -118,6 +88,23 @@ export default function PlayoffSection({ playoff, groups, communityId, minTourna
           <p className="text-xs text-zinc-500">The players and their places are taken from the overall standings of the two groups. After that you can change players, the size of the play-off, the play-in and the crossing in the Settings of the event.</p>
         </Panel>
       )}
+      <Panel className="space-y-3">
+        <h3 className="font-semibold">Play-in and play-off ({data.events.length})</h3>
+        <p className="text-sm text-zinc-400">The best players of two groups play a play-in and then a play-off. These games are separate: they never count in the overall standings of any group. Everybody can look at them; the admin enters and changes the games.</p>
+        {!data.events.length && <p className="text-zinc-500">No play-in / play-off yet.</p>}
+        {data.events.length > 0 && (
+          <ul className="grid gap-2 md:grid-cols-2 xl:grid-cols-3">
+            {data.events.map((e) => (
+              <li key={e.id}>
+                <button type="button" onClick={() => setOpenId(e.id)} className="w-full cursor-pointer rounded-lg border border-zinc-800 bg-zinc-950/60 p-3 text-left transition-colors hover:border-amber-400/60">
+                  <span className="block text-base font-bold">{e.name}</span>
+                  <span className="text-sm text-zinc-400">{e.groups.map((g) => g.name).join(" vs ")} · {fmtDate((e.createdAt || "").slice(0, 10))} · {e.playoff ? "play-off" : e.playin ? "play-in" : "not started"}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 }
