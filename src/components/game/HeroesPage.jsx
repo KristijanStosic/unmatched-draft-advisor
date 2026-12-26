@@ -70,7 +70,7 @@ function DeckList({ slug }) {
       <div className="grid grid-cols-2 gap-5 p-4 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6">
         {cards.map((card) => (
           <TiltCard key={card.id}>
-          <figure className="relative overflow-hidden rounded-xl bg-zinc-900 shadow-lg shadow-black/40 transition-shadow duration-150 group-hover:shadow-2xl group-hover:shadow-black/80">
+          <figure className="relative overflow-hidden rounded-lg bg-zinc-900 shadow-lg shadow-black/40 transition-shadow duration-150 group-hover:shadow-2xl group-hover:shadow-black/80">
             <img src={`${BASE}${card.image}`} alt={card.title} loading="lazy" decoding="async" className="aspect-63/88 w-full object-cover" />
             <figcaption className="sr-only">{card.title}, {card.copies} {card.copies === 1 ? "copy" : "copies"}</figcaption>
             <span aria-hidden="true" className="absolute right-1.5 top-1.5 min-w-7 rounded-full bg-zinc-950/85 px-2 py-0.5 text-center text-sm font-black text-amber-300 ring-1 ring-white/20">×{card.copies}</span>

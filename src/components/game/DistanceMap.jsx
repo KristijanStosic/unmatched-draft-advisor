@@ -19,7 +19,7 @@ function Toggle({ on, onChange, tone, icon: Icon, children }) {
  * the switches light up the melee ("move") center and the ranged center. Circles come from src/data/mapSpaces.json,
  * in the coordinates of the original board picture, so the marks sit exactly on the printed circles.
  */
-export default function DistanceMap({ map, spots = [] }) {
+export default function DistanceMap({ map }) {
   const model = useMemo(() => mapSpaces(map.id), [map.id]);
   const [hover, setHover] = useState(null);
   const [pinned, setPinned] = useState(null);
@@ -28,7 +28,6 @@ export default function DistanceMap({ map, spots = [] }) {
   const [pinnedZone, setZone] = useState(null);
   const [hoverZone, setHoverZone] = useState(null);
   const zone = hoverZone ?? pinnedZone;
-  const pct = (v, total) => `${(v / total) * 100}%`;
   const origin = hover ?? pinned;
   const active = origin != null && model;
 
@@ -50,13 +49,6 @@ export default function DistanceMap({ map, spots = [] }) {
       <div className="overflow-hidden rounded-2xl border-4 border-black bg-black shadow-xl shadow-black/40">
       <div className="relative" style={{ aspectRatio: `${map.width} / ${map.height}` }}>
         <img src={`${BASE}maps/${map.file}`} alt={`${map.title} map`} className="block size-full" />
-        <div className={`pointer-events-none transition-opacity ${active ? "opacity-25" : ""}`}>
-          {spots.map((s) => (
-            <span key={s.label} className={`absolute grid size-[4.5%] min-h-6 min-w-6 -translate-x-1/2 -translate-y-1/2 rotate-45 place-items-center border-2 border-white shadow-lg ${s.villain ? "bg-fuchsia-600" : "bg-emerald-500"}`} style={{ left: pct(s.x, map.width), top: pct(s.y, map.height) }}>
-              <span className="-rotate-45 text-sm font-black text-white">{s.label}</span>
-            </span>
-          ))}
-        </div>
         {model && (
           <svg viewBox={`0 0 ${model.width} ${model.height}`} preserveAspectRatio="none" className="absolute inset-0 h-full w-full" role="group" aria-label={`${map.title} spaces`}>
             {zone && model.spaces.map((s) => {

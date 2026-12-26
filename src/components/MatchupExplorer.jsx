@@ -13,6 +13,8 @@ import { groupVariants, heroLabel } from "@/lib/heroGroups";
 import HeroName from "@/components/HeroName";
 import ImagePicker from "@/components/ImagePicker";
 import { heroImage } from "@/lib/pickerOptions";
+import HeroMatchupList from "@/components/HeroMatchupList";
+import { heroBarStyle } from "@/lib/heroColor";
 import { closeMatchups, heroPoolMatchups, teamMatchups } from "@/lib/matchupExplorer";
 
 const pct = (n) => (n == null ? "N/A" : `${n.toFixed(1)}%`);
@@ -112,36 +114,43 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                 </label>
               ))}
             </div>
-            {a && b ? (
-              <div className="rounded-lg border border-amber-900/50 bg-zinc-950 p-4 space-y-3">
-                <div className="grid grid-cols-2 gap-4">
-                  {[
-                    [a, data?.rate],
-                    [b, data ? 100 - data.rate : null],
-                  ].map(([hero, rate]) => (
-                    <div key={hero.slug} className="text-center">
-                      <img
-                        src={hero.image}
-                        alt={hero.name}
-                        className="mx-auto h-40 rounded object-contain"
-                      />
-                      <p className="mt-2 font-semibold">{hero.name}</p>
-                      <p className="text-2xl font-bold text-amber-300">
-                        {pct(rate)}
-                      </p>
-                      <MatchupRating rate={rate} games={data?.games} />
-                    </div>
-                  ))}
+            {a && b ? (() => {
+              const rateA = data?.rate ?? null, rateB = data ? 100 - data.rate : null;
+              const lead = data ? (rateA > rateB ? "a" : rateB > rateA ? "b" : "") : "";
+              return (
+                <div className="space-y-4 rounded-lg border border-amber-900/50 bg-zinc-950 p-4">
+                  <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                    {[[a, "a"], [b, "b"]].map(([hero, side]) => (
+                      <div key={hero.slug} className={`flex flex-col items-center gap-2 text-center ${side === "b" ? "order-3" : ""}`}>
+                        <img src={hero.image} alt={hero.name} className="size-24 rounded-full border-4 border-zinc-700 object-cover sm:size-32" />
+                        <p className="text-lg font-bold">{hero.name}</p>
+                      </div>
+                    ))}
+                    <span className="order-2 flex size-12 items-center justify-center rounded-full bg-zinc-800 text-sm font-bold text-zinc-300">vs</span>
+                  </div>
+                  <div className="flex items-end justify-between gap-3">
+                    {[["a", rateA, a], ["b", rateB, b]].map(([side, rate, hero]) => (
+                      <div key={side} className={side === "b" ? "text-right" : ""}>
+                        <p className={`font-extrabold tabular-nums leading-none ${lead === side ? "text-5xl text-zinc-50 sm:text-6xl" : "text-3xl text-zinc-400 sm:text-4xl"}`}>{pct(rate)}</p>
+                        <div className={`mt-2 flex ${side === "b" ? "justify-end" : ""}`}><MatchupRating rate={rate} games={data?.games} /></div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex gap-1.5" role="img" aria-label={data ? `${a.name} ${pct(rateA)}, ${b.name} ${pct(rateB)}` : "No data"}>
+                    <div className="h-3 rounded-full" style={{ ...heroBarStyle(a), width: `${data ? rateA : 50}%`, opacity: data ? 1 : 0.25 }} />
+                    <div className="h-3 rounded-full" style={{ ...heroBarStyle(b), width: `${data ? rateB : 50}%`, opacity: data ? 1 : 0.25 }} />
+                  </div>
+                  <div className="rounded-lg bg-zinc-900 p-3 text-center">
+                    <p className="text-2xl font-bold">{data ? data.games : 0}</p>
+                    <p className="text-sm text-zinc-400">Games{data ? ` · ${a.name}: ${data.wins} wins · ${b.name}: ${data.games - data.wins} wins` : " — no recorded matchup data."}</p>
+                  </div>
                 </div>
-                <p className="text-center text-sm text-zinc-400">
-                  {data
-                    ? `${data.games} games · ${a.name}: ${data.wins} wins · ${b.name}: ${data.games - data.wins} wins`
-                    : "N/A · 0 games — no recorded matchup data."}
-                </p>
-              </div>
+              );
+            })() : a ? (
+              <HeroMatchupList hero={a} heroes={heroes} index={index} />
             ) : (
               <p className="text-sm text-zinc-400">
-                Choose two different heroes to see their head-to-head results.
+                Choose a hero to see all its matchups, or two different heroes to see their head-to-head results.
               </p>
             )}
           </div>

@@ -86,7 +86,7 @@ export function NewTournament({ onCreate, known }) {
   );
 }
 
-export default function GroupView({ canEdit = true, showAwards = false, onSkipDates, group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onRenamePlayer, onUpdatePairing, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onImportTournament, onRename, onDelete }) {
+export default function GroupView({ canEdit = true, showAwards = false, onSkipDates, onApplyBonus, onUndoBonus, group, known, heroes, maps, onAddMatch, onUpdateMatch, onDeleteMatch, onMatchPoints, onRenamePlayer, onUpdatePairing, onTiebreakers, onUsePoints, onColumns, onBack, onOpen, onCreate, onImportTournament, onRename, onDelete }) {
   const [chosenTab, setTab] = usePersistedState("swiss-group-tab", "tournaments");
   const tab = (canEdit || chosenTab !== "tournaments") && (showAwards || chosenTab !== "awards") ? chosenTab : "total"; // viewers get the games and the overall standings only
   const [renaming, setRenaming] = useState(null);
@@ -141,7 +141,7 @@ export default function GroupView({ canEdit = true, showAwards = false, onSkipDa
         </div>
       )}
 
-      {tab === "awards" && showAwards && <AwardsTab group={group} onPlayer={setPlayer} onSkipDates={onSkipDates} />}
+      {tab === "awards" && showAwards && <AwardsTab group={group} onPlayer={setPlayer} onSkipDates={onSkipDates} onApplyBonus={onApplyBonus} onUndoBonus={onUndoBonus} />}
 
       {tab === "matches" && (
         <MatchesTab canEdit={canEdit} group={group} known={known} heroes={heroes} maps={maps} onAdd={onAddMatch} onUpdate={onUpdateMatch} onDelete={onDeleteMatch} onUpdatePairing={onUpdatePairing} onPoints={onMatchPoints}>

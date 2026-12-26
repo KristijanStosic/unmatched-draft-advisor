@@ -3,6 +3,7 @@ import { avatarSmall, mapSmall } from "@/lib/thumbs";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronRight, Dices, Eye, Scale, Skull, Swords, TriangleAlert, Users } from "lucide-react";
+import { heroColor } from "@/lib/heroColor";
 import MatchupRating from "@/components/MatchupRating";
 import setsData from "@/data/sets.json";
 import matchupMaps from "@/data/matchupMaps.json";
@@ -115,14 +116,15 @@ function SetPicker({ sets, selected, onChange, names, imageOf, label = "Sets & h
 const BASE = import.meta.env.BASE_URL;
 
 // Square avatars live in public/avatars/<slug>.jpg; the full card art is the fallback.
-function Portrait({ hero, className = "" }) {
-  if (!hero) return <div className={`bg-zinc-800 ${className}`} />;
+function Portrait({ hero, className = "", style }) {
+  if (!hero) return <div className={`bg-zinc-800 ${className}`} style={style} />;
   return (
     <img
       src={avatarSmall(hero.slug)}
       alt={hero.name}
       loading="lazy"
       className={`object-cover object-top ${className}`}
+      style={style}
       onError={(e) => {
         if (e.currentTarget.dataset.fallback) { e.currentTarget.style.visibility = "hidden"; return; }
         e.currentTarget.dataset.fallback = "1";
@@ -132,10 +134,6 @@ function Portrait({ hero, className = "" }) {
   );
 }
 
-const SIDE = {
-  a: { ring: "from-emerald-200 via-emerald-400 to-teal-600", glow: "shadow-emerald-500/50", diamond: "bg-emerald-400 text-emerald-950 border-emerald-100", bubble: "border-emerald-300 bg-emerald-950/95 text-emerald-50", tail: "border-emerald-300 bg-emerald-950" },
-  b: { ring: "from-rose-200 via-rose-400 to-orange-600", glow: "shadow-rose-500/50", diamond: "bg-rose-400 text-rose-950 border-rose-100", bubble: "border-rose-300 bg-rose-950/95 text-rose-50", tail: "border-rose-300 bg-rose-950" },
-};
 
 const initials = (name) => name.split(/[\s&]+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
 
@@ -168,7 +166,7 @@ function MapBoard({ map, items, bySlug, npcs = [] }) {
         const spot = spots.get(n);
         if (!spot) return null;
         const hero = bySlug.get(slug);
-        const c = SIDE[side];
+        const hc = heroColor(hero, side === "a" ? "#34d399" : "#fb7185");
         return (
           // Outer box only positions (centre on the start space); the inner box animates.
           <div
@@ -177,24 +175,26 @@ function MapBoard({ map, items, bySlug, npcs = [] }) {
             style={{ left: `${(spot.x / map.width) * 100}%`, top: `${(spot.y / map.height) * 100}%`, width: "10.5%" }}
           >
             <div className="matchup-token relative" style={{ animationDelay: `${n * 90}ms` }}>
-              <div className={`aspect-square rounded-full bg-linear-to-br p-[4%] shadow-xl ${c.ring} ${c.glow}`}>
+              <div className="aspect-square rounded-full p-[4%] shadow-xl" style={{ backgroundImage: hc.gradient, boxShadow: `0 10px 28px -6px color-mix(in srgb, ${hc.main} 65%, transparent)` }}>
                 <div className="size-full overflow-hidden rounded-full border-2 border-zinc-950/80 bg-zinc-900">
                   <Portrait hero={hero} className="size-full" />
                 </div>
               </div>
-              {/* Number in a diamond, like the start markers printed on the board */}
+              {/* Start space: a black diamond beside the token (on the other side near the right edge), edge in the colour of the hero */}
               <span
                 aria-label={`Start space ${n}`}
-                className={`absolute top-[-4%] left-[-4%] flex size-[24%] min-h-5 min-w-5 rotate-45 items-center justify-center rounded border-2 shadow-lg shadow-black/50 ${c.diamond}`}
+                className={`pointer-events-none absolute top-1/2 flex aspect-square w-[44%] -translate-y-1/2 rotate-45 items-center justify-center rounded-[4px] border-[3px] border-solid bg-zinc-950 shadow-lg shadow-black/60 ${spot.x / map.width > 0.7 ? "right-full mr-[4%]" : "left-full ml-[4%]"}`}
+                style={{ borderColor: hc.main }}
               >
-                <span className="-rotate-45 text-[11px] font-black sm:text-sm md:text-base">{n}</span>
+                <span className="-rotate-45 text-[11px] font-black text-white sm:text-base md:text-xl">{n}</span>
               </span>
               {/* Name in a speech bubble (below the token when it sits near the top edge) */}
               <span
-                className={`pointer-events-none absolute left-1/2 z-10 w-max max-w-[170%] -translate-x-1/2 rounded-lg border px-1.5 py-0.5 text-center text-[10px] leading-tight font-bold shadow-lg shadow-black/50 sm:text-xs md:px-2 md:text-sm ${c.bubble} ${spot.y / map.height < 0.22 ? "top-full mt-1" : "bottom-full mb-1"}`}
+                className={`pointer-events-none absolute left-1/2 z-10 w-max max-w-[170%] -translate-x-1/2 rounded-lg border px-1.5 py-0.5 text-center text-[10px] leading-tight font-bold shadow-lg shadow-black/50 sm:text-xs md:px-2 md:text-sm ${spot.y / map.height < 0.22 ? "top-full mt-1" : "bottom-full mb-1"}`}
+                style={{ borderColor: hc.light, backgroundColor: `color-mix(in srgb, ${hc.main} 35%, #09090b)`, color: "#fff" }}
               >
                 {hero?.name ?? slug}
-                <span aria-hidden="true" className={`absolute left-1/2 size-2 -translate-x-1/2 rotate-45 border ${c.tail} ${spot.y / map.height < 0.22 ? "-top-1 border-r-0 border-b-0" : "-bottom-1 border-t-0 border-l-0"}`} />
+                <span aria-hidden="true" style={{ borderColor: hc.light, backgroundColor: `color-mix(in srgb, ${hc.main} 35%, #09090b)` }} className={`absolute left-1/2 size-2 -translate-x-1/2 rotate-45 border ${spot.y / map.height < 0.22 ? "-top-1 border-r-0 border-b-0" : "-bottom-1 border-t-0 border-l-0"}`} />
               </span>
             </div>
           </div>
@@ -213,8 +213,8 @@ function MapBoard({ map, items, bySlug, npcs = [] }) {
                 <NpcPortrait npc={npc} kind={kind} className="size-full rounded-full border-2 border-zinc-950/80 text-sm sm:text-xl" />
               </div>
               {villain && (
-                <span aria-label="Villain space 5" className="absolute top-[-6%] left-[-6%] flex size-[34%] min-h-6 min-w-6 rotate-45 items-center justify-center rounded-md border-2 border-fuchsia-100 bg-fuchsia-400 text-fuchsia-950 shadow-lg shadow-black/50">
-                  <span className="-rotate-45 text-sm font-black sm:text-lg md:text-xl">5</span>
+                <span aria-label="Villain space 5" className={`pointer-events-none absolute top-1/2 flex aspect-square w-[40%] -translate-y-1/2 rotate-45 items-center justify-center rounded-[4px] border-[3px] border-fuchsia-400 bg-zinc-950 shadow-lg shadow-black/60 ${x / map.width > 0.7 ? "right-full mr-[4%]" : "left-full ml-[4%]"}`}>
+                  <span className="-rotate-45 text-[11px] font-black text-white sm:text-base md:text-xl">5</span>
                 </span>
               )}
             </div>
@@ -233,15 +233,16 @@ function OneVsOne({ match, fair, bySlug }) {
   const data = match.data;
   const rateA = data ? data.rate : null;
   const rateB = data ? 100 - data.rate : null;
+  const ca = heroColor(a, "#34d399"), cb = heroColor(b, "#fb7185");
   return (
     <div className="space-y-4 rounded-xl border border-zinc-700 bg-zinc-900/80 p-4 text-center">
       <h3 className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xl font-black sm:text-3xl">
-        <span className="flex items-center gap-2 text-emerald-300">
-          <Portrait hero={a} className="size-9 rounded-full border-2 border-emerald-400 sm:size-12" />{a?.name ?? match.a}
+        <span className="flex items-center gap-2 text-white">
+          <Portrait hero={a} className="size-9 rounded-full border-2 sm:size-12" style={{ borderColor: ca.main }} />{a?.name ?? match.a}
         </span>
         <span className="text-sm font-bold text-zinc-500 uppercase">vs</span>
-        <span className="flex items-center gap-2 text-rose-300">
-          {b?.name ?? match.b}<Portrait hero={b} className="size-9 rounded-full border-2 border-rose-400 sm:size-12" />
+        <span className="flex items-center gap-2 text-white">
+          {b?.name ?? match.b}<Portrait hero={b} className="size-9 rounded-full border-2 sm:size-12" style={{ borderColor: cb.main }} />
         </span>
       </h3>
       <p className="text-sm text-zinc-300">
@@ -255,12 +256,12 @@ function OneVsOne({ match, fair, bySlug }) {
       ) : data ? (
         <div className="mx-auto w-full max-w-2xl space-y-2">
           <div className="flex justify-between text-sm font-bold tabular-nums sm:text-base">
-            <span className="flex items-center gap-2 text-emerald-300">{a && <HeroName slug={a.slug} name={a.name} fallback={a.image} size={24} />} {pct(rateA)}</span>
-            <span className="flex items-center gap-2 text-rose-300">{pct(rateB)} {b && <HeroName slug={b.slug} name={b.name} fallback={b.image} size={24} />}</span>
+            <span className="flex items-center gap-2 text-white">{a && <HeroName slug={a.slug} name={a.name} fallback={a.image} size={24} />} {pct(rateA)}</span>
+            <span className="flex items-center gap-2 text-white">{pct(rateB)} {b && <HeroName slug={b.slug} name={b.name} fallback={b.image} size={24} />}</span>
           </div>
           <div role="img" aria-label={`${a?.name} ${pct(rateA)}, ${b?.name} ${pct(rateB)}`} className="flex h-4 overflow-hidden rounded-full bg-zinc-800">
-            <div className="h-full bg-linear-to-r from-emerald-500 to-emerald-400 transition-[width] duration-700 ease-out" style={{ width: `${rateA}%` }} />
-            <div className="h-full bg-linear-to-r from-rose-400 to-rose-500 transition-[width] duration-700 ease-out" style={{ width: `${rateB}%` }} />
+            <div className="h-full transition-[width] duration-700 ease-out" style={{ backgroundImage: ca.gradient, width: `${rateA}%` }} />
+            <div className="h-full transition-[width] duration-700 ease-out" style={{ backgroundImage: cb.gradient, width: `${rateB}%` }} />
           </div>
           <MatchupRating rate={rateA} games={data.games} />
         </div>
@@ -278,7 +279,7 @@ function TeamCard({ title, side, slugs, bySlug, spots }) {
       <ul className="space-y-2">
         {slugs.map((slug, i) => (
           <li key={slug} className="flex items-center gap-3">
-            <Portrait hero={bySlug.get(slug)} className="h-14 w-11 rounded-md border border-zinc-600" />
+            <Portrait hero={bySlug.get(slug)} className="h-14 w-11 rounded-md border-2" style={{ borderColor: heroColor(bySlug.get(slug)).main }} />
             <div className="min-w-0">
               <p className="truncate font-semibold">{bySlug.get(slug)?.name ?? slug}</p>
               <p className="text-xs text-zinc-400">Start space {spots[i]}</p>
@@ -298,7 +299,7 @@ function AdventureTeams({ result, bySlug }) {
         <ul className="space-y-2">
           {result.heroes.map((slug, i) => (
             <li key={slug} className="flex items-center gap-3">
-              <Portrait hero={bySlug.get(slug)} className="size-12 rounded-full border-2 border-emerald-400" />
+              <Portrait hero={bySlug.get(slug)} className="size-12 rounded-full border-2" style={{ borderColor: heroColor(bySlug.get(slug)).main }} />
               <div className="min-w-0">
                 <p className="truncate font-semibold">{bySlug.get(slug)?.name ?? slug}</p>
                 <p className="text-xs text-zinc-400">Player {i + 1} · start space {i + 1}</p>

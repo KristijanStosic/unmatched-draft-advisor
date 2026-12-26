@@ -33,7 +33,6 @@ export function MapCard({ map }) {
 function MapDetail({ map }) {
   const villain = villainByMap.get(map.id);
   const setHeroes = (setById.get(map.setId)?.heroes || []).map((slug) => heroBySlug.get(slug)).filter(Boolean);
-  const spots = [...map.spots.map((s) => ({ ...s, label: s.n })), ...(map.villain ? [{ ...map.villain, label: 5, villain: true }] : [])];
   return (
     <div className="space-y-6">
       <BackButton fallback="/game/maps">Back</BackButton>
@@ -56,7 +55,7 @@ function MapDetail({ map }) {
           </div>
         </div>
       )}
-      <DistanceMap map={map} spots={spots} />
+      <DistanceMap map={map} />
       {setHeroes.length > 0 && (
         <Section title="Heroes in this set">
           <div className="grid gap-5 lg:grid-cols-2">{setHeroes.map((h) => <HeroRow key={h.slug} hero={h} />)}</div>

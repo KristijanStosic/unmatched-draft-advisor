@@ -383,7 +383,6 @@ function MapCard({ map, onOpen }) {
 function MapPage({ map, onBack, go }) {
   const villain = villainByMap.get(map.id);
   const setHeroes = (setById.get(map.setId)?.heroes || []).map((slug) => heroBySlug.get(slug)).filter(Boolean);
-  const spots = [...map.spots.map((s) => ({ ...s, label: s.n })), ...(map.villain ? [{ ...map.villain, label: 5, villain: true }] : [])];
   return (
     <div className="space-y-6">
       <BackButton onClick={onBack}>Back</BackButton>
@@ -406,8 +405,7 @@ function MapPage({ map, onBack, go }) {
           </div>
         </div>
       )}
-      <DistanceMap map={map} spots={spots} />
-      <p className="text-sm text-zinc-400">Green diamonds are the start spaces (1–{map.spots.length}){villain ? "; the purple diamond is the villain's space (5)." : "."}</p>
+      <DistanceMap map={map} />
       {setHeroes.length > 0 && (
         <Section title="Heroes in this set" hint={setNameOf(map.setId)}>
           <div className="grid gap-5 lg:grid-cols-2">{setHeroes.map((h) => <HeroRow key={h.slug} hero={h} onOpen={(slug) => go("hero", slug)} />)}</div>

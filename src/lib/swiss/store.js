@@ -2,7 +2,8 @@
 import { BYE_PLAYOFF, DEFAULT_POINTS, playerStats, DEFAULT_TIEBREAKERS, TIEBREAKERS, byesSettled, canStartPlayoff, isBye, isPlayoff, maxRounds, playoffRound, regularRounds, rankPlayers, roundComplete, standings, suggestedRounds, totalRounds } from "./engine.js";
 
 export const STORAGE_KEY = "unmatched-swiss-v1";
-export const emptyData = () => ({ version: 1, groups: [], players: [], removedPlayers: [] });
+export const DEFAULT_COMMUNITY_ID = "main";
+export const emptyData = () => ({ version: 1, communities: [], groups: [], players: [], removedPlayers: [] });
 const newId = () => crypto.randomUUID();
 
 // ── saving ──
@@ -44,12 +45,84 @@ export function cleanTournament(t) {
       .map((r) => ({ id: r.id, ...(r.kind === BYE_PLAYOFF ? { kind: BYE_PLAYOFF } : {}), pairings: r.pairings.map(cleanPairing).filter(Boolean) })),
   };
 }
-/** Accepts anything (a saved string or object) and returns clean data; invalid parts are dropped. */
+/** Accepts anything (a saved string or object) and returns clean data; invalid parts are dropped.
+    Data saved before communities existed (groups without a community) moves into one community, "Main community". */
 export function cleanData(raw) {
   const groups = (Array.isArray(raw?.groups) ? raw.groups : [])
     .filter((g) => typeof g?.id === "string" && typeof g.name === "string")
-    .map((g) => ({ id: g.id, name: g.name, skipDates: (Array.isArray(g.skipDates) ? g.skipDates : []).filter((d) => DATE_ONLY.test(d)), matchPoints: cleanMatchPoints(g.matchPoints), matches: (Array.isArray(g.matches) ? g.matches : []).map(cleanMatch).filter(Boolean), usePoints: g.usePoints !== false, columns: Array.isArray(g.columns) ? GROUP_COLUMN_KEYS.filter((k) => g.columns.includes(k)) : DEFAULT_GROUP_COLUMNS, tiebreakers: cleanGroupTiebreakers(g.tiebreakers), tournaments: (Array.isArray(g.tournaments) ? g.tournaments : []).map(cleanTournament).filter(Boolean) }));
-  return { version: 1, groups, players: cleanPlayers(raw?.players), removedPlayers: cleanRemoved(raw?.removedPlayers) };
+    .map((g) => ({ id: g.id, communityId: text(g.communityId), name: g.name, skipDates: (Array.isArray(g.skipDates) ? g.skipDates : []).filter((d) => DATE_ONLY.test(d)), adjustments: cleanAdjustments(g.adjustments), matchPoints: cleanMatchPoints(g.matchPoints), matches: (Array.isArray(g.matches) ? g.matches : []).map(cleanMatch).filter(Boolean), usePoints: g.usePoints !== false, columns: Array.isArray(g.columns) ? GROUP_COLUMN_KEYS.filter((k) => g.columns.includes(k)) : DEFAULT_GROUP_COLUMNS, tiebreakers: cleanGroupTiebreakers(g.tiebreakers), tournaments: (Array.isArray(g.tournaments) ? g.tournaments : []).map(cleanTournament).filter(Boolean) }));
+  const players = cleanPlayers(raw?.players);
+  let communities = cleanCommunities(raw?.communities);
+  if (!communities.length && (groups.length || players.length)) communities = [{ id: DEFAULT_COMMUNITY_ID, name: "Main community", createdAt: "" }];
+  const ids = new Set(communities.map((c) => c.id)), first = communities[0]?.id ?? "";
+  const stamp = (x) => ({ ...x, communityId: ids.has(x.communityId) ? x.communityId : first });
+  const seen = new Set();
+  const kept = players.map(stamp).filter((p) => { const k = `${p.communityId}|${nameKey(p.name)}`; return !seen.has(k) && seen.add(k); });
+  return { version: 1, communities, groups: groups.map(stamp), players: kept, removedPlayers: cleanRemoved(raw?.removedPlayers) };
+}
+/** Communities: separate worlds, each with its own groups, players and play-in / play-off. [{ id, name, createdAt }] */
+function cleanCommunities(list) {
+  const seen = new Set();
+  return (Array.isArray(list) ? list : []).filter((c) => typeof c?.id === "string" && c.id && typeof c.name === "string" && c.name.trim() && !seen.has(c.id) && seen.add(c.id))
+    .map((c) => ({ id: c.id, name: c.name.trim(), createdAt: text(c.createdAt), minTournaments: Number.isInteger(c.minTournaments) && c.minTournaments > 0 ? Math.min(c.minTournaments, 99) : 0 }));
+}
+export const addCommunity = (data, name) => {
+  const n = (name ?? "").trim().replace(/\s+/g, " ");
+  if (!n) throw new Error("Enter a name.");
+  if ((data.communities ?? []).some((c) => nameKey(c.name) === nameKey(n))) throw new Error(`There is already a community called "${n}".`);
+  const community = { id: newId(), name: n, createdAt: new Date().toISOString(), minTournaments: 0 };
+  return { data: { ...data, communities: [...(data.communities ?? []), community] }, community };
+};
+export function renameCommunity(data, id, name) {
+  const n = (name ?? "").trim().replace(/\s+/g, " ");
+  if (!n) throw new Error("Enter a name.");
+  if (data.communities.some((c) => c.id !== id && nameKey(c.name) === nameKey(n))) throw new Error(`There is already a community called "${n}".`);
+  return { ...data, communities: data.communities.map((c) => (c.id === id ? { ...c, name: n } : c)) };
+}
+/** Changes name, creation date (yyyy-mm-dd) and/or the least number of tournaments both groups need before a play-in can start. Throws an Error for the user. */
+export function updateCommunity(data, id, patch) {
+  let next = data;
+  if (patch.name !== undefined) next = renameCommunity(next, id, patch.name);
+  return { ...next, communities: next.communities.map((c) => (c.id !== id ? c : {
+    ...c,
+    ...(patch.createdAt !== undefined && DATE_ONLY.test(patch.createdAt) ? { createdAt: `${patch.createdAt}T12:00:00.000Z` } : {}),
+    ...(patch.minTournaments !== undefined ? { minTournaments: Math.min(99, Math.max(0, Math.trunc(Number(patch.minTournaments)) || 0)) } : {}),
+  })) };
+}
+/** Deletes a community with its groups and players. */
+export const deleteCommunity = (data, id) => ({ ...data, communities: data.communities.filter((c) => c.id !== id), groups: data.groups.filter((g) => g.communityId !== id), players: data.players.filter((p) => p.communityId !== id) });
+/** The data of one community in the shape every other function works on: { groups, players, removedPlayers }. */
+export const communityView = (data, id) => ({ ...data, groups: data.groups.filter((g) => g.communityId === id), players: (data.players ?? []).filter((p) => p.communityId === id) });
+/** Puts the changed view of a community back into the whole data. */
+export const applyCommunity = (data, id, next) => ({
+  ...data,
+  groups: [...data.groups.filter((g) => g.communityId !== id), ...next.groups.map((g) => ({ ...g, communityId: id }))],
+  players: [...(data.players ?? []).filter((p) => p.communityId !== id), ...(next.players ?? []).map((p) => ({ ...p, communityId: id }))],
+  removedPlayers: next.removedPlayers ?? data.removedPlayers,
+});
+/** Points added to the overall standings of a group on purpose (e.g. the no-show bonus): [{ id, label, createdAt, entries: [{ name, points }] }]. Each one can be undone. */
+function cleanAdjustments(list) {
+  const seen = new Set();
+  return (Array.isArray(list) ? list : []).filter((a) => typeof a?.id === "string" && !seen.has(a.id) && seen.add(a.id)).map((a) => ({
+    id: a.id, label: text(a.label, "Bonus"), createdAt: typeof a.createdAt === "string" ? a.createdAt : "",
+    entries: (Array.isArray(a.entries) ? a.entries : []).filter((e) => typeof e?.name === "string" && e.name.trim() && Number.isFinite(e.points) && e.points !== 0).map((e) => ({ name: e.name.trim(), points: e.points })),
+  })).filter((a) => a.entries.length);
+}
+/** Adds points to the overall standings of a group: `entries` = [{ name, points }]. One call is one step that `undoAdjustment` takes back. */
+export function addAdjustment(data, groupId, { label = "Bonus", entries }) {
+  const clean = cleanAdjustments([{ id: "x", label, entries }])[0];
+  if (!clean) return data;
+  return mapGroup(data, groupId, (g) => ({ ...g, adjustments: [...(g.adjustments ?? []), { ...clean, id: newId(), createdAt: new Date().toISOString() }] }));
+}
+export const undoAdjustment = (data, groupId, id) => mapGroup(data, groupId, (g) => ({ ...g, adjustments: (g.adjustments ?? []).filter((a) => a.id !== id) }));
+/** Points added by adjustments, per player (lower case name): Map. */
+export function adjustmentTotals(group, label = null) {
+  const out = new Map();
+  for (const a of group.adjustments ?? []) {
+    if (label && a.label !== label) continue;
+    for (const e of a.entries) out.set(nameKey(e.name), (out.get(nameKey(e.name)) ?? 0) + e.points);
+  }
+  return out;
 }
 /** Names taken off the list of players on purpose (lower case). Their games stay; they are not put back on the list by themselves. */
 const cleanRemoved = (list) => [...new Set((Array.isArray(list) ? list : []).filter((n) => typeof n === "string" && n.trim()).map((n) => n.trim().toLowerCase()))];
@@ -57,7 +130,7 @@ const cleanRemoved = (list) => [...new Set((Array.isArray(list) ? list : []).fil
 function cleanPlayers(list) {
   const seen = new Set();
   return (Array.isArray(list) ? list : []).filter((p) => typeof p?.id === "string" && typeof p.name === "string" && p.name.trim())
-    .map((p) => ({ id: p.id, name: p.name.trim() })).filter((p) => !seen.has(p.name.toLowerCase()) && seen.add(p.name.toLowerCase()));
+    .map((p) => ({ id: p.id, communityId: text(p.communityId), name: p.name.trim() })).filter((p) => { const k = `${p.communityId}|${p.name.toLowerCase()}`; return !seen.has(k) && seen.add(k); });
 }
 export function loadData() {
   try { return cleanData(JSON.parse(localStorage.getItem(STORAGE_KEY))); } catch { return emptyData(); }
@@ -139,7 +212,7 @@ function importTournament(data, raw) {
 // ── changes (each returns new data) ──
 
 const mapGroup = (data, groupId, fn) => ({ ...data, groups: data.groups.map((g) => (g.id === groupId ? fn(g) : g)) });
-export const addGroup = (data, name) => ({ ...data, groups: [...data.groups, { id: newId(), name: name.trim(), matchPoints: cleanMatchPoints(), matches: [], usePoints: true, columns: [...DEFAULT_GROUP_COLUMNS], tiebreakers: [...DEFAULT_TIEBREAKERS], skipDates: [], tournaments: [] }] });
+export const addGroup = (data, name, communityId) => ({ ...data, groups: [...data.groups, { id: newId(), ...(communityId ? { communityId } : {}), name: name.trim(), matchPoints: cleanMatchPoints(), matches: [], usePoints: true, columns: [...DEFAULT_GROUP_COLUMNS], tiebreakers: [...DEFAULT_TIEBREAKERS], skipDates: [], adjustments: [], tournaments: [] }] });
 export const renameGroup = (data, groupId, name) => mapGroup(data, groupId, (g) => ({ ...g, name: name.trim() || g.name }));
 export const deleteGroup = (data, groupId) => ({ ...data, groups: data.groups.filter((g) => g.id !== groupId) });
 export const updateTournament = (data, groupId, tournamentId, fn) =>
@@ -356,6 +429,7 @@ export function renamePlayer(data, groupId, oldName, newName) {
   return mapGroup(data, groupId, (g) => ({
     ...g,
     matches: g.matches.map((m) => ({ ...m, a: rename(m.a), b: rename(m.b) })),
+    adjustments: (g.adjustments ?? []).map((a) => ({ ...a, entries: a.entries.map((e) => ({ ...e, name: rename(e.name) })) })),
     tournaments: g.tournaments.map((t) => ({ ...t, players: t.players.map((p) => ({ ...p, name: rename(p.name) })) })),
   }));
 }
@@ -472,6 +546,7 @@ export function groupStandings(group) {
     winner.points += pts.win; winner.wins += 1; winner.hp += Number(m.hp) || 0; winner.games.push({ opp: loser.id, score: 1 });
     loser.points += pts.loss; loser.losses += 1; loser.games.push({ opp: winner.id, score: 0 });
   }
+  for (const a of group.adjustments ?? []) for (const e of a.entries) if (people.has(nameKey(e.name))) people.get(nameKey(e.name)).points += e.points; // added on purpose (bonus), only for players who exist
   const rows = rankPlayers(people, groupTiebreakers(group), Object.keys(TIEBREAKERS), group.usePoints !== false).map((r) => ({ ...r, games: r.wins + r.losses, values: { ...r.values, winPct: r.wins + r.losses ? r.wins / (r.wins + r.losses) : 0 } }));
   return { rows };
 }

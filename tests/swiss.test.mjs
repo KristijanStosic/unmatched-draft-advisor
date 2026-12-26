@@ -808,3 +808,110 @@ test("changing the winner of a tournament game from the player's list updates th
   d = s.setPairingDetails(d, gid, t0.id, pid, { result: "a" });
   assert.notEqual(p().result, "a");
 });
+
+test("awards: a confirmed bonus is added to the overall standings and can be undone", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const { bonusOverview, BONUS_LABEL } = await import("../src/lib/swiss/awards.js");
+  let d = s.addGroup(s.emptyData(), "G");
+  const gid = d.groups[0].id;
+  const g = (id, date, a, b) => ({ id, date, a, b, result: "a", heroA: "", heroB: "", posA: "", map: "", hp: "", loserHp: "" });
+  const games = [];
+  ["2026-01-01", "2026-01-02"].forEach((date, k) => { for (let i = 0; i < 4; i++) games.push(g(`${k}-${i}`, date, "Di", "Bo")); });
+  d = { ...d, groups: [{ ...d.groups[0], matches: games.map((m) => s.cleanData({ groups: [{ id: "x", name: "x", matches: [m] }] }).groups[0].matches[0]) }] };
+  d = s.cleanData(JSON.parse(JSON.stringify(d)));
+  let group = d.groups[0];
+  const rows = (gr) => Object.fromEntries(bonusOverview(gr).rows.map((r) => [r.name, r]));
+  assert.equal(rows(group).Di.bonus, 0); // played both days: missed nothing
+  const withGap = { ...group, matches: [...group.matches, { ...group.matches[0], id: "late", date: "2026-01-03", a: "Bo", b: "Cy" }] }; // Di misses day 3
+  const before = s.groupStandings(withGap).rows.find((r) => r.name === "Di").points;
+  assert.equal(rows(withGap).Di.pending, 2); // 8 wins, 1 point per 4
+  const next = s.addAdjustment({ ...d, groups: [withGap] }, gid, { label: BONUS_LABEL, entries: [{ name: "Di", points: 2 }] });
+  const after = next.groups[0];
+  assert.equal(s.groupStandings(after).rows.find((r) => r.name === "Di").points, before + 2); // the overall standings changed
+  assert.equal(rows(after).Di.pending, 0); // nothing left to add
+  assert.equal(rows(after).Di.points, before + 2);
+  const again = s.cleanData(JSON.parse(JSON.stringify(next)));
+  assert.equal(again.groups[0].adjustments.length, 1); // survives saving
+  const undone = s.undoAdjustment(next, gid, after.adjustments[0].id).groups[0];
+  assert.equal(s.groupStandings(undone).rows.find((r) => r.name === "Di").points, before);
+  assert.equal(rows(undone).Di.pending, 2);
+  const renamed = s.renamePlayer(next, gid, "Di", "Dino").groups[0];
+  assert.equal(s.groupStandings(renamed).rows.find((r) => r.name === "Dino").points, before + 2);
+});
+
+test("communities: old data moves into one community, each community has its own groups and players", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const { splitData, joinData, COLLECTIONS } = await import("../src/lib/swiss/splitStore.js");
+  // data saved before communities existed
+  const legacy = s.cleanData({ groups: [{ id: "g1", name: "BG", matches: [] }], players: [{ id: "p1", name: "Ana" }] });
+  assert.equal(legacy.communities.length, 1);
+  assert.equal(legacy.groups[0].communityId, legacy.communities[0].id);
+  assert.equal(legacy.players[0].communityId, legacy.communities[0].id);
+  assert.equal(s.cleanData(legacy).communities.length, 1); // stays as it is
+  // a second community
+  let d = s.addCommunity(legacy, "Other").data;
+  assert.throws(() => s.addCommunity(d, " other "), /already/);
+  const other = d.communities[1].id;
+  d = s.addGroup(d, "NS", other);
+  const view = s.communityView(d, other);
+  assert.deepEqual(view.groups.map((g) => g.name), ["NS"]);
+  assert.equal(view.players.length, 0); // Ana belongs to the first community
+  // a change made on the view goes back into that community only
+  d = s.applyCommunity(d, other, s.addPlayer(view, "Ana"));
+  assert.equal(s.communityView(d, other).players.length, 1);
+  assert.equal(s.communityView(d, legacy.communities[0].id).players.length, 1);
+  d = s.cleanData(JSON.parse(JSON.stringify(d)));
+  assert.equal(d.players.length, 2); // the same name may live in two communities
+  // online documents: split and join keep everything
+  const docs = splitData(d);
+  const list = (c) => docs.filter((x) => x.path.startsWith(`${c}/`)).map((x) => ({ id: x.path.split("/")[1], json: x.json }));
+  const back = joinData({ groups: list(COLLECTIONS.groups), tournaments: list(COLLECTIONS.tournaments), players: list(COLLECTIONS.players), meta: list(COLLECTIONS.meta), communities: list(COLLECTIONS.communities) });
+  assert.equal(s.cleanData(back).communities.length, 2);
+  assert.equal(s.cleanData(back).groups.find((g) => g.name === "NS").communityId, other);
+  // deleting a community takes its groups and players with it
+  const gone = s.deleteCommunity(d, other);
+  assert.equal(gone.communities.length, 1); assert.deepEqual(gone.groups.map((g) => g.name), ["BG"]); assert.equal(gone.players.length, 1);
+  assert.equal(s.renameCommunity(d, other, "Renamed").communities[1].name, "Renamed");
+});
+
+test("communities: settings (name, creation date, least tournaments)", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  let d = s.addCommunity(s.emptyData(), "One").data;
+  d = s.addCommunity(d, "Two").data;
+  const id = d.communities[0].id;
+  assert.equal(d.communities[0].minTournaments, 0);
+  assert.ok(d.communities[0].createdAt);
+  d = s.updateCommunity(d, id, { name: "Uno", createdAt: "2026-03-05", minTournaments: "8" });
+  assert.equal(d.communities[0].name, "Uno");
+  assert.equal(d.communities[0].createdAt.slice(0, 10), "2026-03-05");
+  assert.equal(d.communities[0].minTournaments, 8);
+  assert.throws(() => s.updateCommunity(d, id, { name: "two" }), /already/);
+  assert.equal(s.updateCommunity(d, id, { minTournaments: -4 }).communities[0].minTournaments, 0);
+  assert.equal(s.cleanData(JSON.parse(JSON.stringify(d))).communities[0].minTournaments, 8); // survives saving
+});
+
+test("community export / import round trip", async () => {
+  const s = await import("../src/lib/swiss/store.js");
+  const f = await import("../src/lib/swiss/communityFile.js");
+  const k = await import("../src/lib/swiss/knockout.js");
+  const po = await import("../src/lib/swiss/playoffStore.js");
+  let d = s.addCommunity(s.emptyData(), "Srbija").data;
+  const cid = d.communities[0].id;
+  d = s.addGroup(d, "BG", cid); d = s.addGroup(d, "NS", cid);
+  d = s.updateCommunity(d, cid, { minTournaments: 5 });
+  const ev = k.createEvent({ name: "Final four", groups: d.groups.map((g) => ({ id: g.id, name: g.name })), tables: Object.fromEntries(d.groups.map((g) => [g.id, ["a", "b", "c", "d"]])), communityId: cid });
+  let play = po.addEventTo(po.emptyPlayoff(), ev);
+  const text = f.exportCommunity(d, cid, play);
+  // into an empty app
+  let read = f.readCommunity(s.emptyData(), text);
+  assert.equal(read.replaces, false); assert.equal(read.groups.length, 2); assert.equal(read.community.minTournaments, 5); assert.equal(read.events.length, 1);
+  let out = f.applyCommunityFile(s.emptyData(), po.emptyPlayoff(), read);
+  assert.equal(out.data.communities.length, 1); assert.equal(out.data.groups.length, 2); assert.equal(out.playoff.events.length, 1);
+  // over the same community: replaced, not doubled
+  read = f.readCommunity(d, text);
+  assert.equal(read.replaces, true);
+  out = f.applyCommunityFile(d, play, read);
+  assert.equal(out.data.communities.length, 1); assert.equal(out.data.groups.length, 2); assert.equal(out.playoff.events.length, 1);
+  assert.throws(() => f.readCommunity(d, "{}"), /not a community file/);
+  assert.throws(() => f.readCommunity(d, "nope"), /not a valid/);
+});

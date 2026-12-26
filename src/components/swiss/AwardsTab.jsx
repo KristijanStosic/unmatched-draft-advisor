@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import { BONUS_WINS, RECORDS, bonusOverview, gameDays, recordOverview, withBonusRanking } from "@/lib/swiss/awards";
+import { BONUS_LABEL, BONUS_WINS, RECORDS, bonusOverview, gameDays, recordOverview, withBonusRanking } from "@/lib/swiss/awards";
 import { fmt } from "@/components/swiss/uiHelpers";
-import { Panel } from "./ui";
+import { Btn, ConfirmButton, Panel } from "./ui";
+import { fmtDate } from "./format";
 
 const th = "px-2 py-2 text-left font-medium";
 const num = "px-2 py-2 tabular-nums";
@@ -10,15 +11,19 @@ const PlayerName = ({ name, onPlayer }) => (onPlayer
   ? <button type="button" onClick={() => onPlayer(name)} className="cursor-pointer break-words text-left font-semibold underline decoration-zinc-600 underline-offset-4">{name}</button>
   : <span className="font-semibold">{name}</span>);
 
-/* Admin only. Reads the group and never changes it, so the overall standings stay as they are. */
-export default function AwardsTab({ group, onPlayer, onSkipDates }) {
+/* Admin only. The table is a preview; the overall standings change only when the admin confirms the bonus, and that can be undone. */
+export default function AwardsTab({ group, onPlayer, onSkipDates, onApplyBonus, onUndoBonus }) {
   const [withBonus, setWithBonus] = useState(false);
   const overview = useMemo(() => bonusOverview(group), [group]);
   const records = useMemo(() => recordOverview(group), [group]);
   const days = useMemo(() => gameDays(group), [group]);
   const toggleDay = (date, counts) => onSkipDates?.(counts ? (group.skipDates ?? []).filter((d) => d !== date) : [...(group.skipDates ?? []), date]);
   const rows = withBonus ? withBonusRanking(overview.rows) : overview.rows;
-  const anyBonus = overview.rows.some((r) => r.bonus > 0);
+  const anyBonus = overview.rows.some((r) => r.pending > 0);
+  const pending = overview.rows.filter((r) => r.pending > 0);
+  const pendingSum = pending.reduce((n, r) => n + r.pending, 0);
+  const given = (group.adjustments ?? []).filter((a) => a.label === BONUS_LABEL);
+  const anyApplied = overview.rows.some((r) => r.applied > 0);
   const hasOther = records.some((r) => r.other > 0);
   return (
     <div className="space-y-6">
@@ -31,16 +36,22 @@ export default function AwardsTab({ group, onPlayer, onSkipDates }) {
           </label>
         </div>
         <p className="text-sm text-zinc-400">
-          A player who missed at least one tournament of this group gets 1 extra point for every {BONUS_WINS} wins he has. This view does not change the overall standings.
+          A player who missed at least one tournament of this group gets 1 extra point for every {BONUS_WINS} wins he has. The table below is a preview: the overall standings change only after you confirm the bonus, and you can undo it.
           {" "}Games entered outside tournaments count as one tournament per date (see below). {overview.tournaments === 0 && "There is no tournament yet, so nobody has missed one."}
         </p>
+        {withBonus && onApplyBonus && pending.length > 0 && (
+          <div className="flex flex-wrap items-center gap-3 rounded-lg border border-amber-400/40 bg-amber-500/10 px-3 py-2 text-sm text-amber-100">
+            <span className="mr-auto">{pending.length} {pending.length === 1 ? "player gets" : "players get"} +{pendingSum} points in total ({pending.map((r) => `${r.name} +${r.pending}`).join(", ")}). Confirm to add them to the overall standings of this group.</span>
+            <ConfirmButton tone="amber" label="Confirm: add to overall standings" confirmLabel="Click again to add the points" onConfirm={() => onApplyBonus(pending.map((r) => ({ name: r.name, points: r.pending })))} />
+          </div>
+        )}
         {!rows.length ? <p className="text-zinc-400">No players yet.</p> : (
           <div className="overflow-x-auto rounded-xl border border-zinc-800">
             <table className="w-full min-w-[34rem] text-sm">
               <thead className="border-b border-zinc-800 bg-zinc-900/80 text-zinc-400">
                 <tr><th className={th}>#</th><th className={th}>Player</th><th className={th} title="Points of the overall standings">Points</th><th className={th}>Wins</th>
                   <th className={th} title="Tournaments of the group he played in">Played</th><th className={th} title="Tournaments of the group he missed">Missed</th><th className={th} title="One mark per tournament of the group: filled = played, empty amber = missed">Attendance</th>
-                  {withBonus && <><th className={th} title={`1 point per ${BONUS_WINS} wins, only if he missed a tournament`}>Bonus</th><th className={th}>Total</th></>}</tr>
+                  {withBonus && <><th className={th} title={`1 point per ${BONUS_WINS} wins, only if he missed a tournament`}>{anyApplied ? "To add" : "Bonus"}</th><th className={th}>Total</th></>}</tr>
               </thead>
               <tbody>
                 {rows.map((r) => (
@@ -55,14 +66,29 @@ export default function AwardsTab({ group, onPlayer, onSkipDates }) {
                       <span key={i} title={`${overview.names[i]}: ${here ? "played" : "missed"}`} aria-label={`${overview.names[i]}: ${here ? "played" : "missed"}`}
                         className={`inline-block size-3 rounded-full ${here ? "bg-emerald-400" : "border-2 border-amber-400 bg-transparent"}`} />
                     ))}</span></td>
-                    {withBonus && <><td className={`${num} ${r.bonus ? "font-semibold text-emerald-300" : "text-zinc-500"}`}>{r.bonus ? `+${r.bonus}` : "0"}</td><td className={`${num} font-bold text-amber-300`}>{fmt(r.total)}</td></>}
+                    {withBonus && <><td className={`${num} ${r.pending ? "font-semibold text-emerald-300" : "text-zinc-500"}`}>{r.pending ? `+${r.pending}` : "0"}{r.applied > 0 && <span className="ml-1 text-xs font-normal text-zinc-400" title="Already added to the overall standings">(+{r.applied} added)</span>}</td><td className={`${num} font-bold text-amber-300`}>{fmt(r.total)}</td></>}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
         )}
-        {withBonus && !anyBonus && rows.length > 0 && <p className="text-sm text-zinc-500">Nobody gets a bonus yet: it needs a missed tournament and at least {BONUS_WINS} wins.</p>}
+        {given.length > 0 && (
+          <div className="space-y-2">
+            <h4 className="text-sm font-semibold text-zinc-300">Added to the overall standings</h4>
+            <ul className="space-y-1.5">
+              {given.map((a) => (
+                <li key={a.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-zinc-800 bg-zinc-950/60 px-3 py-2 text-sm">
+                  <span className="font-semibold text-emerald-300">+{a.entries.reduce((n, e) => n + e.points, 0)}</span>
+                  <span className="min-w-0 flex-1 text-zinc-300">{a.entries.map((e) => `${e.name} +${e.points}`).join(", ")}</span>
+                  <span className="text-xs text-zinc-500">{a.createdAt ? fmtDate(a.createdAt.slice(0, 10)) : ""}</span>
+                  {onUndoBonus && <ConfirmButton label="Undo" confirmLabel="Click again to take these points off" onConfirm={() => onUndoBonus(a.id)} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {withBonus && !anyBonus && rows.length > 0 && <p className="text-sm text-zinc-500">Nobody has a bonus left to add: it needs a missed tournament and at least {BONUS_WINS} wins.</p>}
       </Panel>
 
       {days.length > 0 && (

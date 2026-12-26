@@ -1,7 +1,8 @@
 import { playerStats } from "./engine.js";
-import { groupStandings } from "./store.js";
+import { adjustmentTotals, groupStandings } from "./store.js";
 
-/* Extra overviews for the admin. Nothing here changes the overall standings: it only reads a group. */
+/* Extra overviews for the admin. They only read a group; the no-show bonus reaches the overall standings only when the admin confirms it (an adjustment of the group, which can be undone). */
+export const BONUS_LABEL = "No-show bonus";
 
 export const BONUS_WINS = 4; // every 4 wins of a player who missed a tournament give 1 extra point
 export const RECORDS = ["4-0", "3-1", "2-2", "1-3", "0-4"];
@@ -57,11 +58,14 @@ export function bonusOverview(group) {
   const played = new Map();
   const there = counted.map((t) => t.players); // who played in each tournament
   for (const t of counted) for (const key of t.players) played.set(key, (played.get(key) ?? 0) + 1);
+  const given = adjustmentTotals(group, BONUS_LABEL);
   const rows = groupStandings(group).rows.map((r) => {
     const n = played.get(keyOf(r.name)) ?? 0;
     const missed = counted.length - n;
-    const bonus = missed > 0 ? Math.floor(r.wins / BONUS_WINS) : 0;
-    return { name: r.name, rank: r.rank, tied: r.tied, points: r.points, wins: r.wins, played: n, missed, present: there.map((set) => set.has(keyOf(r.name))), bonus, total: r.points + bonus };
+    const bonus = missed > 0 ? Math.floor(r.wins / BONUS_WINS) : 0; // what he is entitled to
+    const applied = given.get(keyOf(r.name)) ?? 0; // already added to the overall standings (so `points` includes it)
+    const pending = Math.max(0, bonus - applied);
+    return { name: r.name, rank: r.rank, tied: r.tied, points: r.points, wins: r.wins, played: n, missed, present: there.map((set) => set.has(keyOf(r.name))), bonus, applied, pending, total: r.points + pending };
   });
   return { tournaments: counted.length, names: counted.map((t) => t.name), kinds: counted.map((t) => t.kind), rows };
 }

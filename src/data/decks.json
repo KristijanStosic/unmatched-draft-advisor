@@ -5006,7 +5006,6 @@
         "file": "reinforce.jpg",
         "type": "scheme",
         "copies": 3,
-        "value": 0,
         "owner": "any",
         "id": "reinforce"
       },
@@ -5015,7 +5014,6 @@
         "file": "demon-king-of-the-sixth-heaven.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "oda-nobunaga",
         "id": "demon-king-of-the-sixth-heaven"
       }
@@ -5133,7 +5131,6 @@
         "file": "lord-kisos-final-stand.jpg",
         "type": "scheme",
         "copies": 3,
-        "value": 0,
         "owner": "tomoe-gozen",
         "id": "lord-kisos-final-stand"
       }
@@ -5233,7 +5230,6 @@
         "file": "working-things-out.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "any",
         "id": "working-things-out"
       },
@@ -5242,7 +5238,6 @@
         "file": "coordinated-attack-pattern.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "any",
         "id": "coordinated-attack-pattern"
       }
@@ -5346,7 +5341,6 @@
         "file": "call-for-backup.jpg",
         "type": "scheme",
         "copies": 2,
-        "value": 0,
         "owner": "ingen",
         "id": "call-for-backup"
       },
@@ -5355,7 +5349,6 @@
         "file": "remote-detonation.jpg",
         "type": "scheme",
         "copies": 3,
-        "value": 0,
         "owner": "any",
         "id": "remote-detonation"
       }
@@ -5608,7 +5601,6 @@
         "file": "sweeet.jpg",
         "type": "scheme",
         "copies": 1,
-        "value": 0,
         "owner": "deadpool",
         "id": "sweeet"
       },
@@ -5617,7 +5609,6 @@
         "file": "dumpster-divin-deadpool.jpg",
         "type": "scheme",
         "copies": 1,
-        "value": 0,
         "owner": "deadpool",
         "id": "dumpster-divin-deadpool"
       },
@@ -5626,7 +5617,6 @@
         "file": "faint.jpg",
         "type": "scheme",
         "copies": 1,
-        "value": 0,
         "owner": "deadpool",
         "id": "faint"
       },
@@ -5635,7 +5625,6 @@
         "file": "holy-mackerel.jpg",
         "type": "scheme",
         "copies": 1,
-        "value": 0,
         "owner": "deadpool",
         "id": "holy-mackerel"
       }

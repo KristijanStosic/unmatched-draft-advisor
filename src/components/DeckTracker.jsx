@@ -1,5 +1,5 @@
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import { X, RotateCcw, Eye, EyeOff, Undo2, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowLeft, X, RotateCcw, Eye, EyeOff, Undo2, ChevronDown, ChevronUp } from "lucide-react";
 import { usePersistedState } from "@/lib/usePersistedState";
 import ImagePicker from "@/components/ImagePicker";
 import { heroPickerOptions } from "@/lib/pickerOptions";
@@ -47,7 +47,7 @@ function FilterChip({ active, onClick, children, count }) {
 }
 
 /* One hero's deck tracker: played cards, filters, Reset deck (all copies back) and Clear (close this tracker). */
-function HeroDeck({ selectedHero, onClear, scale }) {
+function HeroDeck({ selectedHero, onClear, onBack, scale }) {
   const [filtersOpen, setFiltersOpen] = usePersistedState("deck-filters-open", false); // the filter panel can be collapsed
   const [ownerFilter, setOwnerFilter] = useState("all");
   const [typeFilter, setTypeFilter] = useState("all");
@@ -113,9 +113,11 @@ function HeroDeck({ selectedHero, onClear, scale }) {
         <h3 className="truncate text-lg font-bold">{selectedHero.name}</h3>
       </div>
       <div className="flex flex-wrap justify-end gap-2">
-        <Button variant="outline" onClick={onClear}>
-          HEROES
-        </Button>
+        {onBack && (
+          <Button variant="outline" onClick={onBack}>
+            <ArrowLeft className="mr-1 size-4" /> Choose hero
+          </Button>
+        )}
         {deck && (
           <Button variant="outline" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(!filtersOpen)}>
             {filtersOpen ? <ChevronUp className="mr-1 size-4" /> : <ChevronDown className="mr-1 size-4" />} Filters
@@ -291,7 +293,7 @@ export default function DeckTracker({ heroes, isLoading }) {
             </div>
           </div>
         </div>
-        <HeroDeck key={selectedHero.slug} scale={scale} selectedHero={selectedHero} onClear={() => chooseHero("")} />
+        <HeroDeck key={selectedHero.slug} scale={scale} selectedHero={selectedHero} onClear={() => chooseHero("")} onBack={() => chooseHero("")} />
         {secondHero && <HeroDeck key={`second-${secondHero.slug}`} scale={scale} selectedHero={secondHero} onClear={() => setSecondSlug("")} />}
       </div>
     );

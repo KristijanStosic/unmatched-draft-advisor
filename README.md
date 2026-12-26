@@ -334,3 +334,42 @@ stanje se pamti dok je tab otvoren.
   tokeni se okreću oko sredine za 360° / broj tokena. Širina klina se sama računa iz proporcija slike (`width` je u % prečnika kruga, samo ako treba ručno),
   `gap` je mali razmak od sredine. Veličina celog kruga: `"scale"` na nivou heroja. Za token sa `copies` početni `start` može biti broj (koliko prvih kopija je aktivno).
 - Ring: `"ring": { "rotate": 180 }` okreće svaki klin oko sopstvene sredine (180 = vrh klina ide napolje, široki deo je u sredini kruga; Ghost Rider).
+
+## Play-in / Play-off (Swiss, tab "Play-in / Play-off")
+- Poseban tab pored Groups / Players / One-day. Svi ga vide, menja samo admin. Partije ovde nikad ne ulaze u overall standings.
+- Event se pravi od dve grupe (igrači i mesta se uzimaju iz `groupStandings`), a zatim se sve podešava u tabu Settings: veličina play-offa (4/8/16/32), play-in uključen/isključen (mesta pre kraja kvote grupe), broj pobeda za play-in / play-off / finale, ukrštanje prvog kola (crosswise kao na slici, sides = leva strana jedna grupa a desna druga, ili ručno), igrači (izmena imena, mesta, prebacivanje u drugu grupu, dodavanje, brisanje).
+- Meč: prvo veliko dugme 🏆 za pobednika, zatim heroj / pozicija / mapa / HP i Confirm. Svaki igrač može da navede do 3 heroja; heroj koji je pobedio u partiji se ne može ponovo koristiti u istom meču.
+- Izmene su draft (čuva se u browseru) dok se ne klikne Save changes / Discard changes. Save upisuje u browser i, kad je online storage uključen, u zasebnu Firestore kolekciju `swissPlayoff` (dokument `main`). Export / Import (JSON) postoji za ceo tab i za jedan event.
+- Pravila u Firebase konzoli treba dopuniti:
+  ```
+  match /swissPlayoff/{doc} { allow read: if true; allow write: if request.auth != null; }
+  ```
+- Kod: `src/lib/swiss/knockout.js` (pravila), `playoffStore.js` (čuvanje, export/import), `src/components/swiss/Playoff*.jsx`, `usePlayoff.js`; testovi u `tests/knockout.test.mjs`.
+
+## Communities (Swiss)
+- Na vrhu Swiss-a su dva taba: **Communities** i **One-day tournaments**. Community je zaseban svet: u njemu su tabovi Groups, Players i Play-in / Play-off. Grupe, igrači i play-off eventi pripadaju communityju; za play-in / play-off se biraju samo grupe iz tog communityja. Admin pravi, preimenuje i briše community (brisanje uklanja njegove grupe, igrače i play-off evente), posetioci ih samo gledaju.
+- Postojeći podaci (grupe bez communityja) se pri učitavanju automatski stavljaju u jedan community, "Main community" (može se preimenovati).
+- Podaci: `data.communities` + `communityId` na grupi, igraču i play-off eventu. Ostatak aplikacije radi nad "pogledom" na jedan community (`communityView` / `applyCommunity` u `store.js`).
+- Firestore: nova kolekcija `swissCommunities/{id}`; grupe, igrači i `swissPlayoff` dokument nose `communityId`. Pravilo:
+  ```
+  match /swissCommunities/{doc} { allow read: if true; allow write: if request.auth != null; }
+  ```
+
+### Community settings and final result
+- Each community has a **Settings** tab (admin): name, creation date, and the *least number of tournaments both groups must have* before a play-in / play-off can be started (0 = no requirement). The "Start the play-in" button stays disabled, with an explanation, until both groups reach it.
+- Communities are created with a creation date and listed below the create form.
+- When a play-off is completely finished (including the 3rd-place match) a **Final result** tab shows the podium (1st middle, 2nd left, 3rd right) and everybody else by the round they went out in.
+
+### Steps of a play-in / play-off event
+1. **Overview** – both groups side by side (from the overall standings): who goes straight to the play-off, who plays the play-in, who is out. The admin confirms the line-up (changing players/settings before the start asks for a new confirmation).
+2. **Play-in** – opens after that confirmation. When all games are played the admin confirms the play-in result.
+3. **Play-off** – opens after the play-in result is confirmed (without a play-in: right after the line-up confirmation).
+
+Play-in per group: in the Overview (before the line-up is confirmed) or in Settings you choose which group plays the play-in. The other group sends its first places straight to the play-off; if neither group plays it, the event goes directly to the play-off.
+
+### Community export / import
+Settings tab of a community → **Export community (JSON)**: one file with its groups, tournaments, games, players and play-in / play-off events. On the list of communities → **Import community (JSON)**: a community with the same id is replaced after a confirmation, otherwise it is added (the play-in / play-off events are saved with it).
+
+### Play-in / play-off files
+
+In the event's **Settings** tab, the *Import / export* panel has four buttons: export and import the play-in, export and import the play-off. A file holds one stage with all its games. Importing replaces that stage in the event; the players are matched by id, then by name, and the import stops with a message if one is missing. The *Who plays the play-in?* boxes in the Overview tab show only while *Play-in* is ticked in Settings.

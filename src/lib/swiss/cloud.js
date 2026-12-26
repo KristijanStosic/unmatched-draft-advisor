@@ -7,6 +7,7 @@ import { COLLECTIONS, joinData, splitData } from "./splitStore.js";
 const SESSION_KEY = "unmatched-swiss-session";
 const DOC = "swiss/main";
 export const ONE_DAY_DOC = "swissOneDay/main"; // one-day tournaments live in their own collection
+export const PLAYOFF_DOC = "swissPlayoff/main"; // play-in / play-off events too
 
 export const cloudConfigured = (config = defaultConfig) => Boolean(config.apiKey && config.projectId);
 
@@ -122,23 +123,23 @@ export function createCloud({ config = defaultConfig, fetchFn = (...args) => fet
 
   /** All data from the collections as { json, updatedAt } (json = the combined data), or null when the collections are empty and the old single document is empty too. */
   async function loadAll() {
-    const [groups, tournaments, players, meta] = await Promise.all(["groups", "tournaments", "players", "meta"].map((k) => listDocs(COLLECTIONS[k])));
-    if (!groups.length && !tournaments.length && !players.length) {
+    const [groups, tournaments, players, meta, communities] = await Promise.all(["groups", "tournaments", "players", "meta", "communities"].map((k) => listDocs(COLLECTIONS[k])));
+    if (!groups.length && !tournaments.length && !players.length && !communities.length) {
       known = new Map();
       return load(); // data saved before the split: still one document
     }
     known = new Map([
       ...groups.map((d) => [`${COLLECTIONS.groups}/${d.id}`, d.json]), ...tournaments.map((d) => [`${COLLECTIONS.tournaments}/${d.id}`, d.json]),
-      ...players.map((d) => [`${COLLECTIONS.players}/${d.id}`, d.json]), ...meta.map((d) => [`${COLLECTIONS.meta}/${d.id}`, d.json]),
+      ...players.map((d) => [`${COLLECTIONS.players}/${d.id}`, d.json]), ...meta.map((d) => [`${COLLECTIONS.meta}/${d.id}`, d.json]), ...communities.map((d) => [`${COLLECTIONS.communities}/${d.id}`, d.json]),
     ]);
-    return { json: JSON.stringify(joinData({ groups, tournaments, players, meta })), updatedAt: now() };
+    return { json: JSON.stringify(joinData({ groups, tournaments, players, meta, communities })), updatedAt: now() };
   }
 
   /** Saves the combined data into the collections (admin only): only documents that changed are written, documents that are gone are deleted. */
   async function saveAll(data) {
     if (!known) {
       known = new Map();
-      const keys = ["groups", "tournaments", "players", "meta"];
+      const keys = ["groups", "tournaments", "players", "meta", "communities"];
       const lists = await Promise.all(keys.map((k) => listDocs(COLLECTIONS[k])));
       keys.forEach((k, i) => lists[i].forEach((d) => known.set(`${COLLECTIONS[k]}/${d.id}`, d.json)));
     }
