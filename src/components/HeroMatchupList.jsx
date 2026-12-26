@@ -33,15 +33,22 @@ export default function HeroMatchupList({ hero, heroes, index }) {
   return (
     <section className="space-y-5" aria-label={`${hero.name} matchups`}>
       <h3 className="text-center text-xl font-bold">{hero.name} matchups</h3>
-      {groups.map(({ rating, rows: list }) => (
-        <div key={rating.label} className="space-y-1">
-          <h4 className="flex items-center gap-2 text-base font-semibold">
-            <span className={`rounded border px-2 py-0.5 text-sm ${rating.color}`}>{rating.label}</span>
-            <span className="text-xs font-normal text-zinc-500">{rating.range} · {list.length}</span>
-          </h4>
-          <ul>{list.map((r) => <Row key={r.opponent.slug} row={r} />)}</ul>
+      {groups.length > 0 && (
+        <div className="relative space-y-5 pl-9">
+          <span aria-hidden="true" className="absolute top-3 bottom-0 left-[7px] w-0.5 rounded-full bg-zinc-700" />
+          {groups.map(({ rating, rows: list }) => (
+            <div key={rating.label} className="space-y-1">
+              <h4 className="relative flex items-center gap-2 text-base font-semibold">
+                <span aria-hidden="true" className={`absolute top-1/2 -left-9 size-4 -translate-y-1/2 rounded-full border-2 bg-zinc-950 ${rating.color.split(" ").find((c) => c.startsWith("border-"))}`} />
+                <span aria-hidden="true" className="absolute top-1/2 -left-5 h-0.5 w-4 -translate-y-1/2 bg-zinc-700" />
+                <span className={`rounded border px-2 py-0.5 text-sm ${rating.color}`}>{rating.label}</span>
+                <span className="text-xs font-normal text-zinc-500">{rating.range} · {list.length}</span>
+              </h4>
+              <ul>{list.map((r) => <Row key={r.opponent.slug} row={r} />)}</ul>
+            </div>
+          ))}
         </div>
-      ))}
+      )}
       {!groups.length && <p className="text-sm text-zinc-400">No matchup with {MIN_GAMES}+ games recorded for this hero.</p>}
       {thin.length > 0 && (
         <div className="space-y-1">
