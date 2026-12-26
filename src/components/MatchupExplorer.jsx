@@ -141,8 +141,8 @@ export default function MatchupExplorer({ open, onOpenChange, heroes, index, ava
                     <div className="h-3 rounded-full" style={{ ...heroBarStyle(b), width: `${data ? rateB : 50}%`, opacity: data ? 1 : 0.25 }} />
                   </div>
                   <div className="rounded-lg bg-zinc-900 p-3 text-center">
-                    <p className="text-2xl font-bold">{data ? data.games : 0}</p>
-                    <p className="text-sm text-zinc-400">Games{data ? ` · ${a.name}: ${data.wins} wins · ${b.name}: ${data.games - data.wins} wins` : " — no recorded matchup data."}</p>
+                    <p className="flex items-baseline justify-center gap-2"><span className="text-2xl font-bold">{data ? data.games : 0}</span><span className="text-base text-zinc-200">Games</span></p>
+                    <p className="text-sm text-zinc-300">{data ? `${a.name}: ${data.wins} wins · ${b.name}: ${data.games - data.wins} wins` : "No recorded matchup data."}</p>
                   </div>
                 </div>
               );
